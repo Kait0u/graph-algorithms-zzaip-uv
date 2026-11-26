@@ -1,4 +1,5 @@
 use rand::{RngExt, SeedableRng, rngs::StdRng, seq::SliceRandom};
+use log::info;
 
 use crate::data_model::{
     graphs::{GraphArc, GraphDefinition, GraphVertex, VertexId},
@@ -43,8 +44,10 @@ impl RandomGraphGenerator {
     ) -> Vec<GraphDefinition> {
         let mut results = Vec::new();
 
-        for _ in 0..sample_size {
+        info!("Generating {sample_size} graphs...");
+        for idx in 0..sample_size {
             results.push(self.random_graph(vertex_count, density, max_weight_factor));
+            info!("Generated graph {} of {}.", idx + 1, sample_size);
         }
 
         results

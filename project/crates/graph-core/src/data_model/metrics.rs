@@ -12,13 +12,13 @@ pub struct AlgorithmMetrics {
 /// Deterministic operation counters (Report I, Par. 2.4, Table 2.2).
 #[derive(Default, Debug, Clone, Copy)]
 pub struct AlgorithmLogicMetrics {
-    /// C_comp - comparison count.
+    /// C_comp - explicit data tests and comparisons in the algorithm, excluding structure internals.
     pub comparison_count: u64,
 
-    /// N_upd — successful distance/predessor updates.
+    /// N_upd — successful distance/predecessor updates.
     pub update_count: u64,
 
-    /// N_op - data-structure read/write count.
+    /// N_op - explicit element reads/writes, arc yields, and heap calls; excludes bulk initialization and structure internals.
     pub datastructure_op_count: u64,
 
     /// I_iter - full relaxation iterations (Bellman-Ford only).

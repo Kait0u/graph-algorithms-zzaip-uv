@@ -8,6 +8,7 @@ pub trait AlgorithmObserver {
     fn on_comparison(&mut self) {}
     fn on_update(&mut self) {}
     fn on_datastructure_op(&mut self) {}
+    fn on_bellman_ford_start(&mut self) {}
     fn on_iteration_complete(&mut self) {}
     fn on_vertex_expanded(&mut self) {}
 }
@@ -15,6 +16,7 @@ pub trait AlgorithmObserver {
 pub struct NoOpAlgorithmObserver;
 impl AlgorithmObserver for NoOpAlgorithmObserver {}
 
+#[derive(Default)]
 pub struct MetricsAlgorithmObserver {
     metrics: AlgorithmLogicMetrics,
 }
@@ -33,6 +35,10 @@ impl AlgorithmObserver for MetricsAlgorithmObserver {
 
     fn on_datastructure_op(&mut self) {
         self.metrics.increment_datastructure_op_count();
+    }
+
+    fn on_bellman_ford_start(&mut self) {
+        self.metrics.iteration_count = Some(0);
     }
 
     fn on_iteration_complete(&mut self) {

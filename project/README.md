@@ -20,4 +20,10 @@ cargo run -p experiments-rq1
 cargo run -p experiments-rq2
 ```
 
-The binaries are currently placeholders; the experiment commands do not yet run measurements.
+`performance-experiments` runs a preliminary time and operation-count pilot.
+`memory-experiments` runs the same generated sample with a separate memory
+measurement for each graph in one process. Run measurements with `--release`,
+for example `cargo run --release -p memory-experiments`. The memory experiment
+reports the peak tracked heap allocation on the current thread; it does not
+measure stack usage, allocator overhead, or the input graph. The other
+experiment binaries are placeholders.

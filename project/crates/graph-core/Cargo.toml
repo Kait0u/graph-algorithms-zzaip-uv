@@ -6,3 +6,6 @@ edition.workspace = true
 [dependencies]
 min-heap.workspace = true
 rand.workspace = true
+
+# Logging Facade
+log.workspace = true

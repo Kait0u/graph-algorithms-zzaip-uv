@@ -3,41 +3,72 @@ use min_heap::MinHeap;
 use crate::{
     algorithms::results::ResultSSSP,
     data_model::graphs::{Graph, GraphRepresentation, VertexId},
+    utils::experiments::algorithm_observer::{
+        AlgorithmObserver, MetricsAlgorithmObserver, NoOpAlgorithmObserver,
+    },
 };
 
 pub struct LinearDijkstra;
 
 impl LinearDijkstra {
     pub fn run(graph: &Graph<impl GraphRepresentation>, source_id: VertexId) -> ResultSSSP {
+        Self::run_internal(graph, source_id, &mut NoOpAlgorithmObserver)
+    }
+
+    pub fn run_with_metrics(
+        graph: &Graph<impl GraphRepresentation>,
+        source_id: VertexId,
+        observer: &mut MetricsAlgorithmObserver,
+    ) -> ResultSSSP {
+        Self::run_internal(graph, source_id, observer)
+    }
+
+    fn run_internal<O: AlgorithmObserver>(
+        graph: &Graph<impl GraphRepresentation>,
+        source_id: VertexId,
+        observer: &mut O,
+    ) -> ResultSSSP {
         let vertex_count = graph.vertex_count();
 
         let mut predecessors: Vec<Option<VertexId>> = vec![None; vertex_count];
         let mut distances: Vec<Option<i64>> = vec![None; vertex_count];
         distances[source_id.0] = Some(0);
+        observer.on_datastructure_op();
 
         // Keep track of vertices we've already picked.
         let mut settled: Vec<bool> = vec![false; vertex_count];
 
         for _ in 0..(vertex_count - 1) {
             let Some((current_vertex, current_distance)) =
-                Self::find_closest_unsettled(&distances, &settled)
+                Self::find_closest_unsettled(&distances, &settled, observer)
             else {
                 break;
             };
 
             settled[current_vertex.0] = true;
+            observer.on_datastructure_op();
 
             for arc in graph.outgoing_arcs(current_vertex) {
+                observer.on_datastructure_op();
                 let neighbor_id = arc.destination;
                 let edge_weight = arc.weight; // Cost of going from the current vertex to its neighbor.
 
                 let candidate_distance = current_distance + edge_weight;
                 let known_distance = distances[neighbor_id.0];
+                observer.on_datastructure_op();
 
                 // Save this path if it's the first one found or shorter than the previous one.
-                if known_distance.is_none_or(|distance| candidate_distance < distance) {
+                observer.on_comparison();
+                if known_distance.is_none_or(|distance| {
+                    observer.on_comparison();
+                    candidate_distance < distance
+                }) {
                     distances[neighbor_id.0] = Some(candidate_distance);
+                    observer.on_datastructure_op();
                     predecessors[neighbor_id.0] = Some(current_vertex);
+                    observer.on_datastructure_op();
+
+                    observer.on_update();
                 }
             }
         }
@@ -48,22 +79,31 @@ impl LinearDijkstra {
         }
     }
 
-    fn find_closest_unsettled(
+    fn find_closest_unsettled<O: AlgorithmObserver>(
         distances: &[Option<i64>],
         settled: &[bool],
+        observer: &mut O,
     ) -> Option<(VertexId, i64)> {
         let mut closest: Option<(VertexId, i64)> = None;
 
         for (vertex_index, is_settled) in settled.iter().enumerate() {
+            observer.on_datastructure_op();
+            observer.on_comparison();
             if *is_settled {
                 continue;
             }
 
+            observer.on_datastructure_op();
+            observer.on_comparison();
             let Some(distance) = distances[vertex_index] else {
                 continue;
             };
 
-            if closest.is_none_or(|(_, closest_distance)| distance < closest_distance) {
+            observer.on_comparison();
+            if closest.is_none_or(|(_, closest_distance)| {
+                observer.on_comparison();
+                distance < closest_distance
+            }) {
                 closest = Some((VertexId(vertex_index), distance));
             }
         }
@@ -76,41 +116,77 @@ pub struct HeapDijkstra;
 
 impl HeapDijkstra {
     pub fn run(graph: &Graph<impl GraphRepresentation>, source_id: VertexId) -> ResultSSSP {
+        Self::run_internal(graph, source_id, &mut NoOpAlgorithmObserver)
+    }
+
+    pub fn run_with_metrics(
+        graph: &Graph<impl GraphRepresentation>,
+        source_id: VertexId,
+        observer: &mut MetricsAlgorithmObserver,
+    ) -> ResultSSSP {
+        Self::run_internal(graph, source_id, observer)
+    }
+
+    fn run_internal<O: AlgorithmObserver>(
+        graph: &Graph<impl GraphRepresentation>,
+        source_id: VertexId,
+        observer: &mut O,
+    ) -> ResultSSSP {
         let vertex_count = graph.vertex_count();
 
         let mut predecessors: Vec<Option<VertexId>> = vec![None; vertex_count];
         let mut distances: Vec<Option<i64>> = vec![None; vertex_count];
         distances[source_id.0] = Some(0);
+        observer.on_datastructure_op();
 
         // Pick the closest queued vertex first.
         let mut heap = MinHeap::<HeapEntry>::new();
         heap.push(HeapEntry::new(source_id, 0));
+        observer.on_datastructure_op();
 
-        while let Some(HeapEntry {
-            vertex_id: current_vertex,
-            distance,
-        }) = heap.pop()
-        {
+        loop {
+            observer.on_datastructure_op();
+            let Some(HeapEntry {
+                vertex_id: current_vertex,
+                distance,
+            }) = heap.pop()
+            else {
+                break;
+            };
             let current_distance = distances[current_vertex.0].unwrap(); // Queued vertices always have a known distance.
+            observer.on_datastructure_op();
 
             // Skip this entry if we found a shorter path since adding it to the heap.
+
+            observer.on_comparison();
             if distance != current_distance {
                 continue;
             }
 
             for arc in graph.outgoing_arcs(current_vertex) {
+                observer.on_datastructure_op();
                 let neighbor_id = arc.destination;
                 let edge_weight = arc.weight; // Cost of going from the current vertex to its neighbor.
 
                 let candidate_distance = current_distance + edge_weight;
 
                 let known_distance = distances[neighbor_id.0];
+                observer.on_datastructure_op();
 
                 // Save a better path and add the new distance to the heap.
-                if known_distance.is_none_or(|distance| candidate_distance < distance) {
+                observer.on_comparison();
+                if known_distance.is_none_or(|distance| {
+                    observer.on_comparison();
+                    candidate_distance < distance
+                }) {
                     distances[neighbor_id.0] = Some(candidate_distance);
+                    observer.on_datastructure_op();
                     predecessors[neighbor_id.0] = Some(current_vertex);
+                    observer.on_datastructure_op();
                     heap.push(HeapEntry::new(neighbor_id, candidate_distance));
+                    observer.on_datastructure_op();
+
+                    observer.on_update();
                 }
             }
         }
@@ -164,6 +240,38 @@ mod tests {
     use crate::data_model::graphs::{
         AdjacencyListGraph, AdjacencyMatrixGraph, GraphDefinition, GraphDefinitionBuilder, VertexId,
     };
+    use crate::utils::experiments::algorithm_observer::{
+        AlgorithmObserver, MetricsAlgorithmObserver,
+    };
+
+    /// Checks explicit event counts and results for both variants on a single arc.
+    #[test]
+    fn dijkstra_variants_record_metrics_for_a_single_arc() {
+        let mut builder = GraphDefinitionBuilder::default();
+        let source = builder.add_vertex(None);
+        let destination = builder.add_vertex(None);
+        builder.add_arc(source, destination, 1);
+        let graph = AdjacencyListGraph::from_definition(&builder.build());
+
+        let mut linear_observer = MetricsAlgorithmObserver::default();
+        let linear = LinearDijkstra::run_with_metrics(&graph, source, &mut linear_observer);
+        let linear_metrics = linear_observer.finalize().unwrap();
+        assert_eq!(
+            linear.distances,
+            LinearDijkstra::run(&graph, source).distances
+        );
+        assert_eq!(linear_metrics.update_count, 1);
+        assert_eq!(linear_metrics.comparison_count, 6);
+        assert_eq!(linear_metrics.datastructure_op_count, 10);
+
+        let mut heap_observer = MetricsAlgorithmObserver::default();
+        let heap = HeapDijkstra::run_with_metrics(&graph, source, &mut heap_observer);
+        let heap_metrics = heap_observer.finalize().unwrap();
+        assert_eq!(heap.distances, HeapDijkstra::run(&graph, source).distances);
+        assert_eq!(heap_metrics.update_count, 1);
+        assert_eq!(heap_metrics.comparison_count, 3);
+        assert_eq!(heap_metrics.datastructure_op_count, 12);
+    }
 
     fn build_small_graph() -> GraphDefinition {
         let mut builder = GraphDefinitionBuilder::default();
@@ -250,12 +358,18 @@ mod tests {
 
         let expected = vec![Some(0), Some(3), Some(2), Some(5), Some(8)];
 
-        assert_eq!(HeapDijkstra::run(&graph_list, VertexId(0)).distances, expected);
+        assert_eq!(
+            HeapDijkstra::run(&graph_list, VertexId(0)).distances,
+            expected
+        );
         assert_eq!(
             HeapDijkstra::run(&graph_matrix, VertexId(0)).distances,
             expected
         );
-        assert_eq!(LinearDijkstra::run(&graph_list, VertexId(0)).distances, expected);
+        assert_eq!(
+            LinearDijkstra::run(&graph_list, VertexId(0)).distances,
+            expected
+        );
         assert_eq!(
             LinearDijkstra::run(&graph_matrix, VertexId(0)).distances,
             expected
@@ -282,12 +396,18 @@ mod tests {
             Some(27),
         ];
 
-        assert_eq!(HeapDijkstra::run(&graph_list, VertexId(0)).distances, expected);
+        assert_eq!(
+            HeapDijkstra::run(&graph_list, VertexId(0)).distances,
+            expected
+        );
         assert_eq!(
             HeapDijkstra::run(&graph_matrix, VertexId(0)).distances,
             expected
         );
-        assert_eq!(LinearDijkstra::run(&graph_list, VertexId(0)).distances, expected);
+        assert_eq!(
+            LinearDijkstra::run(&graph_list, VertexId(0)).distances,
+            expected
+        );
         assert_eq!(
             LinearDijkstra::run(&graph_matrix, VertexId(0)).distances,
             expected
