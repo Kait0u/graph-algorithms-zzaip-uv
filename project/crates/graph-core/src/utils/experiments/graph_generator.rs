@@ -1,5 +1,5 @@
-use rand::{RngExt, SeedableRng, rngs::StdRng, seq::SliceRandom};
 use log::info;
+use rand::{RngExt, SeedableRng, rngs::StdRng, seq::SliceRandom};
 
 use crate::data_model::{
     graphs::{GraphArc, GraphDefinition, GraphVertex, VertexId},
