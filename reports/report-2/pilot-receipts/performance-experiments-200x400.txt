@@ -1,0 +1,1403 @@
+2026-11-26T23:43:47.563Z INFO  [performance_experiments] performance-experiments
+2026-11-26T23:43:47.563Z INFO  [graph_core::utils::experiments::graph_generator] Generating 200 graphs...
+2026-11-26T23:43:47.568Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 1 of 200.
+2026-11-26T23:43:47.570Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 2 of 200.
+2026-11-26T23:43:47.573Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 3 of 200.
+2026-11-26T23:43:47.575Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 4 of 200.
+2026-11-26T23:43:47.577Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 5 of 200.
+2026-11-26T23:43:47.580Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 6 of 200.
+2026-11-26T23:43:47.582Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 7 of 200.
+2026-11-26T23:43:47.585Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 8 of 200.
+2026-11-26T23:43:47.587Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 9 of 200.
+2026-11-26T23:43:47.590Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 10 of 200.
+2026-11-26T23:43:47.593Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 11 of 200.
+2026-11-26T23:43:47.596Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 12 of 200.
+2026-11-26T23:43:47.598Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 13 of 200.
+2026-11-26T23:43:47.602Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 14 of 200.
+2026-11-26T23:43:47.604Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 15 of 200.
+2026-11-26T23:43:47.607Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 16 of 200.
+2026-11-26T23:43:47.609Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 17 of 200.
+2026-11-26T23:43:47.612Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 18 of 200.
+2026-11-26T23:43:47.614Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 19 of 200.
+2026-11-26T23:43:47.617Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 20 of 200.
+2026-11-26T23:43:47.620Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 21 of 200.
+2026-11-26T23:43:47.622Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 22 of 200.
+2026-11-26T23:43:47.624Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 23 of 200.
+2026-11-26T23:43:47.627Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 24 of 200.
+2026-11-26T23:43:47.630Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 25 of 200.
+2026-11-26T23:43:47.641Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 26 of 200.
+2026-11-26T23:43:47.643Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 27 of 200.
+2026-11-26T23:43:47.646Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 28 of 200.
+2026-11-26T23:43:47.649Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 29 of 200.
+2026-11-26T23:43:47.651Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 30 of 200.
+2026-11-26T23:43:47.654Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 31 of 200.
+2026-11-26T23:43:47.656Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 32 of 200.
+2026-11-26T23:43:47.659Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 33 of 200.
+2026-11-26T23:43:47.662Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 34 of 200.
+2026-11-26T23:43:47.664Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 35 of 200.
+2026-11-26T23:43:47.667Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 36 of 200.
+2026-11-26T23:43:47.672Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 37 of 200.
+2026-11-26T23:43:47.675Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 38 of 200.
+2026-11-26T23:43:47.678Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 39 of 200.
+2026-11-26T23:43:47.680Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 40 of 200.
+2026-11-26T23:43:47.683Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 41 of 200.
+2026-11-26T23:43:47.685Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 42 of 200.
+2026-11-26T23:43:47.688Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 43 of 200.
+2026-11-26T23:43:47.691Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 44 of 200.
+2026-11-26T23:43:47.693Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 45 of 200.
+2026-11-26T23:43:47.696Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 46 of 200.
+2026-11-26T23:43:47.700Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 47 of 200.
+2026-11-26T23:43:47.703Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 48 of 200.
+2026-11-26T23:43:47.706Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 49 of 200.
+2026-11-26T23:43:47.708Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 50 of 200.
+2026-11-26T23:43:47.711Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 51 of 200.
+2026-11-26T23:43:47.714Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 52 of 200.
+2026-11-26T23:43:47.716Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 53 of 200.
+2026-11-26T23:43:47.719Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 54 of 200.
+2026-11-26T23:43:47.722Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 55 of 200.
+2026-11-26T23:43:47.724Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 56 of 200.
+2026-11-26T23:43:47.727Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 57 of 200.
+2026-11-26T23:43:47.729Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 58 of 200.
+2026-11-26T23:43:47.732Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 59 of 200.
+2026-11-26T23:43:47.736Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 60 of 200.
+2026-11-26T23:43:47.738Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 61 of 200.
+2026-11-26T23:43:47.741Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 62 of 200.
+2026-11-26T23:43:47.743Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 63 of 200.
+2026-11-26T23:43:47.746Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 64 of 200.
+2026-11-26T23:43:47.749Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 65 of 200.
+2026-11-26T23:43:47.751Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 66 of 200.
+2026-11-26T23:43:47.754Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 67 of 200.
+2026-11-26T23:43:47.757Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 68 of 200.
+2026-11-26T23:43:47.759Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 69 of 200.
+2026-11-26T23:43:47.762Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 70 of 200.
+2026-11-26T23:43:47.767Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 71 of 200.
+2026-11-26T23:43:47.769Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 72 of 200.
+2026-11-26T23:43:47.772Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 73 of 200.
+2026-11-26T23:43:47.775Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 74 of 200.
+2026-11-26T23:43:47.778Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 75 of 200.
+2026-11-26T23:43:47.780Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 76 of 200.
+2026-11-26T23:43:47.783Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 77 of 200.
+2026-11-26T23:43:47.785Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 78 of 200.
+2026-11-26T23:43:47.788Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 79 of 200.
+2026-11-26T23:43:47.791Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 80 of 200.
+2026-11-26T23:43:47.794Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 81 of 200.
+2026-11-26T23:43:47.796Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 82 of 200.
+2026-11-26T23:43:47.799Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 83 of 200.
+2026-11-26T23:43:47.805Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 84 of 200.
+2026-11-26T23:43:47.808Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 85 of 200.
+2026-11-26T23:43:47.810Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 86 of 200.
+2026-11-26T23:43:47.813Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 87 of 200.
+2026-11-26T23:43:47.816Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 88 of 200.
+2026-11-26T23:43:47.818Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 89 of 200.
+2026-11-26T23:43:47.821Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 90 of 200.
+2026-11-26T23:43:47.824Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 91 of 200.
+2026-11-26T23:43:47.826Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 92 of 200.
+2026-11-26T23:43:47.829Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 93 of 200.
+2026-11-26T23:43:47.832Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 94 of 200.
+2026-11-26T23:43:47.837Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 95 of 200.
+2026-11-26T23:43:47.839Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 96 of 200.
+2026-11-26T23:43:47.842Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 97 of 200.
+2026-11-26T23:43:47.844Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 98 of 200.
+2026-11-26T23:43:47.847Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 99 of 200.
+2026-11-26T23:43:47.850Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 100 of 200.
+2026-11-26T23:43:47.852Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 101 of 200.
+2026-11-26T23:43:47.855Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 102 of 200.
+2026-11-26T23:43:47.857Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 103 of 200.
+2026-11-26T23:43:47.860Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 104 of 200.
+2026-11-26T23:43:47.862Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 105 of 200.
+2026-11-26T23:43:47.865Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 106 of 200.
+2026-11-26T23:43:47.868Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 107 of 200.
+2026-11-26T23:43:47.872Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 108 of 200.
+2026-11-26T23:43:47.875Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 109 of 200.
+2026-11-26T23:43:47.878Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 110 of 200.
+2026-11-26T23:43:47.880Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 111 of 200.
+2026-11-26T23:43:47.883Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 112 of 200.
+2026-11-26T23:43:47.886Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 113 of 200.
+2026-11-26T23:43:47.888Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 114 of 200.
+2026-11-26T23:43:47.891Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 115 of 200.
+2026-11-26T23:43:47.894Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 116 of 200.
+2026-11-26T23:43:47.896Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 117 of 200.
+2026-11-26T23:43:47.902Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 118 of 200.
+2026-11-26T23:43:47.905Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 119 of 200.
+2026-11-26T23:43:47.907Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 120 of 200.
+2026-11-26T23:43:47.910Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 121 of 200.
+2026-11-26T23:43:47.913Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 122 of 200.
+2026-11-26T23:43:47.915Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 123 of 200.
+2026-11-26T23:43:47.918Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 124 of 200.
+2026-11-26T23:43:47.921Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 125 of 200.
+2026-11-26T23:43:47.924Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 126 of 200.
+2026-11-26T23:43:47.926Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 127 of 200.
+2026-11-26T23:43:47.929Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 128 of 200.
+2026-11-26T23:43:47.932Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 129 of 200.
+2026-11-26T23:43:47.936Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 130 of 200.
+2026-11-26T23:43:47.939Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 131 of 200.
+2026-11-26T23:43:47.941Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 132 of 200.
+2026-11-26T23:43:47.944Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 133 of 200.
+2026-11-26T23:43:47.946Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 134 of 200.
+2026-11-26T23:43:47.949Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 135 of 200.
+2026-11-26T23:43:47.952Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 136 of 200.
+2026-11-26T23:43:47.954Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 137 of 200.
+2026-11-26T23:43:47.957Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 138 of 200.
+2026-11-26T23:43:47.959Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 139 of 200.
+2026-11-26T23:43:47.962Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 140 of 200.
+2026-11-26T23:43:47.964Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 141 of 200.
+2026-11-26T23:43:47.969Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 142 of 200.
+2026-11-26T23:43:47.972Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 143 of 200.
+2026-11-26T23:43:47.974Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 144 of 200.
+2026-11-26T23:43:47.977Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 145 of 200.
+2026-11-26T23:43:47.979Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 146 of 200.
+2026-11-26T23:43:47.982Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 147 of 200.
+2026-11-26T23:43:47.985Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 148 of 200.
+2026-11-26T23:43:47.987Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 149 of 200.
+2026-11-26T23:43:47.990Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 150 of 200.
+2026-11-26T23:43:47.993Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 151 of 200.
+2026-11-26T23:43:47.995Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 152 of 200.
+2026-11-26T23:43:47.998Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 153 of 200.
+2026-11-26T23:43:48.001Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 154 of 200.
+2026-11-26T23:43:48.003Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 155 of 200.
+2026-11-26T23:43:48.006Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 156 of 200.
+2026-11-26T23:43:48.008Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 157 of 200.
+2026-11-26T23:43:48.011Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 158 of 200.
+2026-11-26T23:43:48.013Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 159 of 200.
+2026-11-26T23:43:48.016Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 160 of 200.
+2026-11-26T23:43:48.019Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 161 of 200.
+2026-11-26T23:43:48.021Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 162 of 200.
+2026-11-26T23:43:48.024Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 163 of 200.
+2026-11-26T23:43:48.026Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 164 of 200.
+2026-11-26T23:43:48.029Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 165 of 200.
+2026-11-26T23:43:48.033Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 166 of 200.
+2026-11-26T23:43:48.037Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 167 of 200.
+2026-11-26T23:43:48.039Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 168 of 200.
+2026-11-26T23:43:48.042Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 169 of 200.
+2026-11-26T23:43:48.044Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 170 of 200.
+2026-11-26T23:43:48.047Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 171 of 200.
+2026-11-26T23:43:48.049Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 172 of 200.
+2026-11-26T23:43:48.051Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 173 of 200.
+2026-11-26T23:43:48.054Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 174 of 200.
+2026-11-26T23:43:48.057Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 175 of 200.
+2026-11-26T23:43:48.059Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 176 of 200.
+2026-11-26T23:43:48.062Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 177 of 200.
+2026-11-26T23:43:48.064Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 178 of 200.
+2026-11-26T23:43:48.068Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 179 of 200.
+2026-11-26T23:43:48.078Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 180 of 200.
+2026-11-26T23:43:48.081Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 181 of 200.
+2026-11-26T23:43:48.083Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 182 of 200.
+2026-11-26T23:43:48.086Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 183 of 200.
+2026-11-26T23:43:48.088Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 184 of 200.
+2026-11-26T23:43:48.091Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 185 of 200.
+2026-11-26T23:43:48.093Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 186 of 200.
+2026-11-26T23:43:48.096Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 187 of 200.
+2026-11-26T23:43:48.099Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 188 of 200.
+2026-11-26T23:43:48.101Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 189 of 200.
+2026-11-26T23:43:48.104Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 190 of 200.
+2026-11-26T23:43:48.106Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 191 of 200.
+2026-11-26T23:43:48.109Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 192 of 200.
+2026-11-26T23:43:48.111Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 193 of 200.
+2026-11-26T23:43:48.114Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 194 of 200.
+2026-11-26T23:43:48.116Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 195 of 200.
+2026-11-26T23:43:48.119Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 196 of 200.
+2026-11-26T23:43:48.122Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 197 of 200.
+2026-11-26T23:43:48.124Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 198 of 200.
+2026-11-26T23:43:48.126Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 199 of 200.
+2026-11-26T23:43:48.129Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 200 of 200.
+2026-11-26T23:43:48.129Z INFO  [performance_experiments] Generating problems...
+2026-11-26T23:43:48.141Z INFO  [performance_experiments] Generated problem 1 of 200.
+2026-11-26T23:43:48.151Z INFO  [performance_experiments] Generated problem 2 of 200.
+2026-11-26T23:43:48.162Z INFO  [performance_experiments] Generated problem 3 of 200.
+2026-11-26T23:43:48.180Z INFO  [performance_experiments] Generated problem 4 of 200.
+2026-11-26T23:43:48.190Z INFO  [performance_experiments] Generated problem 5 of 200.
+2026-11-26T23:43:48.203Z INFO  [performance_experiments] Generated problem 6 of 200.
+2026-11-26T23:43:48.214Z INFO  [performance_experiments] Generated problem 7 of 200.
+2026-11-26T23:43:48.224Z INFO  [performance_experiments] Generated problem 8 of 200.
+2026-11-26T23:43:48.238Z INFO  [performance_experiments] Generated problem 9 of 200.
+2026-11-26T23:43:48.249Z INFO  [performance_experiments] Generated problem 10 of 200.
+2026-11-26T23:43:48.259Z INFO  [performance_experiments] Generated problem 11 of 200.
+2026-11-26T23:43:48.270Z INFO  [performance_experiments] Generated problem 12 of 200.
+2026-11-26T23:43:48.281Z INFO  [performance_experiments] Generated problem 13 of 200.
+2026-11-26T23:43:48.293Z INFO  [performance_experiments] Generated problem 14 of 200.
+2026-11-26T23:43:48.306Z INFO  [performance_experiments] Generated problem 15 of 200.
+2026-11-26T23:43:48.316Z INFO  [performance_experiments] Generated problem 16 of 200.
+2026-11-26T23:43:48.326Z INFO  [performance_experiments] Generated problem 17 of 200.
+2026-11-26T23:43:48.340Z INFO  [performance_experiments] Generated problem 18 of 200.
+2026-11-26T23:43:48.350Z INFO  [performance_experiments] Generated problem 19 of 200.
+2026-11-26T23:43:48.360Z INFO  [performance_experiments] Generated problem 20 of 200.
+2026-11-26T23:43:48.374Z INFO  [performance_experiments] Generated problem 21 of 200.
+2026-11-26T23:43:48.384Z INFO  [performance_experiments] Generated problem 22 of 200.
+2026-11-26T23:43:48.395Z INFO  [performance_experiments] Generated problem 23 of 200.
+2026-11-26T23:43:48.409Z INFO  [performance_experiments] Generated problem 24 of 200.
+2026-11-26T23:43:48.419Z INFO  [performance_experiments] Generated problem 25 of 200.
+2026-11-26T23:43:48.429Z INFO  [performance_experiments] Generated problem 26 of 200.
+2026-11-26T23:43:48.443Z INFO  [performance_experiments] Generated problem 27 of 200.
+2026-11-26T23:43:48.454Z INFO  [performance_experiments] Generated problem 28 of 200.
+2026-11-26T23:43:48.464Z INFO  [performance_experiments] Generated problem 29 of 200.
+2026-11-26T23:43:48.478Z INFO  [performance_experiments] Generated problem 30 of 200.
+2026-11-26T23:43:48.488Z INFO  [performance_experiments] Generated problem 31 of 200.
+2026-11-26T23:43:48.501Z INFO  [performance_experiments] Generated problem 32 of 200.
+2026-11-26T23:43:48.511Z INFO  [performance_experiments] Generated problem 33 of 200.
+2026-11-26T23:43:48.522Z INFO  [performance_experiments] Generated problem 34 of 200.
+2026-11-26T23:43:48.532Z INFO  [performance_experiments] Generated problem 35 of 200.
+2026-11-26T23:43:48.543Z INFO  [performance_experiments] Generated problem 36 of 200.
+2026-11-26T23:43:48.554Z INFO  [performance_experiments] Generated problem 37 of 200.
+2026-11-26T23:43:48.567Z INFO  [performance_experiments] Generated problem 38 of 200.
+2026-11-26T23:43:48.578Z INFO  [performance_experiments] Generated problem 39 of 200.
+2026-11-26T23:43:48.588Z INFO  [performance_experiments] Generated problem 40 of 200.
+2026-11-26T23:43:48.599Z INFO  [performance_experiments] Generated problem 41 of 200.
+2026-11-26T23:43:48.617Z INFO  [performance_experiments] Generated problem 42 of 200.
+2026-11-26T23:43:48.628Z INFO  [performance_experiments] Generated problem 43 of 200.
+2026-11-26T23:43:48.639Z INFO  [performance_experiments] Generated problem 44 of 200.
+2026-11-26T23:43:48.650Z INFO  [performance_experiments] Generated problem 45 of 200.
+2026-11-26T23:43:48.660Z INFO  [performance_experiments] Generated problem 46 of 200.
+2026-11-26T23:43:48.672Z INFO  [performance_experiments] Generated problem 47 of 200.
+2026-11-26T23:43:48.682Z INFO  [performance_experiments] Generated problem 48 of 200.
+2026-11-26T23:43:48.692Z INFO  [performance_experiments] Generated problem 49 of 200.
+2026-11-26T23:43:48.710Z INFO  [performance_experiments] Generated problem 50 of 200.
+2026-11-26T23:43:48.720Z INFO  [performance_experiments] Generated problem 51 of 200.
+2026-11-26T23:43:48.731Z INFO  [performance_experiments] Generated problem 52 of 200.
+2026-11-26T23:43:48.744Z INFO  [performance_experiments] Generated problem 53 of 200.
+2026-11-26T23:43:48.754Z INFO  [performance_experiments] Generated problem 54 of 200.
+2026-11-26T23:43:48.768Z INFO  [performance_experiments] Generated problem 55 of 200.
+2026-11-26T23:43:48.779Z INFO  [performance_experiments] Generated problem 56 of 200.
+2026-11-26T23:43:48.789Z INFO  [performance_experiments] Generated problem 57 of 200.
+2026-11-26T23:43:48.801Z INFO  [performance_experiments] Generated problem 58 of 200.
+2026-11-26T23:43:48.811Z INFO  [performance_experiments] Generated problem 59 of 200.
+2026-11-26T23:43:48.822Z INFO  [performance_experiments] Generated problem 60 of 200.
+2026-11-26T23:43:48.839Z INFO  [performance_experiments] Generated problem 61 of 200.
+2026-11-26T23:43:48.852Z INFO  [performance_experiments] Generated problem 62 of 200.
+2026-11-26T23:43:48.864Z INFO  [performance_experiments] Generated problem 63 of 200.
+2026-11-26T23:43:48.881Z INFO  [performance_experiments] Generated problem 64 of 200.
+2026-11-26T23:43:48.893Z INFO  [performance_experiments] Generated problem 65 of 200.
+2026-11-26T23:43:48.907Z INFO  [performance_experiments] Generated problem 66 of 200.
+2026-11-26T23:43:48.918Z INFO  [performance_experiments] Generated problem 67 of 200.
+2026-11-26T23:43:48.928Z INFO  [performance_experiments] Generated problem 68 of 200.
+2026-11-26T23:43:48.942Z INFO  [performance_experiments] Generated problem 69 of 200.
+2026-11-26T23:43:48.953Z INFO  [performance_experiments] Generated problem 70 of 200.
+2026-11-26T23:43:48.963Z INFO  [performance_experiments] Generated problem 71 of 200.
+2026-11-26T23:43:48.977Z INFO  [performance_experiments] Generated problem 72 of 200.
+2026-11-26T23:43:48.987Z INFO  [performance_experiments] Generated problem 73 of 200.
+2026-11-26T23:43:48.998Z INFO  [performance_experiments] Generated problem 74 of 200.
+2026-11-26T23:43:49.013Z INFO  [performance_experiments] Generated problem 75 of 200.
+2026-11-26T23:43:49.024Z INFO  [performance_experiments] Generated problem 76 of 200.
+2026-11-26T23:43:49.039Z INFO  [performance_experiments] Generated problem 77 of 200.
+2026-11-26T23:43:49.049Z INFO  [performance_experiments] Generated problem 78 of 200.
+2026-11-26T23:43:49.059Z INFO  [performance_experiments] Generated problem 79 of 200.
+2026-11-26T23:43:49.071Z INFO  [performance_experiments] Generated problem 80 of 200.
+2026-11-26T23:43:49.081Z INFO  [performance_experiments] Generated problem 81 of 200.
+2026-11-26T23:43:49.092Z INFO  [performance_experiments] Generated problem 82 of 200.
+2026-11-26T23:43:49.105Z INFO  [performance_experiments] Generated problem 83 of 200.
+2026-11-26T23:43:49.116Z INFO  [performance_experiments] Generated problem 84 of 200.
+2026-11-26T23:43:49.127Z INFO  [performance_experiments] Generated problem 85 of 200.
+2026-11-26T23:43:49.147Z INFO  [performance_experiments] Generated problem 86 of 200.
+2026-11-26T23:43:49.157Z INFO  [performance_experiments] Generated problem 87 of 200.
+2026-11-26T23:43:49.169Z INFO  [performance_experiments] Generated problem 88 of 200.
+2026-11-26T23:43:49.179Z INFO  [performance_experiments] Generated problem 89 of 200.
+2026-11-26T23:43:49.189Z INFO  [performance_experiments] Generated problem 90 of 200.
+2026-11-26T23:43:49.199Z INFO  [performance_experiments] Generated problem 91 of 200.
+2026-11-26T23:43:49.210Z INFO  [performance_experiments] Generated problem 92 of 200.
+2026-11-26T23:43:49.220Z INFO  [performance_experiments] Generated problem 93 of 200.
+2026-11-26T23:43:49.230Z INFO  [performance_experiments] Generated problem 94 of 200.
+2026-11-26T23:43:49.249Z INFO  [performance_experiments] Generated problem 95 of 200.
+2026-11-26T23:43:49.259Z INFO  [performance_experiments] Generated problem 96 of 200.
+2026-11-26T23:43:49.274Z INFO  [performance_experiments] Generated problem 97 of 200.
+2026-11-26T23:43:49.284Z INFO  [performance_experiments] Generated problem 98 of 200.
+2026-11-26T23:43:49.294Z INFO  [performance_experiments] Generated problem 99 of 200.
+2026-11-26T23:43:49.308Z INFO  [performance_experiments] Generated problem 100 of 200.
+2026-11-26T23:43:49.318Z INFO  [performance_experiments] Generated problem 101 of 200.
+2026-11-26T23:43:49.328Z INFO  [performance_experiments] Generated problem 102 of 200.
+2026-11-26T23:43:49.339Z INFO  [performance_experiments] Generated problem 103 of 200.
+2026-11-26T23:43:49.349Z INFO  [performance_experiments] Generated problem 104 of 200.
+2026-11-26T23:43:49.360Z INFO  [performance_experiments] Generated problem 105 of 200.
+2026-11-26T23:43:49.373Z INFO  [performance_experiments] Generated problem 106 of 200.
+2026-11-26T23:43:49.383Z INFO  [performance_experiments] Generated problem 107 of 200.
+2026-11-26T23:43:49.393Z INFO  [performance_experiments] Generated problem 108 of 200.
+2026-11-26T23:43:49.407Z INFO  [performance_experiments] Generated problem 109 of 200.
+2026-11-26T23:43:49.417Z INFO  [performance_experiments] Generated problem 110 of 200.
+2026-11-26T23:43:49.427Z INFO  [performance_experiments] Generated problem 111 of 200.
+2026-11-26T23:43:49.441Z INFO  [performance_experiments] Generated problem 112 of 200.
+2026-11-26T23:43:49.452Z INFO  [performance_experiments] Generated problem 113 of 200.
+2026-11-26T23:43:49.462Z INFO  [performance_experiments] Generated problem 114 of 200.
+2026-11-26T23:43:49.476Z INFO  [performance_experiments] Generated problem 115 of 200.
+2026-11-26T23:43:49.486Z INFO  [performance_experiments] Generated problem 116 of 200.
+2026-11-26T23:43:49.496Z INFO  [performance_experiments] Generated problem 117 of 200.
+2026-11-26T23:43:49.510Z INFO  [performance_experiments] Generated problem 118 of 200.
+2026-11-26T23:43:49.520Z INFO  [performance_experiments] Generated problem 119 of 200.
+2026-11-26T23:43:49.530Z INFO  [performance_experiments] Generated problem 120 of 200.
+2026-11-26T23:43:49.544Z INFO  [performance_experiments] Generated problem 121 of 200.
+2026-11-26T23:43:49.554Z INFO  [performance_experiments] Generated problem 122 of 200.
+2026-11-26T23:43:49.566Z INFO  [performance_experiments] Generated problem 123 of 200.
+2026-11-26T23:43:49.577Z INFO  [performance_experiments] Generated problem 124 of 200.
+2026-11-26T23:43:49.587Z INFO  [performance_experiments] Generated problem 125 of 200.
+2026-11-26T23:43:49.598Z INFO  [performance_experiments] Generated problem 126 of 200.
+2026-11-26T23:43:49.609Z INFO  [performance_experiments] Generated problem 127 of 200.
+2026-11-26T23:43:49.620Z INFO  [performance_experiments] Generated problem 128 of 200.
+2026-11-26T23:43:49.630Z INFO  [performance_experiments] Generated problem 129 of 200.
+2026-11-26T23:43:49.645Z INFO  [performance_experiments] Generated problem 130 of 200.
+2026-11-26T23:43:49.655Z INFO  [performance_experiments] Generated problem 131 of 200.
+2026-11-26T23:43:49.665Z INFO  [performance_experiments] Generated problem 132 of 200.
+2026-11-26T23:43:49.685Z INFO  [performance_experiments] Generated problem 133 of 200.
+2026-11-26T23:43:49.695Z INFO  [performance_experiments] Generated problem 134 of 200.
+2026-11-26T23:43:49.706Z INFO  [performance_experiments] Generated problem 135 of 200.
+2026-11-26T23:43:49.716Z INFO  [performance_experiments] Generated problem 136 of 200.
+2026-11-26T23:43:49.726Z INFO  [performance_experiments] Generated problem 137 of 200.
+2026-11-26T23:43:49.738Z INFO  [performance_experiments] Generated problem 138 of 200.
+2026-11-26T23:43:49.748Z INFO  [performance_experiments] Generated problem 139 of 200.
+2026-11-26T23:43:49.758Z INFO  [performance_experiments] Generated problem 140 of 200.
+2026-11-26T23:43:49.777Z INFO  [performance_experiments] Generated problem 141 of 200.
+2026-11-26T23:43:49.787Z INFO  [performance_experiments] Generated problem 142 of 200.
+2026-11-26T23:43:49.797Z INFO  [performance_experiments] Generated problem 143 of 200.
+2026-11-26T23:43:49.811Z INFO  [performance_experiments] Generated problem 144 of 200.
+2026-11-26T23:43:49.821Z INFO  [performance_experiments] Generated problem 145 of 200.
+2026-11-26T23:43:49.834Z INFO  [performance_experiments] Generated problem 146 of 200.
+2026-11-26T23:43:49.845Z INFO  [performance_experiments] Generated problem 147 of 200.
+2026-11-26T23:43:49.855Z INFO  [performance_experiments] Generated problem 148 of 200.
+2026-11-26T23:43:49.866Z INFO  [performance_experiments] Generated problem 149 of 200.
+2026-11-26T23:43:49.878Z INFO  [performance_experiments] Generated problem 150 of 200.
+2026-11-26T23:43:49.888Z INFO  [performance_experiments] Generated problem 151 of 200.
+2026-11-26T23:43:49.902Z INFO  [performance_experiments] Generated problem 152 of 200.
+2026-11-26T23:43:49.914Z INFO  [performance_experiments] Generated problem 153 of 200.
+2026-11-26T23:43:49.926Z INFO  [performance_experiments] Generated problem 154 of 200.
+2026-11-26T23:43:49.941Z INFO  [performance_experiments] Generated problem 155 of 200.
+2026-11-26T23:43:49.952Z INFO  [performance_experiments] Generated problem 156 of 200.
+2026-11-26T23:43:49.962Z INFO  [performance_experiments] Generated problem 157 of 200.
+2026-11-26T23:43:49.976Z INFO  [performance_experiments] Generated problem 158 of 200.
+2026-11-26T23:43:49.986Z INFO  [performance_experiments] Generated problem 159 of 200.
+2026-11-26T23:43:49.997Z INFO  [performance_experiments] Generated problem 160 of 200.
+2026-11-26T23:43:50.010Z INFO  [performance_experiments] Generated problem 161 of 200.
+2026-11-26T23:43:50.021Z INFO  [performance_experiments] Generated problem 162 of 200.
+2026-11-26T23:43:50.035Z INFO  [performance_experiments] Generated problem 163 of 200.
+2026-11-26T23:43:50.045Z INFO  [performance_experiments] Generated problem 164 of 200.
+2026-11-26T23:43:50.055Z INFO  [performance_experiments] Generated problem 165 of 200.
+2026-11-26T23:43:50.065Z INFO  [performance_experiments] Generated problem 166 of 200.
+2026-11-26T23:43:50.079Z INFO  [performance_experiments] Generated problem 167 of 200.
+2026-11-26T23:43:50.090Z INFO  [performance_experiments] Generated problem 168 of 200.
+2026-11-26T23:43:50.103Z INFO  [performance_experiments] Generated problem 169 of 200.
+2026-11-26T23:43:50.113Z INFO  [performance_experiments] Generated problem 170 of 200.
+2026-11-26T23:43:50.123Z INFO  [performance_experiments] Generated problem 171 of 200.
+2026-11-26T23:43:50.134Z INFO  [performance_experiments] Generated problem 172 of 200.
+2026-11-26T23:43:50.144Z INFO  [performance_experiments] Generated problem 173 of 200.
+2026-11-26T23:43:50.154Z INFO  [performance_experiments] Generated problem 174 of 200.
+2026-11-26T23:43:50.168Z INFO  [performance_experiments] Generated problem 175 of 200.
+2026-11-26T23:43:50.178Z INFO  [performance_experiments] Generated problem 176 of 200.
+2026-11-26T23:43:50.188Z INFO  [performance_experiments] Generated problem 177 of 200.
+2026-11-26T23:43:50.198Z INFO  [performance_experiments] Generated problem 178 of 200.
+2026-11-26T23:43:50.217Z INFO  [performance_experiments] Generated problem 179 of 200.
+2026-11-26T23:43:50.227Z INFO  [performance_experiments] Generated problem 180 of 200.
+2026-11-26T23:43:50.239Z INFO  [performance_experiments] Generated problem 181 of 200.
+2026-11-26T23:43:50.249Z INFO  [performance_experiments] Generated problem 182 of 200.
+2026-11-26T23:43:50.259Z INFO  [performance_experiments] Generated problem 183 of 200.
+2026-11-26T23:43:50.271Z INFO  [performance_experiments] Generated problem 184 of 200.
+2026-11-26T23:43:50.281Z INFO  [performance_experiments] Generated problem 185 of 200.
+2026-11-26T23:43:50.291Z INFO  [performance_experiments] Generated problem 186 of 200.
+2026-11-26T23:43:50.309Z INFO  [performance_experiments] Generated problem 187 of 200.
+2026-11-26T23:43:50.319Z INFO  [performance_experiments] Generated problem 188 of 200.
+2026-11-26T23:43:50.329Z INFO  [performance_experiments] Generated problem 189 of 200.
+2026-11-26T23:43:50.343Z INFO  [performance_experiments] Generated problem 190 of 200.
+2026-11-26T23:43:50.353Z INFO  [performance_experiments] Generated problem 191 of 200.
+2026-11-26T23:43:50.364Z INFO  [performance_experiments] Generated problem 192 of 200.
+2026-11-26T23:43:50.376Z INFO  [performance_experiments] Generated problem 193 of 200.
+2026-11-26T23:43:50.387Z INFO  [performance_experiments] Generated problem 194 of 200.
+2026-11-26T23:43:50.397Z INFO  [performance_experiments] Generated problem 195 of 200.
+2026-11-26T23:43:50.409Z INFO  [performance_experiments] Generated problem 196 of 200.
+2026-11-26T23:43:50.420Z INFO  [performance_experiments] Generated problem 197 of 200.
+2026-11-26T23:43:50.431Z INFO  [performance_experiments] Generated problem 198 of 200.
+2026-11-26T23:43:50.445Z INFO  [performance_experiments] Generated problem 199 of 200.
+2026-11-26T23:43:50.455Z INFO  [performance_experiments] Generated problem 200 of 200.
+2026-11-26T23:43:50.455Z INFO  [performance_experiments] Run #000
+2026-11-26T23:43:50.456Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.456Z INFO  [performance_experiments] Took 166572ns.
+2026-11-26T23:43:50.456Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.456Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160048, update_count: 846, datastructure_op_count: 163835, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.456Z INFO  [performance_experiments] Run #001
+2026-11-26T23:43:50.457Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.457Z INFO  [performance_experiments] Took 120697ns.
+2026-11-26T23:43:50.457Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.457Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160092, update_count: 890, datastructure_op_count: 164055, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.457Z INFO  [performance_experiments] Run #002
+2026-11-26T23:43:50.457Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.457Z INFO  [performance_experiments] Took 101590ns.
+2026-11-26T23:43:50.457Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.458Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160007, update_count: 805, datastructure_op_count: 163630, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.458Z INFO  [performance_experiments] Run #003
+2026-11-26T23:43:50.458Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.458Z INFO  [performance_experiments] Took 98645ns.
+2026-11-26T23:43:50.458Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.458Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159974, update_count: 772, datastructure_op_count: 163465, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.458Z INFO  [performance_experiments] Run #004
+2026-11-26T23:43:50.458Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.459Z INFO  [performance_experiments] Took 101500ns.
+2026-11-26T23:43:50.459Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.459Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159937, update_count: 735, datastructure_op_count: 163280, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.459Z INFO  [performance_experiments] Run #005
+2026-11-26T23:43:50.459Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.459Z INFO  [performance_experiments] Took 141185ns.
+2026-11-26T23:43:50.459Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.459Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159950, update_count: 748, datastructure_op_count: 163345, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.459Z INFO  [performance_experiments] Run #006
+2026-11-26T23:43:50.460Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.460Z INFO  [performance_experiments] Took 146465ns.
+2026-11-26T23:43:50.460Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.460Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160107, update_count: 905, datastructure_op_count: 164130, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.460Z INFO  [performance_experiments] Run #007
+2026-11-26T23:43:50.461Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.461Z INFO  [performance_experiments] Took 152206ns.
+2026-11-26T23:43:50.461Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.461Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160038, update_count: 836, datastructure_op_count: 163785, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.461Z INFO  [performance_experiments] Run #008
+2026-11-26T23:43:50.461Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.462Z INFO  [performance_experiments] Took 124063ns.
+2026-11-26T23:43:50.462Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.462Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159999, update_count: 797, datastructure_op_count: 163590, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.462Z INFO  [performance_experiments] Run #009
+2026-11-26T23:43:50.462Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.462Z INFO  [performance_experiments] Took 125416ns.
+2026-11-26T23:43:50.462Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.462Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160058, update_count: 856, datastructure_op_count: 163885, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.462Z INFO  [performance_experiments] Run #010
+2026-11-26T23:43:50.463Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.463Z INFO  [performance_experiments] Took 126768ns.
+2026-11-26T23:43:50.463Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.463Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160065, update_count: 863, datastructure_op_count: 163920, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.463Z INFO  [performance_experiments] Run #011
+2026-11-26T23:43:50.463Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.463Z INFO  [performance_experiments] Took 133440ns.
+2026-11-26T23:43:50.463Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.464Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159999, update_count: 797, datastructure_op_count: 163590, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.464Z INFO  [performance_experiments] Run #012
+2026-11-26T23:43:50.464Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.464Z INFO  [performance_experiments] Took 176742ns.
+2026-11-26T23:43:50.464Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.465Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159998, update_count: 796, datastructure_op_count: 163585, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.465Z INFO  [performance_experiments] Run #013
+2026-11-26T23:43:50.465Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.465Z INFO  [performance_experiments] Took 160451ns.
+2026-11-26T23:43:50.465Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.465Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160044, update_count: 842, datastructure_op_count: 163815, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.465Z INFO  [performance_experiments] Run #014
+2026-11-26T23:43:50.466Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.467Z INFO  [performance_experiments] Took 1292788ns.
+2026-11-26T23:43:50.467Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.468Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160030, update_count: 828, datastructure_op_count: 163745, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.468Z INFO  [performance_experiments] Run #015
+2026-11-26T23:43:50.470Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.470Z INFO  [performance_experiments] Took 201959ns.
+2026-11-26T23:43:50.470Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.471Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160084, update_count: 882, datastructure_op_count: 164015, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.471Z INFO  [performance_experiments] Run #016
+2026-11-26T23:43:50.471Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.471Z INFO  [performance_experiments] Took 126297ns.
+2026-11-26T23:43:50.471Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.471Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160096, update_count: 894, datastructure_op_count: 164075, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.471Z INFO  [performance_experiments] Run #017
+2026-11-26T23:43:50.472Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.472Z INFO  [performance_experiments] Took 133791ns.
+2026-11-26T23:43:50.472Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.472Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159998, update_count: 796, datastructure_op_count: 163585, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.472Z INFO  [performance_experiments] Run #018
+2026-11-26T23:43:50.474Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.474Z INFO  [performance_experiments] Took 168376ns.
+2026-11-26T23:43:50.474Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.474Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160072, update_count: 870, datastructure_op_count: 163955, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.474Z INFO  [performance_experiments] Run #019
+2026-11-26T23:43:50.474Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.475Z INFO  [performance_experiments] Took 120636ns.
+2026-11-26T23:43:50.475Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.475Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160051, update_count: 849, datastructure_op_count: 163850, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.475Z INFO  [performance_experiments] Run #020
+2026-11-26T23:43:50.475Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.475Z INFO  [performance_experiments] Took 117871ns.
+2026-11-26T23:43:50.475Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.475Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160094, update_count: 892, datastructure_op_count: 164065, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.475Z INFO  [performance_experiments] Run #021
+2026-11-26T23:43:50.476Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.476Z INFO  [performance_experiments] Took 109466ns.
+2026-11-26T23:43:50.476Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.476Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159938, update_count: 736, datastructure_op_count: 163285, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.476Z INFO  [performance_experiments] Run #022
+2026-11-26T23:43:50.476Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.477Z INFO  [performance_experiments] Took 116850ns.
+2026-11-26T23:43:50.477Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.477Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160015, update_count: 813, datastructure_op_count: 163670, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.477Z INFO  [performance_experiments] Run #023
+2026-11-26T23:43:50.477Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.477Z INFO  [performance_experiments] Took 130164ns.
+2026-11-26T23:43:50.477Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.477Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160120, update_count: 918, datastructure_op_count: 164195, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.477Z INFO  [performance_experiments] Run #024
+2026-11-26T23:43:50.478Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.478Z INFO  [performance_experiments] Took 169848ns.
+2026-11-26T23:43:50.478Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.478Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160014, update_count: 812, datastructure_op_count: 163665, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.478Z INFO  [performance_experiments] Run #025
+2026-11-26T23:43:50.479Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.479Z INFO  [performance_experiments] Took 134142ns.
+2026-11-26T23:43:50.479Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.479Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160052, update_count: 850, datastructure_op_count: 163855, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.479Z INFO  [performance_experiments] Run #026
+2026-11-26T23:43:50.479Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.479Z INFO  [performance_experiments] Took 119344ns.
+2026-11-26T23:43:50.479Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.479Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159973, update_count: 771, datastructure_op_count: 163460, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.479Z INFO  [performance_experiments] Run #027
+2026-11-26T23:43:50.480Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.480Z INFO  [performance_experiments] Took 183775ns.
+2026-11-26T23:43:50.480Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.480Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160119, update_count: 917, datastructure_op_count: 164190, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.480Z INFO  [performance_experiments] Run #028
+2026-11-26T23:43:50.481Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.481Z INFO  [performance_experiments] Took 141075ns.
+2026-11-26T23:43:50.481Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.481Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159993, update_count: 791, datastructure_op_count: 163560, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.481Z INFO  [performance_experiments] Run #029
+2026-11-26T23:43:50.481Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.481Z INFO  [performance_experiments] Took 134292ns.
+2026-11-26T23:43:50.481Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.482Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160137, update_count: 935, datastructure_op_count: 164280, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.482Z INFO  [performance_experiments] Run #030
+2026-11-26T23:43:50.482Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.482Z INFO  [performance_experiments] Took 134844ns.
+2026-11-26T23:43:50.482Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.482Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159989, update_count: 787, datastructure_op_count: 163540, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.482Z INFO  [performance_experiments] Run #031
+2026-11-26T23:43:50.483Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.483Z INFO  [performance_experiments] Took 148759ns.
+2026-11-26T23:43:50.483Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.483Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160191, update_count: 989, datastructure_op_count: 164550, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.483Z INFO  [performance_experiments] Run #032
+2026-11-26T23:43:50.483Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.484Z INFO  [performance_experiments] Took 128412ns.
+2026-11-26T23:43:50.484Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.484Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159990, update_count: 788, datastructure_op_count: 163545, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.484Z INFO  [performance_experiments] Run #033
+2026-11-26T23:43:50.484Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.484Z INFO  [performance_experiments] Took 131366ns.
+2026-11-26T23:43:50.484Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.484Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160025, update_count: 823, datastructure_op_count: 163720, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.484Z INFO  [performance_experiments] Run #034
+2026-11-26T23:43:50.485Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.485Z INFO  [performance_experiments] Took 125906ns.
+2026-11-26T23:43:50.485Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.485Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159969, update_count: 767, datastructure_op_count: 163440, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.485Z INFO  [performance_experiments] Run #035
+2026-11-26T23:43:50.486Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.486Z INFO  [performance_experiments] Took 135595ns.
+2026-11-26T23:43:50.486Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.486Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159922, update_count: 720, datastructure_op_count: 163205, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.486Z INFO  [performance_experiments] Run #036
+2026-11-26T23:43:50.486Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.486Z INFO  [performance_experiments] Took 131637ns.
+2026-11-26T23:43:50.486Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.487Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160206, update_count: 1004, datastructure_op_count: 164625, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.487Z INFO  [performance_experiments] Run #037
+2026-11-26T23:43:50.487Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.487Z INFO  [performance_experiments] Took 160121ns.
+2026-11-26T23:43:50.487Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.487Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160158, update_count: 956, datastructure_op_count: 164385, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.487Z INFO  [performance_experiments] Run #038
+2026-11-26T23:43:50.488Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.488Z INFO  [performance_experiments] Took 152566ns.
+2026-11-26T23:43:50.488Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.488Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160044, update_count: 842, datastructure_op_count: 163815, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.488Z INFO  [performance_experiments] Run #039
+2026-11-26T23:43:50.488Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.489Z INFO  [performance_experiments] Took 125916ns.
+2026-11-26T23:43:50.489Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.489Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160043, update_count: 841, datastructure_op_count: 163810, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.489Z INFO  [performance_experiments] Run #040
+2026-11-26T23:43:50.489Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.489Z INFO  [performance_experiments] Took 127981ns.
+2026-11-26T23:43:50.489Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.489Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160036, update_count: 834, datastructure_op_count: 163775, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.489Z INFO  [performance_experiments] Run #041
+2026-11-26T23:43:50.490Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.490Z INFO  [performance_experiments] Took 133441ns.
+2026-11-26T23:43:50.490Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.490Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160014, update_count: 812, datastructure_op_count: 163665, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.490Z INFO  [performance_experiments] Run #042
+2026-11-26T23:43:50.491Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.491Z INFO  [performance_experiments] Took 225263ns.
+2026-11-26T23:43:50.491Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.491Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160077, update_count: 875, datastructure_op_count: 163980, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.491Z INFO  [performance_experiments] Run #043
+2026-11-26T23:43:50.491Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.491Z INFO  [performance_experiments] Took 127540ns.
+2026-11-26T23:43:50.491Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.492Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160007, update_count: 805, datastructure_op_count: 163630, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.492Z INFO  [performance_experiments] Run #044
+2026-11-26T23:43:50.492Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.492Z INFO  [performance_experiments] Took 126167ns.
+2026-11-26T23:43:50.492Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.492Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160046, update_count: 844, datastructure_op_count: 163825, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.492Z INFO  [performance_experiments] Run #045
+2026-11-26T23:43:50.493Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.493Z INFO  [performance_experiments] Took 120937ns.
+2026-11-26T23:43:50.493Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.493Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160016, update_count: 814, datastructure_op_count: 163675, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.493Z INFO  [performance_experiments] Run #046
+2026-11-26T23:43:50.493Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.493Z INFO  [performance_experiments] Took 126107ns.
+2026-11-26T23:43:50.493Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.494Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160008, update_count: 806, datastructure_op_count: 163635, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.494Z INFO  [performance_experiments] Run #047
+2026-11-26T23:43:50.494Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.494Z INFO  [performance_experiments] Took 124634ns.
+2026-11-26T23:43:50.494Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.494Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159989, update_count: 787, datastructure_op_count: 163540, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.494Z INFO  [performance_experiments] Run #048
+2026-11-26T23:43:50.495Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.495Z INFO  [performance_experiments] Took 125746ns.
+2026-11-26T23:43:50.495Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.495Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160121, update_count: 919, datastructure_op_count: 164200, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.495Z INFO  [performance_experiments] Run #049
+2026-11-26T23:43:50.495Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.495Z INFO  [performance_experiments] Took 124053ns.
+2026-11-26T23:43:50.495Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.495Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160055, update_count: 853, datastructure_op_count: 163870, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.495Z INFO  [performance_experiments] Run #050
+2026-11-26T23:43:50.496Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.496Z INFO  [performance_experiments] Took 131156ns.
+2026-11-26T23:43:50.496Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.496Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160145, update_count: 943, datastructure_op_count: 164320, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.496Z INFO  [performance_experiments] Run #051
+2026-11-26T23:43:50.498Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.499Z INFO  [performance_experiments] Took 816583ns.
+2026-11-26T23:43:50.499Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.500Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159986, update_count: 784, datastructure_op_count: 163525, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.500Z INFO  [performance_experiments] Run #052
+2026-11-26T23:43:50.500Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.501Z INFO  [performance_experiments] Took 131827ns.
+2026-11-26T23:43:50.501Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.501Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160121, update_count: 919, datastructure_op_count: 164200, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.501Z INFO  [performance_experiments] Run #053
+2026-11-26T23:43:50.501Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.501Z INFO  [performance_experiments] Took 125205ns.
+2026-11-26T23:43:50.501Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.502Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160015, update_count: 813, datastructure_op_count: 163670, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.502Z INFO  [performance_experiments] Run #054
+2026-11-26T23:43:50.502Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.502Z INFO  [performance_experiments] Took 115437ns.
+2026-11-26T23:43:50.502Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.502Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160137, update_count: 935, datastructure_op_count: 164280, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.502Z INFO  [performance_experiments] Run #055
+2026-11-26T23:43:50.503Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.503Z INFO  [performance_experiments] Took 133531ns.
+2026-11-26T23:43:50.503Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.503Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159981, update_count: 779, datastructure_op_count: 163500, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.503Z INFO  [performance_experiments] Run #056
+2026-11-26T23:43:50.503Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.503Z INFO  [performance_experiments] Took 134472ns.
+2026-11-26T23:43:50.503Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.504Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159978, update_count: 776, datastructure_op_count: 163485, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.504Z INFO  [performance_experiments] Run #057
+2026-11-26T23:43:50.504Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.504Z INFO  [performance_experiments] Took 126627ns.
+2026-11-26T23:43:50.504Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.504Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160232, update_count: 1030, datastructure_op_count: 164755, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.504Z INFO  [performance_experiments] Run #058
+2026-11-26T23:43:50.505Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.505Z INFO  [performance_experiments] Took 131697ns.
+2026-11-26T23:43:50.505Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.505Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160064, update_count: 862, datastructure_op_count: 163915, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.505Z INFO  [performance_experiments] Run #059
+2026-11-26T23:43:50.505Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.505Z INFO  [performance_experiments] Took 128311ns.
+2026-11-26T23:43:50.505Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.506Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160101, update_count: 899, datastructure_op_count: 164100, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.506Z INFO  [performance_experiments] Run #060
+2026-11-26T23:43:50.506Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.506Z INFO  [performance_experiments] Took 119454ns.
+2026-11-26T23:43:50.506Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.506Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160059, update_count: 857, datastructure_op_count: 163890, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.506Z INFO  [performance_experiments] Run #061
+2026-11-26T23:43:50.507Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.507Z INFO  [performance_experiments] Took 211277ns.
+2026-11-26T23:43:50.507Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.507Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159976, update_count: 774, datastructure_op_count: 163475, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.507Z INFO  [performance_experiments] Run #062
+2026-11-26T23:43:50.507Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.507Z INFO  [performance_experiments] Took 118994ns.
+2026-11-26T23:43:50.507Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.508Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160093, update_count: 891, datastructure_op_count: 164060, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.508Z INFO  [performance_experiments] Run #063
+2026-11-26T23:43:50.508Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.508Z INFO  [performance_experiments] Took 138300ns.
+2026-11-26T23:43:50.508Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.508Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160107, update_count: 905, datastructure_op_count: 164130, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.508Z INFO  [performance_experiments] Run #064
+2026-11-26T23:43:50.509Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.509Z INFO  [performance_experiments] Took 123452ns.
+2026-11-26T23:43:50.509Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.509Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159949, update_count: 747, datastructure_op_count: 163340, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.509Z INFO  [performance_experiments] Run #065
+2026-11-26T23:43:50.509Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.510Z INFO  [performance_experiments] Took 144091ns.
+2026-11-26T23:43:50.510Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.510Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160000, update_count: 798, datastructure_op_count: 163595, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.510Z INFO  [performance_experiments] Run #066
+2026-11-26T23:43:50.510Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.510Z INFO  [performance_experiments] Took 127530ns.
+2026-11-26T23:43:50.510Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.510Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160079, update_count: 877, datastructure_op_count: 163990, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.510Z INFO  [performance_experiments] Run #067
+2026-11-26T23:43:50.511Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.511Z INFO  [performance_experiments] Took 156674ns.
+2026-11-26T23:43:50.511Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.511Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160022, update_count: 820, datastructure_op_count: 163705, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.511Z INFO  [performance_experiments] Run #068
+2026-11-26T23:43:50.512Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.512Z INFO  [performance_experiments] Took 127129ns.
+2026-11-26T23:43:50.512Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.512Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160077, update_count: 875, datastructure_op_count: 163980, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.512Z INFO  [performance_experiments] Run #069
+2026-11-26T23:43:50.512Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.512Z INFO  [performance_experiments] Took 145132ns.
+2026-11-26T23:43:50.512Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.513Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160093, update_count: 891, datastructure_op_count: 164060, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.513Z INFO  [performance_experiments] Run #070
+2026-11-26T23:43:50.513Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.513Z INFO  [performance_experiments] Took 126367ns.
+2026-11-26T23:43:50.513Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.513Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159991, update_count: 789, datastructure_op_count: 163550, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.513Z INFO  [performance_experiments] Run #071
+2026-11-26T23:43:50.514Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.514Z INFO  [performance_experiments] Took 130875ns.
+2026-11-26T23:43:50.514Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.514Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160102, update_count: 900, datastructure_op_count: 164105, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.514Z INFO  [performance_experiments] Run #072
+2026-11-26T23:43:50.514Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.514Z INFO  [performance_experiments] Took 130835ns.
+2026-11-26T23:43:50.514Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.515Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160148, update_count: 946, datastructure_op_count: 164335, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.515Z INFO  [performance_experiments] Run #073
+2026-11-26T23:43:50.515Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.515Z INFO  [performance_experiments] Took 116769ns.
+2026-11-26T23:43:50.515Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.515Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159925, update_count: 723, datastructure_op_count: 163220, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.515Z INFO  [performance_experiments] Run #074
+2026-11-26T23:43:50.516Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.516Z INFO  [performance_experiments] Took 126447ns.
+2026-11-26T23:43:50.516Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.516Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159962, update_count: 760, datastructure_op_count: 163405, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.516Z INFO  [performance_experiments] Run #075
+2026-11-26T23:43:50.516Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.516Z INFO  [performance_experiments] Took 121058ns.
+2026-11-26T23:43:50.516Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.517Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159980, update_count: 778, datastructure_op_count: 163495, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.517Z INFO  [performance_experiments] Run #076
+2026-11-26T23:43:50.517Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.517Z INFO  [performance_experiments] Took 121227ns.
+2026-11-26T23:43:50.517Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.517Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159982, update_count: 780, datastructure_op_count: 163505, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.517Z INFO  [performance_experiments] Run #077
+2026-11-26T23:43:50.518Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.518Z INFO  [performance_experiments] Took 167905ns.
+2026-11-26T23:43:50.518Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.518Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160004, update_count: 802, datastructure_op_count: 163615, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.518Z INFO  [performance_experiments] Run #078
+2026-11-26T23:43:50.518Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.518Z INFO  [performance_experiments] Took 121969ns.
+2026-11-26T23:43:50.518Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.519Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160028, update_count: 826, datastructure_op_count: 163735, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.519Z INFO  [performance_experiments] Run #079
+2026-11-26T23:43:50.519Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.519Z INFO  [performance_experiments] Took 124534ns.
+2026-11-26T23:43:50.519Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.519Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160049, update_count: 847, datastructure_op_count: 163840, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.519Z INFO  [performance_experiments] Run #080
+2026-11-26T23:43:50.520Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.520Z INFO  [performance_experiments] Took 131897ns.
+2026-11-26T23:43:50.520Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.520Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160079, update_count: 877, datastructure_op_count: 163990, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.520Z INFO  [performance_experiments] Run #081
+2026-11-26T23:43:50.520Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.520Z INFO  [performance_experiments] Took 143910ns.
+2026-11-26T23:43:50.520Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.521Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160002, update_count: 800, datastructure_op_count: 163605, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.521Z INFO  [performance_experiments] Run #082
+2026-11-26T23:43:50.521Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.521Z INFO  [performance_experiments] Took 128772ns.
+2026-11-26T23:43:50.521Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.521Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159984, update_count: 782, datastructure_op_count: 163515, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.521Z INFO  [performance_experiments] Run #083
+2026-11-26T23:43:50.522Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.522Z INFO  [performance_experiments] Took 139952ns.
+2026-11-26T23:43:50.522Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.522Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160106, update_count: 904, datastructure_op_count: 164125, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.522Z INFO  [performance_experiments] Run #084
+2026-11-26T23:43:50.522Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.522Z INFO  [performance_experiments] Took 123652ns.
+2026-11-26T23:43:50.522Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.523Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160006, update_count: 804, datastructure_op_count: 163625, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.523Z INFO  [performance_experiments] Run #085
+2026-11-26T23:43:50.523Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.523Z INFO  [performance_experiments] Took 132319ns.
+2026-11-26T23:43:50.523Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.523Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159966, update_count: 764, datastructure_op_count: 163425, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.523Z INFO  [performance_experiments] Run #086
+2026-11-26T23:43:50.524Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.524Z INFO  [performance_experiments] Took 125877ns.
+2026-11-26T23:43:50.524Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.524Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159979, update_count: 777, datastructure_op_count: 163490, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.524Z INFO  [performance_experiments] Run #087
+2026-11-26T23:43:50.524Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.525Z INFO  [performance_experiments] Took 125816ns.
+2026-11-26T23:43:50.525Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.525Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160063, update_count: 861, datastructure_op_count: 163910, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.525Z INFO  [performance_experiments] Run #088
+2026-11-26T23:43:50.525Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.525Z INFO  [performance_experiments] Took 123362ns.
+2026-11-26T23:43:50.525Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.525Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160053, update_count: 851, datastructure_op_count: 163860, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.525Z INFO  [performance_experiments] Run #089
+2026-11-26T23:43:50.526Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.526Z INFO  [performance_experiments] Took 142748ns.
+2026-11-26T23:43:50.526Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.526Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160353, update_count: 1151, datastructure_op_count: 165360, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.526Z INFO  [performance_experiments] Run #090
+2026-11-26T23:43:50.526Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.527Z INFO  [performance_experiments] Took 155902ns.
+2026-11-26T23:43:50.527Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.527Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160133, update_count: 931, datastructure_op_count: 164260, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.527Z INFO  [performance_experiments] Run #091
+2026-11-26T23:43:50.527Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.527Z INFO  [performance_experiments] Took 123702ns.
+2026-11-26T23:43:50.527Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.527Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159967, update_count: 765, datastructure_op_count: 163430, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.527Z INFO  [performance_experiments] Run #092
+2026-11-26T23:43:50.528Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.528Z INFO  [performance_experiments] Took 141877ns.
+2026-11-26T23:43:50.528Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.528Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160135, update_count: 933, datastructure_op_count: 164270, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.528Z INFO  [performance_experiments] Run #093
+2026-11-26T23:43:50.529Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.529Z INFO  [performance_experiments] Took 134263ns.
+2026-11-26T23:43:50.529Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.529Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160107, update_count: 905, datastructure_op_count: 164130, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.529Z INFO  [performance_experiments] Run #094
+2026-11-26T23:43:50.529Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.529Z INFO  [performance_experiments] Took 125145ns.
+2026-11-26T23:43:50.529Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.529Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160085, update_count: 883, datastructure_op_count: 164020, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.529Z INFO  [performance_experiments] Run #095
+2026-11-26T23:43:50.530Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.530Z INFO  [performance_experiments] Took 127549ns.
+2026-11-26T23:43:50.530Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.530Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160084, update_count: 882, datastructure_op_count: 164015, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.530Z INFO  [performance_experiments] Run #096
+2026-11-26T23:43:50.530Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.531Z INFO  [performance_experiments] Took 137018ns.
+2026-11-26T23:43:50.531Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.531Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160119, update_count: 917, datastructure_op_count: 164190, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.531Z INFO  [performance_experiments] Run #097
+2026-11-26T23:43:50.531Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.531Z INFO  [performance_experiments] Took 132459ns.
+2026-11-26T23:43:50.531Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.531Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160079, update_count: 877, datastructure_op_count: 163990, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.531Z INFO  [performance_experiments] Run #098
+2026-11-26T23:43:50.532Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.532Z INFO  [performance_experiments] Took 124995ns.
+2026-11-26T23:43:50.532Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.532Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160029, update_count: 827, datastructure_op_count: 163740, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.532Z INFO  [performance_experiments] Run #099
+2026-11-26T23:43:50.533Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.534Z INFO  [performance_experiments] Took 1276317ns.
+2026-11-26T23:43:50.534Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.535Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160164, update_count: 962, datastructure_op_count: 164415, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.535Z INFO  [performance_experiments] Run #100
+2026-11-26T23:43:50.537Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.537Z INFO  [performance_experiments] Took 125615ns.
+2026-11-26T23:43:50.537Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.537Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160070, update_count: 868, datastructure_op_count: 163945, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.537Z INFO  [performance_experiments] Run #101
+2026-11-26T23:43:50.537Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.537Z INFO  [performance_experiments] Took 110548ns.
+2026-11-26T23:43:50.537Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.537Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160087, update_count: 885, datastructure_op_count: 164030, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.537Z INFO  [performance_experiments] Run #102
+2026-11-26T23:43:50.538Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.538Z INFO  [performance_experiments] Took 104466ns.
+2026-11-26T23:43:50.538Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.538Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160022, update_count: 820, datastructure_op_count: 163705, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.538Z INFO  [performance_experiments] Run #103
+2026-11-26T23:43:50.538Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.539Z INFO  [performance_experiments] Took 127910ns.
+2026-11-26T23:43:50.539Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.539Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159961, update_count: 759, datastructure_op_count: 163400, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.539Z INFO  [performance_experiments] Run #104
+2026-11-26T23:43:50.539Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.540Z INFO  [performance_experiments] Took 165380ns.
+2026-11-26T23:43:50.540Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.540Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160268, update_count: 1066, datastructure_op_count: 164935, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.540Z INFO  [performance_experiments] Run #105
+2026-11-26T23:43:50.540Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.540Z INFO  [performance_experiments] Took 124133ns.
+2026-11-26T23:43:50.540Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.540Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160014, update_count: 812, datastructure_op_count: 163665, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.540Z INFO  [performance_experiments] Run #106
+2026-11-26T23:43:50.541Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.541Z INFO  [performance_experiments] Took 124063ns.
+2026-11-26T23:43:50.541Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.541Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159982, update_count: 780, datastructure_op_count: 163505, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.541Z INFO  [performance_experiments] Run #107
+2026-11-26T23:43:50.541Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.542Z INFO  [performance_experiments] Took 119234ns.
+2026-11-26T23:43:50.542Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.542Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160081, update_count: 879, datastructure_op_count: 164000, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.542Z INFO  [performance_experiments] Run #108
+2026-11-26T23:43:50.542Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.542Z INFO  [performance_experiments] Took 124864ns.
+2026-11-26T23:43:50.542Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.542Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160202, update_count: 1000, datastructure_op_count: 164605, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.542Z INFO  [performance_experiments] Run #109
+2026-11-26T23:43:50.543Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.543Z INFO  [performance_experiments] Took 126638ns.
+2026-11-26T23:43:50.543Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.543Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160137, update_count: 935, datastructure_op_count: 164280, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.543Z INFO  [performance_experiments] Run #110
+2026-11-26T23:43:50.543Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.543Z INFO  [performance_experiments] Took 108243ns.
+2026-11-26T23:43:50.543Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.544Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159995, update_count: 793, datastructure_op_count: 163570, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.544Z INFO  [performance_experiments] Run #111
+2026-11-26T23:43:50.544Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.544Z INFO  [performance_experiments] Took 131567ns.
+2026-11-26T23:43:50.544Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.544Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159944, update_count: 742, datastructure_op_count: 163315, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.544Z INFO  [performance_experiments] Run #112
+2026-11-26T23:43:50.545Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.545Z INFO  [performance_experiments] Took 153879ns.
+2026-11-26T23:43:50.545Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.545Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160199, update_count: 997, datastructure_op_count: 164590, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.545Z INFO  [performance_experiments] Run #113
+2026-11-26T23:43:50.546Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.546Z INFO  [performance_experiments] Took 125105ns.
+2026-11-26T23:43:50.546Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.546Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160118, update_count: 916, datastructure_op_count: 164185, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.546Z INFO  [performance_experiments] Run #114
+2026-11-26T23:43:50.546Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.546Z INFO  [performance_experiments] Took 115267ns.
+2026-11-26T23:43:50.546Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.546Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159985, update_count: 783, datastructure_op_count: 163520, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.546Z INFO  [performance_experiments] Run #115
+2026-11-26T23:43:50.547Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.547Z INFO  [performance_experiments] Took 127330ns.
+2026-11-26T23:43:50.547Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.547Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160096, update_count: 894, datastructure_op_count: 164075, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.547Z INFO  [performance_experiments] Run #116
+2026-11-26T23:43:50.547Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.548Z INFO  [performance_experiments] Took 117351ns.
+2026-11-26T23:43:50.548Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.548Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159985, update_count: 783, datastructure_op_count: 163520, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.548Z INFO  [performance_experiments] Run #117
+2026-11-26T23:43:50.548Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.548Z INFO  [performance_experiments] Took 126397ns.
+2026-11-26T23:43:50.548Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.548Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160177, update_count: 975, datastructure_op_count: 164480, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.548Z INFO  [performance_experiments] Run #118
+2026-11-26T23:43:50.549Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.549Z INFO  [performance_experiments] Took 156484ns.
+2026-11-26T23:43:50.549Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.549Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160030, update_count: 828, datastructure_op_count: 163745, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.549Z INFO  [performance_experiments] Run #119
+2026-11-26T23:43:50.550Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.550Z INFO  [performance_experiments] Took 148399ns.
+2026-11-26T23:43:50.550Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.550Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160021, update_count: 819, datastructure_op_count: 163700, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.550Z INFO  [performance_experiments] Run #120
+2026-11-26T23:43:50.550Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.551Z INFO  [performance_experiments] Took 153468ns.
+2026-11-26T23:43:50.551Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.551Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160073, update_count: 871, datastructure_op_count: 163960, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.551Z INFO  [performance_experiments] Run #121
+2026-11-26T23:43:50.551Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.551Z INFO  [performance_experiments] Took 132549ns.
+2026-11-26T23:43:50.551Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.551Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160057, update_count: 855, datastructure_op_count: 163880, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.552Z INFO  [performance_experiments] Run #122
+2026-11-26T23:43:50.552Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.552Z INFO  [performance_experiments] Took 118302ns.
+2026-11-26T23:43:50.552Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.552Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159966, update_count: 764, datastructure_op_count: 163425, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.552Z INFO  [performance_experiments] Run #123
+2026-11-26T23:43:50.553Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.553Z INFO  [performance_experiments] Took 118062ns.
+2026-11-26T23:43:50.553Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.553Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160001, update_count: 799, datastructure_op_count: 163600, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.553Z INFO  [performance_experiments] Run #124
+2026-11-26T23:43:50.553Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.553Z INFO  [performance_experiments] Took 118262ns.
+2026-11-26T23:43:50.553Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.553Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160051, update_count: 849, datastructure_op_count: 163850, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.553Z INFO  [performance_experiments] Run #125
+2026-11-26T23:43:50.554Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.554Z INFO  [performance_experiments] Took 123041ns.
+2026-11-26T23:43:50.554Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.554Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160048, update_count: 846, datastructure_op_count: 163835, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.554Z INFO  [performance_experiments] Run #126
+2026-11-26T23:43:50.554Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.555Z INFO  [performance_experiments] Took 128632ns.
+2026-11-26T23:43:50.555Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.555Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160142, update_count: 940, datastructure_op_count: 164305, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.555Z INFO  [performance_experiments] Run #127
+2026-11-26T23:43:50.555Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.555Z INFO  [performance_experiments] Took 132880ns.
+2026-11-26T23:43:50.555Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.555Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160130, update_count: 928, datastructure_op_count: 164245, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.555Z INFO  [performance_experiments] Run #128
+2026-11-26T23:43:50.556Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.556Z INFO  [performance_experiments] Took 122731ns.
+2026-11-26T23:43:50.556Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.556Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159995, update_count: 793, datastructure_op_count: 163570, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.556Z INFO  [performance_experiments] Run #129
+2026-11-26T23:43:50.557Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.557Z INFO  [performance_experiments] Took 126918ns.
+2026-11-26T23:43:50.557Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.557Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160107, update_count: 905, datastructure_op_count: 164130, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.557Z INFO  [performance_experiments] Run #130
+2026-11-26T23:43:50.557Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.557Z INFO  [performance_experiments] Took 133600ns.
+2026-11-26T23:43:50.557Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.557Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160018, update_count: 816, datastructure_op_count: 163685, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.557Z INFO  [performance_experiments] Run #131
+2026-11-26T23:43:50.558Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.558Z INFO  [performance_experiments] Took 123692ns.
+2026-11-26T23:43:50.558Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.558Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159985, update_count: 783, datastructure_op_count: 163520, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.558Z INFO  [performance_experiments] Run #132
+2026-11-26T23:43:50.559Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.559Z INFO  [performance_experiments] Took 123481ns.
+2026-11-26T23:43:50.559Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.559Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160061, update_count: 859, datastructure_op_count: 163900, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.559Z INFO  [performance_experiments] Run #133
+2026-11-26T23:43:50.559Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.559Z INFO  [performance_experiments] Took 124353ns.
+2026-11-26T23:43:50.559Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.559Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160113, update_count: 911, datastructure_op_count: 164160, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.559Z INFO  [performance_experiments] Run #134
+2026-11-26T23:43:50.560Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.560Z INFO  [performance_experiments] Took 118242ns.
+2026-11-26T23:43:50.560Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.560Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160009, update_count: 807, datastructure_op_count: 163640, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.560Z INFO  [performance_experiments] Run #135
+2026-11-26T23:43:50.561Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.561Z INFO  [performance_experiments] Took 128371ns.
+2026-11-26T23:43:50.561Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.561Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160134, update_count: 932, datastructure_op_count: 164265, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.561Z INFO  [performance_experiments] Run #136
+2026-11-26T23:43:50.561Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.561Z INFO  [performance_experiments] Took 128812ns.
+2026-11-26T23:43:50.561Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.561Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160027, update_count: 825, datastructure_op_count: 163730, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.561Z INFO  [performance_experiments] Run #137
+2026-11-26T23:43:50.562Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.562Z INFO  [performance_experiments] Took 126437ns.
+2026-11-26T23:43:50.562Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.562Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159981, update_count: 779, datastructure_op_count: 163500, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.562Z INFO  [performance_experiments] Run #138
+2026-11-26T23:43:50.562Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.563Z INFO  [performance_experiments] Took 119234ns.
+2026-11-26T23:43:50.563Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.563Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159998, update_count: 796, datastructure_op_count: 163585, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.563Z INFO  [performance_experiments] Run #139
+2026-11-26T23:43:50.563Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.563Z INFO  [performance_experiments] Took 174106ns.
+2026-11-26T23:43:50.563Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.564Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160051, update_count: 849, datastructure_op_count: 163850, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.564Z INFO  [performance_experiments] Run #140
+2026-11-26T23:43:50.567Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.567Z INFO  [performance_experiments] Took 132238ns.
+2026-11-26T23:43:50.567Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.567Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160137, update_count: 935, datastructure_op_count: 164280, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.567Z INFO  [performance_experiments] Run #141
+2026-11-26T23:43:50.568Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.568Z INFO  [performance_experiments] Took 125155ns.
+2026-11-26T23:43:50.568Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.568Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160191, update_count: 989, datastructure_op_count: 164550, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.568Z INFO  [performance_experiments] Run #142
+2026-11-26T23:43:50.568Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.568Z INFO  [performance_experiments] Took 101170ns.
+2026-11-26T23:43:50.568Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.569Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159906, update_count: 704, datastructure_op_count: 163125, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.569Z INFO  [performance_experiments] Run #143
+2026-11-26T23:43:50.569Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.569Z INFO  [performance_experiments] Took 108063ns.
+2026-11-26T23:43:50.569Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.569Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160075, update_count: 873, datastructure_op_count: 163970, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.569Z INFO  [performance_experiments] Run #144
+2026-11-26T23:43:50.570Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.570Z INFO  [performance_experiments] Took 135355ns.
+2026-11-26T23:43:50.570Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.570Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160185, update_count: 983, datastructure_op_count: 164520, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.570Z INFO  [performance_experiments] Run #145
+2026-11-26T23:43:50.570Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.570Z INFO  [performance_experiments] Took 128952ns.
+2026-11-26T23:43:50.570Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.571Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160146, update_count: 944, datastructure_op_count: 164325, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.571Z INFO  [performance_experiments] Run #146
+2026-11-26T23:43:50.571Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.571Z INFO  [performance_experiments] Took 142438ns.
+2026-11-26T23:43:50.571Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.571Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160020, update_count: 818, datastructure_op_count: 163695, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.571Z INFO  [performance_experiments] Run #147
+2026-11-26T23:43:50.572Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.572Z INFO  [performance_experiments] Took 131427ns.
+2026-11-26T23:43:50.572Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.572Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160038, update_count: 836, datastructure_op_count: 163785, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.572Z INFO  [performance_experiments] Run #148
+2026-11-26T23:43:50.572Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.573Z INFO  [performance_experiments] Took 123362ns.
+2026-11-26T23:43:50.573Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.573Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160179, update_count: 977, datastructure_op_count: 164490, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.573Z INFO  [performance_experiments] Run #149
+2026-11-26T23:43:50.573Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.573Z INFO  [performance_experiments] Took 114876ns.
+2026-11-26T23:43:50.573Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.573Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160036, update_count: 834, datastructure_op_count: 163775, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.573Z INFO  [performance_experiments] Run #150
+2026-11-26T23:43:50.574Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.574Z INFO  [performance_experiments] Took 118493ns.
+2026-11-26T23:43:50.574Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.574Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159948, update_count: 746, datastructure_op_count: 163335, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.574Z INFO  [performance_experiments] Run #151
+2026-11-26T23:43:50.574Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.574Z INFO  [performance_experiments] Took 143499ns.
+2026-11-26T23:43:50.574Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.575Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160070, update_count: 868, datastructure_op_count: 163945, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.575Z INFO  [performance_experiments] Run #152
+2026-11-26T23:43:50.575Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.575Z INFO  [performance_experiments] Took 122730ns.
+2026-11-26T23:43:50.575Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.575Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159962, update_count: 760, datastructure_op_count: 163405, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.575Z INFO  [performance_experiments] Run #153
+2026-11-26T23:43:50.576Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.576Z INFO  [performance_experiments] Took 119454ns.
+2026-11-26T23:43:50.576Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.576Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159967, update_count: 765, datastructure_op_count: 163430, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.576Z INFO  [performance_experiments] Run #154
+2026-11-26T23:43:50.576Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.577Z INFO  [performance_experiments] Took 127349ns.
+2026-11-26T23:43:50.577Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.577Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160145, update_count: 943, datastructure_op_count: 164320, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.577Z INFO  [performance_experiments] Run #155
+2026-11-26T23:43:50.577Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.577Z INFO  [performance_experiments] Took 115868ns.
+2026-11-26T23:43:50.577Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.577Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159994, update_count: 792, datastructure_op_count: 163565, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.577Z INFO  [performance_experiments] Run #156
+2026-11-26T23:43:50.578Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.578Z INFO  [performance_experiments] Took 130585ns.
+2026-11-26T23:43:50.578Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.578Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160103, update_count: 901, datastructure_op_count: 164110, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.578Z INFO  [performance_experiments] Run #157
+2026-11-26T23:43:50.578Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.578Z INFO  [performance_experiments] Took 119074ns.
+2026-11-26T23:43:50.578Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.579Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159998, update_count: 796, datastructure_op_count: 163585, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.579Z INFO  [performance_experiments] Run #158
+2026-11-26T23:43:50.579Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.579Z INFO  [performance_experiments] Took 128050ns.
+2026-11-26T23:43:50.579Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.579Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160160, update_count: 958, datastructure_op_count: 164395, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.579Z INFO  [performance_experiments] Run #159
+2026-11-26T23:43:50.580Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.580Z INFO  [performance_experiments] Took 122470ns.
+2026-11-26T23:43:50.580Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.580Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160061, update_count: 859, datastructure_op_count: 163900, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.580Z INFO  [performance_experiments] Run #160
+2026-11-26T23:43:50.580Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.581Z INFO  [performance_experiments] Took 128662ns.
+2026-11-26T23:43:50.581Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.581Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160027, update_count: 825, datastructure_op_count: 163730, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.581Z INFO  [performance_experiments] Run #161
+2026-11-26T23:43:50.581Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.581Z INFO  [performance_experiments] Took 128351ns.
+2026-11-26T23:43:50.581Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.581Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160088, update_count: 886, datastructure_op_count: 164035, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.581Z INFO  [performance_experiments] Run #162
+2026-11-26T23:43:50.582Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.582Z INFO  [performance_experiments] Took 130926ns.
+2026-11-26T23:43:50.582Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.582Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160064, update_count: 862, datastructure_op_count: 163915, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.582Z INFO  [performance_experiments] Run #163
+2026-11-26T23:43:50.583Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.583Z INFO  [performance_experiments] Took 126317ns.
+2026-11-26T23:43:50.583Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.583Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160137, update_count: 935, datastructure_op_count: 164280, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.583Z INFO  [performance_experiments] Run #164
+2026-11-26T23:43:50.583Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.583Z INFO  [performance_experiments] Took 127119ns.
+2026-11-26T23:43:50.583Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.583Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160223, update_count: 1021, datastructure_op_count: 164710, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.583Z INFO  [performance_experiments] Run #165
+2026-11-26T23:43:50.584Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.584Z INFO  [performance_experiments] Took 120977ns.
+2026-11-26T23:43:50.584Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.584Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160077, update_count: 875, datastructure_op_count: 163980, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.584Z INFO  [performance_experiments] Run #166
+2026-11-26T23:43:50.584Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.585Z INFO  [performance_experiments] Took 117571ns.
+2026-11-26T23:43:50.585Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.585Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159920, update_count: 718, datastructure_op_count: 163195, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.585Z INFO  [performance_experiments] Run #167
+2026-11-26T23:43:50.585Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.585Z INFO  [performance_experiments] Took 126458ns.
+2026-11-26T23:43:50.585Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.585Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160011, update_count: 809, datastructure_op_count: 163650, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.585Z INFO  [performance_experiments] Run #168
+2026-11-26T23:43:50.586Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.586Z INFO  [performance_experiments] Took 132258ns.
+2026-11-26T23:43:50.586Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.586Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160063, update_count: 861, datastructure_op_count: 163910, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.586Z INFO  [performance_experiments] Run #169
+2026-11-26T23:43:50.586Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.586Z INFO  [performance_experiments] Took 124514ns.
+2026-11-26T23:43:50.586Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.587Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160158, update_count: 956, datastructure_op_count: 164385, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.587Z INFO  [performance_experiments] Run #170
+2026-11-26T23:43:50.587Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.587Z INFO  [performance_experiments] Took 139472ns.
+2026-11-26T23:43:50.587Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.587Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160031, update_count: 829, datastructure_op_count: 163750, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.587Z INFO  [performance_experiments] Run #171
+2026-11-26T23:43:50.588Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.588Z INFO  [performance_experiments] Took 124424ns.
+2026-11-26T23:43:50.588Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.588Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159982, update_count: 780, datastructure_op_count: 163505, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.588Z INFO  [performance_experiments] Run #172
+2026-11-26T23:43:50.588Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.589Z INFO  [performance_experiments] Took 140874ns.
+2026-11-26T23:43:50.589Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.589Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160028, update_count: 826, datastructure_op_count: 163735, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.589Z INFO  [performance_experiments] Run #173
+2026-11-26T23:43:50.589Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.589Z INFO  [performance_experiments] Took 135474ns.
+2026-11-26T23:43:50.589Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.589Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160068, update_count: 866, datastructure_op_count: 163935, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.590Z INFO  [performance_experiments] Run #174
+2026-11-26T23:43:50.590Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.590Z INFO  [performance_experiments] Took 130676ns.
+2026-11-26T23:43:50.590Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.590Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160091, update_count: 889, datastructure_op_count: 164050, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.590Z INFO  [performance_experiments] Run #175
+2026-11-26T23:43:50.591Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.591Z INFO  [performance_experiments] Took 152376ns.
+2026-11-26T23:43:50.591Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.591Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159947, update_count: 745, datastructure_op_count: 163330, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.591Z INFO  [performance_experiments] Run #176
+2026-11-26T23:43:50.591Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.592Z INFO  [performance_experiments] Took 127129ns.
+2026-11-26T23:43:50.592Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.592Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160064, update_count: 862, datastructure_op_count: 163915, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.592Z INFO  [performance_experiments] Run #177
+2026-11-26T23:43:50.592Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.592Z INFO  [performance_experiments] Took 149761ns.
+2026-11-26T23:43:50.592Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.592Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160001, update_count: 799, datastructure_op_count: 163600, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.592Z INFO  [performance_experiments] Run #178
+2026-11-26T23:43:50.593Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.593Z INFO  [performance_experiments] Took 128542ns.
+2026-11-26T23:43:50.593Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.593Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160058, update_count: 856, datastructure_op_count: 163885, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.593Z INFO  [performance_experiments] Run #179
+2026-11-26T23:43:50.593Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.594Z INFO  [performance_experiments] Took 126067ns.
+2026-11-26T23:43:50.594Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.594Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160026, update_count: 824, datastructure_op_count: 163725, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.594Z INFO  [performance_experiments] Run #180
+2026-11-26T23:43:50.594Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.594Z INFO  [performance_experiments] Took 123552ns.
+2026-11-26T23:43:50.594Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.594Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160128, update_count: 926, datastructure_op_count: 164235, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.594Z INFO  [performance_experiments] Run #181
+2026-11-26T23:43:50.595Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.595Z INFO  [performance_experiments] Took 131216ns.
+2026-11-26T23:43:50.595Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.595Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160188, update_count: 986, datastructure_op_count: 164535, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.595Z INFO  [performance_experiments] Run #182
+2026-11-26T23:43:50.595Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.596Z INFO  [performance_experiments] Took 122550ns.
+2026-11-26T23:43:50.596Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.596Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160047, update_count: 845, datastructure_op_count: 163830, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.596Z INFO  [performance_experiments] Run #183
+2026-11-26T23:43:50.596Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.596Z INFO  [performance_experiments] Took 148398ns.
+2026-11-26T23:43:50.596Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.596Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160270, update_count: 1068, datastructure_op_count: 164945, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.596Z INFO  [performance_experiments] Run #184
+2026-11-26T23:43:50.597Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.597Z INFO  [performance_experiments] Took 127730ns.
+2026-11-26T23:43:50.597Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.597Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159969, update_count: 767, datastructure_op_count: 163440, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.597Z INFO  [performance_experiments] Run #185
+2026-11-26T23:43:50.597Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.598Z INFO  [performance_experiments] Took 156023ns.
+2026-11-26T23:43:50.598Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.598Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160172, update_count: 970, datastructure_op_count: 164455, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.598Z INFO  [performance_experiments] Run #186
+2026-11-26T23:43:50.598Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.598Z INFO  [performance_experiments] Took 122289ns.
+2026-11-26T23:43:50.598Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.598Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159939, update_count: 737, datastructure_op_count: 163290, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.598Z INFO  [performance_experiments] Run #187
+2026-11-26T23:43:50.599Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.599Z INFO  [performance_experiments] Took 130875ns.
+2026-11-26T23:43:50.599Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.599Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160064, update_count: 862, datastructure_op_count: 163915, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.599Z INFO  [performance_experiments] Run #188
+2026-11-26T23:43:50.602Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.603Z INFO  [performance_experiments] Took 839125ns.
+2026-11-26T23:43:50.603Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.603Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160103, update_count: 901, datastructure_op_count: 164110, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.603Z INFO  [performance_experiments] Run #189
+2026-11-26T23:43:50.603Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.603Z INFO  [performance_experiments] Took 116419ns.
+2026-11-26T23:43:50.603Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.604Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159957, update_count: 755, datastructure_op_count: 163380, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.604Z INFO  [performance_experiments] Run #190
+2026-11-26T23:43:50.604Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.604Z INFO  [performance_experiments] Took 109266ns.
+2026-11-26T23:43:50.604Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.604Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160004, update_count: 802, datastructure_op_count: 163615, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.604Z INFO  [performance_experiments] Run #191
+2026-11-26T23:43:50.605Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.605Z INFO  [performance_experiments] Took 127620ns.
+2026-11-26T23:43:50.605Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.605Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160327, update_count: 1125, datastructure_op_count: 165230, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.605Z INFO  [performance_experiments] Run #192
+2026-11-26T23:43:50.605Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.605Z INFO  [performance_experiments] Took 162135ns.
+2026-11-26T23:43:50.605Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.605Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160187, update_count: 985, datastructure_op_count: 164530, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.605Z INFO  [performance_experiments] Run #193
+2026-11-26T23:43:50.606Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.606Z INFO  [performance_experiments] Took 140834ns.
+2026-11-26T23:43:50.606Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.606Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 159926, update_count: 724, datastructure_op_count: 163225, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.606Z INFO  [performance_experiments] Run #194
+2026-11-26T23:43:50.607Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.607Z INFO  [performance_experiments] Took 125226ns.
+2026-11-26T23:43:50.607Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.607Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160037, update_count: 835, datastructure_op_count: 163780, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.607Z INFO  [performance_experiments] Run #195
+2026-11-26T23:43:50.607Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.608Z INFO  [performance_experiments] Took 166913ns.
+2026-11-26T23:43:50.608Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.608Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160043, update_count: 841, datastructure_op_count: 163810, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.608Z INFO  [performance_experiments] Run #196
+2026-11-26T23:43:50.609Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.609Z INFO  [performance_experiments] Took 170971ns.
+2026-11-26T23:43:50.609Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.609Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160125, update_count: 923, datastructure_op_count: 164220, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.609Z INFO  [performance_experiments] Run #197
+2026-11-26T23:43:50.609Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.610Z INFO  [performance_experiments] Took 115637ns.
+2026-11-26T23:43:50.610Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.610Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160096, update_count: 894, datastructure_op_count: 164075, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.610Z INFO  [performance_experiments] Run #198
+2026-11-26T23:43:50.610Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.610Z INFO  [performance_experiments] Took 114766ns.
+2026-11-26T23:43:50.610Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.610Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160013, update_count: 811, datastructure_op_count: 163660, iteration_count: None, expanded_vertices_count: None }
+2026-11-26T23:43:50.610Z INFO  [performance_experiments] Run #199
+2026-11-26T23:43:50.611Z INFO  [performance_experiments] Time test...
+2026-11-26T23:43:50.611Z INFO  [performance_experiments] Took 130685ns.
+2026-11-26T23:43:50.611Z INFO  [performance_experiments] Metered run...
+2026-11-26T23:43:50.611Z INFO  [performance_experiments] Metrics: AlgorithmLogicMetrics { comparison_count: 160074, update_count: 872, datastructure_op_count: 163965, iteration_count: None, expanded_vertices_count: None }

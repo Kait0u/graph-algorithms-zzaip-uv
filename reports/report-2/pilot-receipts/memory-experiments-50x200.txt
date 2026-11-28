@@ -1,0 +1,253 @@
+2026-11-26T23:43:40.248Z INFO  [memory_experiments] memory-experiments
+2026-11-26T23:43:40.248Z INFO  [graph_core::utils::experiments::graph_generator] Generating 50 graphs...
+2026-11-26T23:43:40.249Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 1 of 50.
+2026-11-26T23:43:40.249Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 2 of 50.
+2026-11-26T23:43:40.250Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 3 of 50.
+2026-11-26T23:43:40.251Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 4 of 50.
+2026-11-26T23:43:40.251Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 5 of 50.
+2026-11-26T23:43:40.252Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 6 of 50.
+2026-11-26T23:43:40.252Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 7 of 50.
+2026-11-26T23:43:40.253Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 8 of 50.
+2026-11-26T23:43:40.254Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 9 of 50.
+2026-11-26T23:43:40.254Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 10 of 50.
+2026-11-26T23:43:40.255Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 11 of 50.
+2026-11-26T23:43:40.255Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 12 of 50.
+2026-11-26T23:43:40.258Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 13 of 50.
+2026-11-26T23:43:40.259Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 14 of 50.
+2026-11-26T23:43:40.260Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 15 of 50.
+2026-11-26T23:43:40.261Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 16 of 50.
+2026-11-26T23:43:40.261Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 17 of 50.
+2026-11-26T23:43:40.262Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 18 of 50.
+2026-11-26T23:43:40.262Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 19 of 50.
+2026-11-26T23:43:40.263Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 20 of 50.
+2026-11-26T23:43:40.264Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 21 of 50.
+2026-11-26T23:43:40.264Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 22 of 50.
+2026-11-26T23:43:40.265Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 23 of 50.
+2026-11-26T23:43:40.265Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 24 of 50.
+2026-11-26T23:43:40.266Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 25 of 50.
+2026-11-26T23:43:40.267Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 26 of 50.
+2026-11-26T23:43:40.267Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 27 of 50.
+2026-11-26T23:43:40.268Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 28 of 50.
+2026-11-26T23:43:40.269Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 29 of 50.
+2026-11-26T23:43:40.269Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 30 of 50.
+2026-11-26T23:43:40.270Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 31 of 50.
+2026-11-26T23:43:40.270Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 32 of 50.
+2026-11-26T23:43:40.271Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 33 of 50.
+2026-11-26T23:43:40.272Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 34 of 50.
+2026-11-26T23:43:40.272Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 35 of 50.
+2026-11-26T23:43:40.273Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 36 of 50.
+2026-11-26T23:43:40.273Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 37 of 50.
+2026-11-26T23:43:40.274Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 38 of 50.
+2026-11-26T23:43:40.275Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 39 of 50.
+2026-11-26T23:43:40.275Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 40 of 50.
+2026-11-26T23:43:40.276Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 41 of 50.
+2026-11-26T23:43:40.277Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 42 of 50.
+2026-11-26T23:43:40.277Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 43 of 50.
+2026-11-26T23:43:40.278Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 44 of 50.
+2026-11-26T23:43:40.278Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 45 of 50.
+2026-11-26T23:43:40.279Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 46 of 50.
+2026-11-26T23:43:40.280Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 47 of 50.
+2026-11-26T23:43:40.280Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 48 of 50.
+2026-11-26T23:43:40.281Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 49 of 50.
+2026-11-26T23:43:40.281Z INFO  [graph_core::utils::experiments::graph_generator] Generated graph 50 of 50.
+2026-11-26T23:43:40.281Z INFO  [memory_experiments] Generating problems...
+2026-11-26T23:43:40.283Z INFO  [memory_experiments] Generated problem 1 of 50.
+2026-11-26T23:43:40.284Z INFO  [memory_experiments] Generated problem 2 of 50.
+2026-11-26T23:43:40.285Z INFO  [memory_experiments] Generated problem 3 of 50.
+2026-11-26T23:43:40.286Z INFO  [memory_experiments] Generated problem 4 of 50.
+2026-11-26T23:43:40.287Z INFO  [memory_experiments] Generated problem 5 of 50.
+2026-11-26T23:43:40.288Z INFO  [memory_experiments] Generated problem 6 of 50.
+2026-11-26T23:43:40.290Z INFO  [memory_experiments] Generated problem 7 of 50.
+2026-11-26T23:43:40.292Z INFO  [memory_experiments] Generated problem 8 of 50.
+2026-11-26T23:43:40.294Z INFO  [memory_experiments] Generated problem 9 of 50.
+2026-11-26T23:43:40.296Z INFO  [memory_experiments] Generated problem 10 of 50.
+2026-11-26T23:43:40.297Z INFO  [memory_experiments] Generated problem 11 of 50.
+2026-11-26T23:43:40.298Z INFO  [memory_experiments] Generated problem 12 of 50.
+2026-11-26T23:43:40.299Z INFO  [memory_experiments] Generated problem 13 of 50.
+2026-11-26T23:43:40.300Z INFO  [memory_experiments] Generated problem 14 of 50.
+2026-11-26T23:43:40.301Z INFO  [memory_experiments] Generated problem 15 of 50.
+2026-11-26T23:43:40.303Z INFO  [memory_experiments] Generated problem 16 of 50.
+2026-11-26T23:43:40.304Z INFO  [memory_experiments] Generated problem 17 of 50.
+2026-11-26T23:43:40.305Z INFO  [memory_experiments] Generated problem 18 of 50.
+2026-11-26T23:43:40.307Z INFO  [memory_experiments] Generated problem 19 of 50.
+2026-11-26T23:43:40.308Z INFO  [memory_experiments] Generated problem 20 of 50.
+2026-11-26T23:43:40.309Z INFO  [memory_experiments] Generated problem 21 of 50.
+2026-11-26T23:43:40.310Z INFO  [memory_experiments] Generated problem 22 of 50.
+2026-11-26T23:43:40.311Z INFO  [memory_experiments] Generated problem 23 of 50.
+2026-11-26T23:43:40.312Z INFO  [memory_experiments] Generated problem 24 of 50.
+2026-11-26T23:43:40.314Z INFO  [memory_experiments] Generated problem 25 of 50.
+2026-11-26T23:43:40.315Z INFO  [memory_experiments] Generated problem 26 of 50.
+2026-11-26T23:43:40.316Z INFO  [memory_experiments] Generated problem 27 of 50.
+2026-11-26T23:43:40.317Z INFO  [memory_experiments] Generated problem 28 of 50.
+2026-11-26T23:43:40.318Z INFO  [memory_experiments] Generated problem 29 of 50.
+2026-11-26T23:43:40.320Z INFO  [memory_experiments] Generated problem 30 of 50.
+2026-11-26T23:43:40.321Z INFO  [memory_experiments] Generated problem 31 of 50.
+2026-11-26T23:43:40.322Z INFO  [memory_experiments] Generated problem 32 of 50.
+2026-11-26T23:43:40.323Z INFO  [memory_experiments] Generated problem 33 of 50.
+2026-11-26T23:43:40.324Z INFO  [memory_experiments] Generated problem 34 of 50.
+2026-11-26T23:43:40.326Z INFO  [memory_experiments] Generated problem 35 of 50.
+2026-11-26T23:43:40.329Z INFO  [memory_experiments] Generated problem 36 of 50.
+2026-11-26T23:43:40.330Z INFO  [memory_experiments] Generated problem 37 of 50.
+2026-11-26T23:43:40.331Z INFO  [memory_experiments] Generated problem 38 of 50.
+2026-11-26T23:43:40.333Z INFO  [memory_experiments] Generated problem 39 of 50.
+2026-11-26T23:43:40.334Z INFO  [memory_experiments] Generated problem 40 of 50.
+2026-11-26T23:43:40.335Z INFO  [memory_experiments] Generated problem 41 of 50.
+2026-11-26T23:43:40.336Z INFO  [memory_experiments] Generated problem 42 of 50.
+2026-11-26T23:43:40.337Z INFO  [memory_experiments] Generated problem 43 of 50.
+2026-11-26T23:43:40.339Z INFO  [memory_experiments] Generated problem 44 of 50.
+2026-11-26T23:43:40.340Z INFO  [memory_experiments] Generated problem 45 of 50.
+2026-11-26T23:43:40.341Z INFO  [memory_experiments] Generated problem 46 of 50.
+2026-11-26T23:43:40.342Z INFO  [memory_experiments] Generated problem 47 of 50.
+2026-11-26T23:43:40.343Z INFO  [memory_experiments] Generated problem 48 of 50.
+2026-11-26T23:43:40.345Z INFO  [memory_experiments] Generated problem 49 of 50.
+2026-11-26T23:43:40.346Z INFO  [memory_experiments] Generated problem 50 of 50.
+2026-11-26T23:43:40.346Z INFO  [memory_experiments] Run #000
+2026-11-26T23:43:40.346Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.346Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.346Z INFO  [memory_experiments] Run #001
+2026-11-26T23:43:40.346Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.346Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.346Z INFO  [memory_experiments] Run #002
+2026-11-26T23:43:40.346Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.346Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.346Z INFO  [memory_experiments] Run #003
+2026-11-26T23:43:40.346Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.346Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.346Z INFO  [memory_experiments] Run #004
+2026-11-26T23:43:40.346Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.346Z INFO  [memory_experiments] Peak tracked heap: 12544 bytes.
+2026-11-26T23:43:40.347Z INFO  [memory_experiments] Run #005
+2026-11-26T23:43:40.347Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.347Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.347Z INFO  [memory_experiments] Run #006
+2026-11-26T23:43:40.347Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.347Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.347Z INFO  [memory_experiments] Run #007
+2026-11-26T23:43:40.347Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.347Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.347Z INFO  [memory_experiments] Run #008
+2026-11-26T23:43:40.347Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.347Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.347Z INFO  [memory_experiments] Run #009
+2026-11-26T23:43:40.347Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.347Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.347Z INFO  [memory_experiments] Run #010
+2026-11-26T23:43:40.347Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.347Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.347Z INFO  [memory_experiments] Run #011
+2026-11-26T23:43:40.347Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.348Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.348Z INFO  [memory_experiments] Run #012
+2026-11-26T23:43:40.348Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.348Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.348Z INFO  [memory_experiments] Run #013
+2026-11-26T23:43:40.348Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.348Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.348Z INFO  [memory_experiments] Run #014
+2026-11-26T23:43:40.348Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.348Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.348Z INFO  [memory_experiments] Run #015
+2026-11-26T23:43:40.348Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.348Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.348Z INFO  [memory_experiments] Run #016
+2026-11-26T23:43:40.348Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.348Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.348Z INFO  [memory_experiments] Run #017
+2026-11-26T23:43:40.348Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.348Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.348Z INFO  [memory_experiments] Run #018
+2026-11-26T23:43:40.348Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.348Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.348Z INFO  [memory_experiments] Run #019
+2026-11-26T23:43:40.349Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.349Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.349Z INFO  [memory_experiments] Run #020
+2026-11-26T23:43:40.349Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.349Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.349Z INFO  [memory_experiments] Run #021
+2026-11-26T23:43:40.349Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.349Z INFO  [memory_experiments] Peak tracked heap: 12544 bytes.
+2026-11-26T23:43:40.349Z INFO  [memory_experiments] Run #022
+2026-11-26T23:43:40.349Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.349Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.349Z INFO  [memory_experiments] Run #023
+2026-11-26T23:43:40.349Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.349Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.349Z INFO  [memory_experiments] Run #024
+2026-11-26T23:43:40.349Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.349Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.349Z INFO  [memory_experiments] Run #025
+2026-11-26T23:43:40.349Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.350Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.350Z INFO  [memory_experiments] Run #026
+2026-11-26T23:43:40.350Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.350Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.350Z INFO  [memory_experiments] Run #027
+2026-11-26T23:43:40.350Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.350Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.350Z INFO  [memory_experiments] Run #028
+2026-11-26T23:43:40.350Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.350Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.350Z INFO  [memory_experiments] Run #029
+2026-11-26T23:43:40.350Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.350Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.350Z INFO  [memory_experiments] Run #030
+2026-11-26T23:43:40.350Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.350Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.350Z INFO  [memory_experiments] Run #031
+2026-11-26T23:43:40.350Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.350Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.350Z INFO  [memory_experiments] Run #032
+2026-11-26T23:43:40.351Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.351Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.351Z INFO  [memory_experiments] Run #033
+2026-11-26T23:43:40.351Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.351Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.351Z INFO  [memory_experiments] Run #034
+2026-11-26T23:43:40.351Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.351Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.351Z INFO  [memory_experiments] Run #035
+2026-11-26T23:43:40.351Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.351Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.351Z INFO  [memory_experiments] Run #036
+2026-11-26T23:43:40.351Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.351Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.351Z INFO  [memory_experiments] Run #037
+2026-11-26T23:43:40.351Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.351Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.351Z INFO  [memory_experiments] Run #038
+2026-11-26T23:43:40.352Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.352Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.352Z INFO  [memory_experiments] Run #039
+2026-11-26T23:43:40.352Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.352Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.352Z INFO  [memory_experiments] Run #040
+2026-11-26T23:43:40.352Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.352Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.352Z INFO  [memory_experiments] Run #041
+2026-11-26T23:43:40.352Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.352Z INFO  [memory_experiments] Peak tracked heap: 12544 bytes.
+2026-11-26T23:43:40.352Z INFO  [memory_experiments] Run #042
+2026-11-26T23:43:40.352Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.352Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.352Z INFO  [memory_experiments] Run #043
+2026-11-26T23:43:40.352Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.352Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.352Z INFO  [memory_experiments] Run #044
+2026-11-26T23:43:40.353Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.353Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.353Z INFO  [memory_experiments] Run #045
+2026-11-26T23:43:40.353Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.353Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.353Z INFO  [memory_experiments] Run #046
+2026-11-26T23:43:40.353Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.353Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.353Z INFO  [memory_experiments] Run #047
+2026-11-26T23:43:40.353Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.353Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.353Z INFO  [memory_experiments] Run #048
+2026-11-26T23:43:40.353Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.353Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.
+2026-11-26T23:43:40.353Z INFO  [memory_experiments] Run #049
+2026-11-26T23:43:40.353Z INFO  [memory_experiments] Memory test...
+2026-11-26T23:43:40.354Z INFO  [memory_experiments] Peak tracked heap: 18688 bytes.

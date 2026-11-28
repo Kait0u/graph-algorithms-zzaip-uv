@@ -1,0 +1,82 @@
+[
+  {
+    "sample": 50,
+    "vertices": 200,
+    "binary": "performance-experiments",
+    "elapsed_seconds": 0.11475523398257792,
+    "exit_code": 0,
+    "sha256": "723be59624a9314f99b64ce93fe9893d2534fb479c3506616ee461fd1aef0515"
+  },
+  {
+    "sample": 50,
+    "vertices": 200,
+    "binary": "memory-experiments",
+    "elapsed_seconds": 0.10834986495319754,
+    "exit_code": 0,
+    "sha256": "8abe0d149d967b5e6a59a1a8995e2398c7ba025790886ecc786bf18c9c82f366"
+  },
+  {
+    "sample": 200,
+    "vertices": 200,
+    "binary": "performance-experiments",
+    "elapsed_seconds": 0.47590304899495095,
+    "exit_code": 0,
+    "sha256": "8a92ed3d68078015b1036498d0be14fdb32ebe4bf7cebb5b929a84d957e71ae4"
+  },
+  {
+    "sample": 200,
+    "vertices": 200,
+    "binary": "memory-experiments",
+    "elapsed_seconds": 0.4392062439583242,
+    "exit_code": 0,
+    "sha256": "5db0d516d0bffa7c45594fbfbc80b5e806b0db18189afc2d1e18308744d7f6fe"
+  },
+  {
+    "sample": 1000,
+    "vertices": 200,
+    "binary": "performance-experiments",
+    "elapsed_seconds": 2.3417312370147556,
+    "exit_code": 0,
+    "sha256": "7797213a80dfa4ef73a5e8ec7c07dfd43a4eb4ef9aeee9903bcd390286ca235f"
+  },
+  {
+    "sample": 1000,
+    "vertices": 200,
+    "binary": "memory-experiments",
+    "elapsed_seconds": 2.2068601970095187,
+    "exit_code": 0,
+    "sha256": "7bbd3221ce3cd00cd79de060f6980b0977d0c0e2f4bfdacca6c6e10f7a68c5d7"
+  },
+  {
+    "sample": 200,
+    "vertices": 100,
+    "binary": "performance-experiments",
+    "elapsed_seconds": 0.10320456209592521,
+    "exit_code": 0,
+    "sha256": "4044d298fbeea5935692f60286e42e872ac20a6f3368c3eed640a83eea2d8c74"
+  },
+  {
+    "sample": 200,
+    "vertices": 100,
+    "binary": "memory-experiments",
+    "elapsed_seconds": 0.0936062770197168,
+    "exit_code": 0,
+    "sha256": "2a055a2a82f36aad51a429b0f4aa34ce89256798dfac31a4557df35895bed30b"
+  },
+  {
+    "sample": 200,
+    "vertices": 400,
+    "binary": "performance-experiments",
+    "elapsed_seconds": 3.1062718220055103,
+    "exit_code": 0,
+    "sha256": "bc072d94b8f265bb383a1648ff44f45792623bfa9a4c7ec688289994ad7e8525"
+  },
+  {
+    "sample": 200,
+    "vertices": 400,
+    "binary": "memory-experiments",
+    "elapsed_seconds": 3.045060029020533,
+    "exit_code": 0,
+    "sha256": "245cd71d39851e7110f22c9c4a3aa1a3e42ee93e2508f43b6905ed48064ab8a7"
+  }
+]

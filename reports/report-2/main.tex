@@ -41,9 +41,20 @@ Do przetwarzania danych zebranych w~ramach projektowanej aplikacji zostanie wyko
 \reportchapter{Pomiary wstępne}
 \PlaceholderNote
 
+% Decyzja projektowa dotycząca planu eksperymentów
+% W~stosunku do~planu z~Raportu I przyjmuje się próbę 200 grafów na~każdą konfigurację rozmiaru i~gęstości oraz~rezygnuje z~rozmiaru 1000 wierzchołków. Pozostają rozmiary 25, 50, 100, 250 i~500 wierzchołków oraz~sześć wcześniej zaplanowanych poziomów gęstości, co daje 30 konfiguracji. Jest to decyzja projektowa ograniczająca koszt badań, a~nie wynik wykazujący statystyczną wystarczalność próby 200 grafów.
+% Dotychczasowy pilotaż porównywał m.in. próby 50, 200 i~1000 grafów o~200 wierzchołkach oraz~grafy o~100, 200 i~400 wierzchołkach przy próbie 200 grafów. Obejmował wyłącznie wariant kopcowy algorytmu Dijkstry i~gęstość 50\%; nie weryfikował rozmiaru 500 ani~pełnej macierzy. Wyniki i~ograniczenia zapisano w~pilot-receipts.md.
+
 % Robocze rozróżnienie kosztów pamięciowych
 
 % Raport I~przewiduje porównanie działania algorytmów korzystających z~macierzy i~listy sąsiedztwa, ale nie definiuje osobnej metryki pamięci zajmowanej przez wejściową reprezentację grafu. Zaplanowana pamięć pomocnicza $M_{\mathrm{aux}}$ obejmuje struktury robocze i~wynikowe pojedynczego wywołania algorytmu, bez wejściowej reprezentacji grafu.
+
+% Obserwacje z~pomiaru pamięci: results/memory_20261127_102609/
+% Dla 200 grafów o~200 wierzchołkach i~gęstości 50\%, przy trzech powtórzeniach dla każdej instancji, zarejestrowano 3600 udanych pomiarów: po~600 dla każdego z~sześciu dostępnych wariantów Dijkstry i~Bellmana--Forda. Trzy powtórzenia dla tej samej instancji i~wariantu dawały identyczny wynik.
+% Bellman--Ford osiągał 6400 bajtów, zarówno dla macierzy, jak i~listy. Wynik odpowiada dwóm tablicom po~200 elementów, odległości i~poprzedników: $2 \cdot 200 \cdot 16 = 6400$ bajtów w~tym środowisku. Dijkstra z~wyborem liniowym osiągał 6600 bajtów: dodatkowe 200 bajtów odpowiada tablicy 200 wartości boolowskich. Stałe wyniki są zgodne ze~stałym rozmiarem tych struktur dla zadanej liczby wierzchołków.
+% Dijkstra z~kopcem osiągał 12544 albo 18688 bajtów. Zaobserwowane wartości są zgodne z~powiększaniem pojemności kopca: odpowiednio $6400 + 2048 + 4096 = 12544$ oraz $6400 + 4096 + 8192 = 18688$ bajtów. Podczas realokacji stary i~nowy bufor mogą być jednocześnie śledzone, przez co szczytowy wynik uwzględnia chwilowy koszt wzrostu pojemności, a~nie tylko końcowy rozmiar kolejki. Rozbicie to jest interpretacją zgodną z~kodem i~wynikami, nie osobnym pomiarem każdego bufora.
+% Dla macierzy mniejszy wynik wystąpił dla 11 grafów, a~większy dla 189; dla listy odpowiednio dla 13 i~187. W~sześciu grafach wyniki wariantów kopcowych różniły się między reprezentacjami. Możliwym wyjaśnieniem jest odmienna kolejność przeglądania łuków, wpływająca na~wzrost kolejki; sam pomiar nie dowodzi tej przyczyny.
+% Pomiar obejmuje szczytową liczbę bajtów przydzielonych na~stercie i~śledzonych w~bieżącym wątku podczas wywołania, w~tym struktury wyniku. Nie obejmuje wcześniej przygotowanej reprezentacji wejściowej, stosu ani~narzutu alokatora. Nie należy zatem interpretować równych wyników wariantów macierzowych i~listowych jako równego kosztu pamięci samych reprezentacji grafu.
 
 % Na~potrzeby dalszych badań proponuje się osobno określić pamięć $M_{\mathrm{graph}}$ zajmowaną przez wejściową reprezentację grafu. Pozwoliłoby to zestawić koszt samej macierzy lub listy sąsiedztwa z~pamięcią pomocniczą algorytmu. Sposób pomiaru lub oszacowania obu wielkości, w~tym uwzględnienie pojemności struktur i~narzutu alokacji, wymaga ustalenia i~weryfikacji podczas implementacji. Sumę tych wielkości można przedstawić osobno, pod warunkiem zachowania rozłącznych zakresów i~jasnego opisania metody.
 
