@@ -1,50 +1,61 @@
-use std::time::Instant;
+use std::{error::Error, path::Path, time::Instant};
 
-use graph_core::{
-    algorithms::dijkstra::HeapDijkstra,
-    data_model::{graphs::AdjacencyListGraph, metrics},
-    utils::experiments::{
-        algorithm_observer::{self, AlgorithmObserver, MetricsAlgorithmObserver},
-        graph_generator::RandomGraphGenerator,
-        graph_problems::{GraphProblem, GraphProblemGenerator},
-    },
-};
-use log::info;
+use experiment_shared::runner::{Measurement, SampleSettings, run_experiment};
 
-fn main() {
-    logging_config::configure_logging();
+const SAMPLE_SIZE: u64 = 200;
+const VERTEX_COUNT: u16 = 200;
+const DENSITY: f64 = 0.5;
+const MAX_WEIGHT_FACTOR: f64 = 1.1;
+const GRAPH_SEED: u64 = 42;
+const PROBLEM_SEED: u64 = 42;
+const REPETITION_COUNT: u32 = 3;
+const RESULTS_DIRECTORY: &str = "results";
 
-    info!("performance-experiments");
+/// Measure time without the operation-count observer.
+struct Timing;
 
-    let mut ggen = RandomGraphGenerator::new(42);
-    let mut pgen = GraphProblemGenerator::new(42);
+impl Measurement for Timing {
+    /// Name the run and its measurement.
+    fn name(&self) -> &'static str {
+        "performance"
+    }
 
-    let sample = ggen.random_graph_sample(200, 200, 0.5, Some(1.1));
-    let problems: Vec<GraphProblem> = {
-        info!("Generating problems...");
-        let mut result: Vec<GraphProblem> = Vec::new();
-        for (idx, graph_definition) in sample.iter().enumerate() {
-            result.push(pgen.random_problem(graph_definition.clone()));
-            info!("Generated problem {} of 200.", idx + 1);
-        }
-        result
-    };
+    /// Report time in nanoseconds.
+    fn unit(&self) -> &'static str {
+        "ns"
+    }
 
-    problems.iter().enumerate().for_each(|(idx, problem)| {
-        info!("Run #{:0>3}", idx);
+    /// Collect operation counts in a separate invocation.
+    fn collect_logic_metrics(&self) -> bool {
+        true
+    }
 
-        let g = AdjacencyListGraph::from_definition(&problem.graph_definition);
-
-        info!("Time test...");
+    /// Time one invocation.
+    fn measure(&self, run: &mut dyn FnMut() -> Result<(), String>) -> Result<u64, String> {
         let start = Instant::now();
-        HeapDijkstra::run(&g, problem.source);
-        let elapsed = start.elapsed();
-        info!("Took {}ns.", elapsed.as_nanos());
+        run()?;
+        u64::try_from(start.elapsed().as_nanos())
+            .map_err(|_| "The elapsed time does not fit in nanoseconds.".to_owned())
+    }
+}
 
-        info!("Metered run...");
-        let mut algorithm_observer = MetricsAlgorithmObserver::default();
-        HeapDijkstra::run_with_metrics(&g, problem.source, &mut algorithm_observer);
-        let metrics = algorithm_observer.finalize().unwrap();
-        info!("Metrics: {:?}", metrics);
-    });
+/// Run the timing experiment.
+fn main() -> Result<(), Box<dyn Error>> {
+    logging_config::configure_logging();
+    let settings = SampleSettings {
+        sample_size: SAMPLE_SIZE,
+        vertex_count: VERTEX_COUNT,
+        density: DENSITY,
+        max_weight_factor: MAX_WEIGHT_FACTOR,
+        graph_seed: GRAPH_SEED,
+        problem_seed: PROBLEM_SEED,
+    };
+    let directory = run_experiment(
+        settings,
+        REPETITION_COUNT,
+        Path::new(RESULTS_DIRECTORY),
+        &Timing,
+    )?;
+    log::info!("Results saved in {}.", directory.display());
+    Ok(())
 }

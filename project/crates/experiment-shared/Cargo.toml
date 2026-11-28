@@ -1,0 +1,10 @@
+[package]
+name = "experiment-shared"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+chrono.workspace = true
+graph-core = { path = "../graph-core" }
+log.workspace = true
+polars.workspace = true

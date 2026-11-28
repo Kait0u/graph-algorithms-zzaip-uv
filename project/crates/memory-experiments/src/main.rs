@@ -1,14 +1,6 @@
-use std::hint::black_box;
+use std::{error::Error, path::Path};
 
-use graph_core::{
-    algorithms::dijkstra::HeapDijkstra,
-    data_model::graphs::AdjacencyListGraph,
-    utils::experiments::{
-        graph_generator::RandomGraphGenerator,
-        graph_problems::{GraphProblem, GraphProblemGenerator},
-    },
-};
-use log::info;
+use experiment_shared::runner::{Measurement, SampleSettings, run_experiment};
 
 const SAMPLE_SIZE: u64 = 200;
 const VERTEX_COUNT: u16 = 200;
@@ -16,56 +8,85 @@ const DENSITY: f64 = 0.5;
 const MAX_WEIGHT_FACTOR: f64 = 1.1;
 const GRAPH_SEED: u64 = 42;
 const PROBLEM_SEED: u64 = 42;
+const REPETITION_COUNT: u32 = 3;
+const RESULTS_DIRECTORY: &str = "results";
 
-/// Runs the memory experiment for the same sample as the timing pilot.
-fn main() {
-    logging_config::configure_logging();
+/// Measure tracked allocations on the current thread.
+struct Memory;
 
-    info!("memory-experiments");
+impl Measurement for Memory {
+    /// Name the run and its measurement.
+    fn name(&self) -> &'static str {
+        "memory"
+    }
 
-    let mut ggen = RandomGraphGenerator::new(GRAPH_SEED);
-    let mut pgen = GraphProblemGenerator::new(PROBLEM_SEED);
+    /// Report tracked allocations in bytes.
+    fn unit(&self) -> &'static str {
+        "bytes"
+    }
 
-    let sample =
-        ggen.random_graph_sample(SAMPLE_SIZE, VERTEX_COUNT, DENSITY, Some(MAX_WEIGHT_FACTOR));
-    let problems: Vec<GraphProblem> = {
-        info!("Generating problems...");
-        let mut result: Vec<GraphProblem> = Vec::new();
-        for (idx, graph_definition) in sample.into_iter().enumerate() {
-            result.push(pgen.random_problem(graph_definition));
-            info!("Generated problem {} of {}.", idx + 1, SAMPLE_SIZE);
-        }
-        result
-    };
+    /// The timing runner collects operation counts separately.
+    fn collect_logic_metrics(&self) -> bool {
+        false
+    }
 
-    problems.iter().enumerate().for_each(|(idx, problem)| {
-        info!("Run #{:0>3}", idx);
-
-        let g = AdjacencyListGraph::from_definition(&problem.graph_definition);
-
-        info!("Memory test...");
-        let mut result = None;
-        let memory = allocation_counter::measure(|| {
-            result = Some(HeapDijkstra::run(black_box(&g), problem.source));
+    /// Measure one invocation.
+    fn measure(&self, run: &mut dyn FnMut() -> Result<(), String>) -> Result<u64, String> {
+        let mut result = Ok(());
+        // Only the algorithm runs inside this closure, not graph preparation or CSV output.
+        let allocations = allocation_counter::measure(|| {
+            result = run();
         });
-        black_box(&result);
-        info!("Peak tracked heap: {} bytes.", memory.bytes_max);
-        drop(result);
-    });
+        result.map(|()| allocations.bytes_max)
+    }
+}
+
+/// Run the memory experiment.
+fn main() -> Result<(), Box<dyn Error>> {
+    logging_config::configure_logging();
+    let settings = SampleSettings {
+        sample_size: SAMPLE_SIZE,
+        vertex_count: VERTEX_COUNT,
+        density: DENSITY,
+        max_weight_factor: MAX_WEIGHT_FACTOR,
+        graph_seed: GRAPH_SEED,
+        problem_seed: PROBLEM_SEED,
+    };
+    let directory = run_experiment(
+        settings,
+        REPETITION_COUNT,
+        Path::new(RESULTS_DIRECTORY),
+        &Memory,
+    )?;
+    log::info!("Results saved in {}.", directory.display());
+    Ok(())
 }
 
 #[cfg(test)]
 mod tests {
-    use std::hint::black_box;
-
+    use super::{Measurement, Memory};
     use graph_core::{
         algorithms::dijkstra::HeapDijkstra,
         data_model::graphs::{AdjacencyListGraph, GraphDefinitionBuilder},
     };
+    use std::hint::black_box;
 
-    /// Checks that separate measurements of the same graph do not accumulate.
+    /// Repeated measurements should not accumulate allocations.
     #[test]
     fn memory_measurements_are_independent() {
+        let mut run = || {
+            black_box(vec![0_u8; 1024]);
+            Ok(())
+        };
+        let first = Memory.measure(&mut run).unwrap();
+        let second = Memory.measure(&mut run).unwrap();
+        assert!(first > 0);
+        assert_eq!(first, second);
+    }
+
+    /// Separate Dijkstra measurements should not accumulate allocations.
+    #[test]
+    fn dijkstra_memory_measurements_are_independent() {
         let mut builder = GraphDefinitionBuilder::default();
         let source = builder.add_vertex(None);
         let destination = builder.add_vertex(None);
@@ -84,7 +105,6 @@ mod tests {
             second_result = Some(HeapDijkstra::run(black_box(&graph), source));
         });
         black_box(&second_result);
-
         assert!(first.bytes_max > 0);
         assert_eq!(first.bytes_max, second.bytes_max);
         assert_eq!(first.count_total, second.count_total);

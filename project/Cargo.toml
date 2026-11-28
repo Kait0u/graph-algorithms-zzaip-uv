@@ -3,6 +3,7 @@ resolver = "3"
 members = [
     # Libs
     "crates/graph-core",
+    "crates/experiment-shared",
     # Binaries
     "crates/logging-config",
     "crates/performance-experiments",
@@ -23,6 +24,7 @@ min-heap = "1.0.0"
 
 # Data
 polars = "0.55.2"
+chrono = "0.4.45"
 
 # Logger
 log = "0.4.35"
