@@ -1,0 +1,17 @@
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \node[graph vertex] (a) at (0,2) {$A$};
+    \node[graph vertex] (b) at (3,2) {$B$};
+    \node[graph vertex] (c) at (0,0) {$C$};
+    \node[graph vertex] (d) at (3,0) {$D$};
+
+    \draw[graph arrow] (a) -- node[above] {4} (b);
+    \draw[graph arrow] (a) -- node[left] {1} (c);
+    \draw[graph arrow] (b) -- node[right] {1} (d);
+    \draw[graph arrow] (c) -- node[above left] {2} (b);
+    \draw[graph arrow] (c) -- node[below] {5} (d);
+  \end{tikzpicture}
+  \caption{Graf użyty w~podstawowym teście poprawności algorytmu Dijkstry. Wierzchołkiem źródłowym jest $A$.}
+  \label{fig:dijkstra-small-graph}
+\end{figure}
