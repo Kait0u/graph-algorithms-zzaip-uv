@@ -31,13 +31,49 @@ Wybór ten został poczyniony w oparciu o trzy przesłanki:
 Do przetwarzania danych zebranych w~ramach projektowanej aplikacji zostanie wykorzystany Rust oraz~Python - inny język, bardzo popularny w~sferze analizy danych. Do~pojedynczych, niepowtarzalnych czynności dopuszczane jest także~wykorzystanie arkusza kalkulacyjnego, np.~Microsoft Excel.
 
 \reportchapter{Wspólny model grafu}
-\PlaceholderNote
+
+W ramach pracy nad implementacją, poświęcono uwagę wypracowaniu takiego modelu danych, który wspierać będzie możliwie uniwersalną pracę programisty. Jak ustalono w raporcie nr 1, graf można reprezentować zarówno przy wykorzystaniu listy sąsiedztwa, jak i macierzy sąsiedztwa. Struktury te opisują relację sąsiedztwa, którą w grafie reprezentują łuki bądź krawędzie, zależnie od typu grafu. W niniejszym projekcie model będzie oparty o digrafy. Wykorzystano fakt, że każdy graf nieskierowany można przedstawić jako digraf, w którym każdy łuk $(u, v)$ posiada odpowiadający mu łuk $(v, u)$. Zgodnie z definicją teoretyczną, która mówi, że digraf to para: $G = (V, A)$, a zatem zbiór wierzchołków oraz zbiór łuków - można wywnioskować, że struktura, która będzie reprezentować graf powinna zawierać kolekcję wierzchołków oraz odpowiednią reprezentację łuków. 
+
+% pub struct Graph<R: GraphRepresentation> {
+%	vertices: Vec<GraphVertex>,
+%	representation: R,
+%}
+
+\texttt{GraphRepresentation} to cecha\footnote{ang. \textit{trait} - odpowiednik interfejsów w języku Rust}, która jest implementowana przez \texttt{AdjacencyList} oraz \texttt{AdjacencyMatrix} - odpowiednio listę sąsiedztwa oraz macierz sąsiedztwa\footnote{Warto wspomnieć, że autor zdecydował się na liniową, wierszową (ang. \textit{row-major}) implementację macierzy. To znaczy, że $M[r, c] = r * n + c$, gdzie $n$ to liczba wierzchołków, a $r$ i $c$ to odpowiednio indeks wiersza i kolumny}.
+
+% pub trait GraphRepresentation {
+%	fn outgoing_arcs(&self, from: VertexId) -> impl Iterator<Item = GraphArc> + '_;
+% }
+
+% pub struct AdjacencyList {
+%	outgoing: Vec<Vec<GraphArc>>,
+% }
+
+% pub struct AdjacencyMatrix {
+%	vertex_count: usize,
+%	
+%	// Matrix of weights, or None if no connection
+%	// Linear row-major representation: M[r, c] = r * vertex_count + c
+%	// Row is FROM, Column is TO
+%	matrix: Vec<Option<i64>>,
+% }
+
+Metoda (funkcji skojarzonej) \texttt{outgoing\_arcs} zwraca iterator, który umożliwia pracę z obiektami łuków grafu wychodzących z podanego wierzchołka. Odczyt tych grafów ze struktury listy/macierzy jest detalem implementacyjnym zależnym od wybranej reprezentacji. W przypadku listy jest to iteracja po liście wewnętrznej, która zawiera obiekty reprezentujące łuki wraz z ich destynacjami i wagami. W przypadku macierzy polega to na iterowaniu przez wiersz macierzy odpowiadający wierzchołkowi wyjściowemu, gdzie kolumny reprezentują sąsiadów, a poszczególne wartości na przecięciu wiersza z kolumnami to wagi.
+
+Podejście oparte o generyczną strukturę, której parametr generyczny wskazuje na konkretną reprezentację, wspiera wykorzystanie jednej struktury w algorytmie bez konieczności rozróżniania reprezentacji grafu wewnątrz implementacji algorytmu.
+
+
+
 \reportchapter{Implementacja algorytmu Dijkstry}
 \PlaceholderNote
 \reportchapter{Implementacja algorytmu Bellmana--Forda}
 \PlaceholderNote
 \reportchapter{Testy poprawności}
 \PlaceholderNote
+
+% Robocze miejsce rysunku; można go przenieść podczas pisania rozdziału.
+\input{figures/dijkstra-small-graph.tex}
+
 \reportchapter{Pomiary wstępne}
 \PlaceholderNote
 
