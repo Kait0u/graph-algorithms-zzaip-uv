@@ -6,7 +6,7 @@
 \makeReportTitlePage{\ReportTwoTitle}{\ReportTwoNumber}
 \tableofcontents
 \clearpage
-\reportchapter{Wprowadzenie}
+\reportchapter{Wprowadzenie i~środowisko}
 
 W~poprzednim raporcie opisano podstawy teoretyczne projektu. W~szczególności zaprezentowano zagadnienia związane z~teorią grafów, zagadnieniem najkrótszej ścieżki oraz~czterech słynnych algorytmów rozwiązujących zadania typu SPSP, SSSP oraz APSP. Raport zwieńczono wstępnym planem realizowanych eksperymentów. Zastrzeżono, że może on zostać zmodyfikowany i urealniony w~ramach prób pilotażowych, które rozpoczynają się w~ramach pracy nad~raportem~nr~2. Niniejszy raport poświęci uwagę przygotowaniu aplikacji badawczej oraz implementacji dwóch z czterech algorytmów: algorytmu Dijkstry oraz Bellmana-Forda. Na~tej podstawie możliwe będzie zbudowanie modelu danych, który będzie spajał ich przepływ w programie. Możliwa będzie także weryfikacja słuszności założeń planu eksperymentów poczynionego w~raporcie nr~1 oraz~ewentualnej jego korekty.
 
@@ -30,56 +30,152 @@ Wybór ten został poczyniony w oparciu o trzy przesłanki:
 
 Do przetwarzania danych zebranych w~ramach projektowanej aplikacji zostanie wykorzystany Rust oraz~Python - inny język, bardzo popularny w~sferze analizy danych. Do~pojedynczych, niepowtarzalnych czynności dopuszczane jest także~wykorzystanie arkusza kalkulacyjnego, np.~Microsoft Excel.
 
-\reportchapter{Wspólny model grafu}
+\section{Środowisko eksperymentalne}
+\PlaceholderNote
+
+\reportchapter{Implementacja}
+
+W~niniejszym rozdziale przedstawiono wspólny model grafu oraz~sposób implementacji algorytmów Dijkstry i~Bellmana--Forda. Szczególną uwagę poświęcono zastosowanym strukturom danych i~decyzjom, które pozwalają porównać warianty korzystające z~różnych reprezentacji grafu.
+
+\section{Wspólny model grafu}
 
 W ramach pracy nad implementacją, poświęcono uwagę wypracowaniu takiego modelu danych, który wspierać będzie możliwie uniwersalną pracę programisty. Jak ustalono w raporcie nr 1, graf można reprezentować zarówno przy wykorzystaniu listy sąsiedztwa, jak i macierzy sąsiedztwa. Struktury te opisują relację sąsiedztwa, którą w grafie reprezentują łuki bądź krawędzie, zależnie od typu grafu. W niniejszym projekcie model będzie oparty o digrafy. Wykorzystano fakt, że każdy graf nieskierowany można przedstawić jako digraf, w którym każdy łuk $(u, v)$ posiada odpowiadający mu łuk $(v, u)$. Zgodnie z definicją teoretyczną, która mówi, że digraf to para: $G = (V, A)$, a zatem zbiór wierzchołków oraz zbiór łuków - można wywnioskować, że struktura, która będzie reprezentować graf powinna zawierać kolekcję wierzchołków oraz odpowiednią reprezentację łuków. 
 
-% pub struct Graph<R: GraphRepresentation> {
-%	vertices: Vec<GraphVertex>,
-%	representation: R,
-%}
+\begin{lstlisting}[style=rust,caption={Generyczna struktura grafu.},label={lst:graph}]
+pub struct Graph<R: GraphRepresentation> {
+    vertices: Vec<GraphVertex>,
+    representation: R,
+}
+\end{lstlisting}
+
+Wierzchołek jest identyfikowany przez \texttt{VertexId}, który opakowuje indeks typu \texttt{usize}. Struktura \texttt{GraphVertex} reprezentuje wierzchołek\footnote{\texttt{GraphVertex} może dodatkowo przechowywać dwuwymiarowe współrzędne całkowite; są one opcjonalne i~nie są potrzebne obecnym implementacjom algorytmów Dijkstry i~Bellmana-Forda. Są to dane wykorzystywane na etapie generowania grafów, a także przy planowanej heurystyce dla algorytmu A*. Praca z algorytmem tym jest przewidziana na raport 3.}. Łuk jest reprezentowany przez \texttt{GraphArc} i~zawiera identyfikatory wierzchołka początkowego oraz~docelowego, a~także wagę typu \texttt{i64}. Typ ze~znakiem pozwala przechowywać również wagi ujemne, obsługiwane przez algorytm Bellmana--Forda. Algorytm Dijkstry wymaga natomiast wag nieujemnych.
 
 \texttt{GraphRepresentation} to cecha\footnote{ang. \textit{trait} - odpowiednik interfejsów w języku Rust}, która jest implementowana przez \texttt{AdjacencyList} oraz \texttt{AdjacencyMatrix} - odpowiednio listę sąsiedztwa oraz macierz sąsiedztwa\footnote{Warto wspomnieć, że autor zdecydował się na liniową, wierszową (ang. \textit{row-major}) implementację macierzy. To znaczy, że $M[r, c] = r * n + c$, gdzie $n$ to liczba wierzchołków, a $r$ i $c$ to odpowiednio indeks wiersza i kolumny}.
 
-% pub trait GraphRepresentation {
-%	fn outgoing_arcs(&self, from: VertexId) -> impl Iterator<Item = GraphArc> + '_;
-% }
+\begin{lstlisting}[style=rust,caption={Interfejs reprezentacji grafu.},label={lst:graph-representation}]
+pub trait GraphRepresentation {
+    fn outgoing_arcs(&self, from: VertexId) -> impl Iterator<Item = GraphArc> + '_;
+}
+\end{lstlisting}
 
-% pub struct AdjacencyList {
-%	outgoing: Vec<Vec<GraphArc>>,
-% }
+\begin{lstlisting}[style=rust,caption={Lista sąsiedztwa.},label={lst:adjacency-list}]
+pub struct AdjacencyList {
+    outgoing: Vec<Vec<GraphArc>>,
+}
+\end{lstlisting}
 
-% pub struct AdjacencyMatrix {
-%	vertex_count: usize,
-%	
-%	// Matrix of weights, or None if no connection
-%	// Linear row-major representation: M[r, c] = r * vertex_count + c
-%	// Row is FROM, Column is TO
-%	matrix: Vec<Option<i64>>,
-% }
+\begin{lstlisting}[style=rust,caption={Macierz sąsiedztwa.},label={lst:adjacency-matrix}]
+pub struct AdjacencyMatrix {
+    vertex_count: usize,
 
-Metoda (funkcji skojarzonej) \texttt{outgoing\_arcs} zwraca iterator, który umożliwia pracę z obiektami łuków grafu wychodzących z podanego wierzchołka. Odczyt tych grafów ze struktury listy/macierzy jest detalem implementacyjnym zależnym od wybranej reprezentacji. W przypadku listy jest to iteracja po liście wewnętrznej, która zawiera obiekty reprezentujące łuki wraz z ich destynacjami i wagami. W przypadku macierzy polega to na iterowaniu przez wiersz macierzy odpowiadający wierzchołkowi wyjściowemu, gdzie kolumny reprezentują sąsiadów, a poszczególne wartości na przecięciu wiersza z kolumnami to wagi.
+    // Matrix of weights, or None if no connection
+    // Linear row-major representation: M[r, c] = r * vertex_count + c
+    matrix: Vec<Option<i64>>,
+}
+\end{lstlisting}
 
-Podejście oparte o generyczną strukturę, której parametr generyczny wskazuje na konkretną reprezentację, wspiera wykorzystanie jednej struktury w algorytmie bez konieczności rozróżniania reprezentacji grafu wewnątrz implementacji algorytmu.
+Każda komórka macierzy przechowuje wartość typu \texttt{Option<i64>}. Przypadek \texttt{Some(waga)} oznacza obecność łuku o~podanej wadze, a~\texttt{None} oznacza brak łuku. Dzięki temu łuk o~wadze zerowej, zapisany jako \texttt{Some(0)}, pozostaje odróżnialny od~braku połączenia.
 
+Metoda (funkcja skojarzona) \texttt{outgoing\_arcs} zwraca iterator, który umożliwia pracę z obiektami łuków grafu wychodzących z podanego wierzchołka. Odczyt tych grafów ze struktury listy/macierzy jest detalem implementacyjnym zależnym od wybranej reprezentacji. W przypadku listy jest to iteracja po liście wewnętrznej, która zawiera obiekty reprezentujące łuki wraz z ich destynacjami i wagami. W przypadku macierzy polega to na iterowaniu przez wiersz macierzy odpowiadający wierzchołkowi wyjściowemu, gdzie kolumny reprezentują sąsiadów, a poszczególne wartości na przecięciu wiersza z kolumnami to wagi.
 
+Podejście oparte o generyczną strukturę, której parametr generyczny wskazuje na konkretną reprezentację, wspiera wykorzystanie jednej struktury w algorytmie bez konieczności rozróżniania reprezentacji grafu wewnątrz implementacji algorytmu. 
 
-\reportchapter{Implementacja algorytmu Dijkstry}
+Ze względu na generowanie a następnie dostosowanie grafu do pewnej formy reprezentacji, zdecydowano się na dodatkową abstrakcję, jaką jest \texttt{GraphDefinition}, a także wykorzystano wzorzec projektowy \textit{builder}~\cite{refactoringguru-nd-builder}, do tworzenia instancji tego obiektu. Poprzez definicję grafu należy rozumieć obiekt przechowujacy zarówno kolekcję wierzchołków jak i kolekcję krawędzi (wszystkich krawędzi - w kolejności dodawania). Nie posiada zatem układu/mechanizmów wspierających wyszukiwanie jak ma to miejsce we właściwych reprezentacjach. Obiekt ten służy jako reprezeentacja teoretyczna, abstrakcyjna, grafu. Docelowo ma zostać sprowadzona do postaci reprezentowanej za pomocą listy lub macierzy sąsiedztwa, w zależności od rozwiązywanego zadania.
+
+\begin{lstlisting}[style=rust,caption={Definicja grafu.},label={lst:graph-definition}]
+pub struct GraphDefinition {
+    pub vertices: Vec<GraphVertex>,
+    pub arcs: Vec<GraphArc>,
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=rust,caption={Struktura budowniczego definicji grafu.},label={lst:graph-definition-builder}]
+#[derive(Default)]
+pub struct GraphDefinitionBuilder {
+    vertices: Vec<GraphVertex>,
+    arcs: Vec<GraphArc>,
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=rust,caption={Implementacja budowniczego definicji grafu.},label={lst:graph-definition-builder-impl}]
+impl GraphDefinitionBuilder {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    pub fn add_vertex(&mut self, coords: Option<IntCoords2D>) -> VertexId {
+        let id = VertexId(self.vertices.len());
+        self.vertices.push(GraphVertex { coords });
+        id
+    }
+
+    pub fn add_arc(&mut self, from: VertexId, to: VertexId, cost: i64) {
+        let arc = GraphArc::new(from, to, cost);
+        self.arcs.push(arc);
+    }
+
+    pub fn build(self) -> GraphDefinition {
+        GraphDefinition::new(self.vertices, self.arcs)
+    }
+}
+\end{lstlisting}
+
+Zarówno graf, jak i jego definicja, posługują się obiektami takimi jak \texttt{VertexId}, \texttt{GraphVertex} oraz \texttt{GraphArc}. Reprezentują one kolejno: identyfikator wierzchołka, wierzchołek oraz łuk. Wierzchołek może zawierać opcjonalnie współrzędne całkowitoliczbowe 2D, które są wykorzystywane w implementacji generatora grafów, a także znajdzie zastosowanie przy implementacji heurystycznego algorytmu A* (Raport 3). Łuk zaś łączy dwa wierzchołki dane ich identyfikatorami, a także posiada pewną określoną wagę reprezentowanego połączenia. 
+
+% Listing trzech powyższych obiektów? Może nie.
+
+\section{Algorytm Dijkstry}
+W~projekcie zaimplementowano dwa warianty algorytmu Dijkstry, różniące się mechanizmem wyboru następnego wierzchołka: \texttt{LinearDijkstra} (wybór liniowy) oraz \texttt{HeapDijkstra} (wybór wykorzystujący kopiec binarny). Zastosowanie dwóch mechanizmów wyboru pozwala porównać koszt prostego przeszukiwania tablicy z~kosztem obsługi kopca. Oddzielne wykonanie każdego z~nich z~listą bądź~macierzą sąsiedztwa umożliwia także zbadanie wpływu reprezentacji grafu.
+
+Oba warianty przyjmują referencję do~grafu o~wybranej reprezentacji oraz \texttt{VertexId} wierzchołka źródłowego. Wywołanie funkcji \texttt{run} lub \texttt{run\_with\_metrics} (dla wersji wzbogaconej o~zbieranie metryk) zwraca obiekt \texttt{ResultSSSP}, który zawiera listę odległości oraz~listę poprzedników dla każdego wierzchołka, umożliwiającą rekonstrukcję ścieżek. W~wyniku wartość \texttt{None} oznacza brak osiągalnej odległości lub~poprzednika\footnote{Dla pozostałych klas problemów planowane są analogiczne typy wyników: \texttt{ResultSPSP} i~\texttt{ResultAPSP}.}.
+
+Implementacje powstały z myślą o możliwie abstrakcyjnym sposobie patrzenia na reprezentację grafu. Dzięki temu do funkcji \texttt{run} można przekazać każdą rozważaną reprezentację, dzięki wykorzystaniu cechy \texttt{GraphRepresentation}. 
+
+W~obu wariantach inicjalizowane są dwie tablice: odległości od~wierzchołka źródłowego oraz~poprzedników. Początkowo odległość źródła wynosi zero, natomiast pozostałe odległości i~wszyscy poprzednicy mają wartość \texttt{None}, ponieważ nie są jeszcze znani. Podczas przetwarzania wierzchołka sprawdzane są jego łuki wychodzące. Jeżeli przez aktualny wierzchołek prowadzi krótsza droga do~sąsiada, zapisywana jest nowa odległość oraz~poprzednik.
+
+\subsection{Wybór liniowy}
+
+Wariant \texttt{LinearDijkstra} przechowuje dodatkowo tablicę \texttt{settled}, która wskazuje wierzchołki już wybrane. Następny wierzchołek jest wyszukiwany liniowo spośród niewybranych wierzchołków o~znanej odległości. Pętla wykonuje co~najwyżej $|V|-1$ iteracji; jeżeli taki wierzchołek nie istnieje, działanie kończy się wcześniej.
+
+\subsection{Wybór z~użyciem kopca}
+
+Wariant \texttt{HeapDijkstra} wykorzystuje kolejkę priorytetową \texttt{MinHeap} z~biblioteki \texttt{min-heap}. Jej element zawiera identyfikator wierzchołka oraz~odległość, według której ustalana jest kolejność. Po~znalezieniu krótszej drogi do~kopca dodawany jest nowy wpis; poprzedni nie jest aktualizowany ani~natychmiast usuwany. Jeżeli po~pobraniu wpisu jego odległość różni się od~aktualnie zapisanej, wpis jest pomijany jako nieaktualny.
+
+\begin{lstlisting}[style=rust,caption={Pomijanie nieaktualnego wpisu kopca.},label={lst:dijkstra-stale-heap-entry}]
+let current_distance = distances[current_vertex.0].unwrap();
+
+// Skip this entry if we found a shorter path since adding it to the heap.
+if distance != current_distance {
+    continue;
+}
+\end{lstlisting}
+
+Oba warianty korzystają ze~wspólnego interfejsu grafu, dzięki czemu mogą pracować zarówno z~listą, jak i~macierzą sąsiedztwa. Daje to cztery konfiguracje przeznaczone do~porównania. Funkcja \texttt{run} wykonuje algorytm bez zliczania operacji, natomiast \texttt{run\_with\_metrics} pozwala przekazać obserwatora zbierającego metryki. Poprawność działania algorytmu wymaga wag nieujemnych; obecna implementacja nie sprawdza tego warunku.
+
+\section{Algorytm Bellmana-Forda}
 \PlaceholderNote
-\reportchapter{Implementacja algorytmu Bellmana--Forda}
+
+\section{Zbieranie metryk wykonania}
 \PlaceholderNote
-\reportchapter{Testy poprawności}
+
+\reportchapter{Weryfikacja poprawności}
+\section{Podstawowy przypadek testowy}
 \PlaceholderNote
 
 % Robocze miejsce rysunku; można go przenieść podczas pisania rozdziału.
 \input{figures/dijkstra-small-graph.tex}
 
-\reportchapter{Pomiary wstępne}
+\section{Przypadki szczególne}
 \PlaceholderNote
 
-% Decyzja projektowa dotycząca planu eksperymentów
-% W~stosunku do~planu z~Raportu I przyjmuje się próbę 200 grafów na~każdą konfigurację rozmiaru i~gęstości oraz~rezygnuje z~rozmiaru 1000 wierzchołków. Pozostają rozmiary 25, 50, 100, 250 i~500 wierzchołków oraz~sześć wcześniej zaplanowanych poziomów gęstości, co daje 30 konfiguracji. Jest to decyzja projektowa ograniczająca koszt badań, a~nie wynik wykazujący statystyczną wystarczalność próby 200 grafów.
-% Dotychczasowy pilotaż porównywał m.in. próby 50, 200 i~1000 grafów o~200 wierzchołkach oraz~grafy o~100, 200 i~400 wierzchołkach przy próbie 200 grafów. Obejmował wyłącznie wariant kopcowy algorytmu Dijkstry i~gęstość 50\%; nie weryfikował rozmiaru 500 ani~pełnej macierzy. Wyniki i~ograniczenia zapisano w~pilot-receipts.md.
+\reportchapter{Pomiary wstępne i~wykonalność planu}
+\section{Metodyka pomiarów}
+\PlaceholderNote
+
+% Czas wykonania algorytmu obejmuje inicjalizację jego struktur oraz korzystanie z~przygotowanej reprezentacji, ale nie obejmuje generowania grafu ani przygotowania danych zadaniowych. Osobny pomiar czasu budowy lub konwersji reprezentacji jest możliwym rozszerzeniem planu, a~nie wcześniej zadeklarowaną metryką. Liczniki operacji na~strukturach mogą uwzględniać ich odczyty i~zapisy podczas pracy algorytmu; szczegółowa polityka zliczania wymaga ustalenia.
+
+\section{Wyniki i~obserwacje}
+\PlaceholderNote
 
 % Robocze rozróżnienie kosztów pamięciowych
 
@@ -94,9 +190,21 @@ Podejście oparte o generyczną strukturę, której parametr generyczny wskazuje
 
 % Na~potrzeby dalszych badań proponuje się osobno określić pamięć $M_{\mathrm{graph}}$ zajmowaną przez wejściową reprezentację grafu. Pozwoliłoby to zestawić koszt samej macierzy lub listy sąsiedztwa z~pamięcią pomocniczą algorytmu. Sposób pomiaru lub oszacowania obu wielkości, w~tym uwzględnienie pojemności struktur i~narzutu alokacji, wymaga ustalenia i~weryfikacji podczas implementacji. Sumę tych wielkości można przedstawić osobno, pod warunkiem zachowania rozłącznych zakresów i~jasnego opisania metody.
 
-% Czas wykonania algorytmu obejmuje inicjalizację jego struktur oraz korzystanie z~przygotowanej reprezentacji, ale nie obejmuje generowania grafu ani przygotowania danych zadaniowych. Osobny pomiar czasu budowy lub konwersji reprezentacji jest możliwym rozszerzeniem planu, a~nie wcześniej zadeklarowaną metryką. Liczniki operacji na~strukturach mogą uwzględniać ich odczyty i~zapisy podczas pracy algorytmu; szczegółowa polityka zliczania wymaga ustalenia.
-
 % Powyższe rozróżnienie ma charakter roboczy. Ostateczne metody i~ewentualne zmiany względem planu z~Raportu I~zostaną opisane w~odpowiednich raportach po~próbach implementacyjnych i~pilotażowych.
+
+\section{Wykonalność i~zmiany planu eksperymentów}
+\PlaceholderNote
+
+% Decyzja projektowa dotycząca planu eksperymentów
+% W~stosunku do~planu z~Raportu I przyjmuje się próbę 200 grafów na~każdą konfigurację rozmiaru i~gęstości oraz~rezygnuje z~rozmiaru 1000 wierzchołków. Pozostają rozmiary 25, 50, 100, 250 i~500 wierzchołków oraz~sześć wcześniej zaplanowanych poziomów gęstości, co daje 30 konfiguracji. Jest to decyzja projektowa ograniczająca koszt badań, a~nie wynik wykazujący statystyczną wystarczalność próby 200 grafów.
+% Dotychczasowy pilotaż porównywał m.in. próby 50, 200 i~1000 grafów o~200 wierzchołkach oraz~grafy o~100, 200 i~400 wierzchołkach przy próbie 200 grafów. Obejmował wyłącznie wariant kopcowy algorytmu Dijkstry i~gęstość 50\%; nie weryfikował rozmiaru 500 ani~pełnej macierzy. Wyniki i~ograniczenia zapisano w~pilot-receipts.md.
+
+\reportchapter{Podsumowanie}
+\PlaceholderNote
+
+\renewcommand{\lstlistlistingname}{Spis listingów}
+\renewcommand{\lstlistingname}{Listing}
+\lstlistoflistings
 
 \bibliographystyle{IEEEtran}
 \bibliography{../shared/references}
