@@ -152,8 +152,30 @@ if distance != current_distance {
 
 Oba warianty korzystają ze~wspólnego interfejsu grafu, dzięki czemu mogą pracować zarówno z~listą, jak i~macierzą sąsiedztwa. Daje to cztery konfiguracje przeznaczone do~porównania. Funkcja \texttt{run} wykonuje algorytm bez zliczania operacji, natomiast \texttt{run\_with\_metrics} pozwala przekazać obserwatora zbierającego metryki. Poprawność działania algorytmu wymaga wag nieujemnych; obecna implementacja nie sprawdza tego warunku.
 
+\begin{center}
+  \fcolorbox{black!30}{CodeBackground}{%
+    \begin{minipage}{0.92\textwidth}
+      \small \textbf{Kod źródłowy:} \path{project/crates/graph-core/src/algorithms/dijkstra.rs}
+    \end{minipage}%
+  }
+\end{center}
+
 \section{Algorytm Bellmana-Forda}
-\PlaceholderNote
+Algorytm Bellmana-Forda wykonuje co~najwyżej $|V|-1$ pełnych przejść po~łukach grafu. Dla każdego łuku sprawdza się, czy znana jest już odległość do~jego wierzchołka początkowego, a~następnie czy przejście tym łukiem poprawiłoby dotychczas znaną odległość do~wierzchołka docelowego. Jeżeli tak, aktualizowana jest zarówno odległość, jak i~poprzednik. W~przeciwieństwie do~algorytmu Dijkstry, implementacja Bellmana--Forda dopuszcza ujemne wagi łuków.
+
+W~ramach realizacji projektu dostarczono pojedynczą implementację algorytmu, kompatybilną z~obiema reprezentacjami grafu. Dane wejściowe są standardowe dla problemu SSSP: graf w~wybranej reprezentacji oraz~wierzchołek źródłowy. Implementacja inicjalizuje tablice odległości i~poprzedników wartością \texttt{None}, a~następnie ustawia odległość źródła na~zero. Wynik jest zwracany w~postaci \texttt{Result<ResultSSSP, BellmanFordError>}: w~przypadku powodzenia \texttt{ResultSSSP} zawiera odległości i~poprzedników, natomiast wykrycie cyklu ujemnego skutkuje błędem.
+
+Algorytm został wzbogacony o~mechanizm wczesnego kończenia: jeżeli podczas pełnego przejścia po~łukach nie dokonano żadnej aktualizacji, implementacja zwraca wynik bez wykonywania dalszych przejść ani~końcowego sprawdzenia cyklu. Jest to bezpieczne, ponieważ po~przejściu bez zmian kolejne przejście nie poprawiłoby żadnej osiągalnej odległości.
+
+Jeżeli wykonano wszystkie przewidziane przejścia, implementacja sprawdza łuki jeszcze raz. Gdy łuk wychodzący z~osiągalnego wierzchołka nadal pozwala poprawić odległość, zwracany jest błąd \texttt{BellmanFordError::NegativeCycle}. W~ten sposób wykrywane są cykle o~ujemnej wadze osiągalne ze~źródła; cykl nieosiągalny ze~źródła nie jest wykrywany w~tym przebiegu.
+
+\begin{center}
+  \fcolorbox{black!30}{CodeBackground}{%
+    \begin{minipage}{0.92\textwidth}
+      \small \textbf{Kod źródłowy:} \path{project/crates/graph-core/src/algorithms/bellman_ford.rs}
+    \end{minipage}%
+  }
+\end{center}
 
 \section{Zbieranie metryk wykonania}
 \PlaceholderNote
