@@ -4,6 +4,7 @@ reports/**/*.blg
 reports/**/*.fdb_latexmk
 reports/**/*.fls
 reports/**/*.log
+reports/**/*.lol
 reports/**/*.out
 reports/**/*.pdf
 reports/**/*.synctex.gz

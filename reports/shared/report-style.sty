@@ -45,6 +45,10 @@
 \RequirePackage{cite}
 
 \definecolor{CodeBackground}{HTML}{F5F6F7}
+\definecolor{RustKeyword}{HTML}{7A306C}
+\definecolor{RustType}{HTML}{185A78}
+\definecolor{RustComment}{HTML}{536B4E}
+\definecolor{RustString}{HTML}{9B4B27}
 
 \setlength{\parindent}{12pt}
 \setlength{\parskip}{0.25em}
@@ -86,6 +90,24 @@
   numberstyle=\tiny\color{black},
   numbersep=8pt,
   showstringspaces=false
+}
+
+% Rust listings use the shared frame and background, with a restrained palette.
+\lstdefinelanguage{Rust}{
+  morekeywords={as,async,await,break,const,continue,crate,dyn,else,enum,extern,false,fn,for,if,impl,in,let,loop,match,mod,move,mut,pub,ref,return,self,Self,static,struct,super,trait,true,type,unsafe,use,where,while},
+  morekeywords=[2]{bool,char,f32,f64,i8,i16,i32,i64,i128,isize,str,u8,u16,u32,u64,u128,usize,Option,Some,None,Result,Ok,Err,Vec,Iterator},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]"
+}
+\lstdefinestyle{rust}{
+  language=Rust,
+  basicstyle=\footnotesize\ttfamily,
+  keywordstyle=\color{RustKeyword}\bfseries,
+  keywordstyle=[2]\color{RustType},
+  commentstyle=\color{RustComment}\itshape,
+  stringstyle=\color{RustString}
 }
 
 \pagestyle{fancy}
