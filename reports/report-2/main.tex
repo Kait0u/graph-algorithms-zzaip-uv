@@ -69,7 +69,7 @@ pub struct AdjacencyMatrix {
     vertex_count: usize,
 
     // Matrix of weights, or None if no connection
-    // Linear row-major representation: M[r, c] = r * vertex_count + c
+    // Linear row-major representation: M[r, c] ==> M[r * vertex_count + c]
     matrix: Vec<Option<i64>>,
 }
 \end{lstlisting}
@@ -163,7 +163,7 @@ Oba warianty korzystają ze~wspólnego interfejsu grafu, dzięki czemu mogą pra
 \section{Algorytm Bellmana-Forda}
 Algorytm Bellmana-Forda wykonuje co~najwyżej $|V|-1$ pełnych przejść po~łukach grafu. Dla każdego łuku sprawdza się, czy znana jest już odległość do~jego wierzchołka początkowego, a~następnie czy przejście tym łukiem poprawiłoby dotychczas znaną odległość do~wierzchołka docelowego. Jeżeli tak, aktualizowana jest zarówno odległość, jak i~poprzednik. W~przeciwieństwie do~algorytmu Dijkstry, implementacja Bellmana--Forda dopuszcza ujemne wagi łuków.
 
-W~ramach realizacji projektu dostarczono pojedynczą implementację algorytmu, kompatybilną z~obiema reprezentacjami grafu. Dane wejściowe są standardowe dla problemu SSSP: graf w~wybranej reprezentacji oraz~wierzchołek źródłowy. Implementacja inicjalizuje tablice odległości i~poprzedników wartością \texttt{None}, a~następnie ustawia odległość źródła na~zero. Wynik jest zwracany w~postaci \texttt{Result<ResultSSSP, BellmanFordError>}: w~przypadku powodzenia \texttt{ResultSSSP} zawiera odległości i~poprzedników, natomiast wykrycie cyklu ujemnego skutkuje błędem.
+W~ramach realizacji projektu dostarczono pojedynczą implementację algorytmu, kompatybilną z~obiema reprezentacjami grafu. Dane wejściowe są standardowe dla problemu SSSP: graf w~wybranej reprezentacji oraz~wierzchołek źródłowy. Implementacja inicjalizuje tablice odległości i~poprzedników wartością \texttt{None}, a~następnie ustawia odległość źródła na~zero. Wynik jest zwracany w~postaci \texttt{Result<ResultSSSP, BellmanFordError>}: w~przypadku powodzenia \texttt{ResultSSSP} zawiera odległości i~poprzedników, natomiast wykrycie cyklu ujemnego skutkuje błędem. Udostępniane są dwa punkty wejściowe: \texttt{run} oraz \texttt{run\_with\_metrics}.
 
 Algorytm został wzbogacony o~mechanizm wczesnego kończenia: jeżeli podczas pełnego przejścia po~łukach nie dokonano żadnej aktualizacji, implementacja zwraca wynik bez wykonywania dalszych przejść ani~końcowego sprawdzenia cyklu. Jest to bezpieczne, ponieważ po~przejściu bez zmian kolejne przejście nie poprawiłoby żadnej osiągalnej odległości.
 
