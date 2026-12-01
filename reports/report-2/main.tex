@@ -31,7 +31,37 @@ Wybór ten został poczyniony w oparciu o trzy przesłanki:
 Do przetwarzania danych zebranych w~ramach projektowanej aplikacji zostanie wykorzystany Rust oraz~Python - inny język, bardzo popularny w~sferze analizy danych. Do~pojedynczych, niepowtarzalnych czynności dopuszczane jest także~wykorzystanie arkusza kalkulacyjnego, np.~Microsoft Excel.
 
 \section{Środowisko eksperymentalne}
-\PlaceholderNote
+
+Implementację przygotowano w~języku Rust, korzystając z~menedżera projektu Cargo. W~tabeli~\ref{tab:srodowisko-pilotazu} przedstawiono środowisko wykorzystane podczas prób pilotażowych. Wersje bibliotek podano zgodnie z~plikami projektu.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|l|X|}
+    \hline
+    \textbf{Element} & \textbf{Środowisko} \\
+    \hline
+    Język i~kompilator & Rust 1.96.0, edycja 2024 \\
+    \hline
+    Narzędzie projektu & Cargo 1.96.0 \\
+    \hline
+    System & Linux x86-64, jądro \texttt{7.3.4-1-cachyos} \\
+    \hline
+    Procesor & AMD Ryzen 7 260, 16 procesorów logicznych \\
+    \hline
+    Biblioteki & \texttt{rand} 0.10.3, \texttt{min-heap} 1.0.0, Polars 0.55.2, \texttt{allocation-counter} 0.8.1 \\
+    \hline
+    Profil kompilacji & \texttt{release} (próby pilotażowe) \\
+    \hline
+    Pamięć RAM & 16~GB \\
+    \hline
+  \end{tabularx}
+  \caption{Środowisko prób pilotażowych.}
+  \label{tab:srodowisko-pilotazu}
+\end{table}
+
+Pomiary pilotażowe wykonano kolejno, bez kontroli pozostałych procesów działających w~systemie. Szczegółową konfigurację danych oraz~sposób pomiaru przedstawiono w~rozdziale poświęconym pomiarom wstępnym.
 
 \reportchapter{Implementacja}
 
