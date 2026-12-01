@@ -39,7 +39,7 @@ W~niniejszym rozdziale przedstawiono wspólny model grafu oraz~sposób implement
 
 \section{Wspólny model grafu}
 
-W ramach pracy nad implementacją, poświęcono uwagę wypracowaniu takiego modelu danych, który wspierać będzie możliwie uniwersalną pracę programisty. Jak ustalono w raporcie nr 1, graf można reprezentować zarówno przy wykorzystaniu listy sąsiedztwa, jak i macierzy sąsiedztwa. Struktury te opisują relację sąsiedztwa, którą w grafie reprezentują łuki bądź krawędzie, zależnie od typu grafu. W niniejszym projekcie model będzie oparty o digrafy. Wykorzystano fakt, że każdy graf nieskierowany można przedstawić jako digraf, w którym każdy łuk $(u, v)$ posiada odpowiadający mu łuk $(v, u)$. Zgodnie z definicją teoretyczną, która mówi, że digraf to para: $G = (V, A)$, a zatem zbiór wierzchołków oraz zbiór łuków - można wywnioskować, że struktura, która będzie reprezentować graf powinna zawierać kolekcję wierzchołków oraz odpowiednią reprezentację łuków. 
+W ramach pracy nad implementacją, poświęcono uwagę wypracowaniu takiego modelu danych, który wspierać będzie możliwie uniwersalną pracę programisty. Jak ustalono w raporcie nr 1, graf można reprezentować zarówno przy wykorzystaniu listy sąsiedztwa, jak i macierzy sąsiedztwa. Struktury te opisują relację sąsiedztwa, którą w grafie reprezentują łuki bądź krawędzie, zależnie od typu grafu. W niniejszym projekcie model będzie oparty o digrafy. Wykorzystano fakt, że każdy graf nieskierowany można przedstawić jako digraf, w którym każdy łuk $(u, v)$ posiada odpowiadający mu łuk $(v, u)$ o~tej samej wadze. Zgodnie z definicją teoretyczną, która mówi, że digraf to para: $G = (V, A)$, a zatem zbiór wierzchołków oraz zbiór łuków - można wywnioskować, że struktura, która będzie reprezentować graf powinna zawierać kolekcję wierzchołków oraz odpowiednią reprezentację łuków. 
 
 \begin{lstlisting}[style=rust,caption={Generyczna struktura grafu.},label={lst:graph}]
 pub struct Graph<R: GraphRepresentation> {
@@ -48,9 +48,9 @@ pub struct Graph<R: GraphRepresentation> {
 }
 \end{lstlisting}
 
-Wierzchołek jest identyfikowany przez \texttt{VertexId}, który opakowuje indeks typu \texttt{usize}. Struktura \texttt{GraphVertex} reprezentuje wierzchołek\footnote{\texttt{GraphVertex} może dodatkowo przechowywać dwuwymiarowe współrzędne całkowite; są one opcjonalne i~nie są potrzebne obecnym implementacjom algorytmów Dijkstry i~Bellmana-Forda. Są to dane wykorzystywane na etapie generowania grafów, a także przy planowanej heurystyce dla algorytmu A*. Praca z algorytmem tym jest przewidziana na raport 3.}. Łuk jest reprezentowany przez \texttt{GraphArc} i~zawiera identyfikatory wierzchołka początkowego oraz~docelowego, a~także wagę typu \texttt{i64}. Typ ze~znakiem pozwala przechowywać również wagi ujemne, obsługiwane przez algorytm Bellmana--Forda. Algorytm Dijkstry wymaga natomiast wag nieujemnych.
+Zarówno graf, jak i jego definicja, posługują się obiektami takimi jak \texttt{VertexId}, \texttt{GraphVertex} oraz \texttt{GraphArc}. Reprezentują one kolejno: identyfikator wierzchołka, wierzchołek oraz łuk. Wierzchołek może zawierać opcjonalnie współrzędne całkowitoliczbowe 2D, które są wykorzystywane w implementacji generatora grafów, a także znajdzie zastosowanie przy implementacji heurystycznego algorytmu A* (Raport 3). Łuk zaś łączy dwa wierzchołki dane ich identyfikatorami, a także posiada pewną określoną wagę reprezentowanego połączenia.
 
-\texttt{GraphRepresentation} to cecha\footnote{ang. \textit{trait} - odpowiednik interfejsów w języku Rust}, która jest implementowana przez \texttt{AdjacencyList} oraz \texttt{AdjacencyMatrix} - odpowiednio listę sąsiedztwa oraz macierz sąsiedztwa\footnote{Warto wspomnieć, że autor zdecydował się na liniową, wierszową (ang. \textit{row-major}) implementację macierzy. To znaczy, że $M[r, c] = r * n + c$, gdzie $n$ to liczba wierzchołków, a $r$ i $c$ to odpowiednio indeks wiersza i kolumny}.
+\texttt{GraphRepresentation} to cecha\footnote{ang. \textit{trait} - odpowiednik interfejsów w języku Rust}, która jest implementowana przez \texttt{AdjacencyList} oraz \texttt{AdjacencyMatrix} - odpowiednio listę sąsiedztwa oraz macierz sąsiedztwa\footnote{Warto wspomnieć, że autor zdecydował się na liniową, wierszową (ang. \textit{row-major}) implementację macierzy. Indeks elementu $(r,c)$ w~wektorze wynosi $r \cdot n + c$, gdzie $n$ to liczba wierzchołków, a~$r$ i~$c$ to odpowiednio indeks wiersza i~kolumny}.
 
 \begin{lstlisting}[style=rust,caption={Interfejs reprezentacji grafu.},label={lst:graph-representation}]
 pub trait GraphRepresentation {
@@ -120,16 +120,14 @@ impl GraphDefinitionBuilder {
 }
 \end{lstlisting}
 
-Zarówno graf, jak i jego definicja, posługują się obiektami takimi jak \texttt{VertexId}, \texttt{GraphVertex} oraz \texttt{GraphArc}. Reprezentują one kolejno: identyfikator wierzchołka, wierzchołek oraz łuk. Wierzchołek może zawierać opcjonalnie współrzędne całkowitoliczbowe 2D, które są wykorzystywane w implementacji generatora grafów, a także znajdzie zastosowanie przy implementacji heurystycznego algorytmu A* (Raport 3). Łuk zaś łączy dwa wierzchołki dane ich identyfikatorami, a także posiada pewną określoną wagę reprezentowanego połączenia. 
-
 % Listing trzech powyższych obiektów? Może nie.
 
 \section{Algorytm Dijkstry}
 W~projekcie zaimplementowano dwa warianty algorytmu Dijkstry, różniące się mechanizmem wyboru następnego wierzchołka: \texttt{LinearDijkstra} (wybór liniowy) oraz \texttt{HeapDijkstra} (wybór wykorzystujący kopiec binarny). Zastosowanie dwóch mechanizmów wyboru pozwala porównać koszt prostego przeszukiwania tablicy z~kosztem obsługi kopca. Oddzielne wykonanie każdego z~nich z~listą bądź~macierzą sąsiedztwa umożliwia także zbadanie wpływu reprezentacji grafu.
 
-Oba warianty przyjmują referencję do~grafu o~wybranej reprezentacji oraz \texttt{VertexId} wierzchołka źródłowego. Wywołanie funkcji \texttt{run} lub \texttt{run\_with\_metrics} (dla wersji wzbogaconej o~zbieranie metryk) zwraca obiekt \texttt{ResultSSSP}, który zawiera listę odległości oraz~listę poprzedników dla każdego wierzchołka, umożliwiającą rekonstrukcję ścieżek. W~wyniku wartość \texttt{None} oznacza brak osiągalnej odległości lub~poprzednika\footnote{Dla pozostałych klas problemów planowane są analogiczne typy wyników: \texttt{ResultSPSP} i~\texttt{ResultAPSP}.}.
+Oba warianty przyjmują referencję do~grafu o~wybranej reprezentacji oraz \texttt{VertexId} wierzchołka źródłowego. Wywołanie funkcji \texttt{run} lub \texttt{run\_with\_metrics} (dla wersji wzbogaconej o~zbieranie metryk) zwraca obiekt \texttt{ResultSSSP}, który zawiera listę odległości oraz~listę poprzedników dla każdego wierzchołka, umożliwiającą rekonstrukcję ścieżek. W~wyniku odległość \texttt{None} oznacza wierzchołek nieosiągalny, natomiast poprzednik \texttt{None} oznacza brak zapisanego poprzednika, również dla samego źródła\footnote{Dla pozostałych klas problemów planowane są analogiczne typy wyników: \texttt{ResultSPSP} i~\texttt{ResultAPSP}.}.
 
-Implementacje powstały z myślą o możliwie abstrakcyjnym sposobie patrzenia na reprezentację grafu. Dzięki temu do funkcji \texttt{run} można przekazać każdą rozważaną reprezentację, dzięki wykorzystaniu cechy \texttt{GraphRepresentation}. 
+Implementacje powstały z myślą o możliwie abstrakcyjnym sposobie patrzenia na reprezentację grafu. Dzięki temu do funkcji \texttt{run} można przekazać każdą rozważaną reprezentację, dzięki wykorzystaniu cechy \texttt{GraphRepresentation}.
 
 W~obu wariantach inicjalizowane są dwie tablice: odległości od~wierzchołka źródłowego oraz~poprzedników. Początkowo odległość źródła wynosi zero, natomiast pozostałe odległości i~wszyscy poprzednicy mają wartość \texttt{None}, ponieważ nie są jeszcze znani. Podczas przetwarzania wierzchołka sprawdzane są jego łuki wychodzące. Jeżeli przez aktualny wierzchołek prowadzi krótsza droga do~sąsiada, zapisywana jest nowa odległość oraz~poprzednik.
 
@@ -178,7 +176,76 @@ Jeżeli wykonano wszystkie przewidziane przejścia, implementacja sprawdza łuki
 \end{center}
 
 \section{Zbieranie metryk wykonania}
-\PlaceholderNote
+Oprócz modelu danych i algorytmów, rozpoczęto również prace implementacyjne polegające na przygotowaniu aparatury przydatnej do wykonywania pomiarów, które są wymagane w celu przeprowadzania badań.  
+
+Do~zbierania metryk logicznych wykorzystano cechę \texttt{AlgorithmObserver}. Implementacja \texttt{MetricsAlgorithmObserver} zlicza jawnie oznaczone w~algorytmach porównania, skuteczne aktualizacje odległości i~poprzednika oraz~wybrane operacje na~strukturach danych. Dla algorytmu Bellmana--Forda zapisywana jest także liczba wykonanych przejść relaksacyjnych. Liczniki operacji na~strukturach obejmują między innymi wskazane odczyty i~zapisy elementów przez indeks, pobrania łuków oraz~wywołania operacji kopca. Zdecydowano, aby zliczać tylko operacje widoczne na~poziomie algorytmu; operacje wewnętrzne struktur i~zbiorcza inicjalizacja tablic nie są zliczane.
+
+Przykład wywołań obserwatora podczas aktualizacji odległości w~liniowym wariancie algorytmu Dijkstry przedstawiono na~listingu~\ref{lst:metrics-in-algorithm}.
+
+\begin{lstlisting}[style=rust,caption={Zliczanie operacji podczas relaksacji w~algorytmie Dijkstry.},label={lst:metrics-in-algorithm}]
+observer.on_comparison();
+if known_distance.is_none_or(|distance| {
+    observer.on_comparison();
+    candidate_distance < distance
+}) {
+    distances[neighbor_id.0] = Some(candidate_distance);
+    observer.on_datastructure_op();
+    predecessors[neighbor_id.0] = Some(current_vertex);
+    observer.on_datastructure_op();
+
+    observer.on_update();
+}
+\end{lstlisting}
+
+Struktura \texttt{AlgorithmLogicMetrics} przechowuje liczniki przedstawione w~tabeli~\ref{tab:algorithm-logic-metrics}. Kolumna dotycząca algorytmów wskazuje docelowe zastosowanie metryki; obecnie zliczanie zaimplementowano dla algorytmów Dijkstry i~Bellmana--Forda.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabularx}{\textwidth}{@{}p{0.25\textwidth}X p{0.21\textwidth}@{}}
+    \toprule
+    \textbf{Pole} & \textbf{Znaczenie i~obecny stan} & \textbf{Algorytmy} \\
+    \midrule
+    \texttt{comparison\_count} & $C_{\mathrm{comp}}$: jawne porównania i~testy danych. & Wszystkie 4 \\
+    \midrule
+    \texttt{update\_count} & $N_{\mathrm{upd}}$: skuteczne aktualizacje odległości i~poprzednika. & Wszystkie 4 \\
+    \midrule
+    \texttt{datastructure\_op\_count} & $N_{\mathrm{op}}$: wybrane operacje na~strukturach danych. & Wszystkie 4 \\
+    \midrule
+    \texttt{iteration\_count} & $I_{\mathrm{iter}}$: zakończone przejścia relaksacyjne; pole opcjonalne. & Bellman--Ford \\
+    \midrule
+    \texttt{expanded\_vertices\_count} & $V_{\mathrm{exp}}$: rozwinięte wierzchołki; pole opcjonalne, jeszcze nieużywane. & A* \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Pola struktury metryk logicznych i~ich zastosowanie.}
+  \label{tab:algorithm-logic-metrics}
+\end{table}
+
+Pomiar czasu i~zliczanie operacji wykonywane są w~osobnych wywołaniach algorytmu dla tej samej instancji zadania. Podczas pomiaru czasu funkcja \texttt{run} korzysta z~\texttt{NoOpAlgorithmObserver}, który nie prowadzi liczników. Następnie \texttt{run\_with\_metrics} wykonuje algorytm ponownie z~obserwatorem zbierającym metryki. Rozdzielenie tych wywołań pozwala uniknąć zliczania operacji w~mierzonym przebiegu czasowym.
+
+Listing~\ref{lst:metrics-run} przedstawia przykład utworzenia obserwatora, uruchomienia kopcowego wariantu algorytmu Dijkstry oraz~pobrania metryk.
+
+\begin{lstlisting}[style=rust,caption={Uruchomienie algorytmu z~obserwatorem metryk.},label={lst:metrics-run}]
+let mut observer = MetricsAlgorithmObserver::default();
+let result = HeapDijkstra::run_with_metrics(&graph, source, &mut observer);
+let metrics = observer.finalize();
+\end{lstlisting}
+
+Pomiar pamięci realizuje osobny program, ponieważ użyta biblioteka \texttt{allocation-counter} zastępuje globalny alokator procesu. Oddzielenie go od~programu mierzącego czas pozwala uniknąć wpływu tego alokatora na~pomiary czasowe. Rejestrowana jest szczytowa liczba bajtów przydzielonych na~stercie i~śledzonych w~bieżącym wątku podczas wywołania algorytmu. Nie obejmuje ona wcześniej przygotowanego grafu wejściowego, stosu ani~narzutu alokatora. Wyniki poszczególnych pomiarów są zapisywane do~plików CSV.
+
+Autor planuje w~Raporcie 3 lub 4 rozdzielić pomiary logiczne i~wydajnościowe na~osobne pakiety, aby ujednolicić podejście do~pomiarów z~uwzględnieniem specyfiki alokatora.
+
+\begin{center}
+  \fcolorbox{black!30}{CodeBackground}{%
+    \begin{minipage}{0.92\textwidth}
+      \small \textbf{Kod źródłowy:}\\
+      \path{project/crates/graph-core/src/utils/experiments/algorithm_observer.rs}\\
+      \path{project/crates/graph-core/src/data_model/metrics.rs}\\
+      \path{project/crates/experiment-shared/src/runner.rs}
+    \end{minipage}%
+  }
+\end{center}
 
 \reportchapter{Weryfikacja poprawności}
 \section{Podstawowy przypadek testowy}
