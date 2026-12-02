@@ -61,7 +61,7 @@ Implementację przygotowano w~języku Rust, korzystając z~menedżera projektu C
   \label{tab:srodowisko-pilotazu}
 \end{table}
 
-Pomiary pilotażowe wykonano kolejno, bez kontroli pozostałych procesów działających w~systemie. Szczegółową konfigurację danych oraz~sposób pomiaru przedstawiono w~rozdziale poświęconym pomiarom wstępnym.
+Pomiary pilotażowe wykonano kolejno, bez kontroli pozostałych procesów działających w~systemie. Szczegółową konfigurację danych oraz~sposób pomiaru przedstawiono w~rozdziale poświęconym pomiarom wstępnym. Wynik późniejszego pilotażu gęstych grafów nie zawiera osobnego zapisu wersji narzędzi ani~środowiska.
 
 \reportchapter{Implementacja}
 
@@ -151,6 +151,38 @@ impl GraphDefinitionBuilder {
 \end{lstlisting}
 
 % Listing trzech powyższych obiektów? Może nie.
+
+\subsection{Instancje zadaniowe i~przygotowanie próby}
+
+Na~potrzeby badań pojedynczy graf stanowi część instancji zadaniowej. Struktura \texttt{GraphProblem} przechowuje definicję grafu, wierzchołek źródłowy, wierzchołek docelowy oraz~informację o~osiągalności celu ze~źródła:
+
+\begin{lstlisting}[style=rust,caption={Instancja zadaniowa grafu.},label={lst:graph-problem}]
+pub struct GraphProblem {
+    pub graph_definition: GraphDefinition,
+    pub source: VertexId,
+    pub destination: VertexId,
+    pub destination_accessible: bool,
+}
+\end{lstlisting}
+
+\texttt{RandomGraphGenerator} tworzy próbę definicji grafów dla zadanej liczby wierzchołków, gęstości i~liczebności próby. Następnie \texttt{GraphProblemGenerator} przygotowuje z~każdej definicji jedną instancję: losuje różne wierzchołki źródłowy i~docelowy oraz~za~pomocą przeszukiwania wszerz sprawdza, czy cel jest osiągalny. Wynik sprawdzenia jest metadaną zadania, a~nie daną przekazywaną algorytmowi najkrótszej ścieżki. Osobne ziarna generatorów grafów i~zadań umożliwiają odtworzenie próby przy tych samych ustawieniach.
+
+Tak przygotowana próba jest wykorzystywana przez kolejne konfiguracje algorytmów, dzięki czemu porównania dotyczą tych samych instancji. Przed wywołaniem z~definicji powstają reprezentacje grafu, a~algorytm otrzymuje dane odpowiednie dla swojej klasy problemu. Zależności między tymi etapami przedstawiono na~rysunku~\ref{fig:graph-problem-flow}.
+
+\input{figures/graph-problem-flow.tex}
+
+Zaimplementowane obecnie algorytmy Dijkstry i~Bellmana--Forda rozwiązują problem SSSP: otrzymują graf oraz~źródło i~wyznaczają odległości do~wszystkich wierzchołków. Dane źródła i~celu przewidziano także dla problemu SPSP, a~sam graf --- dla APSP. Obsługa A* i~Floyda--Warshalla w~programie pomiarowym należy do~dalszych etapów pracy; obecnie konfiguracje tych algorytmów są pomijane. Budowa reprezentacji odbywa się przed pomiarem pojedynczego wywołania algorytmu.
+
+\begin{center}
+  \fcolorbox{black!30}{CodeBackground}{%
+    \begin{minipage}{0.92\textwidth}
+      \small \textbf{Kod źródłowy:}\\
+      \path{project/crates/graph-core/src/utils/experiments/graph_generator.rs}\\
+      \path{project/crates/graph-core/src/utils/experiments/graph_problems.rs}\\
+      \path{project/crates/experiment-shared/src/runner.rs}
+    \end{minipage}%
+  }
+\end{center}
 
 \section{Algorytm Dijkstry}
 W~projekcie zaimplementowano dwa warianty algorytmu Dijkstry, różniące się mechanizmem wyboru następnego wierzchołka: \texttt{LinearDijkstra} (wybór liniowy) oraz \texttt{HeapDijkstra} (wybór wykorzystujący kopiec binarny). Zastosowanie dwóch mechanizmów wyboru pozwala porównać koszt prostego przeszukiwania tablicy z~kosztem obsługi kopca. Oddzielne wykonanie każdego z~nich z~listą bądź~macierzą sąsiedztwa umożliwia także zbadanie wpływu reprezentacji grafu.
@@ -380,7 +412,7 @@ Obliczenia ręczne prowadzą do~wektora odległości $(0,3,1,4)$ oraz~wektora po
 \newpage
 \subsection{Porównanie z~wynikami implementacji}
 
-Na~rysunkach~\ref{fig:dijkstra-wyniki-implementacji} i~\ref{fig:bellman-ford-wyniki-implementacji} przedstawiono wyniki testów dla czterech wariantów Dijkstry oraz~dwóch wariantów Bellmana--Forda. We~wszystkich przypadkach odległości i~poprzednicy są zgodne z~wynikami obliczeń ręcznych przeprowadzonych zgodnie z pseudokodem podanym w raporcie nr 1.
+Na~rysunkach~\ref{fig:dijkstra-wyniki-implementacji} i~\ref{fig:bellman-ford-wyniki-implementacji} przedstawiono wyniki testów dla czterech wariantów Dijkstry oraz~dwóch wariantów Bellmana--Forda. We~wszystkich przypadkach odległości i~poprzednicy są zgodne z~przedstawionymi wyżej wynikami obliczeń ręcznych.
 
 \begin{figure}[H]
   \centering
@@ -488,13 +520,54 @@ W~przypadku osiągalnego cyklu ujemnego obie konfiguracje Bellmana--Forda zwraca
 \end{figure}
 
 \reportchapter{Pomiary wstępne i~wykonalność planu}
-\section{Metodyka pomiarów}
-\PlaceholderNote
+
+\section{Punkt wyjścia}
+
+W~Raporcie 1 zaproponowano sześć rozmiarów grafu, od~25 do~1000 wierzchołków, oraz~sześć poziomów gęstości, od~1\% do~100\%. Dla każdej z~36 konfiguracji przyjęto wstępnie próbę 1000 grafów. Wartości te dobrano na~etapie planowania, bez danych pomiarowych pozwalających ocenić czas realizacji takiego zakresu badań. Ich weryfikację przewidziano na~etapie pilotażu.
+
+Po~przygotowaniu implementacji przeprowadzono pomiary czasu generowania grafów, przygotowania instancji zadaniowych i~wykonania dostępnych algorytmów dla małych partii dużych, gęstych grafów. Wyniki posłużyły do~oszacowania kosztu większych partii i~ustalenia zakresu, który pozwoli sprawnie wykonywać i~ponawiać eksperymenty.
+
+Przy wyborze początkowych parametrów nie uwzględniono w~pełni kosztu przygotowania dużych prób w~obecnej implementacji. Dla każdego grafu generator tworzy i~tasuje zbiór wszystkich możliwych łuków bez pętli, a~następnie wybiera łuki potrzebne do~uzyskania zadanej gęstości. Liczba kandydatów wynosi $n(n-1)$, również dla grafu rzadkiego. Przy gęstości 100\% graf o~500 wierzchołkach zawiera 249\,500 łuków, a~graf o~1000 wierzchołkach~-~aż~999\,000 łuków.
+
+Program przechowuje całą wygenerowaną próbę w~pamięci. Dla każdego grafu przygotowuje instancję \texttt{GraphProblem}, co obejmuje sprawdzenie osiągalności celu ze~źródła. Obecna implementacja przeszukiwania wszerz przegląda wszystkie łuki dla każdego odwiedzonego wierzchołka. Zwiększa to koszt przygotowania zadań, szczególnie dla dużych, gęstych grafów. Generowanie grafów i~przygotowanie zadań wydłużają cały eksperyment. Jest to jednak konieczna część przygotowania w przyjętym systemie realizacji eksperymentów. Czas obu czynności zmierzono oddzielnie od~czasu wywołań algorytmów.
 
 % Czas wykonania algorytmu obejmuje inicjalizację jego struktur oraz korzystanie z~przygotowanej reprezentacji, ale nie obejmuje generowania grafu ani przygotowania danych zadaniowych. Osobny pomiar czasu budowy lub konwersji reprezentacji jest możliwym rozszerzeniem planu, a~nie wcześniej zadeklarowaną metryką. Liczniki operacji na~strukturach mogą uwzględniać ich odczyty i~zapisy podczas pracy algorytmu; szczegółowa polityka zliczania wymaga ustalenia.
 
-\section{Wyniki i~obserwacje}
-\PlaceholderNote
+\section{Porównanie skrajnych konfiguracji}
+
+Dla grafów o~gęstości 100\% wykonano próby obejmujące po~jednym i~po~pięć grafów o~500 oraz~1000 wierzchołkach. Próby służyły oszacowaniu czasu potrzebnego na~przygotowanie i~przetworzenie większych partii grafów. Każdy z~sześciu dostępnych wariantów Dijkstry i~Bellmana--Forda uruchomiono trzykrotnie dla każdego grafu. Ziarna generatora grafów i~zadań wynosiły 42, a~maksymalny współczynnik wagi 1,1. Pomiary wykonano w~profilu \texttt{release}; wszystkie cztery testy zakończyły się powodzeniem.
+
+\begin{center}
+  \fcolorbox{black!30}{CodeBackground}{%
+    \begin{minipage}{0.92\textwidth}
+      \small \textbf{Kod źródłowy testów:} \path{project/crates/experiment-shared/tests/batch_feasibility.rs}
+    \end{minipage}%
+  }
+\end{center}
+
+W~tabeli~\ref{tab:dense-pilot-phases} zestawiono czasy poszczególnych etapów i~całego testu pilotażowego. Dla każdej pary graf--wariant ponownie budowano obie reprezentacje. Pomiar całego testu obejmował również wypisywanie wyników i~kończył się przed zakończeniem procesu. Pilotaż obejmował wyłącznie pomiary czasu.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Grafy $\times$ wierzchołki & Generowanie & Zadania & Reprezentacje & Algorytmy & Test \\
+    & [ms] & [ms] & [ms] & [ms] & [ms] \\
+    \midrule
+    $1 \times 500$ & 5,608 & 57,838 & 12,804 & 10,314 & 86,919 \\
+    $5 \times 500$ & 29,061 & 286,506 & 58,470 & 55,928 & 431,715 \\
+    $1 \times 1000$ & 37,074 & 700,003 & 95,576 & 50,000 & 885,301 \\
+    $5 \times 1000$ & 174,087 & 3707,216 & 609,512 & 279,546 & 4801,838 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Czasy etapów pilotażu dla grafów o~gęstości 100\%.}
+  \label{tab:dense-pilot-phases}
+\end{table}
+
+Dla prób pięcioelementowych przygotowanie zadań trwało około 13 razy dłużej przy 1000 niż przy 500 wierzchołkach. W~obu przypadkach zajmowało więcej czasu niż wszystkie wywołania sześciu wariantów algorytmów łącznie.
+
+Na~podstawie prób pięcioelementowych oszacowano czas wykonania większych partii, przyjmując stały koszt przetworzenia jednego grafu. Suma czasów zmierzonych etapów po~przeskalowaniu wynosi około 17,2~s dla 200 grafów o~500 wierzchołkach oraz~954,1~s (około 15,9~min) dla 1000 grafów o~1000 wierzchołkach. Szacunki pomijają zapis CSV, osobne przebiegi zbierania metryk oraz~algorytmy A* i~Floyda--Warshalla. Rzeczywisty czas dużej próby może odbiegać od~tych wartości, między innymi wskutek większego obciążenia pamięci.
 
 % Robocze rozróżnienie kosztów pamięciowych
 
@@ -511,15 +584,42 @@ W~przypadku osiągalnego cyklu ujemnego obie konfiguracje Bellmana--Forda zwraca
 
 % Powyższe rozróżnienie ma charakter roboczy. Ostateczne metody i~ewentualne zmiany względem planu z~Raportu I~zostaną opisane w~odpowiednich raportach po~próbach implementacyjnych i~pilotażowych.
 
-\section{Wykonalność i~zmiany planu eksperymentów}
-\PlaceholderNote
+\section{Decyzja o ograniczeniu planu eksperymentów (Raport 1)}
+
+Na~podstawie wzrostu kosztu przygotowania prób i~szacunków z~pilotażu autor zdecydował się ograniczyć maksymalny rozmiar grafu do~500 wierzchołków oraz~przyjąć próbę 200 grafów na~każdą konfigurację rozmiaru i~gęstości. Pozostają rozmiary 25, 50, 100, 250 i~500 oraz~gęstości 1\%, 5\%, 20\%, 50\%, 90\% i~100\%, co daje 30 konfiguracji. Mniejsze próby ułatwią powtarzanie pomiarów i~ponawianie eksperymentów po~zmianach w~programie.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    Plan & Konfiguracje & Grafy na~konfigurację & Łącznie grafów \\
+    \midrule
+    Początkowy & 36 & 1000 & 36\,000 \\
+    Zmieniony & 30 & 200 & 6000 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Liczba instancji grafów w~planie początkowym i~po~ograniczeniu zakresu.}
+  \label{tab:pilot-plan-scope}
+\end{table}
+
+Łączna liczba instancji grafów zmniejsza się sześciokrotnie, przy zachowaniu pięciu rozmiarów i~wszystkich sześciu poziomów gęstości. Liczba wywołań algorytmów zależy dodatkowo od~liczby wariantów i~powtórzeń. Podane oszacowania czasu dotyczą pojedynczych konfiguracji danych; pozostałe rozmiary i~gęstości wymagają innego czasu przygotowania i~przetworzenia.
+
+Przy wyborze parametrów uwzględniono także doświadczenia z~uruchamiania programu podczas prac implementacyjnych. Przyjęte wartości są praktycznym kompromisem między zakresem badań a~czasem ich realizacji. Pilotaż dotyczył kosztu obliczeń; ocena dokładności wyników uzyskanych z~próby 200 grafów wymaga osobnej analizy. Wnioski z~dalszych badań będą ograniczone do~grafów o~najwyżej 500 wierzchołkach. Autor nie przewiduje dalszych zmian zakresu, dopuszcza jednak jego dostrojenie po~wdrożeniu pozostałych algorytmów i~scenariuszy.
 
 % Decyzja projektowa dotycząca planu eksperymentów
 % W~stosunku do~planu z~Raportu I przyjmuje się próbę 200 grafów na~każdą konfigurację rozmiaru i~gęstości oraz~rezygnuje z~rozmiaru 1000 wierzchołków. Pozostają rozmiary 25, 50, 100, 250 i~500 wierzchołków oraz~sześć wcześniej zaplanowanych poziomów gęstości, co daje 30 konfiguracji. Jest to decyzja projektowa ograniczająca koszt badań, a~nie wynik wykazujący statystyczną wystarczalność próby 200 grafów.
 % Dotychczasowy pilotaż porównywał m.in. próby 50, 200 i~1000 grafów o~200 wierzchołkach oraz~grafy o~100, 200 i~400 wierzchołkach przy próbie 200 grafów. Obejmował wyłącznie wariant kopcowy algorytmu Dijkstry i~gęstość 50\%; nie weryfikował rozmiaru 500 ani~pełnej macierzy. Wyniki i~ograniczenia zapisano w~pilot-receipts.md.
 
-\reportchapter{Podsumowanie}
+\reportchapter{Wstępne porównanie algorytmów}
+
 \PlaceholderNote
+
+\reportchapter{Podsumowanie}
+
+W~raporcie przedstawiono wspólny model grafu oraz~implementacje algorytmów Dijkstry i~Bellmana--Forda. Ich wyniki sprawdzono na~małych grafach, porównując wyniki z~obliczeniami ręcznymi także dla wybranych przypadków szczególnych.
+
+Pomiary pilotażowe wskazały koszt przygotowania dużych prób w~obecnej implementacji. Na~tej podstawie ograniczono planowany zakres rozmiarów i~liczebność próby. Wstępne porównanie czasu działania dostępnych wariantów wymaga osobnych pomiarów. Dalsze etapy obejmą implementację A* i~Floyda--Warshalla oraz~badania na~uzgodnionych konfiguracjach grafów.
 
 \renewcommand{\lstlistlistingname}{Spis listingów}
 \renewcommand{\lstlistingname}{Listing}

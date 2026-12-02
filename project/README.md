@@ -15,6 +15,28 @@ To display the Report 2 correctness results, run:
 cargo test -p graph-core --test dijkstra_correctness --test bellman_ford_correctness --test sssp_correctness -- --nocapture --test-threads=1
 ```
 
+The dense-batch feasibility pilots are ignored by ordinary test runs because
+they can use substantial time and memory. Run one explicitly from this
+directory, for example:
+
+```sh
+CARGO_TARGET_DIR=/tmp/opencode/graph-batch-pilot-target cargo test --release --locked -p experiment-shared --test batch_feasibility vertices_500_one_graph -- --ignored --nocapture --test-threads=1
+```
+
+The other test names are `vertices_500_five_graphs`, `vertices_1000_one_graph`,
+and `vertices_1000_five_graphs`. Run the one-graph cases before their
+five-graph counterparts, separately and after checking available resources.
+Stop a run if its resource use is unacceptable;
+an interrupted run does not provide a complete estimate. The separate target
+directory avoids overwriting the workspace's existing build artifacts.
+
+Each pilot prints generation, problem preparation, graph representation
+construction, and every timing for the six available algorithms. It also
+prints approximate linear estimates for the corresponding 200- or 1,000-graph
+batch. These estimates assume constant per-graph costs, exclude CSV writing
+and logical metrics, and do not predict peak memory. A* and Floyd–Warshall are
+not included; timing alone does not establish statistical sufficiency.
+
 ## Run
 
 ```sh

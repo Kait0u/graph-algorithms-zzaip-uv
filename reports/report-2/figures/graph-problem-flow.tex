@@ -1,0 +1,32 @@
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[node distance=7mm]
+    \node[diagram box,minimum width=8cm] (generator) {
+      \texttt{RandomGraphGenerator}\\
+      parametry próby i~ziarno generatora
+    };
+    \node[diagram box,minimum width=8cm,below=of generator] (definitions) {
+      Próba definicji grafów\\
+      \texttt{GraphDefinition}
+    };
+    \node[diagram box,minimum width=8cm,below=of definitions] (problems) {
+      \texttt{GraphProblemGenerator}\\
+      źródło, cel i~sprawdzenie osiągalności
+    };
+    \node[diagram box,minimum width=8cm,below=of problems] (batch) {
+      Próba instancji zadaniowych\\
+      \texttt{GraphProblem}
+    };
+    \node[diagram box,minimum width=8cm,below=of batch] (algorithms) {
+      Reprezentacja grafu i~uruchomienie algorytmu\\
+      dane odpowiednie dla klasy problemu
+    };
+
+    \draw[diagram arrow] (generator) -- (definitions);
+    \draw[diagram arrow] (definitions) -- (problems);
+    \draw[diagram arrow] (problems) -- (batch);
+    \draw[diagram arrow] (batch) -- (algorithms);
+  \end{tikzpicture}
+  \caption{Przygotowanie próby grafów i~instancji zadaniowych do~uruchamiania algorytmów.}
+  \label{fig:graph-problem-flow}
+\end{figure}
