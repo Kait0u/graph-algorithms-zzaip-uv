@@ -1,0 +1,14 @@
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \node[graph vertex,fill=yellow!40,line width=1.2pt,label=above:{źródło}] (a) at (0,0) {$\mathbf{A}$};
+    \node[graph vertex] (b) at (3,0) {$B$};
+    \node[graph vertex] (c) at (6,0) {$C$};
+
+    \draw[graph arrow] (a) -- node[above] {0} (b);
+    \draw[graph arrow] (b) -- node[above] {2} (c);
+    \draw[graph arrow] (a) to[bend right=35] node[below] {5} (c);
+  \end{tikzpicture}
+  \caption{Graf z~łukiem o~wadze zerowej użyty w~testach Dijkstry i~Bellmana--Forda.}
+  \label{fig:dijkstra-waga-zerowa}
+\end{figure}

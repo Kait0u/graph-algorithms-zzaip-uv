@@ -1,0 +1,14 @@
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \node[graph vertex,fill=yellow!40,line width=1.2pt,label=above:{źródło}] (a) at (0,0) {$\mathbf{A}$};
+    \node[graph vertex] (b) at (2,0) {$B$};
+    \node[graph vertex] (c) at (4,0) {$C$};
+    \node[graph vertex] (d) at (6,0) {$D$};
+
+    \draw[graph arrow] (a) -- node[above] {2} (b);
+    \draw[graph arrow] (c) -- node[above] {1} (d);
+  \end{tikzpicture}
+  \caption{Graf niespójny użyty w~testach obu algorytmów.}
+  \label{fig:sssp-graf-niespojny}
+\end{figure}
