@@ -499,7 +499,7 @@ Na~rysunku~\ref{fig:bellman-ford-zero-wyniki} obie konfiguracje Bellmana--Forda 
   \label{fig:bellman-ford-zero-wyniki}
 \end{figure}
 
-\subsection{Ujemna waga bez cyklu ujemnego}
+\subsection{Ujemna waga bez cyklu ujemnego (Bellman--Ford)}
 
 W~teście Bellmana--Forda graf zawiera łuki $A\to B$ o~wadze 4, $B\to C$ o~wadze $-3$ oraz~$A\to C$ o~wadze 5. Droga do~$C$ przez $B$ ma koszt $4-3=1$, czyli mniej niż droga bezpośrednia. Oczekiwane odległości w~kolejności $(A,B,C)$ to $(0,4,1)$, a~poprzednicy to $(\text{brak},A,B)$. Dijkstra nie jest stosowany do~tego przypadku ze~względu na~ujemną wagę.
 
@@ -516,7 +516,7 @@ Na~rysunku~\ref{fig:bellman-ford-ujemna-wyniki} obie konfiguracje Bellmana--Ford
   \label{fig:bellman-ford-ujemna-wyniki}
 \end{figure}
 
-\subsection{Osiągalny cykl ujemny}
+\subsection{Osiągalny cykl ujemny (Bellman--Ford)}
 
 W~teście Bellmana--Forda graf zawiera łuki $A\to B$ o~wadze 1, $B\to C$ o~wadze $-2$ oraz~$C\to B$ o~wadze 1. Cykl $B\to C\to B$ jest osiągalny z~$A$ i~ma łączną wagę $-1$. Każde kolejne przejście cyklu zmniejsza koszt drogi, więc dla $B$ i~$C$ nie istnieje skończona najkrótsza odległość. Oczekiwanym wynikiem testu jest wykrycie cyklu i~zwrócenie błędu \texttt{NegativeCycle}.
 
