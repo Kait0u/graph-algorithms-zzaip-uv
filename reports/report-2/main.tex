@@ -245,17 +245,17 @@ Do~zbierania metryk logicznych wykorzystano cechę \texttt{AlgorithmObserver}. I
 Przykład wywołań obserwatora podczas aktualizacji odległości w~liniowym wariancie algorytmu Dijkstry przedstawiono na~listingu~\ref{lst:metrics-in-algorithm}.
 
 \begin{lstlisting}[style=rust,caption={Zliczanie operacji podczas relaksacji w~algorytmie Dijkstry.},label={lst:metrics-in-algorithm}]
-observer.on_comparison();
+observer.on_comparison(); // Zlicza porownanie is_none
 if known_distance.is_none_or(|distance| {
-    observer.on_comparison();
+    observer.on_comparison(); // Zlicza porownanie odleglosci
     candidate_distance < distance
 }) {
     distances[neighbor_id.0] = Some(candidate_distance);
-    observer.on_datastructure_op();
+    observer.on_datastructure_op(); // Zlicza powyzszy wpis do wektora.
     predecessors[neighbor_id.0] = Some(current_vertex);
-    observer.on_datastructure_op();
+    observer.on_datastructure_op(); // Zlicza powyzszy wpis do wektora.
 
-    observer.on_update();
+    observer.on_update(); // Zlicza skuteczna relaksacje.
 }
 \end{lstlisting}
 
