@@ -278,12 +278,125 @@ Autor planuje w~Raporcie 3 lub 4 rozdzielić pomiary logiczne i~wydajnościowe n
 \end{center}
 
 \reportchapter{Weryfikacja poprawności}
+
+W~celu weryfikacji poprawności przygotowano niewielkie grafy, dla których oczekiwane wyniki można wyznaczyć ręcznie. Wyniki obliczeń ręcznych zestawiono następnie z~wynikami implementacji.
+
+Algorytm Dijkstry sprawdzono w~czterech konfiguracjach: z~wyborem liniowym i~kopcowym, każdą dla listy oraz~macierzy sąsiedztwa. Algorytm Bellmana--Forda sprawdzono dla obu reprezentacji grafu.
+
 \section{Podstawowy przypadek testowy}
-\PlaceholderNote
+
+Dla grafu przedstawionego na~rysunku~\ref{fig:dijkstra-small-graph} źródłem jest wierzchołek $A$. Wagi wszystkich łuków są nieujemne, dlatego na~tym samym grafie można porównać wyniki obu algorytmów.
 
 % Robocze miejsce rysunku; można go przenieść podczas pisania rozdziału.
 \input{figures/dijkstra-small-graph.tex}
 
+Oznaczenie $\infty$ w~poniższych tabelach oznacza, że odległość nie została jeszcze wyznaczona. W~implementacji odpowiada mu wartość \texttt{None}.
+
+\subsection{Ręczne wykonanie algorytmu Dijkstry}
+
+Początkowo tylko odległość źródła jest znana: $d(A)=0$. W~każdym kroku wybierany jest nieprzetworzony wierzchołek o~najmniejszej znanej odległości, a~następnie sprawdzane są jego łuki wychodzące. Tabela~\ref{tab:dijkstra-reczny-przebieg} przedstawia aktualizacje odległości.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|c|c|X|c|c|c|c|}
+    \hline
+    \textbf{Krok} & \textbf{Wybór} & \textbf{Sprawdzenia} & $d(A)$ & $d(B)$ & $d(C)$ & $d(D)$ \\
+    \hline
+    0 & --- & Inicjalizacja & 0 & $\infty$ & $\infty$ & $\infty$ \\
+    \hline
+    1 & $A$ & $B: 0+4=4$; $C: 0+1=1$ & 0 & 4 & 1 & $\infty$ \\
+    \hline
+    2 & $C$ & $B: 1+2=3<4$; $D: 1+5=6$ & 0 & 3 & 1 & 6 \\
+    \hline
+    3 & $B$ & $D: 3+1=4<6$ & 0 & 3 & 1 & 4 \\
+    \hline
+    4 & $D$ & Brak łuków wychodzących & 0 & 3 & 1 & 4 \\
+    \hline
+  \end{tabularx}
+  \caption{Ręczne wyznaczanie odległości algorytmem Dijkstry.}
+  \label{tab:dijkstra-reczny-przebieg}
+\end{table}
+
+W~drugim kroku droga do~$B$ przez $C$ okazuje się krótsza od~łuku bezpośredniego z~$A$. W~trzecim kroku poprawiona zostaje odległość do~$D$. Wariant liniowy wykonuje najwyżej $|V|-1$ iteracji, więc dla tego grafu kończy po~przetworzeniu $B$. Wariant kopcowy pobiera również $D$; nie zmienia to wyniku. Pobiera też i~pomija nieaktualne wpisy, między innymi dla $B$ z~odległością 4. Tabela przedstawia aktualizacje odległości, a~nie wszystkie operacje na~kopcu.
+
+\subsection{Ręczne wykonanie algorytmu Bellmana--Forda}
+
+Dla przedstawionego przebiegu łuki są rozpatrywane w~kolejności
+\[
+  A\to B,\quad A\to C,\quad B\to D,\quad C\to B,\quad C\to D.
+\]
+W~każdym przejściu odległość może zostać użyta przez kolejne łuki w~tym samym przejściu. Przyjęta kolejność odpowiada kolejności przeglądania łuków w~tym grafie.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|l|X|c|c|c|c|}
+    \hline
+    \textbf{Stan} & \textbf{Istotne aktualizacje} & $d(A)$ & $d(B)$ & $d(C)$ & $d(D)$ \\
+    \hline
+    Inicjalizacja & $d(A)=0$ & 0 & $\infty$ & $\infty$ & $\infty$ \\
+    \hline
+    Przejście 1 & $B=4$, $C=1$, $D=5$, następnie $B=3$ & 0 & 3 & 1 & 5 \\
+    \hline
+    Przejście 2 & $D=3+1=4$ & 0 & 3 & 1 & 4 \\
+    \hline
+    Przejście 3 & Brak aktualizacji & 0 & 3 & 1 & 4 \\
+    \hline
+  \end{tabularx}
+  \caption{Ręczne wyznaczanie odległości algorytmem Bellmana--Forda.}
+  \label{tab:bellman-ford-reczny-przebieg}
+\end{table}
+
+Ponieważ trzecie przejście nie zmieniło żadnej odległości, dalsze przejścia nie poprawią wyniku. Na~tym można zakończyć obliczenia ręczne; dodatkowe sprawdzenie cyklu ujemnego nie jest potrzebne.
+
+\subsection{Zestawienie wyników}
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{|c|l|c|c|}
+    \hline
+    \textbf{Wierzchołek} & \textbf{Najkrótsza ścieżka od~$A$} & \textbf{Odległość} & \textbf{Poprzednik} \\
+    \hline
+    $A$ & $A$ & 0 & brak \\
+    \hline
+    $B$ & $A\to C\to B$ & 3 & $C$ \\
+    \hline
+    $C$ & $A\to C$ & 1 & $A$ \\
+    \hline
+    $D$ & $A\to C\to B\to D$ & 4 & $B$ \\
+    \hline
+  \end{tabular}
+  \caption{Oczekiwane wyniki dla podstawowego przypadku testowego.}
+  \label{tab:sssp-podstawowy-wynik}
+\end{table}
+
+Obliczenia ręczne prowadzą do~wektora odległości $(0,3,1,4)$ oraz~wektora poprzedników $(\text{brak},C,A,B)$. Test porównuje te wartości z~wynikami czterech konfiguracji Dijkstry i~dwóch konfiguracji Bellmana--Forda.
+
+\newpage
+\subsection{Porównanie z~wynikami implementacji}
+
+Na~rysunkach~\ref{fig:dijkstra-wyniki-implementacji} i~\ref{fig:bellman-ford-wyniki-implementacji} przedstawiono wyniki testów dla czterech wariantów Dijkstry oraz~dwóch wariantów Bellmana--Forda. We~wszystkich przypadkach odległości i~poprzednicy są zgodne z~wynikami obliczeń ręcznych przeprowadzonych zgodnie z pseudokodem podanym w raporcie nr 1.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/dijkstra-correctness-results.png}
+  \caption{Wyniki testu podstawowego dla czterech konfiguracji algorytmu Dijkstry.}
+  \label{fig:dijkstra-wyniki-implementacji}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/bellman-ford-correctness-results.png}
+  \caption{Wyniki testu podstawowego dla dwóch konfiguracji algorytmu Bellmana--Forda.}
+  \label{fig:bellman-ford-wyniki-implementacji}
+\end{figure}
+
+\newpage
 \section{Przypadki szczególne}
 \PlaceholderNote
 
