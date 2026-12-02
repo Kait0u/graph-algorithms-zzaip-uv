@@ -65,11 +65,11 @@ Pomiary pilotażowe wykonano kolejno, bez kontroli pozostałych procesów dział
 
 \reportchapter{Implementacja}
 
-W~niniejszym rozdziale przedstawiono wspólny model grafu oraz~sposób implementacji algorytmów Dijkstry i~Bellmana--Forda. Szczególną uwagę poświęcono zastosowanym strukturom danych i~decyzjom, które pozwalają porównać warianty korzystające z~różnych reprezentacji grafu.
+W~niniejszym rozdziale przedstawiono wspólny model grafu oraz~sposób implementacji algorytmów Dijkstry i~Bellmana--Forda. Szczególną uwagę poświęcono zastosowanym strukturom danych i~decyzjom, które pozwalają porównać warianty korzystające z~różnych reprezentacji grafu. Opisano także przygotowanie instancji zadaniowych oraz~mechanizmy pomiaru czasu, operacji logicznych i~pamięci wykorzystywane w~eksperymentach.
 
 \section{Wspólny model grafu}
 
-W ramach pracy nad implementacją, poświęcono uwagę wypracowaniu takiego modelu danych, który wspierać będzie możliwie uniwersalną pracę programisty. Jak ustalono w raporcie nr 1, graf można reprezentować zarówno przy wykorzystaniu listy sąsiedztwa, jak i macierzy sąsiedztwa. Struktury te opisują relację sąsiedztwa, którą w grafie reprezentują łuki bądź krawędzie, zależnie od typu grafu. W niniejszym projekcie model będzie oparty o digrafy. Wykorzystano fakt, że każdy graf nieskierowany można przedstawić jako digraf, w którym każdy łuk $(u, v)$ posiada odpowiadający mu łuk $(v, u)$ o~tej samej wadze. Zgodnie z definicją teoretyczną, która mówi, że digraf to para: $G = (V, A)$, a zatem zbiór wierzchołków oraz zbiór łuków - można wywnioskować, że struktura, która będzie reprezentować graf powinna zawierać kolekcję wierzchołków oraz odpowiednią reprezentację łuków. 
+W~projekcie zastosowano wspólny model digrafu dla listy i~macierzy sąsiedztwa. Graf nieskierowany można w~nim zapisać, zastępując każdą krawędź dwoma przeciwnie skierowanymi łukami o~tej samej wadze. Struktura \texttt{Graph} przechowuje kolekcję wierzchołków oraz~reprezentację łuków określoną parametrem generycznym:
 
 \begin{lstlisting}[style=rust,caption={Generyczna struktura grafu.},label={lst:graph}]
 pub struct Graph<R: GraphRepresentation> {
@@ -106,11 +106,9 @@ pub struct AdjacencyMatrix {
 
 Każda komórka macierzy przechowuje wartość typu \texttt{Option<i64>}. Przypadek \texttt{Some(waga)} oznacza obecność łuku o~podanej wadze, a~\texttt{None} oznacza brak łuku. Dzięki temu łuk o~wadze zerowej, zapisany jako \texttt{Some(0)}, pozostaje odróżnialny od~braku połączenia.
 
-Metoda (funkcja skojarzona) \texttt{outgoing\_arcs} zwraca iterator, który umożliwia pracę z obiektami łuków grafu wychodzących z podanego wierzchołka. Odczyt tych grafów ze struktury listy/macierzy jest detalem implementacyjnym zależnym od wybranej reprezentacji. W przypadku listy jest to iteracja po liście wewnętrznej, która zawiera obiekty reprezentujące łuki wraz z ich destynacjami i wagami. W przypadku macierzy polega to na iterowaniu przez wiersz macierzy odpowiadający wierzchołkowi wyjściowemu, gdzie kolumny reprezentują sąsiadów, a poszczególne wartości na przecięciu wiersza z kolumnami to wagi.
+Metoda \texttt{outgoing\_arcs} zwraca iterator po~łukach wychodzących z~podanego wierzchołka. Dla listy sąsiedztwa przegląda przypisaną mu listę łuków. Dla macierzy przegląda odpowiadający mu wiersz, w~którym kolumny wskazują wierzchołki docelowe, a~komórki przechowują opcjonalne wagi łuków. Wspólny interfejs pozwala implementować algorytmy niezależnie od~wyboru reprezentacji grafu.
 
-Podejście oparte o generyczną strukturę, której parametr generyczny wskazuje na konkretną reprezentację, wspiera wykorzystanie jednej struktury w algorytmie bez konieczności rozróżniania reprezentacji grafu wewnątrz implementacji algorytmu. 
-
-Ze względu na generowanie a następnie dostosowanie grafu do pewnej formy reprezentacji, zdecydowano się na dodatkową abstrakcję, jaką jest \texttt{GraphDefinition}, a także wykorzystano wzorzec projektowy \textit{builder}~\cite{refactoringguru-nd-builder}, do tworzenia instancji tego obiektu. Poprzez definicję grafu należy rozumieć obiekt przechowujacy zarówno kolekcję wierzchołków jak i kolekcję krawędzi (wszystkich krawędzi - w kolejności dodawania). Nie posiada zatem układu/mechanizmów wspierających wyszukiwanie jak ma to miejsce we właściwych reprezentacjach. Obiekt ten służy jako reprezeentacja teoretyczna, abstrakcyjna, grafu. Docelowo ma zostać sprowadzona do postaci reprezentowanej za pomocą listy lub macierzy sąsiedztwa, w zależności od rozwiązywanego zadania.
+Do~przygotowania grafu przed wyborem reprezentacji służy \texttt{GraphDefinition}. Przechowuje wierzchołki oraz~łuki w~kolejności dodawania. Z~tej samej definicji można utworzyć listę i~macierz sąsiedztwa, zachowując identyczne dane wejściowe dla obu reprezentacji. Definicję można tworzyć za~pomocą \texttt{GraphDefinitionBuilder}, zgodnie ze~wzorcem \textit{builder}~\cite{refactoringguru-nd-builder}.
 
 \begin{lstlisting}[style=rust,caption={Definicja grafu.},label={lst:graph-definition}]
 pub struct GraphDefinition {
@@ -127,62 +125,9 @@ pub struct GraphDefinitionBuilder {
 }
 \end{lstlisting}
 
-\begin{lstlisting}[style=rust,caption={Implementacja budowniczego definicji grafu.},label={lst:graph-definition-builder-impl}]
-impl GraphDefinitionBuilder {
-    pub fn new() -> Self {
-        Self::default()
-    }
-
-    pub fn add_vertex(&mut self, coords: Option<IntCoords2D>) -> VertexId {
-        let id = VertexId(self.vertices.len());
-        self.vertices.push(GraphVertex { coords });
-        id
-    }
-
-    pub fn add_arc(&mut self, from: VertexId, to: VertexId, cost: i64) {
-        let arc = GraphArc::new(from, to, cost);
-        self.arcs.push(arc);
-    }
-
-    pub fn build(self) -> GraphDefinition {
-        GraphDefinition::new(self.vertices, self.arcs)
-    }
-}
-\end{lstlisting}
+Metoda \texttt{add\_vertex} dodaje wierzchołek i~zwraca jego identyfikator, a~\texttt{add\_arc} dopisuje łuk do~kolekcji. Wywołanie \texttt{build} przenosi zebrane wierzchołki i~łuki do~obiektu \texttt{GraphDefinition}.
 
 % Listing trzech powyższych obiektów? Może nie.
-
-\subsection{Instancje zadaniowe i~przygotowanie próby}
-
-Na~potrzeby badań pojedynczy graf stanowi część instancji zadaniowej. Struktura \texttt{GraphProblem} przechowuje definicję grafu, wierzchołek źródłowy, wierzchołek docelowy oraz~informację o~osiągalności celu ze~źródła:
-
-\begin{lstlisting}[style=rust,caption={Instancja zadaniowa grafu.},label={lst:graph-problem}]
-pub struct GraphProblem {
-    pub graph_definition: GraphDefinition,
-    pub source: VertexId,
-    pub destination: VertexId,
-    pub destination_accessible: bool,
-}
-\end{lstlisting}
-
-\texttt{RandomGraphGenerator} tworzy próbę definicji grafów dla zadanej liczby wierzchołków, gęstości i~liczebności próby. Następnie \texttt{GraphProblemGenerator} przygotowuje z~każdej definicji jedną instancję: losuje różne wierzchołki źródłowy i~docelowy oraz~za~pomocą przeszukiwania wszerz sprawdza, czy cel jest osiągalny. Wynik sprawdzenia jest metadaną zadania, a~nie daną przekazywaną algorytmowi najkrótszej ścieżki. Osobne ziarna generatorów grafów i~zadań umożliwiają odtworzenie próby przy tych samych ustawieniach.
-
-Tak przygotowana próba jest wykorzystywana przez kolejne konfiguracje algorytmów, dzięki czemu porównania dotyczą tych samych instancji. Przed wywołaniem z~definicji powstają reprezentacje grafu, a~algorytm otrzymuje dane odpowiednie dla swojej klasy problemu. Zależności między tymi etapami przedstawiono na~rysunku~\ref{fig:graph-problem-flow}.
-
-\input{figures/graph-problem-flow.tex}
-
-Zaimplementowane obecnie algorytmy Dijkstry i~Bellmana--Forda rozwiązują problem SSSP: otrzymują graf oraz~źródło i~wyznaczają odległości do~wszystkich wierzchołków. Dane źródła i~celu przewidziano także dla problemu SPSP, a~sam graf --- dla APSP. Obsługa A* i~Floyda--Warshalla w~programie pomiarowym należy do~dalszych etapów pracy; obecnie konfiguracje tych algorytmów są pomijane. Budowa reprezentacji odbywa się przed pomiarem pojedynczego wywołania algorytmu.
-
-\begin{center}
-  \fcolorbox{black!30}{CodeBackground}{%
-    \begin{minipage}{0.92\textwidth}
-      \small \textbf{Kod źródłowy:}\\
-      \path{project/crates/graph-core/src/utils/experiments/graph_generator.rs}\\
-      \path{project/crates/graph-core/src/utils/experiments/graph_problems.rs}\\
-      \path{project/crates/experiment-shared/src/runner.rs}
-    \end{minipage}%
-  }
-\end{center}
 
 \section{Algorytm Dijkstry}
 W~projekcie zaimplementowano dwa warianty algorytmu Dijkstry, różniące się mechanizmem wyboru następnego wierzchołka: \texttt{LinearDijkstra} (wybór liniowy) oraz \texttt{HeapDijkstra} (wybór wykorzystujący kopiec binarny). Zastosowanie dwóch mechanizmów wyboru pozwala porównać koszt prostego przeszukiwania tablicy z~kosztem obsługi kopca. Oddzielne wykonanie każdego z~nich z~listą bądź~macierzą sąsiedztwa umożliwia także zbadanie wpływu reprezentacji grafu.
@@ -227,6 +172,34 @@ W~ramach realizacji projektu dostarczono pojedynczą implementację algorytmu, k
 
 Algorytm został wzbogacony o~mechanizm wczesnego kończenia: jeżeli podczas pełnego przejścia po~łukach nie dokonano żadnej aktualizacji, implementacja zwraca wynik bez wykonywania dalszych przejść ani~końcowego sprawdzenia cyklu. Jest to bezpieczne, ponieważ po~przejściu bez zmian kolejne przejście nie poprawiłoby żadnej osiągalnej odległości.
 
+Flaga \texttt{state\_changed} jest ustawiana wewnątrz bloku skutecznej relaksacji, po~zapisaniu odległości i~poprzednika (listing~\ref{lst:bellman-ford-changed}). Pominięte wywołania obserwatora oznaczono komentarzami.
+
+\begin{lstlisting}[style=rust,caption={Zapis skutecznej relaksacji w~algorytmie Bellmana--Forda.},label={lst:bellman-ford-changed}]
+// Fragment wewnatrz bloku skutecznej relaksacji:
+distances[destination.0] = Some(candidate_distance);
+// ... Zliczanie zapisu odleglosci.
+predecessors[destination.0] = Some(source);
+// ... Zliczanie zapisu poprzednika.
+state_changed = true;
+\end{lstlisting}
+
+Przed każdym przejściem flaga jest zerowana. Jej sprawdzenie po~przejściu wszystkich łuków pozwala zakończyć działanie, gdy odległości pozostają bez zmian (listing~\ref{lst:bellman-ford-early-stop}).
+
+\begin{lstlisting}[style=rust,caption={Flaga aktualizacji i~wczesne zakończenie Bellmana--Forda.},label={lst:bellman-ford-early-stop}]
+for _ in 0..vertex_count - 1 {
+    let mut state_changed: bool = false;
+
+    // ... Przeglad wszystkich lukow i relaksacje ustawiajace flage.
+    // ... Zliczanie operacji, przejscia i sprawdzenia flagi.
+    if !state_changed {
+        return Ok(ResultSSSP {
+            distances,
+            predecessors,
+        });
+    }
+}
+\end{lstlisting}
+
 Jeżeli wykonano wszystkie przewidziane przejścia, implementacja sprawdza łuki jeszcze raz. Gdy łuk wychodzący z~osiągalnego wierzchołka nadal pozwala poprawić odległość, zwracany jest błąd \texttt{BellmanFordError::NegativeCycle}. W~ten sposób wykrywane są cykle o~ujemnej wadze osiągalne ze~źródła; cykl nieosiągalny ze~źródła nie jest wykrywany w~tym przebiegu.
 
 \begin{center}
@@ -237,8 +210,47 @@ Jeżeli wykonano wszystkie przewidziane przejścia, implementacja sprawdza łuki
   }
 \end{center}
 
-\section{Zbieranie metryk wykonania}
-Oprócz modelu danych i algorytmów, rozpoczęto również prace implementacyjne polegające na przygotowaniu aparatury przydatnej do wykonywania pomiarów, które są wymagane w celu przeprowadzania badań.  
+\section{Obsługa eksperymentów}
+Oprócz modelu danych i algorytmów, rozpoczęto również prace implementacyjne polegające na przygotowaniu aparatury przydatnej do wykonywania pomiarów, które są wymagane w~celu przeprowadzania badań.
+
+\subsection{Instancje zadaniowe i~przygotowanie próby}
+
+Na~potrzeby badań pojedynczy graf stanowi część instancji zadaniowej. Struktura \texttt{GraphProblem} przechowuje definicję grafu, wierzchołek źródłowy, wierzchołek docelowy oraz~informację o~osiągalności celu ze~źródła:
+
+\begin{lstlisting}[style=rust,caption={Instancja zadaniowa grafu.},label={lst:graph-problem}]
+pub struct GraphProblem {
+    pub graph_definition: GraphDefinition,
+    pub source: VertexId,
+    pub destination: VertexId,
+    pub destination_accessible: bool,
+}
+\end{lstlisting}
+
+\texttt{RandomGraphGenerator} tworzy próbę definicji grafów dla zadanej liczby wierzchołków, gęstości i~liczebności próby. Następnie \texttt{GraphProblemGenerator} przygotowuje z~każdej definicji jedną instancję: losuje różne wierzchołki źródłowy i~docelowy oraz~za~pomocą przeszukiwania wszerz sprawdza, czy cel jest osiągalny. Wynik sprawdzenia jest metadaną zadania, a~nie daną przekazywaną algorytmowi najkrótszej ścieżki. Osobne ziarna generatorów grafów i~zadań umożliwiają odtworzenie próby przy tych samych ustawieniach.
+
+Tak przygotowana próba jest wykorzystywana przez kolejne konfiguracje algorytmów, dzięki czemu porównania dotyczą tych samych instancji. Przed wywołaniem z~definicji powstają reprezentacje grafu, a~algorytm otrzymuje dane odpowiednie dla swojej klasy problemu. Zależności między tymi etapami przedstawiono na~rysunku~\ref{fig:graph-problem-flow}.
+
+\input{figures/graph-problem-flow.tex}
+
+Zaimplementowane obecnie algorytmy Dijkstry i~Bellmana--Forda rozwiązują problem SSSP: otrzymują graf oraz~źródło i~wyznaczają odległości do~wszystkich wierzchołków. Dane źródła i~celu przewidziano także dla problemu SPSP, a~sam graf --- dla APSP. Obsługa A* i~Floyda--Warshalla w~programie pomiarowym należy do~dalszych etapów pracy; obecnie konfiguracje tych algorytmów są pomijane. Budowa reprezentacji odbywa się przed pomiarem pojedynczego wywołania algorytmu.
+
+\begin{center}
+  \fcolorbox{black!30}{CodeBackground}{%
+    \begin{minipage}{0.92\textwidth}
+      \small \textbf{Kod źródłowy:}\\
+      \path{project/crates/graph-core/src/utils/experiments/graph_generator.rs}\\
+      \path{project/crates/graph-core/src/utils/experiments/graph_problems.rs}\\
+      \path{project/crates/experiment-shared/src/runner.rs}
+    \end{minipage}%
+  }
+\end{center}
+
+\subsection{Zbieranie metryk wykonania}
+\label{sec:execution-metrics}
+
+Dla tej samej instancji zadaniowej i~konfiguracji algorytmu wykonywane są osobne przebiegi służące pomiarowi czasu, zliczaniu operacji oraz~pomiarowi pamięci. Każdy przebieg korzysta z~odpowiedniego mechanizmu pomiarowego, przedstawionego na~rysunku~\ref{fig:measurement-contexts}. Podział na~trzy konteksty jest niezależny od~liczby powtórzeń pomiarów.
+
+\input{figures/measurement-contexts.tex}
 
 Do~zbierania metryk logicznych wykorzystano cechę \texttt{AlgorithmObserver}. Implementacja \texttt{MetricsAlgorithmObserver} zlicza jawnie oznaczone w~algorytmach porównania, skuteczne aktualizacje odległości i~poprzednika oraz~wybrane operacje na~strukturach danych. Dla algorytmu Bellmana--Forda zapisywana jest także liczba wykonanych przejść relaksacyjnych. Liczniki operacji na~strukturach obejmują między innymi wskazane odczyty i~zapisy elementów przez indeks, pobrania łuków oraz~wywołania operacji kopca. Zdecydowano, aby zliczać tylko operacje widoczne na~poziomie algorytmu; operacje wewnętrzne struktur i~zbiorcza inicjalizacja tablic nie są zliczane.
 
@@ -286,6 +298,8 @@ Struktura \texttt{AlgorithmLogicMetrics} przechowuje liczniki przedstawione w~ta
 
 Pomiar czasu i~zliczanie operacji wykonywane są w~osobnych wywołaniach algorytmu dla tej samej instancji zadania. Podczas pomiaru czasu funkcja \texttt{run} korzysta z~\texttt{NoOpAlgorithmObserver}, który nie prowadzi liczników. Następnie \texttt{run\_with\_metrics} wykonuje algorytm ponownie z~obserwatorem zbierającym metryki. Rozdzielenie tych wywołań pozwala uniknąć zliczania operacji w~mierzonym przebiegu czasowym.
 
+Czas wyznaczany jest jako różnica odczytów zegara monotonicznego \texttt{Instant} przed wywołaniem algorytmu i~po~jego zakończeniu. W~programie pomiarowym zastosowano \texttt{black\_box}, aby ograniczyć możliwość usunięcia obliczeń przez optymalizator kompilatora.
+
 Listing~\ref{lst:metrics-run} przedstawia przykład utworzenia obserwatora, uruchomienia kopcowego wariantu algorytmu Dijkstry oraz~pobrania metryk.
 
 \begin{lstlisting}[style=rust,caption={Uruchomienie algorytmu z~obserwatorem metryk.},label={lst:metrics-run}]
@@ -296,7 +310,7 @@ let metrics = observer.finalize();
 
 Pomiar pamięci realizuje osobny program, ponieważ użyta biblioteka \texttt{allocation-counter} zastępuje globalny alokator procesu. Oddzielenie go od~programu mierzącego czas pozwala uniknąć wpływu tego alokatora na~pomiary czasowe. Rejestrowana jest szczytowa liczba bajtów przydzielonych na~stercie i~śledzonych w~bieżącym wątku podczas wywołania algorytmu. Nie obejmuje ona wcześniej przygotowanego grafu wejściowego, stosu ani~narzutu alokatora. Wyniki poszczególnych pomiarów są zapisywane do~plików CSV.
 
-Autor planuje w~Raporcie 3 lub 4 rozdzielić pomiary logiczne i~wydajnościowe na~osobne pakiety, aby ujednolicić podejście do~pomiarów z~uwzględnieniem specyfiki alokatora.
+Autor rozważa w~Raporcie 3 lub 4 dalsze wydzielenie obsługi pomiarów logicznych i~wydajnościowych do~osobnych pakietów, z~uwzględnieniem specyfiki alokatora. Szczegóły tego podziału pozostają do~ustalenia.
 
 \begin{center}
   \fcolorbox{black!30}{CodeBackground}{%

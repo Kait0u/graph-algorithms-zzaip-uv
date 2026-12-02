@@ -1,32 +1,50 @@
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[node distance=7mm]
-    \node[diagram box,minimum width=8cm] (generator) {
-      \texttt{RandomGraphGenerator}\\
-      parametry próby i~ziarno generatora
-    };
-    \node[diagram box,minimum width=8cm,below=of generator] (definitions) {
-      Próba definicji grafów\\
-      \texttt{GraphDefinition}
-    };
-    \node[diagram box,minimum width=8cm,below=of definitions] (problems) {
-      \texttt{GraphProblemGenerator}\\
-      źródło, cel i~sprawdzenie osiągalności
-    };
-    \node[diagram box,minimum width=8cm,below=of problems] (batch) {
-      Próba instancji zadaniowych\\
-      \texttt{GraphProblem}
-    };
-    \node[diagram box,minimum width=8cm,below=of batch] (algorithms) {
-      Reprezentacja grafu i~uruchomienie algorytmu\\
-      dane odpowiednie dla klasy problemu
-    };
+  \begin{tikzpicture}[
+    data/.style={align=center,text width=3cm,font=\small},
+    operation/.style={align=center,text width=4cm,font=\small},
+    stage title/.style={anchor=west,font=\small\bfseries,fill=white,inner sep=3pt},
+    flow/.style={diagram arrow},
+    sequence/.style={diagram arrow,draw=black!60}
+  ]
+    % Each stage encloses its input, operation and output.
+    \draw[rounded corners=3pt,draw=black!50] (-6.7,-0.75) rectangle (6.7,0.95);
+    \node[stage title] at (-6.45,0.95) {Generowanie grafów};
+    \node[data] (settings) at (-4.65,0) {Parametry próby\\i~ziarno grafów};
+    \node[operation] (generator) at (0,0) {\texttt{RandomGraphGenerator}};
+    \node[data] (definitions) at (4.65,0) {Próba definicji\\\texttt{GraphDefinition}};
+    \draw[flow] (settings) -- (generator);
+    \draw[flow] (generator) -- (definitions);
 
-    \draw[diagram arrow] (generator) -- (definitions);
-    \draw[diagram arrow] (definitions) -- (problems);
-    \draw[diagram arrow] (problems) -- (batch);
-    \draw[diagram arrow] (batch) -- (algorithms);
+    \draw[rounded corners=3pt,draw=black!50] (-6.7,-3.15) rectangle (6.7,-1.45);
+    \node[stage title] at (-6.45,-1.45) {Przygotowanie instancji zadaniowych};
+    \node[data] (problem-input) at (-4.65,-2.4) {Definicje grafów\\i~ziarno zadań};
+    \node[operation] (problem-generator) at (0,-2.4) {\texttt{GraphProblemGenerator}};
+    \node[data] (problems) at (4.65,-2.4) {Próba instancji\\\texttt{GraphProblem}};
+    \draw[flow] (problem-input) -- (problem-generator);
+    \draw[flow] (problem-generator) -- (problems);
+
+    \draw[rounded corners=3pt,draw=black!50] (-6.7,-5.55) rectangle (6.7,-3.85);
+    \node[stage title] at (-6.45,-3.85) {Budowa reprezentacji};
+    \node[data] (graph-input) at (-4.65,-4.8) {Definicja grafu\\z~instancji zadaniowej};
+    \node[operation] (preparation) at (0,-4.8) {\texttt{PreparedGraphPair}};
+    \node[data] (graphs) at (4.65,-4.8) {Lista i~macierz\\sąsiedztwa};
+    \draw[flow] (graph-input) -- (preparation);
+    \draw[flow] (preparation) -- (graphs);
+
+    \draw[rounded corners=3pt,draw=black!50] (-6.7,-7.95) rectangle (6.7,-6.25);
+    \node[stage title] at (-6.45,-6.25) {Wykonanie algorytmu i~pomiar};
+    \node[data] (algorithm-input) at (-4.65,-7.2) {Reprezentacja grafu\\i~źródło (SSSP)};
+    \node[operation] (execution) at (0,-7.2) {Wywołanie wybranego\\wariantu algorytmu};
+    \node[data] (results) at (4.65,-7.2) {Wynik algorytmu\\i~pomiaru\footnotemark};
+    \draw[flow] (algorithm-input) -- (execution);
+    \draw[flow] (execution) -- (results);
+
+    \draw[sequence] (0,-0.75) -- (0,-1.45);
+    \draw[sequence] (0,-3.15) -- (0,-3.85);
+    \draw[sequence] (0,-5.55) -- (0,-6.25);
   \end{tikzpicture}
-  \caption{Przygotowanie próby grafów i~instancji zadaniowych do~uruchamiania algorytmów.}
+  \caption{Przepływ danych wewnątrz etapów obsługi eksperymentu. Pionowe strzałki wskazują kolejność etapów. Budowa reprezentacji i~wykonanie algorytmu dotyczą kolejnych grafów i~konfiguracji; pomiar wywołania jest powtarzany.}
   \label{fig:graph-problem-flow}
 \end{figure}
+\footnotetext{Oddzielne przebiegi pomiaru czasu, metryk logicznych i~pamięci opisano w~podrozdziale~\ref{sec:execution-metrics}.}

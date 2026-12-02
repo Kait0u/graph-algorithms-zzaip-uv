@@ -1,0 +1,42 @@
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    data/.style={align=center,text width=3cm,font=\small},
+    operation/.style={align=center,text width=4cm,font=\small},
+    dependency/.style={align=center,text width=5cm,font=\footnotesize},
+    stage title/.style={anchor=west,font=\small\bfseries,fill=white,inner sep=3pt},
+    flow/.style={diagram arrow}
+  ]
+    \draw[rounded corners=3pt,draw=black!50] (-6.7,-1) rectangle (6.7,1.8);
+    \node[stage title] at (-6.45,1.8) {Wykonanie algorytmu i~pomiar czasu};
+    \node[data] (time-input) at (-4.65,0) {Reprezentacja grafu\\i~źródło (SSSP)};
+    \node[operation] (time-run) at (0,0) {\texttt{run}\\bez zliczania operacji};
+    \node[data] (time-output) at (4.65,0) {Wynik algorytmu\\i~czas wykonania};
+    \node[dependency] (clock) at (0,1.1) {Zegar \texttt{Instant}\\odczyt przed i~po~wywołaniu};
+    \draw[flow] (time-input) -- (time-run);
+    \draw[flow] (time-run) -- (time-output);
+    \draw[flow] (clock) -- (time-run);
+
+    \draw[rounded corners=3pt,draw=black!50] (-6.7,-4.5) rectangle (6.7,-1.7);
+    \node[stage title] at (-6.45,-1.7) {Wykonanie algorytmu i~pomiar metryk logicznych};
+    \node[data] (logic-input) at (-4.65,-3.5) {Reprezentacja grafu\\i~źródło (SSSP)};
+    \node[operation] (logic-run) at (0,-3.5) {\texttt{run\_with\_metrics}};
+    \node[data] (logic-output) at (4.65,-3.5) {Wynik algorytmu\\i~metryki logiczne};
+    \node[dependency] (observer) at (0,-2.4) {\texttt{MetricsAlgorithmObserver}\\porównania, aktualizacje, operacje};
+    \draw[flow] (logic-input) -- (logic-run);
+    \draw[flow] (logic-run) -- (logic-output);
+    \draw[flow] (observer) -- (logic-run);
+
+    \draw[rounded corners=3pt,draw=black!50] (-6.7,-8) rectangle (6.7,-5.2);
+    \node[stage title] at (-6.45,-5.2) {Wykonanie algorytmu i~pomiar pamięci};
+    \node[data] (memory-input) at (-4.65,-7) {Reprezentacja grafu\\i~źródło (SSSP)};
+    \node[operation] (memory-run) at (0,-7) {\texttt{run}\\w~osobnym programie};
+    \node[data] (memory-output) at (4.65,-7) {Wynik algorytmu\\i~szczytowa liczba\\śledzonych bajtów};
+    \node[dependency] (allocator) at (0,-5.9) {Alokator \texttt{allocation-counter}\\śledzenie przydziałów na~stercie};
+    \draw[flow] (memory-input) -- (memory-run);
+    \draw[flow] (memory-run) -- (memory-output);
+    \draw[flow] (allocator) -- (memory-run);
+  \end{tikzpicture}
+  \caption{Trzy konteksty pomiarowe dla tej samej instancji zadaniowej i~konfiguracji algorytmu. Każdy kontekst wymaga osobnego wywołania. Strzałki z~góry wskazują dodatkowy mechanizm pomiarowy.}
+  \label{fig:measurement-contexts}
+\end{figure}
