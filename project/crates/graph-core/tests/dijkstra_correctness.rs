@@ -1,5 +1,7 @@
 //! Correctness scenarios for Dijkstra from Report 1.
 
+mod common;
+
 use graph_core::{
     algorithms::dijkstra::{HeapDijkstra, LinearDijkstra},
     data_model::graphs::{AdjacencyListGraph, AdjacencyMatrixGraph, GraphDefinitionBuilder},
@@ -42,12 +44,14 @@ fn finds_shortest_paths_on_a_small_graph() {
     let expected_distances = vec![Some(0), Some(3), Some(1), Some(4)];
     let expected_predecessors = vec![None, Some(c), Some(a), Some(b)];
 
-    for result in [
-        result_linear_list,
-        result_linear_matrix,
-        result_heap_list,
-        result_heap_matrix,
+    let vertices = [(a, "A"), (b, "B"), (c, "C"), (d, "D")];
+    for (configuration, result) in [
+        ("DIJK-LST-LIN", result_linear_list),
+        ("DIJK-MAT-LIN", result_linear_matrix),
+        ("DIJK-LST-HEAP", result_heap_list),
+        ("DIJK-MAT-HEAP", result_heap_matrix),
     ] {
+        common::print_sssp_result(configuration, &vertices, &result);
         assert_eq!(result.distances, expected_distances);
         assert_eq!(result.predecessors, expected_predecessors);
     }
@@ -71,12 +75,14 @@ fn handles_unreachable_vertices() {
     let expected_distances = vec![Some(0), Some(2), None, None];
     let expected_predecessors = vec![None, Some(a), None, None];
 
-    for result in [
-        LinearDijkstra::run(&list_graph, a),
-        LinearDijkstra::run(&matrix_graph, a),
-        HeapDijkstra::run(&list_graph, a),
-        HeapDijkstra::run(&matrix_graph, a),
+    let vertices = [(a, "A"), (b, "B"), (c, "C"), (d, "D")];
+    for (configuration, result) in [
+        ("DIJK-LST-LIN", LinearDijkstra::run(&list_graph, a)),
+        ("DIJK-MAT-LIN", LinearDijkstra::run(&matrix_graph, a)),
+        ("DIJK-LST-HEAP", HeapDijkstra::run(&list_graph, a)),
+        ("DIJK-MAT-HEAP", HeapDijkstra::run(&matrix_graph, a)),
     ] {
+        common::print_sssp_result(configuration, &vertices, &result);
         assert_eq!(result.distances, expected_distances);
         assert_eq!(result.predecessors, expected_predecessors);
     }
@@ -100,12 +106,14 @@ fn handles_zero_weight_edges() {
     let expected_distances = vec![Some(0), Some(0), Some(2)];
     let expected_predecessors = vec![None, Some(a), Some(b)];
 
-    for result in [
-        LinearDijkstra::run(&list_graph, a),
-        LinearDijkstra::run(&matrix_graph, a),
-        HeapDijkstra::run(&list_graph, a),
-        HeapDijkstra::run(&matrix_graph, a),
+    let vertices = [(a, "A"), (b, "B"), (c, "C")];
+    for (configuration, result) in [
+        ("DIJK-LST-LIN", LinearDijkstra::run(&list_graph, a)),
+        ("DIJK-MAT-LIN", LinearDijkstra::run(&matrix_graph, a)),
+        ("DIJK-LST-HEAP", HeapDijkstra::run(&list_graph, a)),
+        ("DIJK-MAT-HEAP", HeapDijkstra::run(&matrix_graph, a)),
     ] {
+        common::print_sssp_result(configuration, &vertices, &result);
         assert_eq!(result.distances, expected_distances);
         assert_eq!(result.predecessors, expected_predecessors);
     }

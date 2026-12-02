@@ -1,5 +1,7 @@
 //! Correctness scenarios for Bellman–Ford from Report 1.
 
+mod common;
+
 use graph_core::{
     algorithms::bellman_ford::{BellmanFord, BellmanFordError},
     data_model::graphs::{AdjacencyListGraph, AdjacencyMatrixGraph, GraphDefinitionBuilder},
@@ -26,10 +28,12 @@ fn finds_shortest_paths_on_a_small_graph() {
     let expected_distances = vec![Some(0), Some(3), Some(1), Some(4)];
     let expected_predecessors = vec![None, Some(c), Some(a), Some(b)];
 
-    for result in [
-        BellmanFord::run(&list_graph, a).unwrap(),
-        BellmanFord::run(&matrix_graph, a).unwrap(),
+    let vertices = [(a, "A"), (b, "B"), (c, "C"), (d, "D")];
+    for (configuration, result) in [
+        ("BF-LST", BellmanFord::run(&list_graph, a).unwrap()),
+        ("BF-MAT", BellmanFord::run(&matrix_graph, a).unwrap()),
     ] {
+        common::print_sssp_result(configuration, &vertices, &result);
         assert_eq!(result.distances, expected_distances);
         assert_eq!(result.predecessors, expected_predecessors);
     }
@@ -53,10 +57,12 @@ fn handles_negative_edges() {
     let expected_distances = vec![Some(0), Some(4), Some(1)];
     let expected_predecessors = vec![None, Some(a), Some(b)];
 
-    for result in [
-        BellmanFord::run(&list_graph, a).unwrap(),
-        BellmanFord::run(&matrix_graph, a).unwrap(),
+    let vertices = [(a, "A"), (b, "B"), (c, "C")];
+    for (configuration, result) in [
+        ("BF-LST", BellmanFord::run(&list_graph, a).unwrap()),
+        ("BF-MAT", BellmanFord::run(&matrix_graph, a).unwrap()),
     ] {
+        common::print_sssp_result(configuration, &vertices, &result);
         assert_eq!(result.distances, expected_distances);
         assert_eq!(result.predecessors, expected_predecessors);
     }
@@ -78,14 +84,13 @@ fn detects_a_negative_cycle() {
     let list_graph = AdjacencyListGraph::from_definition(&graphdef);
     let matrix_graph = AdjacencyMatrixGraph::from_definition(&graphdef);
 
-    assert!(matches!(
-        BellmanFord::run(&list_graph, a),
-        Err(BellmanFordError::NegativeCycle)
-    ));
-    assert!(matches!(
-        BellmanFord::run(&matrix_graph, a),
-        Err(BellmanFordError::NegativeCycle)
-    ));
+    for (configuration, result) in [
+        ("BF-LST", BellmanFord::run(&list_graph, a)),
+        ("BF-MAT", BellmanFord::run(&matrix_graph, a)),
+    ] {
+        println!("\n{configuration}\nResult: {result:?}");
+        assert!(matches!(result, Err(BellmanFordError::NegativeCycle)));
+    }
 }
 
 /// Check unreachable vertices in a disconnected graph.
@@ -106,10 +111,12 @@ fn handles_unreachable_vertices() {
     let expected_distances = vec![Some(0), Some(2), None, None];
     let expected_predecessors = vec![None, Some(a), None, None];
 
-    for result in [
-        BellmanFord::run(&list_graph, a).unwrap(),
-        BellmanFord::run(&matrix_graph, a).unwrap(),
+    let vertices = [(a, "A"), (b, "B"), (c, "C"), (d, "D")];
+    for (configuration, result) in [
+        ("BF-LST", BellmanFord::run(&list_graph, a).unwrap()),
+        ("BF-MAT", BellmanFord::run(&matrix_graph, a).unwrap()),
     ] {
+        common::print_sssp_result(configuration, &vertices, &result);
         assert_eq!(result.distances, expected_distances);
         assert_eq!(result.predecessors, expected_predecessors);
     }

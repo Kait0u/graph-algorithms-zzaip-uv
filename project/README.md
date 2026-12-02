@@ -9,6 +9,12 @@ cargo build --workspace
 cargo test --workspace
 ```
 
+To display the Report 2 correctness results, run:
+
+```sh
+cargo test -p graph-core --test dijkstra_correctness --test bellman_ford_correctness --test sssp_correctness -- --nocapture --test-threads=1
+```
+
 ## Run
 
 ```sh

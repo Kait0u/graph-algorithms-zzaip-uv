@@ -1,5 +1,7 @@
 //! Shared single-source correctness scenarios for Report 2.
 
+mod common;
+
 use graph_core::{
     algorithms::{
         bellman_ford::BellmanFord,
@@ -30,16 +32,18 @@ fn algorithms_agree_on_a_small_graph() {
     // From A, the distances to A, B, C and D are 0, 3, 1 and 4.
     let expected_distances = vec![Some(0), Some(3), Some(1), Some(4)];
     let expected_predecessors = vec![None, Some(c), Some(a), Some(b)];
+    let vertices = [(a, "A"), (b, "B"), (c, "C"), (d, "D")];
     let results = [
-        LinearDijkstra::run(&list_graph, a),
-        LinearDijkstra::run(&matrix_graph, a),
-        HeapDijkstra::run(&list_graph, a),
-        HeapDijkstra::run(&matrix_graph, a),
-        BellmanFord::run(&list_graph, a).unwrap(),
-        BellmanFord::run(&matrix_graph, a).unwrap(),
+        ("DIJK-LST-LIN", LinearDijkstra::run(&list_graph, a)),
+        ("DIJK-MAT-LIN", LinearDijkstra::run(&matrix_graph, a)),
+        ("DIJK-LST-HEAP", HeapDijkstra::run(&list_graph, a)),
+        ("DIJK-MAT-HEAP", HeapDijkstra::run(&matrix_graph, a)),
+        ("BF-LST", BellmanFord::run(&list_graph, a).unwrap()),
+        ("BF-MAT", BellmanFord::run(&matrix_graph, a).unwrap()),
     ];
 
-    for result in results {
+    for (configuration, result) in results {
+        common::print_sssp_result(configuration, &vertices, &result);
         assert_eq!(result.distances, expected_distances);
         assert_eq!(result.predecessors, expected_predecessors);
     }
