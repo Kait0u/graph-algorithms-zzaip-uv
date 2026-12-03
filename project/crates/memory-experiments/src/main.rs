@@ -1,42 +1,44 @@
 use std::{error::Error, path::Path};
 
+use experiment_shared::output::MeasurementKind;
 use experiment_shared::runner::{
     Measurement, REPETITION_COUNT, experiment_plan, run_experiment_plan,
 };
+use graph_core::data_model::metrics::AlgorithmExecutionMetrics;
 
 const RESULTS_DIRECTORY: &str = "results";
 
-/// Measure tracked allocations on the current thread.
 struct Memory;
 
 impl Measurement for Memory {
-    /// Name the run and its measurement.
-    fn name(&self) -> &'static str {
-        "memory"
+    /// Memory context for CSV export.
+    fn kind(&self) -> MeasurementKind {
+        MeasurementKind::Memory
     }
 
-    /// Report tracked allocations in bytes.
-    fn unit(&self) -> &'static str {
-        "bytes"
-    }
-
-    /// The timing runner collects operation counts separately.
+    /// Do not collect logical counters in the memory program.
     fn collect_logic_metrics(&self) -> bool {
         false
     }
 
-    /// Measure one invocation.
-    fn measure(&self, run: &mut dyn FnMut() -> Result<(), String>) -> Result<u64, String> {
+    /// Measure peak tracked heap allocation on the current thread.
+    fn measure(
+        &self,
+        run: &mut dyn FnMut() -> Result<(), String>,
+    ) -> Result<AlgorithmExecutionMetrics, String> {
         let mut result = Ok(());
         // Only the algorithm runs inside this closure, not graph preparation or CSV output.
         let allocations = allocation_counter::measure(|| {
             result = run();
         });
-        result.map(|()| allocations.bytes_max)
+        result.map(|()| AlgorithmExecutionMetrics {
+            wall_clock_time: None,
+            auxiliary_memory_bytes: Some(allocations.bytes_max),
+        })
     }
 }
 
-/// Run the memory experiment.
+/// Run memory measurements for all graph configurations.
 fn main() -> Result<(), Box<dyn Error>> {
     logging_config::configure_logging();
     let directory = run_experiment_plan(
@@ -58,7 +60,7 @@ mod tests {
     };
     use std::hint::black_box;
 
-    /// Repeated measurements should not accumulate allocations.
+    /// Allocation totals reset between measurements.
     #[test]
     fn memory_measurements_are_independent() {
         let mut run = || {
@@ -67,11 +69,24 @@ mod tests {
         };
         let first = Memory.measure(&mut run).unwrap();
         let second = Memory.measure(&mut run).unwrap();
-        assert!(first > 0);
-        assert_eq!(first, second);
+        assert!(first.auxiliary_memory_bytes.unwrap() > 0);
+        assert_eq!(first.auxiliary_memory_bytes, second.auxiliary_memory_bytes);
+        assert!(first.wall_clock_time.is_none());
+        assert!(second.wall_clock_time.is_none());
     }
 
-    /// Separate Dijkstra measurements should not accumulate allocations.
+    /// Return the error reported by the measured invocation.
+    #[test]
+    fn memory_preserves_invocation_errors() {
+        let mut run = || Err("Expected test failure".to_owned());
+
+        assert_eq!(
+            Memory.measure(&mut run).unwrap_err(),
+            "Expected test failure"
+        );
+    }
+
+    /// Repeating Dijkstra should give the same allocation counts.
     #[test]
     fn dijkstra_memory_measurements_are_independent() {
         let mut builder = GraphDefinitionBuilder::default();

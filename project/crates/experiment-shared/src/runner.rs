@@ -14,6 +14,7 @@ use graph_core::{
     data_model::graphs::{
         AdjacencyListGraph, AdjacencyMatrixGraph, Graph, GraphRepresentation, VertexId,
     },
+    data_model::metrics::{AlgorithmExecutionMetrics, AlgorithmMetrics},
     utils::experiments::{
         algorithm_configurations::{
             ALGORITHM_CONFIGURATIONS, AlgorithmConfiguration, ExperimentGraphRepresentation,
@@ -25,7 +26,7 @@ use graph_core::{
     },
 };
 
-use crate::output::{MeasurementRecord, RunOutput};
+use crate::output::{MeasurementKind, MeasurementRecord, RunOutput};
 
 /// Everything needed to generate one sample.
 #[derive(Clone, Copy, Debug)]
@@ -42,13 +43,11 @@ pub struct SampleSettings {
 const VERTEX_COUNTS: [u16; 5] = [25, 50, 100, 250, 500];
 /// Density levels retained from the Report 1 plan.
 const DENSITIES: [f64; 6] = [0.01, 0.05, 0.20, 0.50, 0.90, 1.0];
-/// Graphs generated for each size-density combination.
 const SAMPLE_SIZE: u64 = 200;
 /// Upper bound of the geometric weight multiplier.
 const MAX_WEIGHT_FACTOR: f64 = 1.1;
 /// Seed used independently for graphs and problem endpoints.
 const RANDOM_SEED: u64 = 42;
-/// Repetitions performed for each problem and algorithm configuration.
 pub const REPETITION_COUNT: u32 = 3;
 
 /// Return the common size-density matrix used by both measurement programs.
@@ -79,7 +78,7 @@ pub fn run_experiment_plan<M: Measurement>(
     if scenarios.is_empty() || repetitions == 0 {
         return Err("The plan and repetition count must be nonempty and positive.".into());
     }
-    let campaign = RunOutput::new(results_root, &format!("{}_plan", measurement.name()))?;
+    let campaign = RunOutput::new(results_root, &format!("{}_plan", measurement.kind().name()))?;
     for (index, settings) in scenarios.iter().enumerate() {
         log::info!(
             "Scenario {} of {}: vertices={}, density={}, graphs={}.",
@@ -99,14 +98,15 @@ pub fn run_experiment_plan<M: Measurement>(
 
 /// The measurement supplied by each binary.
 pub trait Measurement {
-    /// Name used for the run directory and the measured value.
-    fn name(&self) -> &'static str;
-    /// Unit written alongside the value.
-    fn unit(&self) -> &'static str;
+    /// Context used for naming the run and exporting its value and unit.
+    fn kind(&self) -> MeasurementKind;
     /// Whether to run an additional operation-count measurement.
     fn collect_logic_metrics(&self) -> bool;
     /// Measure one algorithm invocation.
-    fn measure(&self, run: &mut dyn FnMut() -> Result<(), String>) -> Result<u64, String>;
+    fn measure(
+        &self,
+        run: &mut dyn FnMut() -> Result<(), String>,
+    ) -> Result<AlgorithmExecutionMetrics, String>;
 }
 
 /// Run the configured sample and save each repetition.
@@ -120,8 +120,9 @@ pub fn run_experiment<M: Measurement>(
         return Err("The repetition count must be positive.".into());
     }
 
-    let output = RunOutput::new(results_root, measurement.name())?;
-    output.write_metadata(settings, repetitions, measurement.name())?;
+    let kind = measurement.kind();
+    let output = RunOutput::new(results_root, kind.name())?;
+    output.write_metadata(settings, repetitions, kind.name())?;
 
     // Keep the same problems alive while every available algorithm is tested.
     // The other binary regenerates the same sample from these settings.
@@ -144,12 +145,11 @@ pub fn run_experiment<M: Measurement>(
             for repetition in 1..=repetitions {
                 let mut run = || run_algorithm(configuration, &graph, problem.source, None);
                 let measured = measurement.measure(&mut run);
-                let mut logic = None;
+                let mut metrics = AlgorithmMetrics::default();
                 let mut comments = String::new();
-                let mut value = None;
                 let mut success = false;
-                if let Ok(measured_value) = &measured {
-                    value = Some(*measured_value);
+                if let Ok(execution) = &measured {
+                    metrics.execution = *execution;
                     if measurement.collect_logic_metrics() {
                         // Counting changes the algorithm's work, so don't include it in the timing.
                         let mut observer = MetricsAlgorithmObserver::default();
@@ -160,7 +160,7 @@ pub fn run_experiment<M: Measurement>(
                             Some(&mut observer),
                         ) {
                             Ok(()) => {
-                                logic = observer.finalize();
+                                metrics.logic = observer.finalize();
                                 success = true;
                             }
                             Err(error) => comments = error,
@@ -172,17 +172,15 @@ pub fn run_experiment<M: Measurement>(
                     comments = error;
                 }
                 if !success {
-                    value = None;
+                    // A failed counter run also invalidates the timing row.
+                    metrics.execution = AlgorithmExecutionMetrics::default();
                 }
-                // Save each repetition before moving on, including returned errors.
                 output.write_measurement(&MeasurementRecord {
                     problem_id: problem_id as u64,
                     algorithm_id: algorithm_id.clone(),
                     repetition,
-                    metric: measurement.name(),
-                    value,
-                    unit: measurement.unit(),
-                    logic,
+                    kind,
+                    metrics,
                     success,
                     comments,
                 })?;
@@ -303,7 +301,7 @@ fn run_dijkstra<R: GraphRepresentation>(
     Ok(())
 }
 
-/// Run Bellman–Ford and keep any error it returns.
+/// Run Bellman–Ford, preserving negative-cycle errors.
 fn run_bellman_ford<R: GraphRepresentation>(
     graph: &Graph<R>,
     source: VertexId,
@@ -324,12 +322,12 @@ mod tests {
         cell::Cell,
         fs,
         path::PathBuf,
-        time::{SystemTime, UNIX_EPOCH},
+        time::{Duration, SystemTime, UNIX_EPOCH},
     };
 
     use super::{
-        Measurement, SampleSettings, experiment_plan, generate_problems, run_experiment,
-        run_experiment_plan,
+        AlgorithmExecutionMetrics, Measurement, MeasurementKind, SampleSettings, experiment_plan,
+        generate_problems, run_experiment, run_experiment_plan,
     };
 
     /// The common plan must contain every retained size-density pair exactly once.
@@ -385,39 +383,39 @@ mod tests {
         fs::remove_dir_all(root).unwrap();
     }
 
-    /// A predictable measurement that also checks failure handling.
     struct TestMeasurement {
         calls: Cell<u32>,
     }
 
     impl Measurement for TestMeasurement {
-        /// Name the test run.
-        fn name(&self) -> &'static str {
-            "test"
+        /// Use the same CSV format as timing measurements.
+        fn kind(&self) -> MeasurementKind {
+            MeasurementKind::Timing
         }
 
-        /// Use a simple test unit.
-        fn unit(&self) -> &'static str {
-            "count"
-        }
-
-        /// Exercise the separate logic-metrics run.
+        /// Include the separate counter run in these tests.
         fn collect_logic_metrics(&self) -> bool {
             true
         }
 
         /// Fail the first measurement, then run the rest normally.
-        fn measure(&self, run: &mut dyn FnMut() -> Result<(), String>) -> Result<u64, String> {
+        fn measure(
+            &self,
+            run: &mut dyn FnMut() -> Result<(), String>,
+        ) -> Result<AlgorithmExecutionMetrics, String> {
             self.calls.set(self.calls.get() + 1);
             if self.calls.get() == 1 {
                 return Err("Expected test failure".to_owned());
             }
             run()?;
-            Ok(1)
+            Ok(AlgorithmExecutionMetrics {
+                wall_clock_time: Some(Duration::from_nanos(1)),
+                auxiliary_memory_bytes: None,
+            })
         }
     }
 
-    /// The runners should agree on the generated problems for the same settings.
+    /// Identical seeds must reproduce the graphs, endpoints and reachability flags.
     #[test]
     fn matching_seeds_generate_matching_problems() {
         let settings = settings();
@@ -432,7 +430,7 @@ mod tests {
         }
     }
 
-    /// An error should be saved without preventing the remaining measurements.
+    /// Record a failed measurement and continue with the remaining repetitions.
     #[test]
     fn experiment_records_repetitions_skips_and_failures() {
         let root = test_root();
@@ -451,7 +449,7 @@ mod tests {
         fs::remove_dir_all(root).unwrap();
     }
 
-    /// A small sample suitable for tests.
+    /// Two four-vertex graphs for runner tests.
     fn settings() -> SampleSettings {
         SampleSettings {
             sample_size: 2,

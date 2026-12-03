@@ -72,3 +72,11 @@ and graph-representation construction are outside the measurement boundary.
 Memory is peak tracked heap allocation on the current thread; it excludes the
 input graph, stack and allocator overhead. The other experiment binaries are
 placeholders.
+
+Measurements use the existing `AlgorithmMetrics` model: `execution` holds an
+optional `Duration` and optional byte count, while `logic` holds observer
+counters only when collected. `None` means not measured, not zero.
+`MeasurementRecord` adds the problem, algorithm, repetition and measurement kind.
+Only CSV export converts durations to integer nanoseconds (`ns`); tracked memory
+is exported as `bytes`. Column names, metric names (`performance`, `memory`) and
+result-directory naming remain unchanged.

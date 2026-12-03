@@ -1,23 +1,19 @@
 use std::{error::Error, path::Path, time::Instant};
 
+use experiment_shared::output::MeasurementKind;
 use experiment_shared::runner::{
     Measurement, REPETITION_COUNT, experiment_plan, run_experiment_plan,
 };
+use graph_core::data_model::metrics::AlgorithmExecutionMetrics;
 
 const RESULTS_DIRECTORY: &str = "results";
 
-/// Measure time without the operation-count observer.
 struct Timing;
 
 impl Measurement for Timing {
-    /// Name the run and its measurement.
-    fn name(&self) -> &'static str {
-        "performance"
-    }
-
-    /// Report time in nanoseconds.
-    fn unit(&self) -> &'static str {
-        "ns"
+    /// Timing context for CSV export.
+    fn kind(&self) -> MeasurementKind {
+        MeasurementKind::Timing
     }
 
     /// Collect operation counts in a separate invocation.
@@ -25,16 +21,21 @@ impl Measurement for Timing {
         true
     }
 
-    /// Time one invocation.
-    fn measure(&self, run: &mut dyn FnMut() -> Result<(), String>) -> Result<u64, String> {
+    /// Measure elapsed time without collecting logical counters.
+    fn measure(
+        &self,
+        run: &mut dyn FnMut() -> Result<(), String>,
+    ) -> Result<AlgorithmExecutionMetrics, String> {
         let start = Instant::now();
         run()?;
-        u64::try_from(start.elapsed().as_nanos())
-            .map_err(|_| "The elapsed time does not fit in nanoseconds.".to_owned())
+        Ok(AlgorithmExecutionMetrics {
+            wall_clock_time: Some(start.elapsed()),
+            auxiliary_memory_bytes: None,
+        })
     }
 }
 
-/// Run the timing experiment.
+/// Run timing and counter measurements for all graph configurations.
 fn main() -> Result<(), Box<dyn Error>> {
     logging_config::configure_logging();
     let directory = run_experiment_plan(
@@ -45,4 +46,35 @@ fn main() -> Result<(), Box<dyn Error>> {
     )?;
     log::info!("Results saved in {}.", directory.display());
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Measurement, Timing};
+
+    /// Timing sets the duration and leaves memory unset.
+    #[test]
+    fn timing_provides_only_elapsed_duration() {
+        let mut called = false;
+        let mut run = || {
+            called = true;
+            Ok(())
+        };
+        let metrics = Timing.measure(&mut run).unwrap();
+
+        assert!(called);
+        assert!(metrics.wall_clock_time.is_some());
+        assert!(metrics.auxiliary_memory_bytes.is_none());
+    }
+
+    /// Return the error reported by the measured invocation.
+    #[test]
+    fn timing_preserves_invocation_errors() {
+        let mut run = || Err("Expected test failure".to_owned());
+
+        assert_eq!(
+            Timing.measure(&mut run).unwrap_err(),
+            "Expected test failure"
+        );
+    }
 }

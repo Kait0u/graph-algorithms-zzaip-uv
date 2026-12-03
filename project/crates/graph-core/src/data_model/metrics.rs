@@ -3,8 +3,8 @@ use std::time::Duration;
 /// Per-run algorithm metrics (Report I, Par. 2.4, Table 2.2).
 #[derive(Default, Debug, Clone, Copy)]
 pub struct AlgorithmMetrics {
-    /// Deterministic operation counters.
-    pub logic: AlgorithmLogicMetrics,
+    /// Deterministic operation counters; None when not collected.
+    pub logic: Option<AlgorithmLogicMetrics>,
     /// Environment-dependent time and memory.
     pub execution: AlgorithmExecutionMetrics,
 }
@@ -54,8 +54,8 @@ impl AlgorithmLogicMetrics {
 /// Environment-dependent execution metrics (Report I, Par. 2.4, Table 2.2).
 #[derive(Default, Debug, Clone, Copy)]
 pub struct AlgorithmExecutionMetrics {
-    /// t_exec - wall-clock execution time.
-    pub wall_clock_time: Duration,
+    /// t_exec - wall-clock execution time; None when not measured.
+    pub wall_clock_time: Option<Duration>,
 
     /// M_aux - peak auxiliary memory, in bytes. 'None' when not yet measured.
     pub auxiliary_memory_bytes: Option<u64>,

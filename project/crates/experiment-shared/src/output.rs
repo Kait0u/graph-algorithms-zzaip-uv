@@ -1,5 +1,3 @@
-//! CSV files written by the experiment runners.
-
 use std::{
     error::Error,
     fs::{self, File, OpenOptions},
@@ -8,26 +6,44 @@ use std::{
 
 use chrono::Local;
 use graph_core::{
-    data_model::metrics::AlgorithmLogicMetrics, utils::experiments::graph_problems::GraphProblem,
+    data_model::metrics::AlgorithmMetrics, utils::experiments::graph_problems::GraphProblem,
 };
 use polars::prelude::*;
 
 use crate::runner::SampleSettings;
 
-/// One measured repetition.
+const TIMING_METRIC_NAME: &str = "performance";
+const MEMORY_METRIC_NAME: &str = "memory";
+const TIMING_UNIT: &str = "ns";
+const MEMORY_UNIT: &str = "bytes";
+
+/// Measurement context, retained even when an invocation fails.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MeasurementKind {
+    Timing,
+    Memory,
+}
+
+impl MeasurementKind {
+    /// CSV metric name, also used in result directory names.
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Timing => TIMING_METRIC_NAME,
+            Self::Memory => MEMORY_METRIC_NAME,
+        }
+    }
+}
+
 pub struct MeasurementRecord {
     pub problem_id: u64,
     pub algorithm_id: String,
     pub repetition: u32,
-    pub metric: &'static str,
-    pub value: Option<u64>,
-    pub unit: &'static str,
-    pub logic: Option<AlgorithmLogicMetrics>,
+    pub kind: MeasurementKind,
+    pub metrics: AlgorithmMetrics,
     pub success: bool,
     pub comments: String,
 }
 
-/// CSV files for a single run.
 pub struct RunOutput {
     directory: PathBuf,
 }
@@ -45,7 +61,7 @@ impl RunOutput {
         Ok(Self { directory })
     }
 
-    /// Return the location of this run's files.
+    /// Directory containing this run's CSV files.
     pub fn directory(&self) -> &Path {
         &self.directory
     }
@@ -94,20 +110,33 @@ impl RunOutput {
         self.write("skipped.csv", &mut frame, true)
     }
 
-    /// Append one repetition immediately after it has been measured.
+    /// Append a measurement, converting durations to nanoseconds for CSV.
     pub fn write_measurement(&self, record: &MeasurementRecord) -> Result<(), Box<dyn Error>> {
+        let execution = record.metrics.execution;
+        // Keep missing times empty and reject nanosecond counts that exceed u64.
+        let (value, unit) = match record.kind {
+            MeasurementKind::Timing => (
+                execution
+                    .wall_clock_time
+                    .map(|duration| u64::try_from(duration.as_nanos()))
+                    .transpose()?,
+                TIMING_UNIT,
+            ),
+            MeasurementKind::Memory => (execution.auxiliary_memory_bytes, MEMORY_UNIT),
+        };
+        let logic = record.metrics.logic;
         let mut frame = df!(
             "problem_id" => [record.problem_id],
             "algorithm_id" => [record.algorithm_id.as_str()],
             "repetition" => [record.repetition],
-            "metric" => [record.metric],
-            "value" => [record.value],
-            "unit" => [record.unit],
-            "comparison_count" => [record.logic.map(|metrics| metrics.comparison_count)],
-            "update_count" => [record.logic.map(|metrics| metrics.update_count)],
-            "datastructure_op_count" => [record.logic.map(|metrics| metrics.datastructure_op_count)],
-            "iteration_count" => [record.logic.and_then(|metrics| metrics.iteration_count)],
-            "expanded_vertices_count" => [record.logic.and_then(|metrics| metrics.expanded_vertices_count)],
+            "metric" => [record.kind.name()],
+            "value" => [value],
+            "unit" => [unit],
+            "comparison_count" => [logic.map(|metrics| metrics.comparison_count)],
+            "update_count" => [logic.map(|metrics| metrics.update_count)],
+            "datastructure_op_count" => [logic.map(|metrics| metrics.datastructure_op_count)],
+            "iteration_count" => [logic.and_then(|metrics| metrics.iteration_count)],
+            "expanded_vertices_count" => [logic.and_then(|metrics| metrics.expanded_vertices_count)],
             "success" => [record.success],
             "comments" => [record.comments.as_str()]
         )?;
@@ -117,7 +146,6 @@ impl RunOutput {
     /// Write a frame, adding a header only when creating a CSV.
     fn write(&self, name: &str, frame: &mut DataFrame, append: bool) -> Result<(), Box<dyn Error>> {
         let path = self.directory.join(name);
-        // Each repetition is appended separately; only the first one needs a header.
         let include_header = !append || !path.exists();
         let file = if append {
             OpenOptions::new().create(true).append(true).open(path)?
@@ -128,5 +156,170 @@ impl RunOutput {
             .include_header(include_header)
             .finish(frame)?;
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::{
+        error::Error,
+        fs,
+        path::PathBuf,
+        time::{Duration, SystemTime, UNIX_EPOCH},
+    };
+
+    use graph_core::data_model::metrics::{
+        AlgorithmExecutionMetrics, AlgorithmLogicMetrics, AlgorithmMetrics,
+    };
+
+    use super::{MeasurementKind, MeasurementRecord, RunOutput};
+
+    const CSV_HEADER: &str = "problem_id,algorithm_id,repetition,metric,value,unit,\
+comparison_count,update_count,datastructure_op_count,iteration_count,\
+expanded_vertices_count,success,comments\n";
+
+    /// A successful test record with no logical counters.
+    fn record(kind: MeasurementKind, execution: AlgorithmExecutionMetrics) -> MeasurementRecord {
+        MeasurementRecord {
+            problem_id: 0,
+            algorithm_id: "DIJK-MAT-LIN".to_owned(),
+            repetition: 1,
+            kind,
+            metrics: AlgorithmMetrics {
+                logic: None,
+                execution,
+            },
+            success: true,
+            comments: String::new(),
+        }
+    }
+
+    /// Write test records to CSV and clean up the temporary files.
+    fn export_records(records: &[MeasurementRecord]) -> Result<String, Box<dyn Error>> {
+        let timestamp = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
+        let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../target")
+            .join(format!("output-test-{}-{timestamp}", std::process::id()));
+        let output = RunOutput::new(&root, "test")?;
+        // Save the result so cleanup also runs after a write error.
+        let result = (|| {
+            for record in records {
+                output.write_measurement(record)?;
+            }
+            Ok(fs::read_to_string(
+                output.directory().join("measurements.csv"),
+            )?)
+        })();
+        fs::remove_dir_all(root)?;
+        result
+    }
+
+    /// Export a duration in nanoseconds together with the collected counters.
+    #[test]
+    fn timing_export_preserves_schema_units_and_logic() {
+        let mut record = record(
+            MeasurementKind::Timing,
+            AlgorithmExecutionMetrics {
+                wall_clock_time: Some(Duration::from_nanos(1234)),
+                auxiliary_memory_bytes: None,
+            },
+        );
+        record.metrics.logic = Some(AlgorithmLogicMetrics {
+            comparison_count: 3,
+            update_count: 2,
+            datastructure_op_count: 7,
+            iteration_count: Some(4),
+            expanded_vertices_count: None,
+        });
+
+        assert_eq!(
+            export_records(&[record]).unwrap(),
+            format!("{CSV_HEADER}0,DIJK-MAT-LIN,1,performance,1234,ns,3,2,7,4,,true,\"\"\n")
+        );
+    }
+
+    /// Uncollected counters stay empty in a memory row.
+    #[test]
+    fn memory_export_preserves_bytes_and_missing_logic() {
+        let record = record(
+            MeasurementKind::Memory,
+            AlgorithmExecutionMetrics {
+                wall_clock_time: None,
+                auxiliary_memory_bytes: Some(4096),
+            },
+        );
+
+        assert_eq!(
+            export_records(&[record]).unwrap(),
+            format!("{CSV_HEADER}0,DIJK-MAT-LIN,1,memory,4096,bytes,,,,,,true,\"\"\n")
+        );
+    }
+
+    /// Failed rows keep their units; appending does not repeat the header.
+    #[test]
+    fn failed_exports_keep_units_and_append_without_duplicate_headers() {
+        let mut timing = record(
+            MeasurementKind::Timing,
+            AlgorithmExecutionMetrics::default(),
+        );
+        timing.success = false;
+        timing.comments = "Expected test failure".to_owned();
+        let mut memory = record(
+            MeasurementKind::Memory,
+            AlgorithmExecutionMetrics::default(),
+        );
+        memory.success = false;
+        memory.comments = timing.comments.clone();
+
+        assert_eq!(
+            export_records(&[timing, memory]).unwrap(),
+            format!(
+                "{CSV_HEADER}\
+0,DIJK-MAT-LIN,1,performance,,ns,,,,,,false,Expected test failure\n\
+0,DIJK-MAT-LIN,1,memory,,bytes,,,,,,false,Expected test failure\n"
+            )
+        );
+    }
+
+    /// A measured zero is written as zero, not an empty cell.
+    #[test]
+    fn zero_exports_are_not_missing_measurements() {
+        let timing = record(
+            MeasurementKind::Timing,
+            AlgorithmExecutionMetrics {
+                wall_clock_time: Some(Duration::ZERO),
+                auxiliary_memory_bytes: None,
+            },
+        );
+        let memory = record(
+            MeasurementKind::Memory,
+            AlgorithmExecutionMetrics {
+                wall_clock_time: None,
+                auxiliary_memory_bytes: Some(0),
+            },
+        );
+
+        assert_eq!(
+            export_records(&[timing, memory]).unwrap(),
+            format!(
+                "{CSV_HEADER}\
+0,DIJK-MAT-LIN,1,performance,0,ns,,,,,,true,\"\"\n\
+0,DIJK-MAT-LIN,1,memory,0,bytes,,,,,,true,\"\"\n"
+            )
+        );
+    }
+
+    /// A duration too large for the CSV value must cause an error.
+    #[test]
+    fn timing_export_rejects_nanosecond_overflow() {
+        let record = record(
+            MeasurementKind::Timing,
+            AlgorithmExecutionMetrics {
+                wall_clock_time: Some(Duration::from_secs(u64::MAX)),
+                auxiliary_memory_bytes: None,
+            },
+        );
+
+        assert!(export_records(&[record]).is_err());
     }
 }
