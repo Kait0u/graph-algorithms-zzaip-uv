@@ -12,7 +12,7 @@ W~poprzednim raporcie opisano podstawy teoretyczne projektu. W~szczególności z
 
 \section{Dobór technologii implementacyjnych}
 
-Z uwagi na~charakter pracy, który jasno wskazuje na pomiary wydajnościowe, autor zdecydował się wybrać język \href{https://rust-lang.org/}{Rust}. Jest to nowoczesny język kompilowany ogólnego przeznaczenia, rozwijany przez fundację Mozilla. Jest bardzo wydajny i bezpieczny pamięciowo. Udostępnia także wiele funkcjonalności znanych z nowoczesnych rozwiązań, takich jak menedżer projektu i~zależności Cargo.
+Z uwagi na~charakter pracy, który jasno wskazuje na pomiary wydajnościowe, autor zdecydował się wybrać język \href{https://rust-lang.org/}{Rust}. Jest to nowoczesny język kompilowany ogólnego przeznaczenia, początkowo rozwijany przy wsparciu fundacji Mozilla, a~obecnie przez projekt Rust. Jest bardzo wydajny i bezpieczny pamięciowo. Udostępnia także wiele funkcjonalności znanych z nowoczesnych rozwiązań, takich jak menedżer projektu i~zależności Cargo.
 
 \begin{figure}[htbp]
     \centering
@@ -30,9 +30,9 @@ Wybór ten został poczyniony w oparciu o trzy przesłanki:
 
 Do przetwarzania danych zebranych w~ramach projektowanej aplikacji zostanie wykorzystany Rust oraz~Python - inny język, bardzo popularny w~sferze analizy danych. Do~pojedynczych, niepowtarzalnych czynności dopuszczane jest także~wykorzystanie arkusza kalkulacyjnego, np.~Microsoft Excel.
 
-\section{Środowisko eksperymentalne}
+\section{Środowisko uruchomieniowe}
 
-Implementację przygotowano w~języku Rust, korzystając z~menedżera projektu Cargo. W~tabeli~\ref{tab:srodowisko-pilotazu} przedstawiono środowisko wykorzystane podczas prób pilotażowych. Wersje bibliotek podano zgodnie z~plikami projektu.
+Implementację przygotowano w~języku Rust, korzystając z~menedżera projektu Cargo. W~tabeli~\ref{tab:srodowisko-uruchomieniowe} przedstawiono środowisko uruchomieniowe autora, w~którym wykonano opisane w~raporcie testy poprawności, pilotaż i~pomiary porównawcze. Wersje bibliotek podano zgodnie z~plikami projektu.
 
 \begin{table}[H]
   \centering
@@ -52,16 +52,16 @@ Implementację przygotowano w~języku Rust, korzystając z~menedżera projektu C
     \hline
     Biblioteki & \texttt{rand} 0.10.3, \texttt{min-heap} 1.0.0, Polars 0.55.2, \texttt{allocation-counter} 0.8.1 \\
     \hline
-    Profil kompilacji & \texttt{release} (próby pilotażowe) \\
+    Profil kompilacji pomiarów & \texttt{release} \\
     \hline
     Pamięć RAM & 16~GB \\
     \hline
   \end{tabularx}
-  \caption{Środowisko prób pilotażowych.}
-  \label{tab:srodowisko-pilotazu}
+  \caption{Środowisko uruchomieniowe autora.}
+  \label{tab:srodowisko-uruchomieniowe}
 \end{table}
 
-Pomiary pilotażowe wykonano kolejno, bez kontroli pozostałych procesów działających w~systemie. Szczegółową konfigurację danych oraz~sposób pomiaru przedstawiono w~rozdziale poświęconym pomiarom wstępnym. Wynik późniejszego pilotażu gęstych grafów nie zawiera osobnego zapisu wersji narzędzi ani~środowiska.
+Pomiary wykonano kolejno, bez kontroli pozostałych procesów działających w~systemie. Szczegółowe konfiguracje grafów oraz~sposób pomiaru przedstawiono w~rozdziałach poświęconych pilotażowi i~wstępnemu porównaniu algorytmów.
 
 \reportchapter{Implementacja}
 
@@ -215,7 +215,9 @@ Oprócz modelu danych i algorytmów, rozpoczęto również prace implementacyjne
 
 \subsection{Instancje zadaniowe i~przygotowanie próby}
 
-Na~potrzeby badań pojedynczy graf stanowi część instancji zadaniowej. Struktura \texttt{GraphProblem} przechowuje definicję grafu, wierzchołek źródłowy, wierzchołek docelowy oraz~informację o~osiągalności celu ze~źródła:
+Grafy testowe, ich współrzędne, łuki i~wagi generowano zgodnie z~procedurą opisaną w~Raporcie 1, w~podrozdziale „Przygotowanie grafów testowych”.
+
+Na~potrzeby badań pojedynczy graf stanowi część instancji zadaniowej. Struktura \texttt{Graph\allowbreak Problem} przechowuje definicję grafu, wierzchołek źródłowy, wierzchołek docelowy oraz~informację o~osiągalności celu ze~źródła:
 
 \begin{lstlisting}[style=rust,caption={Instancja zadaniowa grafu.},label={lst:graph-problem}]
 pub struct GraphProblem {
@@ -296,7 +298,7 @@ Struktura \texttt{AlgorithmLogicMetrics} przechowuje liczniki przedstawione w~ta
   \label{tab:algorithm-logic-metrics}
 \end{table}
 
-Pomiar czasu i~zliczanie operacji wykonywane są w~osobnych wywołaniach algorytmu dla tej samej instancji zadaniowej. Podczas pomiaru czasu funkcja \texttt{run} korzysta z~\texttt{NoOpAlgorithmObserver}, który nie prowadzi liczników. Następnie \texttt{run\_with\_metrics} wykonuje algorytm ponownie z~obserwatorem zbierającym metryki. Rozdzielenie tych wywołań pozwala uniknąć zliczania operacji w~mierzonym przebiegu czasowym.
+Pomiar czasu i~zliczanie operacji wykonywane są w~osobnych wywołaniach algorytmu dla tej samej instancji zadaniowej. Podczas pomiaru czasu funkcja \texttt{run} korzysta z~\texttt{NoOp\allowbreak Algorithm\allowbreak Observer}, który nie prowadzi liczników. Następnie \texttt{run\_with\_metrics} wykonuje algorytm ponownie z~obserwatorem zbierającym metryki. Rozdzielenie tych wywołań pozwala uniknąć zliczania operacji w~mierzonym przebiegu czasowym.
 
 Czas wyznaczany jest jako różnica odczytów zegara monotonicznego \texttt{Instant} przed wywołaniem algorytmu i~po~jego zakończeniu. W~programie pomiarowym zastosowano \texttt{black\_box}, aby ograniczyć możliwość usunięcia obliczeń przez optymalizator kompilatora.
 
@@ -455,7 +457,11 @@ Graf zawiera łuki $A\to B$ o~wadze 2 oraz~$C\to D$ o~wadze 1. Ze~źródła moż
 
 \textbf{Przebieg ręczny:} Początkowo $(d(A),d(B),d(C),d(D))=(0,\infty,\infty,\infty)$. Relaksacja $A\to B$ daje $d(B)=2$. Z~$B$ nie wychodzą żadne łuki, a~$C$ jest nieosiągalny, więc łuk $C\to D$ nie wyznacza drogi do~$D$. Dalsze relaksacje nie zmieniają odległości.
 
-Na~rysunkach~\ref{fig:dijkstra-niespojny-wyniki} i~\ref{fig:bellman-ford-niespojny-wyniki} wszystkie cztery warianty implementacyjne Dijkstry i~oba Bellmana--Forda zwracają dla grafu niespójnego odległości $(0,2,\text{brak},\text{brak})$ oraz~poprzedników $(\text{brak},A,\text{brak},\text{brak})$, zgodnie z~obliczeniami ręcznymi. W~wynikach znak \texttt{-} oznacza brak wartości: dla odległości odpowiada nieosiągalnemu wierzchołkowi, a~dla poprzednika - jego brakowi.
+Na~rysunkach~\ref{fig:dijkstra-niespojny-wyniki} i~\ref{fig:bellman-ford-niespojny-wyniki} wszystkie cztery warianty implementacyjne Dijkstry i~oba Bellmana--Forda zwracają dla grafu niespójnego odległości $(0,2,\text{brak},\text{brak})$ oraz~poprzedników
+\[
+  (\text{brak},A,\text{brak},\text{brak}),
+\]
+zgodnie z~obliczeniami ręcznymi. W~wynikach znak \texttt{-} oznacza brak wartości: dla odległości odpowiada nieosiągalnemu wierzchołkowi, a~dla poprzednika - jego brakowi.
 
 \begin{figure}[H]
   \centering
