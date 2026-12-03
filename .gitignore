@@ -9,3 +9,4 @@ reports/**/*.out
 reports/**/*.pdf
 reports/**/*.synctex.gz
 reports/**/*.toc
+/AGENTS.MD
