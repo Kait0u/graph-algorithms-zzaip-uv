@@ -12,12 +12,12 @@ W~poprzednim raporcie opisano podstawy teoretyczne projektu. W~szczególności z
 
 \section{Dobór technologii implementacyjnych}
 
-Z uwagi na~charakter pracy, który jasno wskazuje na pomiary wydajnościowe, autor zdecydował się wybrać język \href{https://rust-lang.org/}{Rust}. Jest to nowoczesny język kompilowany ogólnego przeznaczenia, początkowo rozwijany przy wsparciu fundacji Mozilla, a~obecnie przez projekt Rust. Jest bardzo wydajny i bezpieczny pamięciowo. Udostępnia także wiele funkcjonalności znanych z nowoczesnych rozwiązań, takich jak menedżer projektu i~zależności Cargo.
+Z uwagi na~charakter pracy, który jasno wskazuje na pomiary wydajnościowe, autor zdecydował się wybrać język Rust~\cite{rustteam-nd-rust}. Jest to nowoczesny język kompilowany ogólnego przeznaczenia, początkowo rozwijany przy wsparciu fundacji Mozilla, a~obecnie przez projekt Rust. Jest bardzo wydajny i bezpieczny pamięciowo. Udostępnia także wiele funkcjonalności znanych z nowoczesnych rozwiązań, takich jak menedżer projektu i~zależności Cargo.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=2.3cm]{figures/rust-logo.png}
-    \caption{Logo języka Rust. Rust Foundation, \href{https://commons.wikimedia.org/wiki/File:Rust_programming_language_black_logo.svg}{Wikimedia Commons}, \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}; zmieniono rozmiar.}
+    \caption{Logo języka Rust. Rust Foundation, Wikimedia Commons~\cite{rustfoundation-nd-rustlogo}, \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}; zmieniono rozmiar.}
     \label{fig:rust-logo}
 \end{figure}
 
@@ -50,7 +50,7 @@ Implementację przygotowano w~języku Rust, korzystając z~menedżera projektu C
     \hline
     Procesor & AMD Ryzen 7 260, 16 procesorów logicznych \\
     \hline
-    Biblioteki & \texttt{rand} 0.10.3, \texttt{min-heap} 1.0.0, Polars 0.55.2, \texttt{allocation-counter} 0.8.1 \\
+    Biblioteki & \texttt{rand} 0.10.3, \texttt{min-heap} 1.0.0, Polars 0.55.2~\cite{polars-nd-polars}, \texttt{allocation-counter} 0.8.1 \\
     \hline
     Profil kompilacji pomiarów & \texttt{release} \\
     \hline
@@ -94,6 +94,7 @@ pub struct AdjacencyList {
 }
 \end{lstlisting}
 
+\newpage
 \begin{lstlisting}[style=rust,caption={Macierz sąsiedztwa.},label={lst:adjacency-matrix}]
 pub struct AdjacencyMatrix {
     vertex_count: usize,
