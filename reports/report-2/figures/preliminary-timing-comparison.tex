@@ -1,0 +1,43 @@
+\usetikzlibrary{plotmarks}
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[x=0.019cm,y=1.8cm]
+    \draw[->] (0,0) -- (540,0) node[below] {$|V|$};
+    \draw[->] (0,0) -- (0,3.35) node[above] {Czas [ms]};
+    \foreach \x in {25,100,250,500} {
+      \draw (\x,0.025) -- (\x,-0.025) node[below,font=\scriptsize] {\x};
+    }
+    \foreach \y/\value in {0/0,0.5/{0,5},1/1,1.5/{1,5},2/2,2.5/{2,5},3/3} {
+      \draw (3,\y) -- (-3,\y) node[left,font=\scriptsize] {\value};
+    }
+    \draw[blue,thick] plot[mark=*] coordinates {
+      (25,0.002184) (50,0.007945) (100,0.037135) (250,0.240889) (500,0.943536)
+    };
+    \draw[blue,dashed,thick] plot[mark=square*] coordinates {
+      (25,0.002400) (50,0.008265) (100,0.037435) (250,0.230964) (500,0.974159)
+    };
+    \draw[teal,thick] plot[mark=triangle*] coordinates {
+      (25,0.001628) (50,0.004915) (100,0.016066) (250,0.078458) (500,0.335777)
+    };
+    \draw[teal,dashed,thick] plot[mark=diamond*] coordinates {
+      (25,0.001383) (50,0.003476) (100,0.010204) (250,0.048096) (500,0.188980)
+    };
+    \draw[orange!80!black,thick] plot[mark=*] coordinates {
+      (25,0.003677) (50,0.013661) (100,0.068344) (250,0.713513) (500,2.988860)
+    };
+    \draw[orange!80!black,dashed,thick] plot[mark=square*] coordinates {
+      (25,0.001768) (50,0.006021) (100,0.019692) (250,0.117907) (500,0.544220)
+    };
+  \end{tikzpicture}
+  \par\smallskip
+  \begin{tabular}{ll}
+    \textcolor{blue}{\rule{6mm}{0.5pt}} DIJK-MAT-LIN &
+    \textcolor{blue}{- - -} DIJK-MAT-HEAP \\
+    \textcolor{teal}{\rule{6mm}{0.5pt}} DIJK-LST-LIN &
+    \textcolor{teal}{- - -} DIJK-LST-HEAP \\
+    \textcolor{orange!80!black}{\rule{6mm}{0.5pt}} BF-MAT &
+    \textcolor{orange!80!black}{- - -} BF-LST
+  \end{tabular}
+  \caption{Wstępne porównanie median czasu przy gęstości 50\%. Każdy punkt podsumowuje 200 grafów, po~trzy pomiary na~graf. Linie łączą zmierzone punkty.}
+  \label{fig:preliminary-timing-comparison}
+\end{figure}

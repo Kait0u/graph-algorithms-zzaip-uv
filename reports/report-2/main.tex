@@ -625,13 +625,117 @@ Przy wyborze parametrów uwzględniono także doświadczenia z~uruchamiania prog
 
 \reportchapter{Wstępne porównanie algorytmów}
 
-\PlaceholderNote
+Konfiguracja grafów oznacza w~tym rozdziale parę parametrów: liczbę wierzchołków i~gęstość. Pomiary objęły wszystkie 30 konfiguracji wynikających z~połączenia rozmiarów 25, 50, 100, 250 i~500 z~gęstościami 1\%, 5\%, 20\%, 50\%, 90\% i~100\%.
+
+Dla każdej konfiguracji wygenerowano próbę 200 grafów. Z~każdego grafu przygotowano jedną instancję zadaniową \texttt{GraphProblem}, zawierającą graf, źródło, cel i~flagę osiągalności. Powstała w~ten sposób próba 200 zadań była wspólna dla wszystkich badanych wariantów implementacyjnych.
+
+Wariant implementacyjny określa algorytm, reprezentację grafu oraz~sposób wyboru następnego wierzchołka, jeżeli algorytm go wymaga. Zbadano sześć wariantów:
+\begin{itemize}
+  \item \texttt{DIJK-MAT-LIN}: Dijkstra, macierz sąsiedztwa, wybór liniowy;
+  \item \texttt{DIJK-MAT-HEAP}: Dijkstra, macierz sąsiedztwa, wybór kopcowy;
+  \item \texttt{DIJK-LST-LIN}: Dijkstra, lista sąsiedztwa, wybór liniowy;
+  \item \texttt{DIJK-LST-HEAP}: Dijkstra, lista sąsiedztwa, wybór kopcowy;
+  \item \texttt{BF-MAT}: Bellman--Ford, macierz sąsiedztwa;
+  \item \texttt{BF-LST}: Bellman--Ford, lista sąsiedztwa.
+\end{itemize}
+
+Najpierw uruchomiono program pomiaru czasu i~metryk logicznych, a~następnie osobny program pomiaru pamięci. Oba programy wykonały pełny plan 30 konfiguracji grafów. Ziarna generatorów grafów i~zadań wynosiły 42, a~maksymalny współczynnik wagi 1,1. Oba programy odtwarzały próby grafów i~zadań z~tych samych ustawień. Dla każdej konfiguracji grafów sprawdzono zgodność zapisanych źródeł, celów i~flag osiągalności między programami.
+
+Programy wykonano w~profilu kompilacji \texttt{release}. Dla każdej instancji zadaniowej wykonano po~trzy pomiary czasu każdego z~sześciu wariantów implementacyjnych. Każdemu pomiarowi czasu towarzyszyło osobne wywołanie tego samego wariantu dla tej samej instancji, służące zliczaniu operacji logicznych. Program pamięciowy wykonywał po~trzy pomiary pamięci dla każdej pary: wariant implementacyjny i~instancja zadaniowa.
+
+Czas obejmował wykonanie algorytmu wraz z~inicjalizacją i~zwolnieniem struktur wyniku. Generowanie grafów, przygotowanie zadań, budowa reprezentacji, zapis CSV i~zbieranie metryk logicznych odbywały się poza tym pomiarem. Wywołania wykonywano kolejno, w~stałej kolejności wariantów implementacyjnych, bez osobnej rozgrzewki.
+
+Zapisano 108\,000 poprawnie zakończonych pomiarów czasu: 30 konfiguracji grafów $\times$ 200 instancji zadaniowych $\times$ 6 wariantów implementacyjnych $\times$ 3 powtórzenia. Dla każdej konfiguracji grafów pominięto 21 zaplanowanych wariantów A* i~Floyda--Warshalla, których implementacje nie były jeszcze dostępne. Pominięcia zapisano oddzielnie i~wyłączono z~zestawień. Pełny przebieg programu pamięciowego również dostarczył 108\,000 poprawnie zakończonych pomiarów. Wcześniejszy przebieg tego programu przerwał limit czasu uruchomienia. Jego częściowe wyniki wyłączono z~analizy, a~program uruchomiono ponownie od~początku.
+
+Wyniki agregowano osobno dla każdego wariantu implementacyjnego w~każdej konfiguracji grafów. Każde takie zestawienie obejmowało 200 instancji zadaniowych i~po~trzy pomiary dla każdej instancji. Agregację wykonano w~dwóch krokach:
+\begin{enumerate}
+  \item Dla każdej z~200 instancji zadaniowych uporządkowano trzy pomiary czasu i~wybrano środkową wartość. Jest to mediana powtórzeń dla jednej instancji zadaniowej.
+  \item Uporządkowano 200 uzyskanych median i~obliczono średnią arytmetyczną wartości na~pozycjach 100 i~101. Jest to mediana dla całej próby zadań.
+\end{enumerate}
+Określenie „mediana czasu” w~poniższych tabelach, na~wykresie i~w~omówieniu oznacza wynik drugiego kroku. Każda taka wartość podsumowuje 600 pomiarów jednego wariantu implementacyjnego w~jednej konfiguracji grafów, z~zachowaniem podziału na~200 instancji zadaniowych. Tych samych dwóch kroków użyto do~podsumowania metryk logicznych i~pamięciowych. Podawany zakres to minimum i~maksimum 200 median instancji zadaniowych.
+
+Przedstawione w niniejszym raporcie zestawienie przedstawia wybrane wyniki pełnego przebiegu aplikacji. Szczegółową analizę wszystkich parametrów i~pytania badawcze pozostawiono na~kolejne etapy pracy.
+
+\begin{center}
+  \fcolorbox{black!30}{CodeBackground}{%
+    \begin{minipage}{0.92\textwidth}
+      \small \textbf{Kod źródłowy:}\\
+      \path{project/crates/performance-experiments/src/main.rs}\\
+      \path{project/crates/memory-experiments/src/main.rs}\\
+      \path{project/crates/experiment-shared/src/runner.rs}
+    \end{minipage}%
+  }
+\end{center}
+
+\newpage
+\section{Wstępne wyniki czasowe}
+
+Tabela~\ref{tab:preliminary-timing-comparison} przedstawia wyniki przy gęstości 50\% dla trzech rozmiarów grafu. Wykres~\ref{fig:preliminary-timing-comparison} uwzględnia wszystkie pięć badanych rozmiarów przy tej gęstości.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    Wariant implementacyjny & 25 wierzchołków & 100 wierzchołków & 500 wierzchołków \\
+    & [$\mu$s] & [$\mu$s] & [$\mu$s] \\
+    \midrule
+    DIJK-MAT-LIN & 2,184 & 37,135 & 943,536 \\
+    DIJK-MAT-HEAP & 2,400 & 37,435 & 974,159 \\
+    DIJK-LST-LIN & 1,628 & 16,066 & 335,777 \\
+    DIJK-LST-HEAP & 1,383 & 10,204 & 188,980 \\
+    BF-MAT & 3,677 & 68,344 & 2988,860 \\
+    BF-LST & 1,768 & 19,692 & 544,220 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Mediany czasu przy gęstości 50\%, obliczone z~median powtórzeń dla poszczególnych grafów.}
+  \label{tab:preliminary-timing-comparison}
+\end{table}
+
+\input{figures/preliminary-timing-comparison.tex}
+
+Dla 500 wierzchołków i~gęstości 50\% najniższą medianę uzyskał wariant DIJK-LST-HEAP: około 189~$\mu$s. Mediana BF-LST wyniosła około 544~$\mu$s, a~BF-MAT około 2989~$\mu$s. Stosunek median BF-LST do~DIJK-LST-HEAP wyniósł około 2,9. Dla macierzy wariant liniowy Dijkstry uzyskał nieco niższą medianę od~kopcowego.
+
+Przy konfiguracji grafów o~500 wierzchołkach i~gęstości 100\% mediana DIJK-MAT-HEAP wyniosła około 241~$\mu$s, a~DIJK-LST-HEAP około 354~$\mu$s. W~tym przypadku macierz była korzystniejsza. Wyniki wskazują, że wybór reprezentacji i~mechanizmu wyboru wierzchołka wymaga uwzględnienia właściwości grafu.
+
+Metryki logiczne dostarczają dodatkowego kontekstu. Dla BF-LST i~BF-MAT przy 500 wierzchołkach i~gęstości 50\% mediana liczby przejść wyniosła 4, a~zakres od~3 do~5. Wczesne zakończenie ograniczało zatem liczbę przejść w~tej próbie. Identyczne mediany liczby porównań i~aktualizacji obu reprezentacji towarzyszyły różnym czasom wykonania. Zliczane operacje nie obejmują całego kosztu przeglądania reprezentacji grafu.
+
+\section{Wstępne wyniki pamięciowe}
+
+Tabela~\ref{tab:preliminary-memory-comparison} przedstawia szczytową liczbę śledzonych bajtów dla konfiguracji grafów o~500 wierzchołkach i~gęstości 50\%. Dla każdego wariantu implementacyjnego najpierw obliczono medianę powtórzeń dla każdej instancji zadaniowej, a~następnie medianę i~zakres tych wartości dla całej próby 200 zadań. Pomiar obejmuje przydziały na~stercie śledzone w~bieżącym wątku podczas wywołania, w~tym struktury wyniku. Graf wejściowy jest przygotowany wcześniej.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{lrr}
+    \toprule
+    Wariant implementacyjny & Mediana [B] & Zakres median instancji zadaniowych [B] \\
+    \midrule
+    DIJK-MAT-LIN & 16\,500 & 16\,500--16\,500 \\
+    DIJK-MAT-HEAP & 40\,576 & 40\,576--65\,152 \\
+    DIJK-LST-LIN & 16\,500 & 16\,500--16\,500 \\
+    DIJK-LST-HEAP & 40\,576 & 40\,576--65\,152 \\
+    BF-MAT & 16\,000 & 16\,000--16\,000 \\
+    BF-LST & 16\,000 & 16\,000--16\,000 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Wstępne wyniki pomiaru pamięci dla 500 wierzchołków i~gęstości 50\%.}
+  \label{tab:preliminary-memory-comparison}
+\end{table}
+
+Przy tej konfiguracji grafów warianty kopcowe Dijkstry wymagały więcej śledzonej pamięci niż warianty liniowe i~Bellman--Ford. Równe mediany między reprezentacjami dotyczą struktur tworzonych podczas wywołania. Koszt przechowywania grafu wejściowego pozostaje poza granicą tego pomiaru.
+
+\section{Ograniczenia wstępnego porównania}
+
+Wyniki pochodzą z~jednego pełnego przebiegu każdego programu pomiarowego przez 30 konfiguracji grafów. W~każdej konfiguracji dla każdej pary: wariant implementacyjny i~instancja zadaniowa wykonano trzy powtórzenia pomiaru. Stała kolejność wariantów implementacyjnych, brak osobnej rozgrzewki i~pozostałe obciążenie systemu mogą wpływać na~czasy. Dla najmniejszych grafów znaczenie ma również narzut pomiaru bardzo krótkich wywołań.
+
+Przedstawione zestawienia opisują wybrane konfiguracje grafów i~mediany dla poszczególnych wariantów implementacyjnych. Dalsza analiza obejmie rozrzut wyników, pozostałe wielkości pomiarowe oraz~porównanie wszystkich algorytmów po~ich wdrożeniu.
 
 \reportchapter{Podsumowanie}
 
 W~raporcie przedstawiono wspólny model grafu oraz~implementacje algorytmów Dijkstry i~Bellmana--Forda. Ich wyniki sprawdzono na~małych grafach, porównując wyniki z~obliczeniami ręcznymi także dla wybranych przypadków szczególnych.
 
-Pomiary pilotażowe wskazały koszt przygotowania dużych prób w~obecnej implementacji. Na~tej podstawie ograniczono planowany zakres rozmiarów i~liczebność próby. Wstępne porównanie czasu działania dostępnych wariantów wymaga osobnych pomiarów. Dalsze etapy obejmą implementację A* i~Floyda--Warshalla oraz~badania na~uzgodnionych konfiguracjach grafów.
+Pomiary pilotażowe wskazały koszt przygotowania dużych prób w~obecnej implementacji. Na~tej podstawie ograniczono planowany zakres rozmiarów i~liczebność próby. Osobny pełny przebieg pomiarowy dostarczył wstępnego porównania czasu działania dostępnych wariantów implementacyjnych na~uzgodnionej macierzy konfiguracji grafów. Dalsze etapy obejmą implementację A* i~Floyda--Warshalla oraz~szczegółową analizę wyników.
 
 \renewcommand{\lstlistlistingname}{Spis listingów}
 \renewcommand{\lstlistingname}{Listing}
