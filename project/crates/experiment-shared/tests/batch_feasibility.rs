@@ -2,7 +2,7 @@
 
 use std::time::{Duration, Instant};
 
-use experiment_shared::runner::{PreparedGraph, run_algorithm};
+use experiment_shared::runner::{PreparedGraphPair, run_algorithm};
 use graph_core::utils::experiments::{
     algorithm_configurations::{
         AlgorithmConfiguration, BF_LST, BF_MAT, DIJK_LST_HEAP, DIJK_LST_LIN, DIJK_MAT_HEAP,
@@ -78,7 +78,7 @@ fn run_batch_pilot(vertex_count: u16, sample_size: u64, target_size: u64) {
 
         for (index, problem) in problems.iter().enumerate() {
             let representation_start = Instant::now();
-            let graph = PreparedGraph::new(problem);
+            let graph = PreparedGraphPair::new(problem);
             let representation_time = representation_start.elapsed();
             representation_duration += representation_time;
             print_timing(
@@ -157,7 +157,8 @@ fn run_batch_pilot(vertex_count: u16, sample_size: u64, target_size: u64) {
         );
         println!(
             "  Sum of measured phases:              {:.3} s",
-            (preparation_total + representation_duration + algorithm_duration).as_secs_f64() * factor
+            (preparation_total + representation_duration + algorithm_duration).as_secs_f64()
+                * factor
         );
         println!(
             "  Estimates assume constant per-graph cost; they exclude printing, CSV output and \

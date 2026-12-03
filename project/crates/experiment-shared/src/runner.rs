@@ -81,7 +81,7 @@ pub fn run_experiment<M: Measurement>(
         log::info!("Running {algorithm_id}.");
         for (problem_id, problem) in problems.iter().enumerate() {
             // Building the representations is deliberately outside the measurements.
-            let graph = PreparedGraph::new(problem);
+            let graph = PreparedGraphPair::new(problem);
             for repetition in 1..=repetitions {
                 let mut run = || run_algorithm(configuration, &graph, problem.source, None);
                 let measured = measurement.measure(&mut run);
@@ -180,12 +180,12 @@ pub fn is_supported(configuration: AlgorithmConfiguration) -> bool {
 }
 
 /// Both representations of a problem, built before measurements begin.
-pub struct PreparedGraph {
+pub struct PreparedGraphPair {
     pub list: AdjacencyListGraph,
     pub matrix: AdjacencyMatrixGraph,
 }
 
-impl PreparedGraph {
+impl PreparedGraphPair {
     /// Build the representations used by the currently available algorithms.
     pub fn new(problem: &GraphProblem) -> Self {
         Self {
@@ -198,7 +198,7 @@ impl PreparedGraph {
 /// Run an available configuration, optionally counting its operations.
 pub fn run_algorithm(
     configuration: AlgorithmConfiguration,
-    graph: &PreparedGraph,
+    graph: &PreparedGraphPair,
     source: VertexId,
     observer: Option<&mut MetricsAlgorithmObserver>,
 ) -> Result<(), String> {
