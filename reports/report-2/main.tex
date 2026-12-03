@@ -130,13 +130,13 @@ Metoda \texttt{add\_vertex} dodaje wierzchołek i~zwraca jego identyfikator, a~\
 % Listing trzech powyższych obiektów? Może nie.
 
 \section{Algorytm Dijkstry}
-W~projekcie zaimplementowano dwa warianty algorytmu Dijkstry, różniące się mechanizmem wyboru następnego wierzchołka: \texttt{LinearDijkstra} (wybór liniowy) oraz \texttt{HeapDijkstra} (wybór wykorzystujący kopiec binarny). Zastosowanie dwóch mechanizmów wyboru pozwala porównać koszt prostego przeszukiwania tablicy z~kosztem obsługi kopca. Oddzielne wykonanie każdego z~nich z~listą bądź~macierzą sąsiedztwa umożliwia także zbadanie wpływu reprezentacji grafu.
+W~projekcie przygotowano dwie implementacje algorytmu Dijkstry, różniące się mechanizmem wyboru następnego wierzchołka: \texttt{LinearDijkstra} (wybór liniowy) oraz \texttt{HeapDijkstra} (wybór wykorzystujący kopiec binarny). Zastosowanie dwóch mechanizmów wyboru pozwala porównać koszt prostego przeszukiwania tablicy z~kosztem obsługi kopca. Każda implementacja może korzystać z~listy lub~macierzy sąsiedztwa. Połączenie algorytmu, reprezentacji grafu i~mechanizmu wyboru wierzchołka nazywane jest dalej wariantem implementacyjnym.
 
-Oba warianty przyjmują referencję do~grafu o~wybranej reprezentacji oraz \texttt{VertexId} wierzchołka źródłowego. Wywołanie funkcji \texttt{run} lub \texttt{run\_with\_metrics} (dla wersji wzbogaconej o~zbieranie metryk) zwraca obiekt \texttt{ResultSSSP}, który zawiera listę odległości oraz~listę poprzedników dla każdego wierzchołka, umożliwiającą rekonstrukcję ścieżek. W~wyniku odległość \texttt{None} oznacza wierzchołek nieosiągalny, natomiast poprzednik \texttt{None} oznacza brak zapisanego poprzednika, również dla samego źródła\footnote{Dla pozostałych klas problemów planowane są analogiczne typy wyników: \texttt{ResultSPSP} i~\texttt{ResultAPSP}.}.
+Obie implementacje przyjmują referencję do~grafu o~wybranej reprezentacji oraz \texttt{VertexId} wierzchołka źródłowego. Wywołanie funkcji \texttt{run} lub \texttt{run\_with\_metrics} (dla wersji wzbogaconej o~zbieranie metryk) zwraca obiekt \texttt{ResultSSSP}, który zawiera listę odległości oraz~listę poprzedników dla każdego wierzchołka, umożliwiającą rekonstrukcję ścieżek. W~wyniku odległość \texttt{None} oznacza wierzchołek nieosiągalny, natomiast poprzednik \texttt{None} oznacza brak zapisanego poprzednika, również dla samego źródła\footnote{Dla pozostałych klas problemów planowane są analogiczne typy wyników: \texttt{ResultSPSP} i~\texttt{ResultAPSP}.}.
 
 Implementacje powstały z myślą o możliwie abstrakcyjnym sposobie patrzenia na reprezentację grafu. Dzięki temu do funkcji \texttt{run} można przekazać każdą rozważaną reprezentację, dzięki wykorzystaniu cechy \texttt{GraphRepresentation}.
 
-W~obu wariantach inicjalizowane są dwie tablice: odległości od~wierzchołka źródłowego oraz~poprzedników. Początkowo odległość źródła wynosi zero, natomiast pozostałe odległości i~wszyscy poprzednicy mają wartość \texttt{None}, ponieważ nie są jeszcze znani. Podczas przetwarzania wierzchołka sprawdzane są jego łuki wychodzące. Jeżeli przez aktualny wierzchołek prowadzi krótsza droga do~sąsiada, zapisywana jest nowa odległość oraz~poprzednik.
+W~obu implementacjach inicjalizowane są dwie tablice: odległości od~wierzchołka źródłowego oraz~poprzedników. Początkowo odległość źródła wynosi zero, natomiast pozostałe odległości i~wszyscy poprzednicy mają wartość \texttt{None}, ponieważ nie są jeszcze znani. Podczas przetwarzania wierzchołka sprawdzane są jego łuki wychodzące. Jeżeli przez aktualny wierzchołek prowadzi krótsza droga do~sąsiada, zapisywana jest nowa odległość oraz~poprzednik.
 
 \subsection{Wybór liniowy}
 
@@ -155,7 +155,7 @@ if distance != current_distance {
 }
 \end{lstlisting}
 
-Oba warianty korzystają ze~wspólnego interfejsu grafu, dzięki czemu mogą pracować zarówno z~listą, jak i~macierzą sąsiedztwa. Daje to cztery konfiguracje przeznaczone do~porównania. Funkcja \texttt{run} wykonuje algorytm bez zliczania operacji, natomiast \texttt{run\_with\_metrics} pozwala przekazać obserwatora zbierającego metryki. Poprawność działania algorytmu wymaga wag nieujemnych; obecna implementacja nie sprawdza tego warunku.
+Obie implementacje korzystają ze~wspólnego interfejsu grafu, dzięki czemu mogą pracować zarówno z~listą, jak i~macierzą sąsiedztwa. Daje to cztery warianty implementacyjne przeznaczone do~porównania. Funkcja \texttt{run} wykonuje algorytm bez zliczania operacji, natomiast \texttt{run\_with\_metrics} pozwala przekazać obserwatora zbierającego metryki. Poprawność działania algorytmu wymaga wag nieujemnych; obecna implementacja nie sprawdza tego warunku.
 
 \begin{center}
   \fcolorbox{black!30}{CodeBackground}{%
@@ -226,13 +226,13 @@ pub struct GraphProblem {
 }
 \end{lstlisting}
 
-\texttt{RandomGraphGenerator} tworzy próbę definicji grafów dla zadanej liczby wierzchołków, gęstości i~liczebności próby. Następnie \texttt{GraphProblemGenerator} przygotowuje z~każdej definicji jedną instancję: losuje różne wierzchołki źródłowy i~docelowy oraz~za~pomocą przeszukiwania wszerz sprawdza, czy cel jest osiągalny. Wynik sprawdzenia jest metadaną zadania, a~nie daną przekazywaną algorytmowi najkrótszej ścieżki. Osobne ziarna generatorów grafów i~zadań umożliwiają odtworzenie próby przy tych samych ustawieniach.
+\texttt{RandomGraphGenerator} tworzy próbę grafów, zapisanych jako \texttt{GraphDefinition}, dla zadanej liczebności próby i~konfiguracji grafów. Konfiguracja grafów oznacza parę parametrów: liczbę wierzchołków i~gęstość. Następnie \texttt{GraphProblemGenerator} przygotowuje z~każdej definicji jedną instancję zadaniową: losuje różne wierzchołki źródłowy i~docelowy oraz~za~pomocą przeszukiwania wszerz sprawdza, czy cel jest osiągalny. Wynik sprawdzenia jest metadaną zadania, a~nie daną przekazywaną algorytmowi najkrótszej ścieżki. Osobne ziarna generatorów grafów i~zadań umożliwiają odtworzenie próby przy tych samych ustawieniach.
 
-Tak przygotowana próba jest wykorzystywana przez kolejne konfiguracje algorytmów, dzięki czemu porównania dotyczą tych samych instancji. Przed wywołaniem z~definicji powstają reprezentacje grafu, a~algorytm otrzymuje dane odpowiednie dla swojej klasy problemu. Zależności między tymi etapami przedstawiono na~rysunku~\ref{fig:graph-problem-flow}.
+Tak przygotowana próba zadań jest wykorzystywana przez kolejne warianty implementacyjne, dzięki czemu porównania dotyczą tych samych instancji zadaniowych. Przed wywołaniem z~definicji powstają reprezentacje grafu, a~algorytm otrzymuje dane odpowiednie dla swojej klasy problemu. Zależności między tymi etapami przedstawiono na~rysunku~\ref{fig:graph-problem-flow}.
 
 \input{figures/graph-problem-flow.tex}
 
-Zaimplementowane obecnie algorytmy Dijkstry i~Bellmana--Forda rozwiązują problem SSSP: otrzymują graf oraz~źródło i~wyznaczają odległości do~wszystkich wierzchołków. Dane źródła i~celu przewidziano także dla problemu SPSP, a~sam graf --- dla APSP. Obsługa A* i~Floyda--Warshalla w~programie pomiarowym należy do~dalszych etapów pracy; obecnie konfiguracje tych algorytmów są pomijane. Budowa reprezentacji odbywa się przed pomiarem pojedynczego wywołania algorytmu.
+Zaimplementowane obecnie algorytmy Dijkstry i~Bellmana--Forda rozwiązują problem SSSP: otrzymują graf oraz~źródło i~wyznaczają odległości do~wszystkich wierzchołków. Dane źródła i~celu przewidziano także dla problemu SPSP, a~sam graf --- dla APSP. Obsługa A* i~Floyda--Warshalla w~programie pomiarowym należy do~dalszych etapów pracy; obecnie warianty implementacyjne tych algorytmów są pomijane. Budowa reprezentacji odbywa się przed pomiarem pojedynczego wywołania algorytmu.
 
 \begin{center}
   \fcolorbox{black!30}{CodeBackground}{%
@@ -248,7 +248,7 @@ Zaimplementowane obecnie algorytmy Dijkstry i~Bellmana--Forda rozwiązują probl
 \subsection{Zbieranie metryk wykonania}
 \label{sec:execution-metrics}
 
-Dla tej samej instancji zadaniowej i~konfiguracji algorytmu wykonywane są osobne przebiegi służące pomiarowi czasu, zliczaniu operacji oraz~pomiarowi pamięci. Każdy przebieg korzysta z~odpowiedniego mechanizmu pomiarowego, przedstawionego na~rysunku~\ref{fig:measurement-contexts}. Podział na~trzy konteksty jest niezależny od~liczby powtórzeń pomiarów.
+Dla tej samej instancji zadaniowej i~wariantu implementacyjnego wykonywane są osobne przebiegi służące pomiarowi czasu, zliczaniu operacji oraz~pomiarowi pamięci. Każdy przebieg korzysta z~odpowiedniego mechanizmu pomiarowego, przedstawionego na~rysunku~\ref{fig:measurement-contexts}. Podział na~trzy konteksty jest niezależny od~liczby powtórzeń pomiarów.
 
 \input{figures/measurement-contexts.tex}
 
@@ -296,7 +296,7 @@ Struktura \texttt{AlgorithmLogicMetrics} przechowuje liczniki przedstawione w~ta
   \label{tab:algorithm-logic-metrics}
 \end{table}
 
-Pomiar czasu i~zliczanie operacji wykonywane są w~osobnych wywołaniach algorytmu dla tej samej instancji zadania. Podczas pomiaru czasu funkcja \texttt{run} korzysta z~\texttt{NoOpAlgorithmObserver}, który nie prowadzi liczników. Następnie \texttt{run\_with\_metrics} wykonuje algorytm ponownie z~obserwatorem zbierającym metryki. Rozdzielenie tych wywołań pozwala uniknąć zliczania operacji w~mierzonym przebiegu czasowym.
+Pomiar czasu i~zliczanie operacji wykonywane są w~osobnych wywołaniach algorytmu dla tej samej instancji zadaniowej. Podczas pomiaru czasu funkcja \texttt{run} korzysta z~\texttt{NoOpAlgorithmObserver}, który nie prowadzi liczników. Następnie \texttt{run\_with\_metrics} wykonuje algorytm ponownie z~obserwatorem zbierającym metryki. Rozdzielenie tych wywołań pozwala uniknąć zliczania operacji w~mierzonym przebiegu czasowym.
 
 Czas wyznaczany jest jako różnica odczytów zegara monotonicznego \texttt{Instant} przed wywołaniem algorytmu i~po~jego zakończeniu. W~programie pomiarowym zastosowano \texttt{black\_box}, aby ograniczyć możliwość usunięcia obliczeń przez optymalizator kompilatora.
 
@@ -327,7 +327,7 @@ Autor rozważa w~Raporcie 3 lub 4 dalsze wydzielenie obsługi pomiarów logiczny
 
 W~celu weryfikacji poprawności przygotowano niewielkie grafy, dla których oczekiwane wyniki można wyznaczyć ręcznie. Wyniki obliczeń ręcznych zestawiono następnie z~wynikami implementacji.
 
-Algorytm Dijkstry sprawdzono w~czterech konfiguracjach: z~wyborem liniowym i~kopcowym, każdą dla listy oraz~macierzy sąsiedztwa. Algorytm Bellmana--Forda sprawdzono dla obu reprezentacji grafu.
+Algorytm Dijkstry sprawdzono w~czterech wariantach implementacyjnych: z~wyborem liniowym i~kopcowym, każdy dla listy oraz~macierzy sąsiedztwa. Algorytm Bellmana--Forda sprawdzono w~dwóch wariantach implementacyjnych, po~jednym dla każdej reprezentacji grafu.
 
 \section{Podstawowy przypadek testowy}
 
@@ -421,7 +421,7 @@ Ponieważ trzecie przejście nie zmieniło żadnej odległości, dalsze przejśc
   \label{tab:sssp-podstawowy-wynik}
 \end{table}
 
-Obliczenia ręczne prowadzą do~wektora odległości $(0,3,1,4)$ oraz~wektora poprzedników $(\text{brak},C,A,B)$. Test porównuje te wartości z~wynikami czterech konfiguracji Dijkstry i~dwóch konfiguracji Bellmana--Forda.
+Obliczenia ręczne prowadzą do~wektora odległości $(0,3,1,4)$ oraz~wektora poprzedników $(\text{brak},C,A,B)$. Test porównuje te wartości z~wynikami czterech wariantów implementacyjnych Dijkstry i~dwóch Bellmana--Forda.
 
 \newpage
 \subsection{Porównanie z~wynikami implementacji}
@@ -431,14 +431,14 @@ Na~rysunkach~\ref{fig:dijkstra-wyniki-implementacji} i~\ref{fig:bellman-ford-wyn
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/dijkstra-correctness-results.png}
-  \caption{Wyniki testu podstawowego dla czterech konfiguracji algorytmu Dijkstry.}
+  \caption{Wyniki testu podstawowego dla czterech wariantów implementacyjnych Dijkstry.}
   \label{fig:dijkstra-wyniki-implementacji}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/bellman-ford-correctness-results.png}
-  \caption{Wyniki testu podstawowego dla dwóch konfiguracji algorytmu Bellmana--Forda.}
+  \caption{Wyniki testu podstawowego dla dwóch wariantów implementacyjnych Bellmana--Forda.}
   \label{fig:bellman-ford-wyniki-implementacji}
 \end{figure}
 
@@ -455,19 +455,19 @@ Graf zawiera łuki $A\to B$ o~wadze 2 oraz~$C\to D$ o~wadze 1. Ze~źródła moż
 
 \textbf{Przebieg ręczny:} Początkowo $(d(A),d(B),d(C),d(D))=(0,\infty,\infty,\infty)$. Relaksacja $A\to B$ daje $d(B)=2$. Z~$B$ nie wychodzą żadne łuki, a~$C$ jest nieosiągalny, więc łuk $C\to D$ nie wyznacza drogi do~$D$. Dalsze relaksacje nie zmieniają odległości.
 
-Na~rysunkach~\ref{fig:dijkstra-niespojny-wyniki} i~\ref{fig:bellman-ford-niespojny-wyniki} wszystkie cztery konfiguracje Dijkstry i~obie konfiguracje Bellmana--Forda zwracają dla grafu niespójnego odległości $(0,2,\text{brak},\text{brak})$ oraz~poprzedników $(\text{brak},A,\text{brak},\text{brak})$, zgodnie z~obliczeniami ręcznymi. W~wynikach znak \texttt{-} oznacza brak wartości: dla odległości odpowiada nieosiągalnemu wierzchołkowi, a~dla poprzednika - jego brakowi.
+Na~rysunkach~\ref{fig:dijkstra-niespojny-wyniki} i~\ref{fig:bellman-ford-niespojny-wyniki} wszystkie cztery warianty implementacyjne Dijkstry i~oba Bellmana--Forda zwracają dla grafu niespójnego odległości $(0,2,\text{brak},\text{brak})$ oraz~poprzedników $(\text{brak},A,\text{brak},\text{brak})$, zgodnie z~obliczeniami ręcznymi. W~wynikach znak \texttt{-} oznacza brak wartości: dla odległości odpowiada nieosiągalnemu wierzchołkowi, a~dla poprzednika - jego brakowi.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/dijkstra-disconnected-results.png}
-  \caption{Wyniki testu grafu niespójnego dla czterech konfiguracji Dijkstry.}
+  \caption{Wyniki testu grafu niespójnego dla czterech wariantów implementacyjnych Dijkstry.}
   \label{fig:dijkstra-niespojny-wyniki}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/bellman-ford-disconnected-results.png}
-  \caption{Wyniki testu grafu niespójnego dla dwóch konfiguracji Bellmana--Forda.}
+  \caption{Wyniki testu grafu niespójnego dla dwóch wariantów implementacyjnych Bellmana--Forda.}
   \label{fig:bellman-ford-niespojny-wyniki}
 \end{figure}
 
@@ -481,7 +481,7 @@ W~testach obu algorytmów graf zawiera łuki $A\to B$ o~wadze 0, $B\to C$ o~wadz
 
 \textbf{Przebieg ręczny Bellmana--Forda:} Przy kolejności łuków $A\to B$, $A\to C$, $B\to C$ pierwsze przejście wyznacza $d(B)=0$ i~$d(C)=5$, a~następnie poprawia $d(C)$ na~$0+2=2$. Drugie przejście nie zmienia odległości; poprzednikami $B$ i~$C$ są odpowiednio $A$ i~$B$.
 
-W~przypadku łuku o~wadze zerowej wszystkie cztery konfiguracje Dijkstry zwracają odległości $(0,0,2)$ i~poprzedników $(\text{brak},A,B)$, jak na~rysunku~\ref{fig:dijkstra-zero-wyniki}. Wyniki są zgodne z~obliczeniami ręcznymi.
+W~przypadku łuku o~wadze zerowej wszystkie cztery warianty implementacyjne Dijkstry zwracają odległości $(0,0,2)$ i~poprzedników $(\text{brak},A,B)$, jak na~rysunku~\ref{fig:dijkstra-zero-wyniki}. Wyniki są zgodne z~obliczeniami ręcznymi.
 
 \begin{figure}[H]
   \centering
@@ -490,7 +490,7 @@ W~przypadku łuku o~wadze zerowej wszystkie cztery konfiguracje Dijkstry zwracaj
   \label{fig:dijkstra-zero-wyniki}
 \end{figure}
 
-Na~rysunku~\ref{fig:bellman-ford-zero-wyniki} obie konfiguracje Bellmana--Forda zwracają odległości $(0,0,2)$ i~poprzedników $(\text{brak},A,B)$. Wyniki są zgodne z~obliczeniami ręcznymi i~wynikami Dijkstry.
+Na~rysunku~\ref{fig:bellman-ford-zero-wyniki} oba warianty implementacyjne Bellmana--Forda zwracają odległości $(0,0,2)$ i~poprzedników $(\text{brak},A,B)$. Wyniki są zgodne z~obliczeniami ręcznymi i~wynikami Dijkstry.
 
 \begin{figure}[H]
   \centering
@@ -507,7 +507,7 @@ W~teście Bellmana--Forda graf zawiera łuki $A\to B$ o~wadze 4, $B\to C$ o~wadz
 
 \textbf{Przebieg ręczny:} Przy kolejności łuków $A\to B$, $A\to C$, $B\to C$ pierwsze przejście wyznacza kolejno $d(B)=4$, $d(C)=5$, a~następnie poprawia $d(C)$ na~$4-3=1$. Drugie przejście nie zmienia odległości; poprzednikiem $C$ jest $B$.
 
-Na~rysunku~\ref{fig:bellman-ford-ujemna-wyniki} obie konfiguracje Bellmana--Forda zwracają dla grafu z~ujemną wagą odległości $(0,4,1)$ i~poprzedników $(\text{brak},A,B)$, zgodnie z~wynikami ręcznymi.
+Na~rysunku~\ref{fig:bellman-ford-ujemna-wyniki} oba warianty implementacyjne Bellmana--Forda zwracają dla grafu z~ujemną wagą odległości $(0,4,1)$ i~poprzedników $(\text{brak},A,B)$, zgodnie z~wynikami ręcznymi.
 
 \begin{figure}[H]
   \centering
@@ -524,7 +524,7 @@ W~teście Bellmana--Forda graf zawiera łuki $A\to B$ o~wadze 1, $B\to C$ o~wadz
 
 \textbf{Przebieg ręczny:} Przy kolejności łuków $A\to B$, $B\to C$, $C\to B$ po~pierwszym przejściu odległości wynoszą $(0,0,-1)$, a~po~drugim $(0,-1,-2)$. Kolejna relaksacja $B\to C$ daje $-1-2=-3<-2$, co wskazuje na~osiągalny cykl ujemny.
 
-W~przypadku osiągalnego cyklu ujemnego obie konfiguracje Bellmana--Forda zwracają oczekiwany błąd \texttt{NegativeCycle}, co przedstawia rysunek~\ref{fig:bellman-ford-cykl-wyniki}.
+W~przypadku osiągalnego cyklu ujemnego oba warianty implementacyjne Bellmana--Forda zwracają oczekiwany błąd \texttt{NegativeCycle}, co przedstawia rysunek~\ref{fig:bellman-ford-cykl-wyniki}.
 
 \begin{figure}[H]
   \centering
@@ -535,9 +535,7 @@ W~przypadku osiągalnego cyklu ujemnego obie konfiguracje Bellmana--Forda zwraca
 
 \reportchapter{Pomiary wstępne i~wykonalność planu}
 
-\section{Punkt wyjścia}
-
-W~Raporcie 1 zaproponowano sześć rozmiarów grafu, od~25 do~1000 wierzchołków, oraz~sześć poziomów gęstości, od~1\% do~100\%. Dla każdej z~36 konfiguracji przyjęto wstępnie próbę 1000 grafów. Wartości te dobrano na~etapie planowania, bez danych pomiarowych pozwalających ocenić czas realizacji takiego zakresu badań. Ich weryfikację przewidziano na~etapie pilotażu.
+W~Raporcie 1 zaproponowano sześć rozmiarów grafu, od~25 do~1000 wierzchołków, oraz~sześć poziomów gęstości, od~1\% do~100\%. Dla każdej z~36 konfiguracji grafów przyjęto wstępnie próbę 1000 grafów. Wartości te dobrano na~etapie planowania, bez danych pomiarowych pozwalających ocenić czas realizacji takiego zakresu badań. Ich weryfikację przewidziano na~etapie pilotażu.
 
 Po~przygotowaniu implementacji przeprowadzono pomiary czasu generowania grafów, przygotowania instancji zadaniowych i~wykonania dostępnych algorytmów dla małych partii dużych, gęstych grafów. Wyniki posłużyły do~oszacowania kosztu większych partii i~ustalenia zakresu, który pozwoli sprawnie wykonywać i~ponawiać eksperymenty.
 
@@ -549,7 +547,7 @@ Program przechowuje całą wygenerowaną próbę w~pamięci. Dla każdego grafu 
 
 \section{Weryfikacja planu eksperymentu}
 
-Dla grafów o~gęstości 100\% wykonano próby obejmujące po~jednym i~po~pięć grafów o~500 oraz~1000 wierzchołkach. Próby służyły oszacowaniu czasu potrzebnego na~przygotowanie i~przetworzenie większych partii grafów. Każdy z~sześciu dostępnych wariantów Dijkstry i~Bellmana--Forda uruchomiono trzykrotnie dla każdego grafu. Ziarna generatora grafów i~zadań wynosiły 42, a~maksymalny współczynnik wagi 1,1. Pomiary wykonano w~profilu \texttt{release}; wszystkie cztery testy zakończyły się powodzeniem.
+Dla grafów o~gęstości 100\% wykonano próby obejmujące po~jednym i~po~pięć grafów o~500 oraz~1000 wierzchołkach. Próby służyły oszacowaniu czasu potrzebnego na~przygotowanie i~przetworzenie większych partii grafów. Z~każdego grafu przygotowano jedną instancję zadaniową. Każdy z~sześciu dostępnych wariantów implementacyjnych Dijkstry i~Bellmana--Forda uruchomiono trzykrotnie dla każdej instancji zadaniowej. Ziarna generatora grafów i~zadań wynosiły 42, a~maksymalny współczynnik wagi 1,1. Pomiary wykonano w~profilu \texttt{release}; wszystkie cztery testy zakończyły się powodzeniem.
 
 \begin{center}
   \fcolorbox{black!30}{CodeBackground}{%
@@ -559,7 +557,7 @@ Dla grafów o~gęstości 100\% wykonano próby obejmujące po~jednym i~po~pięć
   }
 \end{center}
 
-W~tabeli~\ref{tab:dense-pilot-phases} zestawiono czasy poszczególnych etapów i~całego testu pilotażowego. Dla każdej pary graf--wariant ponownie budowano obie reprezentacje. Pomiar całego testu obejmował również wypisywanie wyników i~kończył się przed zakończeniem procesu. Pilotaż obejmował wyłącznie pomiary czasu.
+W~tabeli~\ref{tab:dense-pilot-phases} zestawiono czasy poszczególnych etapów i~całego testu pilotażowego. Dla każdej pary: instancja zadaniowa i~wariant implementacyjny ponownie budowano obie reprezentacje grafu. Pomiar całego testu obejmował również wypisywanie wyników i~kończył się przed zakończeniem procesu. Pilotaż obejmował wyłącznie pomiary czasu.
 
 \begin{table}[H]
   \centering
@@ -579,7 +577,7 @@ W~tabeli~\ref{tab:dense-pilot-phases} zestawiono czasy poszczególnych etapów i
   \label{tab:dense-pilot-phases}
 \end{table}
 
-Dla prób pięcioelementowych przygotowanie zadań trwało około 13 razy dłużej przy 1000 niż przy 500 wierzchołkach. W~obu przypadkach zajmowało więcej czasu niż wszystkie wywołania sześciu wariantów algorytmów łącznie.
+Dla prób pięcioelementowych przygotowanie zadań trwało około 13 razy dłużej przy 1000 niż przy 500 wierzchołkach. W~obu przypadkach zajmowało więcej czasu niż wszystkie wywołania sześciu wariantów implementacyjnych łącznie.
 
 Na~podstawie prób pięcioelementowych oszacowano czas wykonania większych partii, przyjmując stały koszt przetworzenia jednego grafu. Suma czasów zmierzonych etapów po~przeskalowaniu wynosi około 17,2~s dla 200 grafów o~500 wierzchołkach oraz~954,1~s (około 15,9~min) dla 1000 grafów o~1000 wierzchołkach. Szacunki pomijają zapis CSV, osobne przebiegi zbierania metryk oraz~algorytmy A* i~Floyda--Warshalla. Rzeczywisty czas dużej próby może odbiegać od~tych wartości, między innymi wskutek większego obciążenia pamięci.
 
@@ -600,24 +598,24 @@ Na~podstawie prób pięcioelementowych oszacowano czas wykonania większych part
 
 \section{Decyzja o ograniczeniu planu eksperymentów (Raport 1)}
 
-Na~podstawie wzrostu kosztu przygotowania prób i~szacunków z~pilotażu autor zdecydował się ograniczyć maksymalny rozmiar grafu do~500 wierzchołków oraz~przyjąć próbę 200 grafów na~każdą konfigurację rozmiaru i~gęstości. Pozostają rozmiary 25, 50, 100, 250 i~500 oraz~gęstości 1\%, 5\%, 20\%, 50\%, 90\% i~100\%, co daje 30 konfiguracji. Mniejsze próby ułatwią powtarzanie pomiarów i~ponawianie eksperymentów po~zmianach w~programie.
+Na~podstawie wzrostu kosztu przygotowania prób i~szacunków z~pilotażu autor zdecydował się ograniczyć maksymalny rozmiar grafu do~500 wierzchołków oraz~przyjąć próbę 200 grafów na~każdą konfigurację grafów. Pozostają rozmiary 25, 50, 100, 250 i~500 oraz~gęstości 1\%, 5\%, 20\%, 50\%, 90\% i~100\%, co daje 30 konfiguracji grafów. Mniejsze próby ułatwią powtarzanie pomiarów i~ponawianie eksperymentów po~zmianach w~programie.
 
 \begin{table}[H]
   \centering
   \small
   \begin{tabular}{lrrr}
     \toprule
-    Plan & Konfiguracje & Grafy na~konfigurację & Łącznie grafów \\
+    Plan & Konfiguracje grafów & Grafy na~konfigurację & Łącznie grafów \\
     \midrule
     Początkowy & 36 & 1000 & 36\,000 \\
     Zmieniony & 30 & 200 & 6000 \\
     \bottomrule
   \end{tabular}
-  \caption{Liczba instancji grafów w~planie początkowym i~po~ograniczeniu zakresu.}
+  \caption{Liczba grafów w~planie początkowym i~po~ograniczeniu zakresu.}
   \label{tab:pilot-plan-scope}
 \end{table}
 
-Łączna liczba instancji grafów zmniejsza się sześciokrotnie, przy zachowaniu pięciu rozmiarów i~wszystkich sześciu poziomów gęstości. Liczba wywołań algorytmów zależy dodatkowo od~liczby wariantów i~powtórzeń. Podane oszacowania czasu dotyczą pojedynczych konfiguracji danych; pozostałe rozmiary i~gęstości wymagają innego czasu przygotowania i~przetworzenia.
+Łączna liczba grafów zmniejsza się sześciokrotnie, przy zachowaniu pięciu rozmiarów i~wszystkich sześciu poziomów gęstości. Liczba wywołań algorytmów zależy dodatkowo od~liczby wariantów implementacyjnych i~powtórzeń pomiaru. Podane oszacowania czasu dotyczą pojedynczych konfiguracji grafów; pozostałe rozmiary i~gęstości wymagają innego czasu przygotowania i~przetworzenia.
 
 Przy wyborze parametrów uwzględniono także doświadczenia z~uruchamiania programu podczas prac implementacyjnych. Przyjęte wartości są praktycznym kompromisem między zakresem badań a~czasem ich realizacji. Pilotaż dotyczył kosztu obliczeń; ocena dokładności wyników uzyskanych z~próby 200 grafów wymaga osobnej analizy. Wnioski z~dalszych badań będą ograniczone do~grafów o~najwyżej 500 wierzchołkach. Autor nie przewiduje dalszych zmian zakresu, dopuszcza jednak jego dostrojenie po~wdrożeniu pozostałych algorytmów i~scenariuszy.
 
