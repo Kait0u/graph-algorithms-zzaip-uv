@@ -357,7 +357,6 @@ Algorytm Dijkstry sprawdzono w~czterech wariantach implementacyjnych: z~wyborem 
 
 Dla grafu przedstawionego na~rysunku~\ref{fig:dijkstra-small-graph} źródłem jest wierzchołek $A$. Wagi wszystkich łuków są nieujemne, dlatego na~tym samym grafie można porównać wyniki obu algorytmów.
 
-% Robocze miejsce rysunku; można go przenieść podczas pisania rozdziału.
 \input{figures/dijkstra-small-graph.tex}
 
 Oznaczenie $\infty$ w~poniższych tabelach oznacza, że odległość nie została jeszcze wyznaczona. W~implementacji odpowiada mu wartość \texttt{None}.
@@ -571,8 +570,6 @@ Przy wyborze początkowych parametrów nie uwzględniono w~pełni kosztu przygot
 
 Program przechowuje całą wygenerowaną próbę w~pamięci. Dla każdego grafu przygotowuje instancję \texttt{GraphProblem}, co obejmuje sprawdzenie osiągalności celu ze~źródła. Obecna implementacja przeszukiwania wszerz przegląda wszystkie łuki dla każdego odwiedzonego wierzchołka. Zwiększa to koszt przygotowania zadań, szczególnie dla dużych, gęstych grafów. Generowanie grafów i~przygotowanie zadań wydłużają cały eksperyment. Jest to jednak konieczna część przygotowania w przyjętym systemie realizacji eksperymentów. Czas obu czynności zmierzono oddzielnie od~czasu wywołań algorytmów.
 
-% Czas wykonania algorytmu obejmuje inicjalizację jego struktur oraz korzystanie z~przygotowanej reprezentacji, ale nie obejmuje generowania grafu ani przygotowania danych zadaniowych. Osobny pomiar czasu budowy lub konwersji reprezentacji jest możliwym rozszerzeniem planu, a~nie wcześniej zadeklarowaną metryką. Liczniki operacji na~strukturach mogą uwzględniać ich odczyty i~zapisy podczas pracy algorytmu; szczegółowa polityka zliczania wymaga ustalenia.
-
 \section{Weryfikacja planu eksperymentu}
 
 Dla grafów o~gęstości 100\% wykonano próby obejmujące po~jednym i~po~pięć grafów o~500 oraz~1000 wierzchołkach. Próby służyły oszacowaniu czasu potrzebnego na~przygotowanie i~przetworzenie większych partii grafów. Z~każdego grafu przygotowano jedną instancję zadaniową. Każdy z~sześciu dostępnych wariantów implementacyjnych Dijkstry i~Bellmana--Forda uruchomiono trzykrotnie dla każdej instancji zadaniowej. Ziarna generatora grafów i~zadań wynosiły 42, a~maksymalny współczynnik wagi 1,1. Pomiary wykonano w~profilu \texttt{release}; wszystkie cztery testy zakończyły się powodzeniem.
@@ -609,21 +606,6 @@ Dla prób pięcioelementowych przygotowanie zadań trwało około 13 razy dłuż
 
 Na~podstawie prób pięcioelementowych oszacowano czas wykonania większych partii, przyjmując stały koszt przetworzenia jednego grafu. Suma czasów zmierzonych etapów po~przeskalowaniu wynosi około 17,2~s dla 200 grafów o~500 wierzchołkach oraz~954,1~s (około 15,9~min) dla 1000 grafów o~1000 wierzchołkach. Szacunki pomijają zapis CSV, osobne przebiegi zbierania metryk oraz~algorytmy A* i~Floyda--Warshalla. Rzeczywisty czas dużej próby może odbiegać od~tych wartości, między innymi wskutek większego obciążenia pamięci.
 
-% Robocze rozróżnienie kosztów pamięciowych
-
-% Raport I~przewiduje porównanie działania algorytmów korzystających z~macierzy i~listy sąsiedztwa, ale nie definiuje osobnej metryki pamięci zajmowanej przez wejściową reprezentację grafu. Zaplanowana pamięć pomocnicza $M_{\mathrm{aux}}$ obejmuje struktury robocze i~wynikowe pojedynczego wywołania algorytmu, bez wejściowej reprezentacji grafu.
-
-% Obserwacje z~pomiaru pamięci: results/memory_20261127_102609/
-% Dla 200 grafów o~200 wierzchołkach i~gęstości 50\%, przy trzech powtórzeniach dla każdej instancji, zarejestrowano 3600 udanych pomiarów: po~600 dla każdego z~sześciu dostępnych wariantów Dijkstry i~Bellmana--Forda. Trzy powtórzenia dla tej samej instancji i~wariantu dawały identyczny wynik.
-% Bellman--Ford osiągał 6400 bajtów, zarówno dla macierzy, jak i~listy. Wynik odpowiada dwóm tablicom po~200 elementów, odległości i~poprzedników: $2 \cdot 200 \cdot 16 = 6400$ bajtów w~tym środowisku. Dijkstra z~wyborem liniowym osiągał 6600 bajtów: dodatkowe 200 bajtów odpowiada tablicy 200 wartości boolowskich. Stałe wyniki są zgodne ze~stałym rozmiarem tych struktur dla zadanej liczby wierzchołków.
-% Dijkstra z~kopcem osiągał 12544 albo 18688 bajtów. Zaobserwowane wartości są zgodne z~powiększaniem pojemności kopca: odpowiednio $6400 + 2048 + 4096 = 12544$ oraz $6400 + 4096 + 8192 = 18688$ bajtów. Podczas realokacji stary i~nowy bufor mogą być jednocześnie śledzone, przez co szczytowy wynik uwzględnia chwilowy koszt wzrostu pojemności, a~nie tylko końcowy rozmiar kolejki. Rozbicie to jest interpretacją zgodną z~kodem i~wynikami, nie osobnym pomiarem każdego bufora.
-% Dla macierzy mniejszy wynik wystąpił dla 11 grafów, a~większy dla 189; dla listy odpowiednio dla 13 i~187. W~sześciu grafach wyniki wariantów kopcowych różniły się między reprezentacjami. Możliwym wyjaśnieniem jest odmienna kolejność przeglądania łuków, wpływająca na~wzrost kolejki; sam pomiar nie dowodzi tej przyczyny.
-% Pomiar obejmuje szczytową liczbę bajtów przydzielonych na~stercie i~śledzonych w~bieżącym wątku podczas wywołania, w~tym struktury wyniku. Nie obejmuje wcześniej przygotowanej reprezentacji wejściowej, stosu ani~narzutu alokatora. Nie należy zatem interpretować równych wyników wariantów macierzowych i~listowych jako równego kosztu pamięci samych reprezentacji grafu.
-
-% Na~potrzeby dalszych badań proponuje się osobno określić pamięć $M_{\mathrm{graph}}$ zajmowaną przez wejściową reprezentację grafu. Pozwoliłoby to zestawić koszt samej macierzy lub listy sąsiedztwa z~pamięcią pomocniczą algorytmu. Sposób pomiaru lub oszacowania obu wielkości, w~tym uwzględnienie pojemności struktur i~narzutu alokacji, wymaga ustalenia i~weryfikacji podczas implementacji. Sumę tych wielkości można przedstawić osobno, pod warunkiem zachowania rozłącznych zakresów i~jasnego opisania metody.
-
-% Powyższe rozróżnienie ma charakter roboczy. Ostateczne metody i~ewentualne zmiany względem planu z~Raportu I~zostaną opisane w~odpowiednich raportach po~próbach implementacyjnych i~pilotażowych.
-
 \section{Decyzja o ograniczeniu planu eksperymentów (Raport 1)}
 
 Na~podstawie wzrostu kosztu przygotowania prób i~szacunków z~pilotażu autor zdecydował się ograniczyć maksymalny rozmiar grafu do~500 wierzchołków oraz~przyjąć próbę 200 grafów na~każdą konfigurację grafów. Pozostają rozmiary 25, 50, 100, 250 i~500 oraz~gęstości 1\%, 5\%, 20\%, 50\%, 90\% i~100\%, co daje 30 konfiguracji grafów. Mniejsze próby ułatwią powtarzanie pomiarów i~ponawianie eksperymentów po~zmianach w~programie.
@@ -646,10 +628,6 @@ Na~podstawie wzrostu kosztu przygotowania prób i~szacunków z~pilotażu autor z
 Łączna liczba grafów zmniejsza się sześciokrotnie, przy zachowaniu pięciu rozmiarów i~wszystkich sześciu poziomów gęstości. Liczba wywołań algorytmów zależy dodatkowo od~liczby wariantów implementacyjnych i~powtórzeń pomiaru. Podane oszacowania czasu dotyczą pojedynczych konfiguracji grafów; pozostałe rozmiary i~gęstości wymagają innego czasu przygotowania i~przetworzenia.
 
 Przy wyborze parametrów uwzględniono także doświadczenia z~uruchamiania programu podczas prac implementacyjnych. Przyjęte wartości są praktycznym kompromisem między zakresem badań a~czasem ich realizacji. Pilotaż dotyczył kosztu obliczeń; ocena dokładności wyników uzyskanych z~próby 200 grafów wymaga osobnej analizy. Wnioski z~dalszych badań będą ograniczone do~grafów o~najwyżej 500 wierzchołkach. Autor nie przewiduje dalszych zmian zakresu, dopuszcza jednak jego dostrojenie po~wdrożeniu pozostałych algorytmów i~scenariuszy.
-
-% Decyzja projektowa dotycząca planu eksperymentów
-% W~stosunku do~planu z~Raportu I przyjmuje się próbę 200 grafów na~każdą konfigurację rozmiaru i~gęstości oraz~rezygnuje z~rozmiaru 1000 wierzchołków. Pozostają rozmiary 25, 50, 100, 250 i~500 wierzchołków oraz~sześć wcześniej zaplanowanych poziomów gęstości, co daje 30 konfiguracji. Jest to decyzja projektowa ograniczająca koszt badań, a~nie wynik wykazujący statystyczną wystarczalność próby 200 grafów.
-% Dotychczasowy pilotaż porównywał m.in. próby 50, 200 i~1000 grafów o~200 wierzchołkach oraz~grafy o~100, 200 i~400 wierzchołkach przy próbie 200 grafów. Obejmował wyłącznie wariant kopcowy algorytmu Dijkstry i~gęstość 50\%; nie weryfikował rozmiaru 500 ani~pełnej macierzy. Wyniki i~ograniczenia zapisano w~pilot-receipts.md.
 
 \reportchapter{Wstępne porównanie algorytmów}
 
