@@ -56,10 +56,10 @@ Implementację przygotowano w~języku Rust, korzystając z~menedżera projektu C
     \hline
     Biblioteki & \begin{minipage}[t]{\linewidth}
       \begin{itemize}[nosep,leftmargin=*]
-        \item \texttt{rand} 0.10.3,
-        \item \texttt{min-heap} 1.0.0,
-        \item Polars 0.55.2~\cite{polars-nd-polars},
-        \item \texttt{allocation-counter} 0.8.1\strut
+        \item \texttt{rand} 0.10.3 - do generowania liczb pseudolosowych,
+        \item \texttt{min-heap} 1.0.0 - kopiec binarny,
+        \item Polars 0.55.2~\cite{polars-nd-polars} - do zbierania i zapisu danych (CSV),
+        \item \texttt{allocation-counter} 0.8.1 - alokator zliczający, do eksperymentów pamięciowych\strut
       \end{itemize}
     \end{minipage} \\
     \hline
@@ -70,7 +70,7 @@ Implementację przygotowano w~języku Rust, korzystając z~menedżera projektu C
   \label{tab:srodowisko-uruchomieniowe}
 \end{table}
 
-Pomiary wykonano kolejno, bez kontroli pozostałych procesów działających w~systemie. Szczegółowe konfiguracje grafów oraz~sposób pomiaru przedstawiono w~rozdziałach poświęconych pilotażowi i~wstępnemu porównaniu algorytmów.
+Pomiary wykonano kolejno, ignorując pozostałe procesy działające w~systemie. Szczegółowe konfiguracje grafów oraz~sposób pomiaru przedstawiono w~rozdziałach poświęconych pilotażowi i~wstępnemu porównaniu algorytmów.
 
 \section{Uruchomienie bieżącej wersji}
 
@@ -156,9 +156,7 @@ W~projekcie przygotowano dwie implementacje algorytmu Dijkstry, różniące się
 
 Obie implementacje przyjmują referencję do~grafu o~wybranej reprezentacji oraz \texttt{VertexId} wierzchołka źródłowego. Wywołanie funkcji \texttt{run} lub \texttt{run\_with\_metrics} (dla wersji wzbogaconej o~zbieranie metryk) zwraca obiekt \texttt{ResultSSSP}, który zawiera listę odległości oraz~listę poprzedników dla każdego wierzchołka, umożliwiającą rekonstrukcję ścieżek. W~wyniku odległość \texttt{None} oznacza wierzchołek nieosiągalny, natomiast poprzednik \texttt{None} oznacza brak zapisanego poprzednika, również dla samego źródła\footnote{Dla pozostałych klas problemów planowane są analogiczne typy wyników: \texttt{ResultSPSP} i~\texttt{ResultAPSP}.}.
 
-Implementacje powstały z myślą o możliwie abstrakcyjnym sposobie patrzenia na reprezentację grafu. Dzięki temu do funkcji \texttt{run} można przekazać każdą rozważaną reprezentację, dzięki wykorzystaniu cechy \texttt{GraphRepresentation}.
-
-W~obu implementacjach inicjalizowane są dwie tablice: odległości od~wierzchołka źródłowego oraz~poprzedników. Początkowo odległość źródła wynosi zero, natomiast pozostałe odległości i~wszyscy poprzednicy mają wartość \texttt{None}, ponieważ nie są jeszcze znani. Podczas przetwarzania wierzchołka sprawdzane są jego łuki wychodzące. Jeżeli przez aktualny wierzchołek prowadzi krótsza droga do~sąsiada, zapisywana jest nowa odległość oraz~poprzednik.
+Implementacje powstały z myślą o możliwie abstrakcyjnym sposobie patrzenia na reprezentację grafu. Dzięki temu do funkcji \texttt{run} można przekazać każdą rozważaną reprezentację, dzięki wykorzystaniu cechy \texttt{GraphRepresentation}. W~obu implementacjach inicjalizowane są dwie tablice: odległości od~wierzchołka źródłowego oraz~poprzedników. Początkowo odległość źródła wynosi zero, natomiast pozostałe odległości i~wszyscy poprzednicy mają wartość \texttt{None}, ponieważ nie są jeszcze znani. Podczas przetwarzania wierzchołka sprawdzane są jego łuki wychodzące. Jeżeli przez aktualny wierzchołek prowadzi krótsza droga do~sąsiada, zapisywana jest nowa odległość oraz~poprzednik.
 
 \subsection{Wybór liniowy}
 
@@ -256,7 +254,7 @@ Tak przygotowana próba zadań jest wykorzystywana przez kolejne warianty implem
 
 \input{figures/graph-problem-flow.tex}
 
-Zaimplementowane obecnie algorytmy Dijkstry i~Bellmana--Forda rozwiązują problem SSSP: otrzymują graf oraz~źródło i~wyznaczają odległości do~wszystkich wierzchołków. Dane źródła i~celu przewidziano także dla problemu SPSP, a~sam graf --- dla APSP. Obsługa A* i~Floyda--Warshalla w~programie pomiarowym należy do~dalszych etapów pracy; obecnie warianty implementacyjne tych algorytmów są pomijane. Budowa reprezentacji odbywa się przed pomiarem pojedynczego wywołania algorytmu.
+Zaimplementowane obecnie algorytmy Dijkstry i~Bellmana--Forda rozwiązują problem SSSP: otrzymują graf oraz~źródło i~wyznaczają odległości do~wszystkich wierzchołków. Dane źródła i~celu przewidziano także dla problemu SPSP, a~sam graf - dla APSP. Obsługa A* i~Floyda--Warshalla w~programie pomiarowym należy do~dalszych etapów pracy; obecnie warianty implementacyjne tych algorytmów są pomijane. Budowa reprezentacji odbywa się przed pomiarem pojedynczego wywołania algorytmu.
 
 \begin{center}
   \fcolorbox{black!30}{CodeBackground}{%
@@ -498,6 +496,7 @@ zgodnie z~obliczeniami ręcznymi. W~wynikach znak \texttt{-} oznacza brak warto�
   \label{fig:bellman-ford-niespojny-wyniki}
 \end{figure}
 
+\newpage
 \subsection{Łuk o~wadze zerowej}
 
 W~testach obu algorytmów graf zawiera łuki $A\to B$ o~wadze 0, $B\to C$ o~wadze 2 oraz~$A\to C$ o~wadze 5. Droga przez $B$ ma koszt $0+2=2$, więc jest krótsza od~drogi bezpośredniej o~koszcie 5. Oczekiwane odległości w~kolejności $(A,B,C)$ to $(0,0,2)$, a~poprzednicy to $(\text{brak},A,B)$.
@@ -656,7 +655,7 @@ Zapisano 108\,000 poprawnie zakończonych pomiarów czasu: 30 konfiguracji graf�
 Wyniki agregowano osobno dla każdego wariantu implementacyjnego w~każdej konfiguracji grafów. Każde takie zestawienie obejmowało 200 instancji zadaniowych i~po~trzy pomiary dla każdej instancji. Agregację wykonano w~dwóch krokach:
 \begin{enumerate}
   \item Dla każdej z~200 instancji zadaniowych uporządkowano trzy pomiary czasu i~wybrano środkową wartość. Jest to mediana powtórzeń dla jednej instancji zadaniowej.
-  \item Uporządkowano 200 uzyskanych median i~obliczono średnią arytmetyczną wartości na~pozycjach 100 i~101. Jest to mediana dla całej próby zadań.
+  \item Uporządkowano 200 uzyskanych median i~obliczono średnią arytmetyczną wartości na~pozycjach 100 i~101. Jest to mediana dla całej próby zadań przy zadanej konfiguracji.
 \end{enumerate}
 Określenie „mediana czasu” w~poniższych tabelach, na~wykresie i~w~omówieniu oznacza wynik drugiego kroku. Każda taka wartość podsumowuje 600 pomiarów jednego wariantu implementacyjnego w~jednej konfiguracji grafów, z~zachowaniem podziału na~200 instancji zadaniowych. Tych samych dwóch kroków użyto do~podsumowania metryk logicznych i~pamięciowych. Podawany zakres to minimum i~maksimum 200 median instancji zadaniowych.
 
