@@ -42,19 +42,28 @@ Implementację przygotowano w~języku Rust, korzystając z~menedżera projektu C
     \hline
     \textbf{Element} & \textbf{Środowisko} \\
     \hline
+    Procesor & AMD Ryzen 7 260, 16 procesorów logicznych \\
+    \hline
+    Pamięć RAM & 16~GB \\
+    \hline
+    System & Linux x86-64, jądro \texttt{7.3.4-1-cachyos} \\
+    \hline
     Język i~kompilator & Rust 1.96.0, edycja 2024 \\
     \hline
     Narzędzie projektu & Cargo 1.96.0 \\
     \hline
-    System & Linux x86-64, jądro \texttt{7.3.4-1-cachyos} \\
+    IDE & Zed \\
     \hline
-    Procesor & AMD Ryzen 7 260, 16 procesorów logicznych \\
-    \hline
-    Biblioteki & \texttt{rand} 0.10.3, \texttt{min-heap} 1.0.0, Polars 0.55.2~\cite{polars-nd-polars}, \texttt{allocation-counter} 0.8.1 \\
+    Biblioteki & \begin{minipage}[t]{\linewidth}
+      \begin{itemize}[nosep,leftmargin=*]
+        \item \texttt{rand} 0.10.3,
+        \item \texttt{min-heap} 1.0.0,
+        \item Polars 0.55.2~\cite{polars-nd-polars},
+        \item \texttt{allocation-counter} 0.8.1\strut
+      \end{itemize}
+    \end{minipage} \\
     \hline
     Profil kompilacji pomiarów & \texttt{release} \\
-    \hline
-    Pamięć RAM & 16~GB \\
     \hline
   \end{tabularx}
   \caption{Środowisko uruchomieniowe autora.}
@@ -62,6 +71,18 @@ Implementację przygotowano w~języku Rust, korzystając z~menedżera projektu C
 \end{table}
 
 Pomiary wykonano kolejno, bez kontroli pozostałych procesów działających w~systemie. Szczegółowe konfiguracje grafów oraz~sposób pomiaru przedstawiono w~rozdziałach poświęconych pilotażowi i~wstępnemu porównaniu algorytmów.
+
+\section{Uruchomienie bieżącej wersji}
+
+Po~zainstalowaniu Rust i~Cargo poniższe polecenia należy wykonać z~katalogu \path{project/}. Pierwsze uruchamia testy, a~kolejne wykonują osobno pełny plan pomiarów czasu i~metryk logicznych oraz~pamięci dla Dijkstry i~Bellmana--Forda.
+
+\begin{lstlisting}[language=bash,numbers=none]
+cargo test
+cargo run --release -p performance-experiments
+cargo run --release -p memory-experiments
+\end{lstlisting}
+
+Wyniki CSV są zapisywane w~osobnych katalogach wewnątrz \path{project/results/}. Szczegóły uruchamiania i~konfiguracji opisano w~\path{project/README.md}.
 
 \reportchapter{Implementacja}
 
