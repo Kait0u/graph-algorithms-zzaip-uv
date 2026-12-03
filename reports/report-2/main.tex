@@ -8,7 +8,7 @@
 \clearpage
 \reportchapter{Wprowadzenie i~środowisko}
 
-W~poprzednim raporcie opisano podstawy teoretyczne projektu. W~szczególności zaprezentowano zagadnienia związane z~teorią grafów, zagadnieniem najkrótszej ścieżki oraz~czterech słynnych algorytmów rozwiązujących zadania typu SPSP, SSSP oraz APSP. Raport zwieńczono wstępnym planem realizowanych eksperymentów. Zastrzeżono, że może on zostać zmodyfikowany i urealniony w~ramach prób pilotażowych, które rozpoczynają się w~ramach pracy nad~raportem~nr~2. Niniejszy raport poświęci uwagę przygotowaniu aplikacji badawczej oraz implementacji dwóch z czterech algorytmów: algorytmu Dijkstry oraz Bellmana-Forda. Na~tej podstawie możliwe będzie zbudowanie modelu danych, który będzie spajał ich przepływ w programie. Możliwa będzie także weryfikacja słuszności założeń planu eksperymentów poczynionego w~raporcie nr~1 oraz~ewentualnej jego korekty.
+W~poprzednim raporcie opisano podstawy teoretyczne projektu. W~szczególności zaprezentowano zagadnienia związane z~teorią grafów, zagadnieniem najkrótszej ścieżki oraz~czterech słynnych algorytmów rozwiązujących zadania typu SPSP, SSSP oraz APSP. Raport zwieńczono wstępnym planem realizowanych eksperymentów. Zastrzeżono, że może on zostać zmodyfikowany i urealniony w~ramach prób pilotażowych, które przeprowadzono podczas pracy nad~raportem~nr~2. Niniejszy raport poświęcono przygotowaniu aplikacji badawczej oraz implementacji dwóch z czterech algorytmów: algorytmu Dijkstry oraz Bellmana-Forda. Na~tej podstawie zbudowano model danych, który spaja ich przepływ w programie. Zweryfikowano także założenia planu eksperymentów poczynione w~raporcie nr~1 i~skorygowano jego zakres.
 
 \section{Dobór technologii implementacyjnych}
 
@@ -140,11 +140,11 @@ W~obu implementacjach inicjalizowane są dwie tablice: odległości od~wierzcho�
 
 \subsection{Wybór liniowy}
 
-Wariant \texttt{LinearDijkstra} przechowuje dodatkowo tablicę \texttt{settled}, która wskazuje wierzchołki już wybrane. Następny wierzchołek jest wyszukiwany liniowo spośród niewybranych wierzchołków o~znanej odległości. Pętla wykonuje co~najwyżej $|V|-1$ iteracji; jeżeli taki wierzchołek nie istnieje, działanie kończy się wcześniej.
+Implementacja \texttt{LinearDijkstra} przechowuje dodatkowo tablicę \texttt{settled}, która wskazuje wierzchołki już wybrane. Następny wierzchołek jest wyszukiwany liniowo spośród niewybranych wierzchołków o~znanej odległości. Pętla wykonuje co~najwyżej $|V|-1$ iteracji; jeżeli taki wierzchołek nie istnieje, działanie kończy się wcześniej.
 
 \subsection{Wybór z~użyciem kopca}
 
-Wariant \texttt{HeapDijkstra} wykorzystuje kolejkę priorytetową \texttt{MinHeap} z~biblioteki \texttt{min-heap}. Jej element zawiera identyfikator wierzchołka oraz~odległość, według której ustalana jest kolejność. Po~znalezieniu krótszej drogi do~kopca dodawany jest nowy wpis; poprzedni nie jest aktualizowany ani~natychmiast usuwany. Jeżeli po~pobraniu wpisu jego odległość różni się od~aktualnie zapisanej, wpis jest pomijany jako nieaktualny.
+Implementacja \texttt{HeapDijkstra} wykorzystuje kolejkę priorytetową \texttt{MinHeap} z~biblioteki \texttt{min-heap}. Jej element zawiera identyfikator wierzchołka oraz~odległość, według której ustalana jest kolejność. Po~znalezieniu krótszej drogi do~kopca dodawany jest nowy wpis; poprzedni nie jest aktualizowany ani~natychmiast usuwany. Jeżeli po~pobraniu wpisu jego odległość różni się od~aktualnie zapisanej, wpis jest pomijany jako nieaktualny.
 
 \begin{lstlisting}[style=rust,caption={Pomijanie nieaktualnego wpisu kopca.},label={lst:dijkstra-stale-heap-entry}]
 let current_distance = distances[current_vertex.0].unwrap();
@@ -660,7 +660,7 @@ Wyniki agregowano osobno dla każdego wariantu implementacyjnego w~każdej konfi
 \end{enumerate}
 Określenie „mediana czasu” w~poniższych tabelach, na~wykresie i~w~omówieniu oznacza wynik drugiego kroku. Każda taka wartość podsumowuje 600 pomiarów jednego wariantu implementacyjnego w~jednej konfiguracji grafów, z~zachowaniem podziału na~200 instancji zadaniowych. Tych samych dwóch kroków użyto do~podsumowania metryk logicznych i~pamięciowych. Podawany zakres to minimum i~maksimum 200 median instancji zadaniowych.
 
-Przedstawione w niniejszym raporcie zestawienie przedstawia wybrane wyniki pełnego przebiegu aplikacji. Szczegółową analizę wszystkich parametrów i~pytania badawcze pozostawiono na~kolejne etapy pracy.
+Niniejsze zestawienie przedstawia wybrane wyniki pełnego przebiegu aplikacji. Szczegółową analizę wszystkich parametrów i~pytania badawcze pozostawiono na~kolejne etapy pracy.
 
 \begin{center}
   \fcolorbox{black!30}{CodeBackground}{%
@@ -672,6 +672,20 @@ Przedstawione w niniejszym raporcie zestawienie przedstawia wybrane wyniki pełn
     \end{minipage}%
   }
 \end{center}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/performance-experiment-log.png}
+  \caption{Wyfiltrowane najważniejsze zdarzenia z~logu programu pomiaru czasu i~metryk logicznych: wykonanie wariantów implementacyjnych, przykładowe pominięcie niezaimplementowanego algorytmu Floyda--Warshalla oraz~zapis wyników.}
+  \label{fig:performance-experiment-log}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/memory-experiment-log.png}
+  \caption{Wyfiltrowane najważniejsze zdarzenia z~logu programu pomiaru pamięci, z~przykładowym pominięciem niezaimplementowanego algorytmu Floyda--Warshalla i~potwierdzeniem zapisu wyników.}
+  \label{fig:memory-experiment-log}
+\end{figure}
 
 \newpage
 \section{Wstępne wyniki czasowe}
@@ -741,7 +755,13 @@ Przedstawione zestawienia opisują wybrane konfiguracje grafów i~mediany dla po
 
 W~raporcie przedstawiono wspólny model grafu oraz~implementacje algorytmów Dijkstry i~Bellmana--Forda. Ich wyniki sprawdzono na~małych grafach, porównując wyniki z~obliczeniami ręcznymi także dla wybranych przypadków szczególnych.
 
-Pomiary pilotażowe wskazały koszt przygotowania dużych prób w~obecnej implementacji. Na~tej podstawie ograniczono planowany zakres rozmiarów i~liczebność próby. Osobny pełny przebieg pomiarowy dostarczył wstępnego porównania czasu działania dostępnych wariantów implementacyjnych na~uzgodnionej macierzy konfiguracji grafów. Dalsze etapy obejmą implementację A* i~Floyda--Warshalla oraz~szczegółową analizę wyników.
+Pomiary pilotażowe wskazały koszt przygotowania dużych prób w~obecnej implementacji. Na~tej podstawie ograniczono planowany zakres rozmiarów i~liczebność próby. Osobny pełny przebieg pomiarowy dostarczył wstępnego porównania czasu działania dostępnych wariantów implementacyjnych na~uzgodnionej macierzy konfiguracji grafów.
+
+Dla 500 wierzchołków i~gęstości 50\% wszystkie warianty macierzowe uzyskały wyraźnie wyższe mediany czasu niż odpowiadające im warianty listowe. Obserwacja ta jest zbieżna z~analizą złożoności z~Raportu 1, w~której koszt przeglądania macierzy uwzględnia sprawdzanie również komórek bez łuków. Nawet wolniejszy z~dwóch macierzowych wariantów Dijkstry, DIJK-MAT-HEAP z~medianą około 974~$\mu$s, uzyskał niższą medianę niż jedyny macierzowy wariant Bellmana--Forda, BF-MAT z~wynikiem około 2989~$\mu$s. Stosunek tych median wyniósł około 3,1.
+
+Przy gęstości 100\% kopcowy wariant Dijkstry z~macierzą uzyskał niższą medianę niż z~listą, odpowiednio około 241 i~354~$\mu$s. Porównanie sugeruje zatem znaczenie gęstości przy wyborze reprezentacji grafu. W~pomiarze pamięci dla 500 wierzchołków i~gęstości 50\% warianty kopcowe Dijkstry wymagały więcej śledzonej pamięci niż warianty liniowe i~Bellman--Ford; pomiar ten nie obejmował grafu wejściowego.
+
+Dalsze etapy obejmą implementację A* i~Floyda--Warshalla oraz~szczegółową analizę wyników.
 
 \renewcommand{\lstlistlistingname}{Spis listingów}
 \renewcommand{\lstlistingname}{Listing}
