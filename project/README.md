@@ -57,12 +57,15 @@ cargo run --release -p performance-experiments
 cargo run --release -p memory-experiments
 ```
 
-Both currently generate 200 graphs with 200 vertices at 50% density, using the
-same seeds, and take three repetitions per available algorithm configuration.
-These settings are constants in each binary and must agree when comparing runs.
+Both execute the same 30-scenario plan: 25, 50, 100, 250 and 500 vertices at
+1%, 5%, 20%, 50%, 90% and 100% density, with 200 graphs per scenario.
+They use graph and problem seeds 42, maximum weight factor 1.1, and three
+repetitions per available algorithm configuration. The shared plan is defined
+in `crates/experiment-shared/src/runner.rs`. Scenarios run sequentially.
 Unavailable configurations are logged and recorded as skipped.
 
-Each run writes CSV files in `results/<run-type>_YYYYMMDD_HHMMSS/`. Existing
+Each full run writes to `results/<run-type>_plan_YYYYMMDD_HHMMSS/`, with each
+scenario's CSV files under `scenario_NN/<run-type>_YYYYMMDD_HHMMSS/`. Existing
 run directories are not overwritten. The files include settings, problem
 identifiers, individual measurements and skipped configurations. Generation
 and graph-representation construction are outside the measurement boundary.

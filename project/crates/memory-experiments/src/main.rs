@@ -1,14 +1,9 @@
 use std::{error::Error, path::Path};
 
-use experiment_shared::runner::{Measurement, SampleSettings, run_experiment};
+use experiment_shared::runner::{
+    Measurement, REPETITION_COUNT, experiment_plan, run_experiment_plan,
+};
 
-const SAMPLE_SIZE: u64 = 200;
-const VERTEX_COUNT: u16 = 200;
-const DENSITY: f64 = 0.5;
-const MAX_WEIGHT_FACTOR: f64 = 1.1;
-const GRAPH_SEED: u64 = 42;
-const PROBLEM_SEED: u64 = 42;
-const REPETITION_COUNT: u32 = 3;
 const RESULTS_DIRECTORY: &str = "results";
 
 /// Measure tracked allocations on the current thread.
@@ -44,16 +39,8 @@ impl Measurement for Memory {
 /// Run the memory experiment.
 fn main() -> Result<(), Box<dyn Error>> {
     logging_config::configure_logging();
-    let settings = SampleSettings {
-        sample_size: SAMPLE_SIZE,
-        vertex_count: VERTEX_COUNT,
-        density: DENSITY,
-        max_weight_factor: MAX_WEIGHT_FACTOR,
-        graph_seed: GRAPH_SEED,
-        problem_seed: PROBLEM_SEED,
-    };
-    let directory = run_experiment(
-        settings,
+    let directory = run_experiment_plan(
+        &experiment_plan(),
         REPETITION_COUNT,
         Path::new(RESULTS_DIRECTORY),
         &Memory,

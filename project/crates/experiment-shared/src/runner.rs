@@ -38,6 +38,65 @@ pub struct SampleSettings {
     pub problem_seed: u64,
 }
 
+/// Graph sizes retained after the Report 2 feasibility pilot.
+const VERTEX_COUNTS: [u16; 5] = [25, 50, 100, 250, 500];
+/// Density levels retained from the Report 1 plan.
+const DENSITIES: [f64; 6] = [0.01, 0.05, 0.20, 0.50, 0.90, 1.0];
+/// Graphs generated for each size-density combination.
+const SAMPLE_SIZE: u64 = 200;
+/// Upper bound of the geometric weight multiplier.
+const MAX_WEIGHT_FACTOR: f64 = 1.1;
+/// Seed used independently for graphs and problem endpoints.
+const RANDOM_SEED: u64 = 42;
+/// Repetitions performed for each problem and algorithm configuration.
+pub const REPETITION_COUNT: u32 = 3;
+
+/// Return the common size-density matrix used by both measurement programs.
+pub fn experiment_plan() -> Vec<SampleSettings> {
+    let mut scenarios = Vec::new();
+    for vertex_count in VERTEX_COUNTS {
+        for density in DENSITIES {
+            scenarios.push(SampleSettings {
+                sample_size: SAMPLE_SIZE,
+                vertex_count,
+                density,
+                max_weight_factor: MAX_WEIGHT_FACTOR,
+                graph_seed: RANDOM_SEED,
+                problem_seed: RANDOM_SEED,
+            });
+        }
+    }
+    scenarios
+}
+
+/// Execute scenarios sequentially, preserving independent output for each one.
+pub fn run_experiment_plan<M: Measurement>(
+    scenarios: &[SampleSettings],
+    repetitions: u32,
+    results_root: &Path,
+    measurement: &M,
+) -> Result<PathBuf, Box<dyn Error>> {
+    if scenarios.is_empty() || repetitions == 0 {
+        return Err("The plan and repetition count must be nonempty and positive.".into());
+    }
+    let campaign = RunOutput::new(results_root, &format!("{}_plan", measurement.name()))?;
+    for (index, settings) in scenarios.iter().enumerate() {
+        log::info!(
+            "Scenario {} of {}: vertices={}, density={}, graphs={}.",
+            index + 1,
+            scenarios.len(),
+            settings.vertex_count,
+            settings.density,
+            settings.sample_size
+        );
+        let scenario_root = campaign
+            .directory()
+            .join(format!("scenario_{:02}", index + 1));
+        run_experiment(*settings, repetitions, &scenario_root, measurement)?;
+    }
+    Ok(campaign.directory().to_path_buf())
+}
+
 /// The measurement supplied by each binary.
 pub trait Measurement {
     /// Name used for the run directory and the measured value.
@@ -268,7 +327,63 @@ mod tests {
         time::{SystemTime, UNIX_EPOCH},
     };
 
-    use super::{Measurement, SampleSettings, generate_problems, run_experiment};
+    use super::{
+        Measurement, SampleSettings, experiment_plan, generate_problems, run_experiment,
+        run_experiment_plan,
+    };
+
+    /// The common plan must contain every retained size-density pair exactly once.
+    #[test]
+    fn experiment_plan_matches_report_two_scope() {
+        let scenarios = experiment_plan();
+        assert_eq!(scenarios.len(), 30);
+        for vertex_count in [25, 50, 100, 250, 500] {
+            for density in [0.01, 0.05, 0.20, 0.50, 0.90, 1.0] {
+                assert_eq!(
+                    scenarios
+                        .iter()
+                        .filter(|settings| {
+                            settings.vertex_count == vertex_count && settings.density == density
+                        })
+                        .count(),
+                    1
+                );
+            }
+        }
+        assert!(scenarios.iter().all(|settings| {
+            settings.sample_size == 200
+                && settings.graph_seed == 42
+                && settings.problem_seed == 42
+                && settings.max_weight_factor == 1.1
+        }));
+    }
+
+    /// Separate scenario roots must retain measurements even with identical settings.
+    #[test]
+    fn experiment_plan_preserves_each_scenario() {
+        let root = test_root();
+        let measurement = TestMeasurement {
+            calls: Cell::new(0),
+        };
+        let directory =
+            run_experiment_plan(&[settings(), settings()], 1, &root, &measurement).unwrap();
+        for scenario_name in ["scenario_01", "scenario_02"] {
+            let runs = fs::read_dir(directory.join(scenario_name))
+                .unwrap()
+                .collect::<Vec<_>>();
+            assert_eq!(runs.len(), 1);
+            assert!(
+                runs[0]
+                    .as_ref()
+                    .unwrap()
+                    .path()
+                    .join("measurements.csv")
+                    .exists()
+            );
+        }
+        assert_eq!(measurement.calls.get(), 24);
+        fs::remove_dir_all(root).unwrap();
+    }
 
     /// A predictable measurement that also checks failure handling.
     struct TestMeasurement {
