@@ -423,14 +423,12 @@ mod tests {
         let settings = settings();
         let first = generate_problems(settings).unwrap();
         let second = generate_problems(settings).unwrap();
+        assert_eq!(first.len(), second.len());
         for (left, right) in first.iter().zip(&second) {
             assert_eq!(left.source, right.source);
             assert_eq!(left.destination, right.destination);
             assert_eq!(left.destination_accessible, right.destination_accessible);
-            assert_eq!(
-                format!("{:?}", left.graph_definition),
-                format!("{:?}", right.graph_definition)
-            );
+            assert_eq!(left.graph_definition, right.graph_definition);
         }
     }
 

@@ -2,7 +2,7 @@ use std::usize;
 
 use crate::data_model::math::IntCoords2D;
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GraphDefinition {
     pub vertices: Vec<GraphVertex>,
     pub arcs: Vec<GraphArc>,
@@ -195,7 +195,7 @@ impl AdjacencyMatrix {
     }
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct GraphVertex {
     pub coords: Option<IntCoords2D>,
 }
@@ -208,7 +208,7 @@ impl GraphVertex {
     }
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct GraphArc {
     pub source: VertexId,
     pub destination: VertexId,
