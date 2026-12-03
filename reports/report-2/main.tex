@@ -547,7 +547,7 @@ Program przechowuje całą wygenerowaną próbę w~pamięci. Dla każdego grafu 
 
 % Czas wykonania algorytmu obejmuje inicjalizację jego struktur oraz korzystanie z~przygotowanej reprezentacji, ale nie obejmuje generowania grafu ani przygotowania danych zadaniowych. Osobny pomiar czasu budowy lub konwersji reprezentacji jest możliwym rozszerzeniem planu, a~nie wcześniej zadeklarowaną metryką. Liczniki operacji na~strukturach mogą uwzględniać ich odczyty i~zapisy podczas pracy algorytmu; szczegółowa polityka zliczania wymaga ustalenia.
 
-\section{Porównanie skrajnych konfiguracji}
+\section{Weryfikacja planu eksperymentu}
 
 Dla grafów o~gęstości 100\% wykonano próby obejmujące po~jednym i~po~pięć grafów o~500 oraz~1000 wierzchołkach. Próby służyły oszacowaniu czasu potrzebnego na~przygotowanie i~przetworzenie większych partii grafów. Każdy z~sześciu dostępnych wariantów Dijkstry i~Bellmana--Forda uruchomiono trzykrotnie dla każdego grafu. Ziarna generatora grafów i~zadań wynosiły 42, a~maksymalny współczynnik wagi 1,1. Pomiary wykonano w~profilu \texttt{release}; wszystkie cztery testy zakończyły się powodzeniem.
 
