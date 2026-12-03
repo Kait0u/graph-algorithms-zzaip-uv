@@ -181,6 +181,8 @@ impl AdjacencyMatrix {
     }
 
     fn calculate_idx(&self, row_idx: usize, col_idx: usize) -> usize {
+        // TODO: Validate row_idx and col_idx against vertex_count separately so an
+        // out-of-range column cannot address a cell in the next row.
         row_idx * self.vertex_count + col_idx
     }
 
