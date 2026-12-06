@@ -1,0 +1,31 @@
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    test vertex/.style={draw=black!70,rounded corners=3pt,fill=white,
+      minimum width=1.7cm,minimum height=0.85cm,align=center,font=\small},
+    test arc/.style={graph arrow,rounded corners=5pt},
+    test weight/.style={fill=white,inner sep=2pt,font=\small}
+  ]
+    \node[test vertex,fill=yellow!25] (s) at (0,0) {$\mathbf{S}\ (0,0)$};
+    \node[test vertex] (b) at (2.5,0) {$B\ (2,0)$};
+    \node[test vertex] (a) at (5,1.5) {$A\ (4,3)$};
+    \node[test vertex] (d) at (5,-2) {$D\ (4,-4)$};
+    \node[test vertex] (c) at (7.5,0) {$C\ (6,0)$};
+    \node[test vertex,fill=green!15] (t) at (10,0) {$\mathbf{T}\ (8,0)$};
+
+    \draw[test arc] (s.north) -- (0,1.5)
+      -- node[test weight] {5} (a.west);
+    \draw[test arc] (s.east) -- node[test weight] {2} (b.west);
+    \draw[test arc] (b.east) -- (5,0)
+      -- node[test weight] {4} (a.south);
+    \draw[test arc] (b.south) -- (2.5,-2)
+      -- node[test weight] {5} (d.west);
+    \draw[test arc] (a.east) -- (7.5,1.5)
+      -- node[test weight] {4} (c.north);
+    \draw[test arc] (c.east) -- node[test weight] {2} (t.west);
+    \draw[test arc] (d.east) -- node[test weight] {6} (10,-2)
+      -- (t.south);
+  \end{tikzpicture}
+  \caption{Graf do~podstawowego testu poprawności A*. Źródłem jest $S$, a~celem $T$. W~węzłach podano współrzędne używane przez heurystykę; układ rysunku jest schematyczny. Liczby przy łukach oznaczają ich wagi.}
+  \label{fig:a-star-basic-graph}
+\end{figure}

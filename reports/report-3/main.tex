@@ -7,13 +7,168 @@
 \tableofcontents
 \clearpage
 \reportchapter{Wprowadzenie}
-\PlaceholderNote
+W poprzednim raporcie opisano początek implementacji aplikacji badawczej dotyczącej algorytmów grafowych. Jego zakres obejmował oba algorytmy klasy SSSP, czyli algorytm Dijkstry oraz Bellmana-Forda. Oprócz tego, oczekiwania stawiane raportowi nr 2 zakładały przeprowadzenie pomiarów pilotażowych, co w istocie wymagało od autora zaimplementowania nie tylko generatorów danych, ale i pierwszej wersji systemu zbierania pomiarów opartych o konfiguracje i warianty implementacyjne.
+
+Konfiguracje zostały opisane pierwotnie w pierwszym raporcie, zaś urealnione i zawężone w drugim. Poprzez pojęcie \textit{konfiguracja} autor rozumie kombinację parametrów dotyczących generowanych grafów, zgodnie z wymaganiami projektu. Kombinację tę stanowi para: rozmiar grafu $n_G$ (w liczbie wierzchołków) i gęstość grafu $\rho_G$ (decydująca o liczbie wygenerowanych łuków danego grafu $m_G$). Początkowo przewidziano 36 konfiguracji, jednak ostatecznie, po dokonaniu kilku pomiarów pilotażowych na realnie zaimplementowanym systemie, zdecydowano się zredukować liczbę konfiguracji do 30.
+
+W ramach przebiegu zbierania pomiarów, generowana jest według pewnego ziarna próbka 200 definicji grafów w danej konkretnej konfiguracji\footnote{Definicja opisuje graf z perspektywy istnienia w nim wierzchołków i krawędzi, nie zaś z perspektywy reprezentacji przydatnej w algorytmach, takiej jak lista czy macierz sąsiedztwa.}. Następnie, według tego samego ziarna grafy te przetwarzane są na instancje zadaniowe - obiekty, które zawierają definicje grafu wzbogacone o pewne losowo wybrane dane zadaniowe. Instancje zadaniowe są uniwersalne, co oznacza, że zawierają wszystkie dane potrzebne do opisania zadania SPSP, SSSP i APSP. W momencie wykonania konkretnego algorytmu, logika programu obejmuje wyłuskanie wyłącznie potrzebnych mu danych (np. tylko wierzchołek początkowy w SSSP, a w SPSP - początkowy i końcowy). Instancja zadaniowa zawiera także informację przydatną przy weryfikacji, mówiącą o tym, czy dla założonego wierzchołka początkowego wierzchołek docelowy jest osiągalny. W trakcie pełnego przebiegu, każdy algorytm jest wykonywany 3-krotnie, aby mitygować m.in. fluktuacje wydajnościowe wynikające z bieżącego stanu procesora.
+
+Dane są zbierane do plików CSV, a proces ich zbierania jest obecnie podzielony na dwa programy wykonujące podobne pętle. Program 1 mierzy (w osobnych wykonaniach) czas wykonania oraz metryki logiczne (takie jak liczba dostępów do zastosowanych struktur danych). Program 2 wykorzystuje zmodyfikowany globalny alokator do pomiaru zużycia pamięci. Fakt zastosowania właśnie alokatora spowodował konieczność rozdziału tego pomiaru tego aspektu od pojedynczego programu mierzącego wszystkie wartości wykorzystywane w badaniu. Zastosowanie wspólnego ziarna gwarantuje, że programy te wygeneruję identyczne dane do zadań, wskutek czego metryki będą zebrane z takich samych prób.
+
+Niniejszy raport obejmie implementację algorytmów A* oraz Floyda-Warshalla i pełniejsze zebranie metryk. Planowane są także zmiany w samym systemie zbierania metryk w celu jego usprawnienia. Finalnie, zebrane dane zostaną zestawione i zaprezentowane w formie graficznej.
+
+
 \reportchapter{Implementacja algorytmu A*}
 \PlaceholderNote
+
 \reportchapter{Implementacja algorytmu Floyda--Warshalla}
 \PlaceholderNote
+
 \reportchapter{Weryfikacja wszystkich algorytmów}
-\PlaceholderNote
+W niniejszym rozdziale zaprezentowana zostanie weryfikacja poprawności wszystkich czterech algorytmów. Dwa z nich - alg. Dijkstry oraz Bellmana-Forda - były już prezentowane szczczegółowo w~Raporcie~2, dlatego w~tym~raporcie zaprezentowano tylko i wyłącznie testy ich poprawności, jako forma przypomnienia. Z~kolei dla~implementowanych w~ramach tego raportu algorytmów A* oraz Floyda-Warshalla, zaprezentowane zostaną zarówno testy poprawności, jak i demonstracje przypadków szczególnych.
+
+\section{Algorytm Dijkstry (Raport 2)}
+
+\subsection{Podstawowy przypadek testowy}
+
+Dla przypomnienia wykorzystano podstawowy przypadek testowy z~Raportu~2. Źródłem jest wierzchołek $A$, a~wszystkie wagi łuków są nieujemne. Ten sam graf posłużył do~sprawdzenia algorytmu Bellmana--Forda w~następnej sekcji.
+
+\input{figures/dijkstra-small-graph.tex}
+
+\noindent\textbf{Przebieg ręczny.}
+
+Początkowo tylko odległość źródła jest znana: $d(A)=0$. W~każdym kroku wybierany jest nieprzetworzony wierzchołek o~najmniejszej znanej odległości, a~następnie sprawdzane są jego łuki wychodzące. Symbol $\infty$ oznacza brak wyznaczonej odległości, któremu w~implementacji odpowiada \texttt{None}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|c|c|X|c|c|c|c|}
+    \hline
+    \textbf{Krok} & \textbf{Wybór} & \textbf{Sprawdzenia} & $d(A)$ & $d(B)$ & $d(C)$ & $d(D)$ \\
+    \hline
+    0 & --- & Inicjalizacja & 0 & $\infty$ & $\infty$ & $\infty$ \\
+    \hline
+    1 & $A$ & $B: 0+4=4$; $C: 0+1=1$ & 0 & 4 & 1 & $\infty$ \\
+    \hline
+    2 & $C$ & $B: 1+2=3<4$; $D: 1+5=6$ & 0 & 3 & 1 & 6 \\
+    \hline
+    3 & $B$ & $D: 3+1=4<6$ & 0 & 3 & 1 & 4 \\
+    \hline
+    4 & $D$ & Brak łuków wychodzących & 0 & 3 & 1 & 4 \\
+    \hline
+  \end{tabularx}
+  \caption{Ręczne wyznaczanie odległości algorytmem Dijkstry, przykład z~Raportu~2.}
+  \label{tab:dijkstra-reczny-przebieg}
+\end{table}
+
+W~drugim kroku droga do~$B$ przez $C$ okazuje się krótsza od~łuku bezpośredniego z~$A$. W~trzecim kroku poprawiona zostaje odległość do~$D$. Wariant liniowy wykonuje najwyżej $|V|-1$ iteracji, więc dla tego grafu kończy po~przetworzeniu $B$. Wariant kopcowy pobiera również $D$; nie zmienia to wyniku. Pobiera też i~pomija nieaktualne wpisy, między innymi dla $B$ z~odległością 4. Tabela przedstawia aktualizacje odległości, a~nie wszystkie operacje na~kopcu.
+
+\noindent\textbf{Wynik oczekiwany i~wyniki implementacji.}
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{|c|l|c|c|}
+    \hline
+    \textbf{Wierzchołek} & \textbf{Najkrótsza ścieżka od~$A$} & \textbf{Odległość} & \textbf{Poprzednik} \\
+    \hline
+    $A$ & $A$ & 0 & brak \\
+    \hline
+    $B$ & $A\to C\to B$ & 3 & $C$ \\
+    \hline
+    $C$ & $A\to C$ & 1 & $A$ \\
+    \hline
+    $D$ & $A\to C\to B\to D$ & 4 & $B$ \\
+    \hline
+  \end{tabular}
+  \caption{Oczekiwane wyniki dla podstawowego przypadku testowego obu algorytmów.}
+  \label{tab:sssp-podstawowy-wynik}
+\end{table}
+
+Obliczenia ręczne prowadzą do~wektora odległości $(0,3,1,4)$ oraz~wektora poprzedników $(\text{brak},C,A,B)$. Na~rysunku~\ref{fig:dijkstra-wyniki-implementacji} przypomniano wyniki testu z~Raportu~2 dla czterech wariantów implementacyjnych Dijkstry: z~wyborem liniowym i~kopcowym, każdy dla listy oraz~macierzy sąsiedztwa. Wszystkie są zgodne z~wynikiem oczekiwanym.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/dijkstra-correctness-results.png}
+  \caption{Wyniki testu podstawowego dla czterech wariantów implementacyjnych Dijkstry, z~Raportu~2.}
+  \label{fig:dijkstra-wyniki-implementacji}
+\end{figure}
+
+\section{Algorytm Bellmana-Forda (Raport 2)}
+
+\subsection{Podstawowy przypadek testowy}
+
+Wykorzystano ten sam graf z~rysunku~\ref{fig:dijkstra-small-graph}, ze~źródłem $A$. Wynik oczekiwany przedstawiono w~tabeli~\ref{tab:sssp-podstawowy-wynik}.
+
+\noindent\textbf{Przebieg ręczny.}
+
+Dla przedstawionego przebiegu łuki są rozpatrywane w~kolejności
+\[
+  A\to B,\quad A\to C,\quad B\to D,\quad C\to B,\quad C\to D.
+\]
+W~każdym przejściu odległość może zostać użyta przez kolejne łuki w~tym samym przejściu. Przyjęta kolejność odpowiada kolejności przeglądania łuków w~tym grafie.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|l|X|c|c|c|c|}
+    \hline
+    \textbf{Stan} & \textbf{Istotne aktualizacje} & $d(A)$ & $d(B)$ & $d(C)$ & $d(D)$ \\
+    \hline
+    Inicjalizacja & $d(A)=0$ & 0 & $\infty$ & $\infty$ & $\infty$ \\
+    \hline
+    Przejście 1 & $B=4$, $C=1$, $D=5$, następnie $B=3$ & 0 & 3 & 1 & 5 \\
+    \hline
+    Przejście 2 & $D=3+1=4$ & 0 & 3 & 1 & 4 \\
+    \hline
+    Przejście 3 & Brak aktualizacji & 0 & 3 & 1 & 4 \\
+    \hline
+  \end{tabularx}
+  \caption{Ręczne wyznaczanie odległości algorytmem Bellmana--Forda, przykład z~Raportu~2.}
+  \label{tab:bellman-ford-reczny-przebieg}
+\end{table}
+
+Ponieważ trzecie przejście nie zmieniło żadnej odległości, dalsze przejścia nie poprawią wyniku. Na~tym można zakończyć obliczenia ręczne; dodatkowe sprawdzenie cyklu ujemnego nie jest potrzebne.
+
+\noindent\textbf{Wyniki implementacji.}
+
+Na~rysunku~\ref{fig:bellman-ford-wyniki-implementacji} przypomniano wyniki testu z~Raportu~2 dla dwóch wariantów implementacyjnych Bellmana--Forda: dla listy i~macierzy sąsiedztwa. Oba zwracają odległości $(0,3,1,4)$ i~poprzedników $(\text{brak},C,A,B)$, zgodnie z~obliczeniami ręcznymi oraz~wynikami Dijkstry.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/bellman-ford-correctness-results.png}
+  \caption{Wyniki testu podstawowego dla dwóch wariantów implementacyjnych Bellmana--Forda, z~Raportu~2.}
+  \label{fig:bellman-ford-wyniki-implementacji}
+\end{figure}
+
+\section{Algorytm A*}
+
+\subsection{Podstawowy przypadek testowy}
+
+Na~rysunku~\ref{fig:a-star-basic-graph} przedstawiono graf skierowany ze~źródłem $S$ i~celem $T$. Waga każdego łuku jest równa zaokrąglonej w~górę odległości euklidesowej jego końców. Heurystyka $h_\alpha(v)=\alpha\,d_E(v,T)$ dla $\alpha\in[0,1]$ jest więc dopuszczalna i~spójna.
+
+\input{figures/a-star-basic-graph.tex}
+
+\textbf{Wynik oczekiwany:} najkrótsza ścieżka to $S\to A\to C\to T$, o~koszcie $5+4+2=11$. Droga $S\to B\to A\to C\to T$ ma koszt $2+4+4+2=12$, a~droga $S\to B\to D\to T$ ma koszt $2+5+6=13$.
+
+Przy pełnej heurystyce euklidesowej ($\alpha=1$) po~rozwinięciu $S$ priorytet $A$ wynosi $5+5=10$, natomiast priorytet $B$ wynosi $2+6=8$. Najpierw pobierany jest $B$: droga przez niego nie poprawia kosztu dojścia do~$A$, a~priorytet odkrytego $D$ wynosi $7+\sqrt{32}\approx12{,}66$. Następnie pobierane są $A$, $C$ i~cel $T$, z~priorytetami odpowiednio 10, 11 i~11. Oczekiwana liczba rozwiniętych wierzchołków wynosi zatem 4: $S$, $B$, $A$ i~$C$. Przy heurystyce zerowej ($\alpha=0$) przed pobraniem celu zostanie rozwinięty również $D$, co daje 5 rozwinięć. Celu nie wlicza się do~rozwinięć, ponieważ po~jego pobraniu algorytm kończy działanie bez przeglądania jego łuków.
+
+\noindent\textbf{Wyniki implementacji.}
+
+Na~rysunku~\ref{fig:a-star-wyniki-implementacji} przedstawiono wynik testu kopcowej implementacji A* dla listy i~macierzy sąsiedztwa. W~obu reprezentacjach, zarówno dla pełnej heurystyki euklidesowej (\texttt{H100}), jak i~zerowej (\texttt{H000}), uzyskano ścieżkę $S\to A\to C\to T$ o~koszcie 11. Liczba rozwiniętych wierzchołków wyniosła odpowiednio 4 i~5, zgodnie z~obliczeniami ręcznymi.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/a-star-correctness-results.png}
+  \caption{Wyniki podstawowego testu poprawności kopcowego A* dla obu reprezentacji grafu oraz~pełnej i~zerowej heurystyki.}
+  \label{fig:a-star-wyniki-implementacji}
+\end{figure}
+
+\section{Algorytm Floyda-Warshalla}
+
 \reportchapter{Metodyka eksperymentów}
 \PlaceholderNote
 \reportchapter{Wyniki}
