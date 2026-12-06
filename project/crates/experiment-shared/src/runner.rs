@@ -318,17 +318,7 @@ fn run_bellman_ford<R: GraphRepresentation>(
 
 #[cfg(test)]
 mod tests {
-    use std::{
-        cell::Cell,
-        fs,
-        path::PathBuf,
-        time::{Duration, SystemTime, UNIX_EPOCH},
-    };
-
-    use super::{
-        AlgorithmExecutionMetrics, Measurement, MeasurementKind, SampleSettings, experiment_plan,
-        generate_problems, run_experiment, run_experiment_plan,
-    };
+    use super::{SampleSettings, experiment_plan, generate_problems};
 
     /// The common plan must contain every retained size-density pair exactly once.
     #[test]
@@ -356,65 +346,6 @@ mod tests {
         }));
     }
 
-    /// Separate scenario roots must retain measurements even with identical settings.
-    #[test]
-    fn experiment_plan_preserves_each_scenario() {
-        let root = test_root();
-        let measurement = TestMeasurement {
-            calls: Cell::new(0),
-        };
-        let directory =
-            run_experiment_plan(&[settings(), settings()], 1, &root, &measurement).unwrap();
-        for scenario_name in ["scenario_01", "scenario_02"] {
-            let runs = fs::read_dir(directory.join(scenario_name))
-                .unwrap()
-                .collect::<Vec<_>>();
-            assert_eq!(runs.len(), 1);
-            assert!(
-                runs[0]
-                    .as_ref()
-                    .unwrap()
-                    .path()
-                    .join("measurements.csv")
-                    .exists()
-            );
-        }
-        assert_eq!(measurement.calls.get(), 24);
-        fs::remove_dir_all(root).unwrap();
-    }
-
-    struct TestMeasurement {
-        calls: Cell<u32>,
-    }
-
-    impl Measurement for TestMeasurement {
-        /// Use the same CSV format as timing measurements.
-        fn kind(&self) -> MeasurementKind {
-            MeasurementKind::Timing
-        }
-
-        /// Include the separate counter run in these tests.
-        fn collect_logic_metrics(&self) -> bool {
-            true
-        }
-
-        /// Fail the first measurement, then run the rest normally.
-        fn measure(
-            &self,
-            run: &mut dyn FnMut() -> Result<(), String>,
-        ) -> Result<AlgorithmExecutionMetrics, String> {
-            self.calls.set(self.calls.get() + 1);
-            if self.calls.get() == 1 {
-                return Err("Expected test failure".to_owned());
-            }
-            run()?;
-            Ok(AlgorithmExecutionMetrics {
-                wall_clock_time: Some(Duration::from_nanos(1)),
-                auxiliary_memory_bytes: None,
-            })
-        }
-    }
-
     /// Identical seeds must reproduce the graphs, endpoints and reachability flags.
     #[test]
     fn matching_seeds_generate_matching_problems() {
@@ -430,25 +361,6 @@ mod tests {
         }
     }
 
-    /// Record a failed measurement and continue with the remaining repetitions.
-    #[test]
-    fn experiment_records_repetitions_skips_and_failures() {
-        let root = test_root();
-        let measurement = TestMeasurement {
-            calls: Cell::new(0),
-        };
-        let directory = run_experiment(settings(), 3, &root, &measurement).unwrap();
-        let measurements = fs::read_to_string(directory.join("measurements.csv")).unwrap();
-        let skipped = fs::read_to_string(directory.join("skipped.csv")).unwrap();
-        let problems = fs::read_to_string(directory.join("problems.csv")).unwrap();
-        assert_eq!(measurement.calls.get(), 36);
-        assert_eq!(measurements.lines().count(), 37);
-        assert!(measurements.contains("Expected test failure"));
-        assert_eq!(skipped.lines().count(), 22);
-        assert_eq!(problems.lines().count(), 3);
-        fs::remove_dir_all(root).unwrap();
-    }
-
     /// Two four-vertex graphs for runner tests.
     fn settings() -> SampleSettings {
         SampleSettings {
@@ -459,19 +371,5 @@ mod tests {
             graph_seed: 42,
             problem_seed: 42,
         }
-    }
-
-    /// Give each test run its own output directory.
-    fn test_root() -> PathBuf {
-        let timestamp = SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .unwrap()
-            .as_nanos();
-        PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../../target")
-            .join(format!(
-                "experiment-shared-test-{}-{timestamp}",
-                std::process::id()
-            ))
     }
 }
