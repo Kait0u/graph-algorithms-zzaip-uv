@@ -371,6 +371,233 @@ Na~rysunku~\ref{fig:a-star-missing-coordinates-results} wszystkie cztery kombina
 
 \section{Algorytm Floyda-Warshalla}
 
+\subsection{Podstawowy przypadek testowy}
+
+Wykorzystano cały graf znany z~Raportu~2, przedstawiony ponownie na~rysunku~\ref{fig:floyd-warshall-basic-graph}: łuki $A\to B$ o~wadze 4, $A\to C$ o~wadze 1, $B\to D$ o~wadze 1, $C\to B$ o~wadze 2 oraz~$C\to D$ o~wadze 5. W~odróżnieniu od~Dijkstry i~Bellmana--Forda nie wskazuje się tutaj źródła: Floyd--Warshall wyznacza wyniki dla wszystkich uporządkowanych par wierzchołków.
+
+\input{figures/floyd-warshall-basic-graph.tex}
+
+\noindent\textbf{Inicjalizacja.}
+
+We~wszystkich macierzach przyjęto kolejność $A,B,C,D$ dla wierszy i~kolumn. Wiersz oznacza początek, a~kolumna koniec ścieżki. Symbol $\infty$ odpowiada \texttt{None}, a~znak $-$ w~macierzy poprzedników oznacza brak poprzednika. Na~przekątnej macierzy odległości wpisuje się 0, dla istniejących łuków ich wagi, a~dla pozostałych par $\infty$:
+\[
+  D^{(0)}=
+  \begin{pmatrix}
+    0 & 4 & 1 & \infty\\
+    \infty & 0 & \infty & 1\\
+    \infty & 2 & 0 & 5\\
+    \infty & \infty & \infty & 0
+  \end{pmatrix},
+  \qquad
+  \Pi^{(0)}=
+  \begin{pmatrix}
+    A & A & A & -\\
+    - & B & - & B\\
+    - & C & C & C\\
+    - & - & - & D
+  \end{pmatrix}.
+\]
+Macierz $\Pi$ przechowuje poprzednika końca ścieżki. Dla łuku bezpośredniego jest nim jego początek; na~przekątnej implementacja zapisuje identyfikator danego wierzchołka.
+
+\noindent\textbf{Przebieg ręczny.}
+
+Kolejnymi dopuszczanymi wierzchołkami pośrednimi są $A$, $B$, $C$ i~$D$. Dla każdej pary $i,j$ sprawdza się, czy droga przez aktualny wierzchołek $k$ poprawia odległość:
+\[
+  d(i,k)+d(k,j)<d(i,j).
+\]
+Jeżeli jedna z~części drogi nie istnieje, para jest pomijana. Przy poprawie odległości poprzednik jest przepisywany z~$\pi(k,j)$ do~$\pi(i,j)$. Tabela~\ref{tab:floyd-warshall-reczny-przebieg} zawiera wszystkie skuteczne aktualizacje.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|c|X|l|}
+    \hline
+    \textbf{Pośredni} & \textbf{Poprawy odległości} & \textbf{Zmiany poprzedników} \\
+    \hline
+    $A$ & Brak: do~$A$ nie prowadzą łuki z~innych wierzchołków & brak \\
+    \hline
+    $B$ & $d(A,D):4+1=5<\infty$; $d(C,D):2+1=3<5$ & $\pi(A,D)=B$, $\pi(C,D)=B$ \\
+    \hline
+    $C$ & $d(A,B):1+2=3<4$; $d(A,D):1+3=4<5$ & $\pi(A,B)=C$, $\pi(A,D)=B$ \\
+    \hline
+    $D$ & Brak: z~$D$ nie wychodzą łuki & brak \\
+    \hline
+  \end{tabularx}
+  \caption{Wszystkie skuteczne aktualizacje w~ręcznym przebiegu Floyda--Warshalla.}
+  \label{tab:floyd-warshall-reczny-przebieg}
+\end{table}
+
+Po~dopuszczeniu $A$ macierz pozostaje bez zmian: $D^{(A)}=D^{(0)}$. Po~dopuszczeniu $B$:
+\[
+  D^{(B)}=
+  \begin{pmatrix}
+    0 & 4 & 1 & 5\\
+    \infty & 0 & \infty & 1\\
+    \infty & 2 & 0 & 3\\
+    \infty & \infty & \infty & 0
+  \end{pmatrix}.
+\]
+W~etapie z~$C$ można już wykorzystać poprawioną odległość $d(C,D)=3$, otrzymaną w~etapie z~$B$. Pozwala to znaleźć drogę $A\to C\to B\to D$ o~koszcie $1+3=4$. Po~dopuszczeniu $C$, a~następnie $D$, otrzymujemy:
+\[
+  D^{(C)}=D^{(D)}=
+  \begin{pmatrix}
+    0 & 3 & 1 & 4\\
+    \infty & 0 & \infty & 1\\
+    \infty & 2 & 0 & 3\\
+    \infty & \infty & \infty & 0
+  \end{pmatrix},
+  \qquad
+  \Pi=
+  \begin{pmatrix}
+    A & C & A & B\\
+    - & B & - & B\\
+    - & C & C & B\\
+    - & - & - & D
+  \end{pmatrix}.
+\]
+Na~przekątnej macierzy odległości nie ma wartości ujemnych, więc nie wykryto cyklu ujemnego. Wiersz $A$ daje odległości $(0,3,1,4)$, zgodne z~wcześniejszymi wynikami Dijkstry i~Bellmana--Forda.
+
+\noindent\textbf{Odtworzenie ścieżki i~wyniki implementacji.}
+
+Dla pary $A,D$ odczytujemy kolejno $\pi(A,D)=B$, $\pi(A,B)=C$ i~$\pi(A,C)=A$. Otrzymujemy kolejność $D,B,C,A$, którą odwracamy do~ścieżki $A\to C\to B\to D$. Jej koszt wynosi $1+2+1=4$.
+
+Test \texttt{finds\_all\_pairs\_distances\_on\_a\_small\_graph} porównuje całe macierze odległości i~poprzedników z~powyższymi wartościami, zarówno przy zwykłym wykonaniu, jak i~z~obserwatorem. Oczekiwana liczba skutecznych aktualizacji wynosi 4. Test \texttt{reconstructs\_a\_shortest\_path} dodatkowo odtwarza ścieżkę z~macierzy poprzedników i~sprawdza sumę wag jej łuków.
+
+Na~rysunku~\ref{fig:floyd-warshall-correctness-results} macierze odległości i~poprzedników są zgodne z~obliczeniami ręcznymi. W~wynikach znak \texttt{-} oznacza brak drogi lub~poprzednika, zależnie od~macierzy. Rysunek~\ref{fig:floyd-warshall-path-results} potwierdza odtworzenie ścieżki $A\to C\to B\to D$ o~koszcie 4.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/floyd-warshall-correctness-results.png}
+  \caption{Macierze wynikowe podstawowego testu poprawności Floyda--Warshalla.}
+  \label{fig:floyd-warshall-correctness-results}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/floyd-warshall-path-results.png}
+  \caption{Wynik testu odtworzenia ścieżki z~macierzy poprzedników Floyda--Warshalla.}
+  \label{fig:floyd-warshall-path-results}
+\end{figure}
+
+\subsection{Graf niespójny}
+
+\input{figures/floyd-warshall-disconnected-graph.tex}
+
+Graf z~rysunku~\ref{fig:floyd-warshall-disconnected-graph} zawiera tylko łuki $A\to B$ o~wadze 2 oraz~$C\to D$ o~wadze 1. Nie ma połączeń między komponentami ani~dróg powrotnych z~$B$ do~$A$ i~z~$D$ do~$C$.
+
+\textbf{Przebieg ręczny i~wynik oczekiwany:} żadna para łuków nie tworzy nowej drogi przez wierzchołek pośredni. Macierz odległości nie zmienia się podczas wykonania:
+\[
+  D=
+  \begin{pmatrix}
+    0 & 2 & \infty & \infty\\
+    \infty & 0 & \infty & \infty\\
+    \infty & \infty & 0 & 1\\
+    \infty & \infty & \infty & 0
+  \end{pmatrix}.
+\]
+Poprzedniki dla par $A,B$ i~$C,D$ to odpowiednio $A$ i~$C$. Na~przekątnej pozostają identyfikatory wierzchołków; dla pozostałych par poprzednik nie istnieje. Test \texttt{handles\_disconnected\_vertex\_pairs} sprawdza obie pełne macierze.
+
+\noindent\textbf{Wyniki implementacji.}
+
+Na~rysunku~\ref{fig:floyd-warshall-disconnected-results} pary nieosiągalne mają brak odległości i~poprzednika. Pozostałe wartości są zgodne z~obliczeniami ręcznymi.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/floyd-warshall-disconnected-results.png}
+  \caption{Wyniki testu Floyda--Warshalla dla grafu niespójnego.}
+  \label{fig:floyd-warshall-disconnected-results}
+\end{figure}
+
+\subsection{Łuk o~wadze ujemnej}
+
+\input{figures/floyd-warshall-negative-weight-graph.tex}
+
+\textbf{Przebieg ręczny i~wynik oczekiwany:} w~grafie z~rysunku~\ref{fig:floyd-warshall-negative-weight-graph} dopuszczenie $B$ jako wierzchołka pośredniego zmienia tylko odległość $d(A,C)$: $4+(-3)=1<5$. Poprzednikiem $C$ na~drodze z~$A$ zostaje $B$. Pozostałe etapy nie przynoszą zmian:
+\[
+  D=
+  \begin{pmatrix}
+    0 & 4 & 1\\
+    \infty & 0 & -3\\
+    \infty & \infty & 0
+  \end{pmatrix},
+  \qquad
+  \Pi=
+  \begin{pmatrix}
+    A & A & B\\
+    - & B & B\\
+    - & - & C
+  \end{pmatrix}.
+\]
+Graf nie zawiera cyklu, a~wszystkie wartości na~przekątnej wynoszą 0. Test \texttt{handles\_negative\_edges} sprawdza powyższe macierze; sam ujemny łuk nie powinien powodować błędu.
+
+\noindent\textbf{Wyniki implementacji.}
+
+Na~rysunku~\ref{fig:floyd-warshall-negative-weight-results} odległość z~$A$ do~$C$ wynosi 1, a~poprzednikiem $C$ na~tej drodze jest $B$. Obie macierze są zgodne z~wynikiem oczekiwanym.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/floyd-warshall-negative-weight-results.png}
+  \caption{Wyniki testu Floyda--Warshalla dla łuku ujemnego bez cyklu ujemnego.}
+  \label{fig:floyd-warshall-negative-weight-results}
+\end{figure}
+
+\subsection{Cykl ujemny}
+
+\input{figures/floyd-warshall-negative-cycle-graph.tex}
+
+W~grafie z~rysunku~\ref{fig:floyd-warshall-negative-cycle-graph} cykl $B\to C\to B$ ma koszt $-2+1=-1$. Jego wielokrotne przechodzenie pozwala obniżać koszt bez ograniczenia.
+
+\textbf{Istotny krok ręczny:} po~dopuszczeniu $B$ jako wierzchołka pośredniego aktualizowana jest przekątna dla $C$:
+\[
+  d(C,B)+d(B,C)=1+(-2)=-1<d(C,C)=0.
+\]
+W~kolejnym etapie, z~$C$ jako pośrednim, również $d(B,B)$ staje się ujemne. Po~zakończeniu etapów sprawdzenie przekątnej wykrywa cykl. Oczekiwany wynik to \texttt{FloydWarshallError::NegativeCycle}, a~nie macierz najkrótszych odległości. Nie odtwarza się wtedy ścieżek z~macierzy poprzedników. Test \texttt{detects\_a\_negative\_cycle} sprawdza zwrócony błąd.
+
+\noindent\textbf{Wyniki implementacji.}
+
+Na~rysunku~\ref{fig:floyd-warshall-negative-cycle-results} algorytm zwraca oczekiwany błąd \texttt{NegativeCycle}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/floyd-warshall-negative-cycle-results.png}
+  \caption{Wynik testu wykrywania cyklu ujemnego przez Floyda--Warshalla.}
+  \label{fig:floyd-warshall-negative-cycle-results}
+\end{figure}
+
+\subsection{Łuk o~wadze zerowej}
+
+\input{figures/floyd-warshall-zero-weight-graph.tex}
+
+\textbf{Przebieg ręczny i~wynik oczekiwany:} w~grafie z~rysunku~\ref{fig:floyd-warshall-zero-weight-graph} łuk $A\to B$ istnieje i~ma koszt 0. W~etapie z~pośrednim $B$ odległość $d(A,C)$ zmienia się z~5 na~$0+2=2$, a~poprzednikiem $C$ zostaje $B$:
+\[
+  D=
+  \begin{pmatrix}
+    0 & 0 & 2\\
+    \infty & 0 & 2\\
+    \infty & \infty & 0
+  \end{pmatrix},
+  \qquad
+  \Pi=
+  \begin{pmatrix}
+    A & A & B\\
+    - & B & B\\
+    - & - & C
+  \end{pmatrix}.
+\]
+Test \texttt{handles\_zero\_weight\_edges} sprawdza obie macierze. Wartość \texttt{Some(0)} oznacza istniejącą drogę o~koszcie zero i~nie może być utożsamiana z~\texttt{None}.
+
+\noindent\textbf{Wyniki implementacji.}
+
+Na~rysunku~\ref{fig:floyd-warshall-zero-weight-results} odległość z~$A$ do~$B$ wynosi 0, a~z~$A$ do~$C$ wynosi 2. Macierz poprzedników potwierdza drogę do~$C$ przez $B$, zgodnie z~obliczeniami ręcznymi.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/floyd-warshall-zero-weight-results.png}
+  \caption{Wyniki testu Floyda--Warshalla dla łuku o~wadze zerowej.}
+  \label{fig:floyd-warshall-zero-weight-results}
+\end{figure}
+
 \reportchapter{Metodyka eksperymentów}
 \PlaceholderNote
 \reportchapter{Wyniki}

@@ -1,0 +1,13 @@
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \node[graph vertex] (a) at (0,0) {$A$};
+    \node[graph vertex] (b) at (3,0) {$B$};
+    \node[graph vertex] (c) at (6,0) {$C$};
+    \draw[graph arrow] (a) -- node[above] {4} (b);
+    \draw[graph arrow] (b) -- node[above] {$-3$} (c);
+    \draw[graph arrow] (a) to[bend right=35] node[below] {5} (c);
+  \end{tikzpicture}
+  \caption{Graf z~łukiem ujemnym bez cyklu ujemnego do~testu Floyda--Warshalla, z~Raportu~2.}
+  \label{fig:floyd-warshall-negative-weight-graph}
+\end{figure}

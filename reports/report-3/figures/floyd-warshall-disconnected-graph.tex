@@ -1,0 +1,13 @@
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \node[graph vertex] (a) at (0,0) {$A$};
+    \node[graph vertex] (b) at (2,0) {$B$};
+    \node[graph vertex] (c) at (5,0) {$C$};
+    \node[graph vertex] (d) at (7,0) {$D$};
+    \draw[graph arrow] (a) -- node[above] {2} (b);
+    \draw[graph arrow] (c) -- node[above] {1} (d);
+  \end{tikzpicture}
+  \caption{Graf z~dwoma rozłącznymi komponentami do~testu Floyda--Warshalla, zgodny z~przypadkiem z~Raportu~2.}
+  \label{fig:floyd-warshall-disconnected-graph}
+\end{figure}
