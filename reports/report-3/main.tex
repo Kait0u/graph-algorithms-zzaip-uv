@@ -158,13 +158,70 @@ Przy pełnej heurystyce euklidesowej ($\alpha=1$) po~rozwinięciu $S$ priorytet 
 
 \noindent\textbf{Wyniki implementacji.}
 
-Na~rysunku~\ref{fig:a-star-wyniki-implementacji} przedstawiono wynik testu kopcowej implementacji A* dla listy i~macierzy sąsiedztwa. W~obu reprezentacjach, zarówno dla pełnej heurystyki euklidesowej (\texttt{H100}), jak i~zerowej (\texttt{H000}), uzyskano ścieżkę $S\to A\to C\to T$ o~koszcie 11. Liczba rozwiniętych wierzchołków wyniosła odpowiednio 4 i~5, zgodnie z~obliczeniami ręcznymi.
+Na~rysunku~\ref{fig:a-star-wyniki-implementacji} przedstawiono wynik testu liniowej i~kopcowej implementacji A* dla listy i~macierzy sąsiedztwa. We~wszystkich czterech wariantach implementacyjnych, zarówno dla pełnej heurystyki euklidesowej (\texttt{H100}), jak i~zerowej (\texttt{H000}), uzyskano ścieżkę $S\to A\to C\to T$ o~koszcie 11. Liczba rozwiniętych wierzchołków wyniosła odpowiednio 4 i~5, zgodnie z~obliczeniami ręcznymi.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/a-star-correctness-results.png}
-  \caption{Wyniki podstawowego testu poprawności kopcowego A* dla obu reprezentacji grafu oraz~pełnej i~zerowej heurystyki.}
+  \caption{Wyniki podstawowego testu poprawności liniowego i~kopcowego A* dla obu reprezentacji grafu oraz~pełnej i~zerowej heurystyki.}
   \label{fig:a-star-wyniki-implementacji}
+\end{figure}
+
+\subsection{Brak ścieżki do~celu}
+
+Graf z~rysunku~\ref{fig:a-star-disconnected-graph} powstał z~podstawowego przypadku testowego przez usunięcie łuków $A\to C$ i~$D\to T$. Zachowano współrzędne wierzchołków i~wagi pozostałych łuków. Graf ma dwa rozłączne komponenty: ze~źródłem $S$ oraz~z~celem $T$.
+
+\input{figures/a-star-disconnected-graph.tex}
+
+\textbf{Wynik oczekiwany:} ze~źródła $S$ osiągalne są tylko $B$, $A$ i~$D$. Łuk $C\to T$ pozwala dotrzeć do~celu z~$C$, ale żaden łuk nie prowadzi z~komponentu źródła do~$C$ ani~$T$. Po~wyczerpaniu osiągalnych wierzchołków algorytm powinien zwrócić \texttt{AstarError::PathNotFound}. Oczekiwanie to dotyczy obu implementacji i~obu reprezentacji grafu, zarówno przy pełnej, jak i~zerowej heurystyce.
+
+\noindent\textbf{Wyniki implementacji.}
+
+Na~rysunku~\ref{fig:a-star-disconnected-results} wszystkie osiem kombinacji implementacji, reprezentacji i~skali heurystyki zwraca \texttt{PathNotFound}, zgodnie z~wynikiem oczekiwanym.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/a-star-disconnected-results.png}
+  \caption{Wyniki testu A* dla celu nieosiągalnego ze~źródła.}
+  \label{fig:a-star-disconnected-results}
+\end{figure}
+
+\subsection{Źródło jest celem}
+
+W~grafie z~rysunku~\ref{fig:a-star-source-equals-target-graph} zachowano wszystkie wierzchołki, współrzędne i~łuki podstawowego przypadku testowego. Zmieniono jedynie zadanie: zarówno źródłem, jak i~celem jest $S$.
+
+\input{figures/a-star-source-equals-target-graph.tex}
+
+\textbf{Wynik oczekiwany:} algorytm powinien zwrócić ścieżkę $[S]$ o~koszcie 0. Po~wybraniu źródła rozpoznaje cel i~kończy działanie bez przeglądania łuków wychodzących. Liczba rozwiniętych wierzchołków powinna wynosić 0, dla obu implementacji i~reprezentacji oraz~pełnej i~zerowej heurystyki.
+
+\noindent\textbf{Wyniki implementacji.}
+
+Na~rysunku~\ref{fig:a-star-source-equals-target-results} wszystkie osiem kombinacji zwraca ścieżkę $[S]$ o~koszcie 0 i~raportuje 0 rozwinięć. Wyniki są zgodne z~oczekiwaniami.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/a-star-source-equals-target-results.png}
+  \caption{Wyniki testu A*, gdy źródło jest jednocześnie celem.}
+  \label{fig:a-star-source-equals-target-results}
+\end{figure}
+
+\subsection{Brak współrzędnych}
+
+Graf z~rysunku~\ref{fig:a-star-missing-coordinates-graph} zachowuje łuki i~wagi podstawowego przykładu, ale wierzchołek źródłowy $S$ nie ma współrzędnych: jego pole \texttt{coords} ma wartość \texttt{None}. Celem pozostaje $T$.
+
+\input{figures/a-star-missing-coordinates-graph.tex}
+
+\textbf{Wynik oczekiwany:} obie implementacje powinny zwrócić \texttt{AstarError::MissingCoordinates}. Jest to błąd danych wymaganych przez zastosowaną heurystykę, a~nie brak ścieżki: graf nadal zawiera drogę $S\to A\to C\to T$. Obecna implementacja heurystyki euklidesowej wymaga współrzędnych obu argumentów również przy skali zero, dlatego oczekiwanie dotyczy zarówno pełnej, jak i~zerowej heurystyki oraz~obu reprezentacji grafu.
+
+\noindent\textbf{Wyniki implementacji.}
+
+Na~rysunku~\ref{fig:a-star-missing-coordinates-results} wszystkie osiem kombinacji zwraca \texttt{MissingCoordinates}, również przy zerowej skali heurystyki. Potwierdza to oczekiwaną obsługę braku współrzędnych źródła.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/a-star-missing-coordinates-results.png}
+  \caption{Wyniki testu A* dla źródła bez współrzędnych.}
+  \label{fig:a-star-missing-coordinates-results}
 \end{figure}
 
 \section{Algorytm Floyda-Warshalla}
