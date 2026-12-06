@@ -351,10 +351,3 @@ fn handles_the_zero_heuristic() {
         );
     }
 }
-
-/// Check the full Euclidean heuristic.
-#[test]
-#[ignore = "Not implemented yet"]
-fn handles_the_euclidean_heuristic() {
-    // Describe and implement the case here.
-}
