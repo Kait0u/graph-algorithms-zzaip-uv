@@ -1,7 +1,7 @@
 # Graph algorithms
 
-Dijkstra and Bellman–Ford with adjacency lists and matrices.
-A* and Floyd–Warshall are not implemented yet.
+Dijkstra, Bellman–Ford and A* with adjacency lists and matrices;
+Floyd–Warshall with an adjacency matrix.
 
 Requires Rust and Cargo. Run the commands below from `project/`.
 
@@ -12,7 +12,7 @@ cargo build
 cargo test
 ```
 
-To print the correctness results shown in Report 2:
+To print the correctness results:
 
 ```sh
 cargo test -p graph-core -- --nocapture
@@ -35,10 +35,19 @@ Both use the plan in `crates/experiment-shared/src/runner.rs`:
 - 200 graphs per configuration, three repetitions per algorithm variant;
 - graph and problem seeds: 42; maximum weight factor: 1.1.
 
+Each configuration runs 27 variants: four Dijkstra, two Bellman–Ford,
+20 A* (linear or heap selection, list or matrix, and heuristic scales
+0%, 25%, 50%, 75%, 100%), and one Floyd–Warshall.
+A* searches from the generated source to the destination; Dijkstra and
+Bellman–Ford compute single-source distances, and Floyd–Warshall computes
+all-pairs distances. An unreachable A* destination is a valid search result:
+its time, memory and collected counters are retained.
+
 Results are saved under `results/performance_plan_YYYYMMDD_HHMMSS/` or
 `results/memory_plan_YYYYMMDD_HHMMSS/`. Each configuration has a separate
-`scenario_NN/<run>/` directory containing `metadata.csv`, `problems.csv`,
-`measurements.csv` and `skipped.csv`. The results directory is ignored by Git.
+`scenario_NN/<run>/` directory containing `metadata.csv`, `problems.csv` and
+`measurements.csv`. `skipped.csv` is created only when a variant is skipped;
+all 27 current variants are supported. New result directories are ignored by Git.
 
 Time is exported in nanoseconds (`ns`), memory in bytes (`bytes`).
 Graph generation, task preparation and representation building are outside the

@@ -91,7 +91,13 @@ fn run_batch_pilot(vertex_count: u16, sample_size: u64, target_size: u64) {
 
             for repetition in 1..=REPETITIONS {
                 let algorithm_start = Instant::now();
-                let result = run_algorithm(configuration, &graph, problem.source, None);
+                let result = run_algorithm(
+                    configuration,
+                    &graph,
+                    problem.source,
+                    problem.destination,
+                    None,
+                );
                 let elapsed = algorithm_start.elapsed();
                 algorithm_duration += elapsed;
 

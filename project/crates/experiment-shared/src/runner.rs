@@ -8,8 +8,10 @@ use std::{
 
 use graph_core::{
     algorithms::{
+        a_star::a_star::{AstarError, HeapAstar, LinearAstar},
         bellman_ford::BellmanFord,
         dijkstra::{HeapDijkstra, LinearDijkstra},
+        floyd_warshall::FloydWarshall,
     },
     data_model::graphs::{
         AdjacencyListGraph, AdjacencyMatrixGraph, Graph, GraphRepresentation, VertexId,
@@ -18,7 +20,7 @@ use graph_core::{
     utils::experiments::{
         algorithm_configurations::{
             ALGORITHM_CONFIGURATIONS, AlgorithmConfiguration, ExperimentGraphRepresentation,
-            VertexSelection,
+            HeuristicScaleFactor, VertexSelection,
         },
         algorithm_observer::{AlgorithmObserver, MetricsAlgorithmObserver},
         graph_generator::RandomGraphGenerator,
@@ -143,7 +145,15 @@ pub fn run_experiment<M: Measurement>(
             // Building the representations is deliberately outside the measurements.
             let graph = PreparedGraphPair::new(problem);
             for repetition in 1..=repetitions {
-                let mut run = || run_algorithm(configuration, &graph, problem.source, None);
+                let mut run = || {
+                    run_algorithm(
+                        configuration,
+                        &graph,
+                        problem.source,
+                        problem.destination,
+                        None,
+                    )
+                };
                 let measured = measurement.measure(&mut run);
                 let mut metrics = AlgorithmMetrics::default();
                 let mut comments = String::new();
@@ -157,6 +167,7 @@ pub fn run_experiment<M: Measurement>(
                             configuration,
                             &graph,
                             problem.source,
+                            problem.destination,
                             Some(&mut observer),
                         ) {
                             Ok(()) => {
@@ -232,7 +243,10 @@ pub fn generate_problems(settings: SampleSettings) -> Result<Vec<GraphProblem>, 
 pub fn is_supported(configuration: AlgorithmConfiguration) -> bool {
     matches!(
         configuration,
-        AlgorithmConfiguration::Dijkstra { .. } | AlgorithmConfiguration::BellmanFord { .. }
+        AlgorithmConfiguration::Dijkstra { .. }
+            | AlgorithmConfiguration::BellmanFord { .. }
+            | AlgorithmConfiguration::AStar { .. }
+            | AlgorithmConfiguration::FloydWarshall
     )
 }
 
@@ -257,6 +271,7 @@ pub fn run_algorithm(
     configuration: AlgorithmConfiguration,
     graph: &PreparedGraphPair,
     source: VertexId,
+    destination: VertexId,
     observer: Option<&mut MetricsAlgorithmObserver>,
 ) -> Result<(), String> {
     use ExperimentGraphRepresentation::{List, Matrix};
@@ -276,7 +291,31 @@ pub fn run_algorithm(
         AlgorithmConfiguration::BellmanFord {
             representation: Matrix,
         } => run_bellman_ford(&graph.matrix, source, observer),
-        _ => Err(format!("{} is not implemented yet.", configuration.id())),
+        AlgorithmConfiguration::AStar {
+            representation: List,
+            selection,
+            heuristic_scale_factor,
+        } => run_astar(
+            &graph.list,
+            source,
+            destination,
+            selection,
+            heuristic_scale_factor,
+            observer,
+        ),
+        AlgorithmConfiguration::AStar {
+            representation: Matrix,
+            selection,
+            heuristic_scale_factor,
+        } => run_astar(
+            &graph.matrix,
+            source,
+            destination,
+            selection,
+            heuristic_scale_factor,
+            observer,
+        ),
+        AlgorithmConfiguration::FloydWarshall => run_floyd_warshall(&graph.matrix, observer),
     }
 }
 
@@ -316,9 +355,66 @@ fn run_bellman_ford<R: GraphRepresentation>(
         .map_err(|error| format!("{error:?}"))
 }
 
+/// Run A* with the configured selection method and scaled Euclidean heuristic.
+fn run_astar<R: GraphRepresentation>(
+    graph: &Graph<R>,
+    source: VertexId,
+    destination: VertexId,
+    selection: VertexSelection,
+    heuristic_scale_factor: HeuristicScaleFactor,
+    observer: Option<&mut MetricsAlgorithmObserver>,
+) -> Result<(), String> {
+    let heuristic = heuristic_scale_factor.create_heuristic();
+    let result = match (selection, observer) {
+        (VertexSelection::Linear, None) => {
+            LinearAstar::run(black_box(graph), source, destination, &heuristic)
+        }
+        (VertexSelection::Heap, None) => {
+            HeapAstar::run(black_box(graph), source, destination, &heuristic)
+        }
+        (VertexSelection::Linear, Some(observer)) => LinearAstar::run_with_metrics(
+            black_box(graph),
+            source,
+            destination,
+            &heuristic,
+            observer,
+        ),
+        (VertexSelection::Heap, Some(observer)) => {
+            HeapAstar::run_with_metrics(black_box(graph), source, destination, &heuristic, observer)
+        }
+    };
+    match black_box(result) {
+        // An unreachable target is a valid search result, so retain its measurements.
+        Ok(_) | Err(AstarError::PathNotFound) => Ok(()),
+        Err(AstarError::MissingCoordinates) => Err("A* requires vertex coordinates.".to_owned()),
+    }
+}
+
+/// Run Floyd–Warshall, preserving negative-cycle and distance-overflow errors.
+fn run_floyd_warshall(
+    graph: &AdjacencyMatrixGraph,
+    observer: Option<&mut MetricsAlgorithmObserver>,
+) -> Result<(), String> {
+    let result = match observer {
+        None => FloydWarshall::run(black_box(graph)),
+        Some(observer) => FloydWarshall::run_with_metrics(black_box(graph), observer),
+    };
+    black_box(result)
+        .map(|_| ())
+        .map_err(|error| format!("{error:?}"))
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{SampleSettings, experiment_plan, generate_problems};
+    use graph_core::utils::experiments::{
+        algorithm_configurations::{ALGORITHM_CONFIGURATIONS, AlgorithmConfiguration},
+        algorithm_observer::{AlgorithmObserver, MetricsAlgorithmObserver},
+    };
+
+    use super::{
+        PreparedGraphPair, SampleSettings, experiment_plan, generate_problems, is_supported,
+        run_algorithm,
+    };
 
     /// The common plan must contain every retained size-density pair exactly once.
     #[test]
@@ -358,6 +454,106 @@ mod tests {
             assert_eq!(left.destination, right.destination);
             assert_eq!(left.destination_accessible, right.destination_accessible);
             assert_eq!(left.graph_definition, right.graph_definition);
+        }
+    }
+
+    /// Every configured variant must execute both with and without logical counters.
+    #[test]
+    fn all_configurations_run_with_and_without_metrics() {
+        let problems = generate_problems(settings()).unwrap();
+        for problem in problems {
+            let graph = PreparedGraphPair::new(&problem);
+            for configuration in ALGORITHM_CONFIGURATIONS {
+                assert!(is_supported(configuration), "{}", configuration.id());
+                run_algorithm(
+                    configuration,
+                    &graph,
+                    problem.source,
+                    problem.destination,
+                    None,
+                )
+                .unwrap_or_else(|error| panic!("{}: {error}", configuration.id()));
+
+                let mut observer = MetricsAlgorithmObserver::default();
+                run_algorithm(
+                    configuration,
+                    &graph,
+                    problem.source,
+                    problem.destination,
+                    Some(&mut observer),
+                )
+                .unwrap_or_else(|error| panic!("{}: {error}", configuration.id()));
+            }
+        }
+    }
+
+    /// Exhausting a disconnected search must retain successful measurement status and counters.
+    #[test]
+    fn astar_accepts_unreachable_destinations() {
+        let mut sample_settings = settings();
+        sample_settings.density = 0.0;
+        let problems = generate_problems(sample_settings).unwrap();
+        for problem in problems {
+            assert!(!problem.destination_accessible);
+            let graph = PreparedGraphPair::new(&problem);
+            for configuration in ALGORITHM_CONFIGURATIONS {
+                if !matches!(configuration, AlgorithmConfiguration::AStar { .. }) {
+                    continue;
+                }
+                run_algorithm(
+                    configuration,
+                    &graph,
+                    problem.source,
+                    problem.destination,
+                    None,
+                )
+                .unwrap_or_else(|error| panic!("{}: {error}", configuration.id()));
+
+                let mut observer = MetricsAlgorithmObserver::default();
+                run_algorithm(
+                    configuration,
+                    &graph,
+                    problem.source,
+                    problem.destination,
+                    Some(&mut observer),
+                )
+                .unwrap_or_else(|error| panic!("{}: {error}", configuration.id()));
+                assert_eq!(
+                    observer.finalize().unwrap().expanded_vertices_count,
+                    Some(1),
+                    "{}",
+                    configuration.id()
+                );
+            }
+        }
+    }
+
+    /// Missing coordinates remain an error rather than a successful unsuccessful search.
+    #[test]
+    fn astar_preserves_missing_coordinate_errors() {
+        let problems = generate_problems(settings()).unwrap();
+        for mut problem in problems {
+            for vertex in &mut problem.graph_definition.vertices {
+                vertex.coords = None;
+            }
+            let graph = PreparedGraphPair::new(&problem);
+            for configuration in ALGORITHM_CONFIGURATIONS {
+                if !matches!(configuration, AlgorithmConfiguration::AStar { .. }) {
+                    continue;
+                }
+                let mut observer = MetricsAlgorithmObserver::default();
+                for observer in [None, Some(&mut observer)] {
+                    let error = run_algorithm(
+                        configuration,
+                        &graph,
+                        problem.source,
+                        problem.destination,
+                        observer,
+                    )
+                    .expect_err("Missing coordinates must invalidate the measurement.");
+                    assert_eq!(error, "A* requires vertex coordinates.");
+                }
+            }
         }
     }
 
