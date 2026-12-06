@@ -68,6 +68,14 @@ impl<R: GraphRepresentation> Graph<R> {
     pub fn arcs(&self) -> impl Iterator<Item = GraphArc> + '_ {
         (0..self.vertex_count()).flat_map(move |id: usize| self.outgoing_arcs(VertexId(id)))
     }
+
+    pub fn arc_exists(&self, from: VertexId, to: VertexId) -> bool {
+        self.representation.arc_exists(from, to)
+    }
+
+    pub fn get_arc(&self, from: VertexId, to: VertexId) -> Option<GraphArc> {
+        self.representation.get_arc(from, to)
+    }
 }
 
 pub type AdjacencyListGraph = Graph<AdjacencyList>;
@@ -129,6 +137,8 @@ impl AdjacencyMatrixGraph {
 
 pub trait GraphRepresentation {
     fn outgoing_arcs(&self, from: VertexId) -> impl Iterator<Item = GraphArc> + '_;
+    fn arc_exists(&self, from: VertexId, to: VertexId) -> bool;
+    fn get_arc(&self, from: VertexId, to: VertexId) -> Option<GraphArc>;
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -142,6 +152,19 @@ pub struct AdjacencyList {
 impl GraphRepresentation for AdjacencyList {
     fn outgoing_arcs(&self, from: VertexId) -> impl Iterator<Item = GraphArc> + '_ {
         self.outgoing[from.0].iter().copied()
+    }
+
+    fn arc_exists(&self, from: VertexId, to: VertexId) -> bool {
+        self.outgoing[from.0]
+            .iter()
+            .any(|arc| arc.destination == to)
+    }
+
+    fn get_arc(&self, from: VertexId, to: VertexId) -> Option<GraphArc> {
+        self.outgoing[from.0]
+            .iter()
+            .find(|arc| arc.destination == to)
+            .map(|&arc| arc)
     }
 }
 
@@ -165,6 +188,15 @@ impl GraphRepresentation for AdjacencyMatrix {
         row.iter()
             .enumerate()
             .filter_map(move |(to, &weight)| weight.map(|w| GraphArc::new(from, VertexId(to), w)))
+    }
+
+    fn arc_exists(&self, from: VertexId, to: VertexId) -> bool {
+        self.get(from.0, to.0).is_some()
+    }
+
+    fn get_arc(&self, from: VertexId, to: VertexId) -> Option<GraphArc> {
+        self.get(from.0, to.0)
+            .map(|weight| GraphArc::new(from, to, weight))
     }
 }
 
