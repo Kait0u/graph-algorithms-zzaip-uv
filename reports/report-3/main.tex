@@ -148,23 +148,168 @@ Na~rysunku~\ref{fig:bellman-ford-wyniki-implementacji} przypomniano wyniki testu
 
 \subsection{Podstawowy przypadek testowy}
 
-Na~rysunku~\ref{fig:a-star-basic-graph} przedstawiono graf skierowany ze~źródłem $S$ i~celem $T$. Waga każdego łuku jest równa zaokrąglonej w~górę odległości euklidesowej jego końców. Heurystyka $h_\alpha(v)=\alpha\,d_E(v,T)$ dla $\alpha\in[0,1]$ jest więc dopuszczalna i~spójna.
+Na~rysunku~\ref{fig:a-star-basic-graph} przedstawiono graf skierowany ze~źródłem $S$ i~celem $T$. Waga każdego łuku jest równa zaokrąglonej w~górę odległości euklidesowej jego końców. Przebieg ręczny wykonano dla pełnej heurystyki euklidesowej, czyli współczynnika skalowania $\alpha=1$ i~wariantu \texttt{H100}.
 
 \input{figures/a-star-basic-graph.tex}
 
-\textbf{Wynik oczekiwany:} najkrótsza ścieżka to $S\to A\to C\to T$, o~koszcie $5+4+2=11$. Droga $S\to B\to A\to C\to T$ ma koszt $2+4+4+2=12$, a~droga $S\to B\to D\to T$ ma koszt $2+5+6=13$.
+\noindent\textbf{Obliczenie heurystyki.}
 
-Przy pełnej heurystyce euklidesowej ($\alpha=1$) po~rozwinięciu $S$ priorytet $A$ wynosi $5+5=10$, natomiast priorytet $B$ wynosi $2+6=8$. Najpierw pobierany jest $B$: droga przez niego nie poprawia kosztu dojścia do~$A$, a~priorytet odkrytego $D$ wynosi $7+\sqrt{32}\approx12{,}66$. Następnie pobierane są $A$, $C$ i~cel $T$, z~priorytetami odpowiednio 10, 11 i~11. Oczekiwana liczba rozwiniętych wierzchołków wynosi zatem 4: $S$, $B$, $A$ i~$C$. Przy heurystyce zerowej ($\alpha=0$) przed pobraniem celu zostanie rozwinięty również $D$, co daje 5 rozwinięć. Celu nie wlicza się do~rozwinięć, ponieważ po~jego pobraniu algorytm kończy działanie bez przeglądania jego łuków.
+Dla celu $T=(8,0)$ oszacowanie pozostałego kosztu ma postać
+\[
+  h(v)=\sqrt{(x_v-8)^2+y_v^2}.
+\]
+Tabela~\ref{tab:a-star-heurystyka} przedstawia obliczenia dla każdego wierzchołka. Ponieważ waga każdego łuku jest nie mniejsza niż odległość euklidesowa jego końców, z~nierówności trójkąta wynika $h(u)\leq w(u,v)+h(v)$. Heurystyka jest więc spójna, a~ponieważ $h(T)=0$, również dopuszczalna.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{|c|c|l|c|}
+    \hline
+    \textbf{Wierzchołek} & \textbf{Współrzędne} & \textbf{Obliczenie $h(v)$} & \textbf{Wartość} \\
+    \hline
+    $S$ & $(0,0)$ & $\sqrt{(0-8)^2+0^2}$ & $8$ \\
+    \hline
+    $B$ & $(2,0)$ & $\sqrt{(2-8)^2+0^2}$ & $6$ \\
+    \hline
+    $A$ & $(4,3)$ & $\sqrt{(4-8)^2+3^2}$ & $5$ \\
+    \hline
+    $D$ & $(4,-4)$ & $\sqrt{(4-8)^2+(-4)^2}$ & $\sqrt{32}\approx5{,}66$ \\
+    \hline
+    $C$ & $(6,0)$ & $\sqrt{(6-8)^2+0^2}$ & $2$ \\
+    \hline
+    $T$ & $(8,0)$ & $\sqrt{(8-8)^2+0^2}$ & $0$ \\
+    \hline
+  \end{tabular}
+  \caption{Ręczne obliczenie pełnej heurystyki euklidesowej do~celu $T$.}
+  \label{tab:a-star-heurystyka}
+\end{table}
+
+\noindent\textbf{Przebieg ręczny.}
+
+Odległość $d(v)$ oznacza dotychczasowy koszt dojścia od~$S$, a~priorytet $f(v)=d(v)+h(v)$ służy do~wyboru kolejnego wierzchołka. Początkowo $d(S)=0$, a~odległości pozostałych wierzchołków wynoszą $\infty$, co w~implementacji odpowiada \texttt{None}. Wszyscy poprzednicy są nieznani. Jedynym kandydatem jest $S$, z~priorytetem $0+8=8$.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|c|c|X|l|}
+    \hline
+    \textbf{Krok} & \textbf{Wybór} & \textbf{Sprawdzenia i~odległości} & \textbf{Zmiany poprzedników} \\
+    \hline
+    1 & $S$ & $A: 0+5=5<\infty$; $B: 0+2=2<\infty$ & $\pi(A)=S$, $\pi(B)=S$ \\
+    \hline
+    2 & $B$ & $A: 2+4=6>5$, bez zmiany; $D: 2+5=7<\infty$ & $\pi(D)=B$ \\
+    \hline
+    3 & $A$ & $C: 5+4=9<\infty$ & $\pi(C)=A$ \\
+    \hline
+    4 & $C$ & $T: 9+2=11<\infty$ & $\pi(T)=C$ \\
+    \hline
+    5 & $T$ & Wybrano cel; zakończenie bez przeglądania łuków & brak \\
+    \hline
+  \end{tabularx}
+  \caption{Sprawdzenia łuków i~aktualizacje podczas ręcznego wykonania A*.}
+  \label{tab:a-star-reczny-przebieg}
+\end{table}
+
+Tabela~\ref{tab:a-star-kandydaci} uzupełnia przebieg o~stan kandydatów po~każdym kroku. Wpisy uporządkowano według rosnącego priorytetu. W~wersji kopcowej są to wpisy pozostające w~kolejce, a~w~wersji liniowej osiągnięte wierzchołki, których jeszcze nie wybrano. W~tym przykładzie nie powstają nieaktualne wpisy: próba dojścia do~$A$ przez $B$ jest odrzucana.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|l|X|}
+    \hline
+    \textbf{Stan} & \textbf{Kandydaci: wierzchołek i~priorytet $d(v)+h(v)$} \\
+    \hline
+    Inicjalizacja & $S: 0+8=8$ \\
+    \hline
+    Po~wyborze $S$ & $B: 2+6=8$;\quad $A: 5+5=10$ \\
+    \hline
+    Po~wyborze $B$ & $A: 5+5=10$;\quad $D: 7+\sqrt{32}\approx12{,}66$ \\
+    \hline
+    Po~wyborze $A$ & $C: 9+2=11$;\quad $D: 7+\sqrt{32}\approx12{,}66$ \\
+    \hline
+    Po~wyborze $C$ & $T: 11+0=11$;\quad $D: 7+\sqrt{32}\approx12{,}66$ \\
+    \hline
+    Po~wyborze $T$ & Pozostaje $D$; algorytm kończy działanie bez jego rozwinięcia \\
+    \hline
+  \end{tabularx}
+  \caption{Ręczne wyznaczanie priorytetów i~kolejności wyboru wierzchołków przez A*.}
+  \label{tab:a-star-kandydaci}
+\end{table}
+
+\noindent\textbf{Odtworzenie ścieżki i~wynik oczekiwany.}
+
+Po~wybraniu $T$ jego odległość wynosi 11. Korzystając z~zapisanych poprzedników, przechodzimy kolejno:
+\[
+  T \xleftarrow{\pi(T)=C} C
+    \xleftarrow{\pi(C)=A} A
+    \xleftarrow{\pi(A)=S} S.
+\]
+Po~odwróceniu kolejności otrzymujemy ścieżkę $S\to A\to C\to T$, o~koszcie $5+4+2=11$. Dwie pozostałe drogi do~celu mają koszty: $S\to B\to A\to C\to T$ --- $2+4+4+2=12$ oraz~$S\to B\to D\to T$ --- $2+5+6=13$. Otrzymana ścieżka jest zatem najkrótsza.
+
+Rozwinięto cztery wierzchołki: $S$, $B$, $A$ i~$C$. Wierzchołka $T$ nie wlicza się do~rozwinięć, ponieważ po~jego wybraniu nie przegląda się łuków wychodzących. Wierzchołek $D$ pozostaje niewybrany.
 
 \noindent\textbf{Wyniki implementacji.}
 
-Na~rysunku~\ref{fig:a-star-wyniki-implementacji} przedstawiono wynik testu liniowej i~kopcowej implementacji A* dla listy i~macierzy sąsiedztwa. We~wszystkich czterech wariantach implementacyjnych, zarówno dla pełnej heurystyki euklidesowej (\texttt{H100}), jak i~zerowej (\texttt{H000}), uzyskano ścieżkę $S\to A\to C\to T$ o~koszcie 11. Liczba rozwiniętych wierzchołków wyniosła odpowiednio 4 i~5, zgodnie z~obliczeniami ręcznymi.
+Na~rysunku~\ref{fig:a-star-wyniki-implementacji} przedstawiono wyniki testu liniowej i~kopcowej implementacji A* dla listy i~macierzy sąsiedztwa. Cztery kombinacje oznaczone \texttt{H100} odpowiadają powyższemu przebiegowi ręcznemu. Wszystkie zwracają ścieżkę $S\to A\to C\to T$ o~koszcie 11 i~raportują 4 rozwinięte wierzchołki.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/a-star-correctness-results.png}
-  \caption{Wyniki podstawowego testu poprawności liniowego i~kopcowego A* dla obu reprezentacji grafu oraz~pełnej i~zerowej heurystyki.}
+  \caption{Wyniki podstawowego testu poprawności liniowego i~kopcowego A* dla obu reprezentacji grafu z~pełną heurystyką euklidesową.}
   \label{fig:a-star-wyniki-implementacji}
+\end{figure}
+
+\subsection{Heurystyka zerowa}
+
+W~tym przypadku wykorzystano graf z~rysunku~\ref{fig:a-star-basic-graph}, źródło $S$ i~cel $T$, ale współczynnik skalowania heurystyki wynosi $\alpha=0$. Dla każdego wierzchołka $h(v)=0$, więc priorytet jest równy dotychczasowemu kosztowi dojścia: $f(v)=d(v)$. A* wybiera wierzchołki według tej samej zasady co Dijkstra, zachowując zakończenie po~wybraniu celu.
+
+\noindent\textbf{Przebieg ręczny.}
+
+Inicjalizacja odległości i~poprzedników jest taka sama jak w~podstawowym przykładzie. Tabela~\ref{tab:a-star-zero-przebieg} przedstawia wybory i~kandydatów przy zerowej heurystyce.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|c|c|X|l|}
+    \hline
+    \textbf{Krok} & \textbf{Wybór} & \textbf{Sprawdzenia} & \textbf{Kandydaci po~kroku} \\
+    \hline
+    0 & --- & $d(S)=0$, pozostałe odległości $\infty$ & $S:0$ \\
+    \hline
+    1 & $S$ & $A:0+5=5$; $B:0+2=2$ & $B:2$, $A:5$ \\
+    \hline
+    2 & $B$ & $A:2+4=6>5$, bez zmiany; $D:2+5=7$ & $A:5$, $D:7$ \\
+    \hline
+    3 & $A$ & $C:5+4=9$ & $D:7$, $C:9$ \\
+    \hline
+    4 & $D$ & $T:7+6=13$ & $C:9$, $T:13$ \\
+    \hline
+    5 & $C$ & $T:9+2=11<13$ & $T:11$ \\
+    \hline
+    6 & $T$ & Wybrano cel; zakończenie & brak dalszych wyborów \\
+    \hline
+  \end{tabularx}
+  \caption{Ręczny przebieg A* z~heurystyką zerową. Kolumna kandydatów przedstawia tylko aktualne koszty.}
+  \label{tab:a-star-zero-przebieg}
+\end{table}
+
+W~wersji kopcowej po~poprawieniu odległości do~$T$ z~13 na~11 pozostaje również stary wpis z~priorytetem 13. Nie zostaje pobrany, ponieważ wcześniej wybrany jest aktualny wpis celu z~priorytetem 11 i~algorytm kończy działanie.
+
+\textbf{Wynik oczekiwany:} ścieżka pozostaje taka sama: $S\to A\to C\to T$, koszt 11. Zmienia się liczba rozwinięć: oprócz $S$, $B$, $A$ i~$C$ rozwinięty zostaje $D$, co daje 5 zamiast 4. W~kroku 4 poprzednikiem $T$ zostaje $D$, ale krok 5 zastępuje go przez $C$.
+
+\noindent\textbf{Wyniki implementacji.}
+
+Na~rysunku~\ref{fig:a-star-zero-results} przedstawiono wyniki testu dla czterech kombinacji \texttt{H000}. Wszystkie zwracają oczekiwaną ścieżkę i~koszt oraz~raportują 5 rozwiniętych wierzchołków.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/a-star-zero-results.png}
+  \caption{Wyniki testu A* z~heurystyką zerową na~grafie podstawowego przypadku testowego.}
+  \label{fig:a-star-zero-results}
 \end{figure}
 
 \subsection{Brak ścieżki do~celu}
@@ -173,11 +318,11 @@ Graf z~rysunku~\ref{fig:a-star-disconnected-graph} powstał z~podstawowego przyp
 
 \input{figures/a-star-disconnected-graph.tex}
 
-\textbf{Wynik oczekiwany:} ze~źródła $S$ osiągalne są tylko $B$, $A$ i~$D$. Łuk $C\to T$ pozwala dotrzeć do~celu z~$C$, ale żaden łuk nie prowadzi z~komponentu źródła do~$C$ ani~$T$. Po~wyczerpaniu osiągalnych wierzchołków algorytm powinien zwrócić \texttt{AstarError::PathNotFound}. Oczekiwanie to dotyczy obu implementacji i~obu reprezentacji grafu, zarówno przy pełnej, jak i~zerowej heurystyce.
+\textbf{Wynik oczekiwany:} ze~źródła $S$ osiągalne są tylko $B$, $A$ i~$D$. Łuk $C\to T$ pozwala dotrzeć do~celu z~$C$, ale żaden łuk nie prowadzi z~komponentu źródła do~$C$ ani~$T$. Po~wyczerpaniu osiągalnych wierzchołków algorytm powinien zwrócić \texttt{AstarError::PathNotFound}. Przypadek opisano dla pełnej heurystyki euklidesowej w~obu implementacjach i~obu reprezentacjach grafu.
 
 \noindent\textbf{Wyniki implementacji.}
 
-Na~rysunku~\ref{fig:a-star-disconnected-results} wszystkie osiem kombinacji implementacji, reprezentacji i~skali heurystyki zwraca \texttt{PathNotFound}, zgodnie z~wynikiem oczekiwanym.
+Na~rysunku~\ref{fig:a-star-disconnected-results} wszystkie cztery kombinacje implementacji i~reprezentacji z~pełną heurystyką zwracają \texttt{PathNotFound}, zgodnie z~wynikiem oczekiwanym.
 
 \begin{figure}[H]
   \centering
@@ -192,11 +337,11 @@ W~grafie z~rysunku~\ref{fig:a-star-source-equals-target-graph} zachowano wszystk
 
 \input{figures/a-star-source-equals-target-graph.tex}
 
-\textbf{Wynik oczekiwany:} algorytm powinien zwrócić ścieżkę $[S]$ o~koszcie 0. Po~wybraniu źródła rozpoznaje cel i~kończy działanie bez przeglądania łuków wychodzących. Liczba rozwiniętych wierzchołków powinna wynosić 0, dla obu implementacji i~reprezentacji oraz~pełnej i~zerowej heurystyki.
+\textbf{Wynik oczekiwany:} algorytm powinien zwrócić ścieżkę $[S]$ o~koszcie 0. Po~wybraniu źródła rozpoznaje cel i~kończy działanie bez przeglądania łuków wychodzących. Liczba rozwiniętych wierzchołków powinna wynosić 0 w~obu implementacjach i~reprezentacjach z~pełną heurystyką.
 
 \noindent\textbf{Wyniki implementacji.}
 
-Na~rysunku~\ref{fig:a-star-source-equals-target-results} wszystkie osiem kombinacji zwraca ścieżkę $[S]$ o~koszcie 0 i~raportuje 0 rozwinięć. Wyniki są zgodne z~oczekiwaniami.
+Na~rysunku~\ref{fig:a-star-source-equals-target-results} wszystkie cztery kombinacje z~pełną heurystyką zwracają ścieżkę $[S]$ o~koszcie 0 i~raportują 0 rozwinięć. Wyniki są zgodne z~oczekiwaniami.
 
 \begin{figure}[H]
   \centering
@@ -211,11 +356,11 @@ Graf z~rysunku~\ref{fig:a-star-missing-coordinates-graph} zachowuje łuki i~wagi
 
 \input{figures/a-star-missing-coordinates-graph.tex}
 
-\textbf{Wynik oczekiwany:} obie implementacje powinny zwrócić \texttt{AstarError::MissingCoordinates}. Jest to błąd danych wymaganych przez zastosowaną heurystykę, a~nie brak ścieżki: graf nadal zawiera drogę $S\to A\to C\to T$. Obecna implementacja heurystyki euklidesowej wymaga współrzędnych obu argumentów również przy skali zero, dlatego oczekiwanie dotyczy zarówno pełnej, jak i~zerowej heurystyki oraz~obu reprezentacji grafu.
+\textbf{Wynik oczekiwany:} obie implementacje powinny zwrócić \texttt{AstarError::MissingCoordinates}. Jest to błąd danych wymaganych przez pełną heurystykę euklidesową, a~nie brak ścieżki: graf nadal zawiera drogę $S\to A\to C\to T$. Oczekiwanie dotyczy obu reprezentacji grafu.
 
 \noindent\textbf{Wyniki implementacji.}
 
-Na~rysunku~\ref{fig:a-star-missing-coordinates-results} wszystkie osiem kombinacji zwraca \texttt{MissingCoordinates}, również przy zerowej skali heurystyki. Potwierdza to oczekiwaną obsługę braku współrzędnych źródła.
+Na~rysunku~\ref{fig:a-star-missing-coordinates-results} wszystkie cztery kombinacje z~pełną heurystyką zwracają \texttt{MissingCoordinates}. Potwierdza to oczekiwaną obsługę braku współrzędnych źródła.
 
 \begin{figure}[H]
   \centering
