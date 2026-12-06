@@ -9,6 +9,8 @@ pub trait AlgorithmObserver {
     fn on_update(&mut self) {}
     fn on_datastructure_op(&mut self) {}
     fn on_bellman_ford_start(&mut self) {}
+    /// Mark expansion counting as active before A* processes any vertices.
+    fn on_a_star_start(&mut self) {}
     fn on_iteration_complete(&mut self) {}
     fn on_vertex_expanded(&mut self) {}
 }
@@ -38,7 +40,13 @@ impl AlgorithmObserver for MetricsAlgorithmObserver {
     }
 
     fn on_bellman_ford_start(&mut self) {
+        // Preserve a measured zero when BF finishes without a single iteration.
         self.metrics.iteration_count = Some(0);
+    }
+
+    fn on_a_star_start(&mut self) {
+        // Preserve a measured zero when A* finishes without expanding any vertex.
+        self.metrics.expanded_vertices_count = Some(0);
     }
 
     fn on_iteration_complete(&mut self) {

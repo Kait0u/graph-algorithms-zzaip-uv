@@ -33,6 +33,18 @@ pub enum HeuristicScaleFactor {
     H100,
 }
 
+impl HeuristicScaleFactor {
+    pub fn create_heuristic(&self) -> EuclideanHeuristic {
+        match self {
+            H000 => EuclideanHeuristic::new(0.0f64),
+            H025 => EuclideanHeuristic::new(0.25f64),
+            H050 => EuclideanHeuristic::new(0.50f64),
+            H075 => EuclideanHeuristic::new(0.75f64),
+            H100 => EuclideanHeuristic::new(1.0f64),
+        }
+    }
+}
+
 /// A valid algorithm configuration in the performance experiment plan.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum AlgorithmConfiguration {
@@ -118,6 +130,8 @@ use AlgorithmConfiguration::{AStar, BellmanFord, Dijkstra, FloydWarshall};
 use ExperimentGraphRepresentation::{List, Matrix};
 use HeuristicScaleFactor::{H000, H025, H050, H075, H100};
 use VertexSelection::{Heap, Linear};
+
+use crate::algorithms::a_star::heuristics::EuclideanHeuristic;
 
 /// Dijkstra with matrix and linear selection.
 pub const DIJK_MAT_LIN: AlgorithmConfiguration = Dijkstra {
