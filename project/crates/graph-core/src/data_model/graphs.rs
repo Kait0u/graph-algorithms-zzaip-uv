@@ -212,9 +212,13 @@ impl AdjacencyMatrix {
         }
     }
 
+    /// Validates both coordinates before calculating the row-major storage index.
     fn calculate_idx(&self, row_idx: usize, col_idx: usize) -> usize {
-        // TODO: Validate row_idx and col_idx against vertex_count separately so an
-        // out-of-range column cannot address a cell in the next row.
+        assert!(row_idx < self.vertex_count, "Adjacency matrix row out of bounds");
+        assert!(
+            col_idx < self.vertex_count,
+            "Adjacency matrix column out of bounds"
+        );
         row_idx * self.vertex_count + col_idx
     }
 
@@ -255,6 +259,33 @@ impl GraphArc {
             source,
             destination,
             weight,
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::AdjacencyMatrix;
+
+    /// Rejects invalid rows and columns for both reads and writes.
+    #[test]
+    fn adjacency_matrix_rejects_each_out_of_bounds_coordinate() {
+        const VERTEX_COUNT: usize = 2;
+        for (row, column) in [(0, VERTEX_COUNT), (VERTEX_COUNT, 0)] {
+            assert!(
+                std::panic::catch_unwind(|| {
+                    let matrix = AdjacencyMatrix::new(VERTEX_COUNT);
+                    matrix.get(row, column)
+                })
+                .is_err()
+            );
+            assert!(
+                std::panic::catch_unwind(|| {
+                    let mut matrix = AdjacencyMatrix::new(VERTEX_COUNT);
+                    matrix.set(row, column, Some(1));
+                })
+                .is_err()
+            );
         }
     }
 }
