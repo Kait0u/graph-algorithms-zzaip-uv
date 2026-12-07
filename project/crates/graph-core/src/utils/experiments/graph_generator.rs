@@ -10,6 +10,17 @@ use crate::data_model::{
     math::IntCoords2D,
 };
 
+/// Invalid parameters supplied to the random graph generator.
+#[derive(Debug)]
+pub enum GraphGeneratorError {
+    /// The generator requires at least two vertices.
+    InvalidVertexCount,
+    /// Density must be finite and between zero and one.
+    InvalidDensity,
+    /// The maximum weight multiplier must be finite and at least one.
+    InvalidWeightFactor,
+}
+
 pub struct RandomGraphGenerator {
     rng: StdRng,
 }
@@ -23,38 +34,54 @@ impl RandomGraphGenerator {
         }
     }
 
+    /// Validates parameters and generates one graph without changing invalid inputs.
     pub fn random_graph(
         &mut self,
         vertex_count: u16,
         density: f64,
         max_weight_factor: Option<f64>,
-    ) -> GraphDefinition {
-        let weight_scale = max_weight_factor.unwrap_or(Self::MIN_WEIGHT_SCALE);
-        let weight_scale = if weight_scale >= Self::MIN_WEIGHT_SCALE {
-            weight_scale
-        } else {
-            Self::MIN_WEIGHT_SCALE
-        };
-
-        self.random_graph_internal(vertex_count, density, weight_scale)
+    ) -> Result<GraphDefinition, GraphGeneratorError> {
+        let weight_scale = Self::validate_parameters(vertex_count, density, max_weight_factor)?;
+        Ok(self.random_graph_internal(vertex_count, density, weight_scale))
     }
 
+    /// Validates parameters once and generates the requested sample.
     pub fn random_graph_sample(
         &mut self,
         sample_size: u64,
         vertex_count: u16,
         density: f64,
         max_weight_factor: Option<f64>,
-    ) -> Vec<GraphDefinition> {
+    ) -> Result<Vec<GraphDefinition>, GraphGeneratorError> {
+        let weight_scale = Self::validate_parameters(vertex_count, density, max_weight_factor)?;
         let mut results = Vec::new();
 
         info!("Generating {sample_size} graphs...");
         for idx in 0..sample_size {
-            results.push(self.random_graph(vertex_count, density, max_weight_factor));
+            results.push(self.random_graph_internal(vertex_count, density, weight_scale));
             info!("Generated graph {} of {}.", idx + 1, sample_size);
         }
 
-        results
+        Ok(results)
+    }
+
+    /// Rejects invalid parameters before arithmetic, allocation or random sampling.
+    fn validate_parameters(
+        vertex_count: u16,
+        density: f64,
+        max_weight_factor: Option<f64>,
+    ) -> Result<f64, GraphGeneratorError> {
+        if vertex_count < 2 {
+            return Err(GraphGeneratorError::InvalidVertexCount);
+        }
+        if !density.is_finite() || !(0.0..=1.0).contains(&density) {
+            return Err(GraphGeneratorError::InvalidDensity);
+        }
+        let weight_scale = max_weight_factor.unwrap_or(Self::MIN_WEIGHT_SCALE);
+        if !weight_scale.is_finite() || weight_scale < Self::MIN_WEIGHT_SCALE {
+            return Err(GraphGeneratorError::InvalidWeightFactor);
+        }
+        Ok(weight_scale)
     }
 
     /// Generates vertices and samples the smaller of present and absent arc sets.
@@ -189,10 +216,12 @@ mod tests {
         let mut second_generator = RandomGraphGenerator::new(RANDOM_SEED);
 
         for density in DENSITIES {
-            let graph =
-                first_generator.random_graph(VERTEX_COUNT, density, Some(MAX_WEIGHT_FACTOR));
-            let repeated_graph =
-                second_generator.random_graph(VERTEX_COUNT, density, Some(MAX_WEIGHT_FACTOR));
+            let graph = first_generator
+                .random_graph(VERTEX_COUNT, density, Some(MAX_WEIGHT_FACTOR))
+                .unwrap();
+            let repeated_graph = second_generator
+                .random_graph(VERTEX_COUNT, density, Some(MAX_WEIGHT_FACTOR))
+                .unwrap();
             assert_eq!(graph, repeated_graph, "density={density}");
             assert_eq!(graph.vertices.len(), usize::from(VERTEX_COUNT));
             assert_eq!(

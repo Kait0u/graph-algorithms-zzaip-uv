@@ -58,6 +58,9 @@ Logical measurements use `metric=logic` and the existing counter columns;
 Graph generation, task preparation and representation building are outside the
 measurements. Memory excludes the input graph, stack and allocator overhead.
 
+The generator returns `GraphGeneratorError` for fewer than two vertices,
+non-finite density or density outside `[0, 1]`, and a non-finite maximum weight
+factor or one below `1`. Invalid parameters are rejected, not silently corrected.
 Path-cost overflow is reported as `DistanceOverflow` by all four algorithms.
 
 `cli`, `demo`, `experiments-rq1` and `experiments-rq2` are placeholders.

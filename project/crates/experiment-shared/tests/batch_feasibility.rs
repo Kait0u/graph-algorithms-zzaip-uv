@@ -52,12 +52,9 @@ fn run_batch_pilot(vertex_count: u16, sample_size: u64, target_size: u64) {
     );
 
     let generation_start = Instant::now();
-    let graphs = graph_generator.random_graph_sample(
-        sample_size,
-        vertex_count,
-        DENSITY,
-        Some(MAX_WEIGHT_FACTOR),
-    );
+    let graphs = graph_generator
+        .random_graph_sample(sample_size, vertex_count, DENSITY, Some(MAX_WEIGHT_FACTOR))
+        .unwrap();
     let generation = generation_start.elapsed();
     print_timing("Generate batch", None, None, generation, "ok");
 

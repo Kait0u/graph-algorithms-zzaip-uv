@@ -6,7 +6,7 @@ use graph_core::utils::experiments::graph_generator::RandomGraphGenerator;
 #[test]
 fn algorithms_agree_on_generated_graph() {
     let mut generator = RandomGraphGenerator::new(42u64);
-    let definition = generator.random_graph(20, 0.5, None);
+    let definition = generator.random_graph(20, 0.5, None).unwrap();
 
     let graph_list = AdjacencyListGraph::from_definition(&definition);
     let graph_matrix = AdjacencyMatrixGraph::from_definition(&definition);

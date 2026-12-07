@@ -179,24 +179,20 @@ pub fn run_experiment<M: Measurement>(
 
 /// Generate the graphs and their associated problems.
 pub fn generate_problems(settings: SampleSettings) -> Result<Vec<GraphProblem>, String> {
-    if settings.sample_size == 0 || settings.vertex_count < 2 {
-        return Err("The sample must contain graphs with at least two vertices.".to_owned());
-    }
-    if !settings.density.is_finite() || !(0.0..=1.0).contains(&settings.density) {
-        return Err("Density must be between zero and one.".to_owned());
-    }
-    if !settings.max_weight_factor.is_finite() || settings.max_weight_factor < 1.0 {
-        return Err("The maximum weight factor must be at least one.".to_owned());
+    if settings.sample_size == 0 {
+        return Err("The sample must contain at least one graph.".to_owned());
     }
 
     let mut graph_generator = RandomGraphGenerator::new(settings.graph_seed);
     let mut problem_generator = GraphProblemGenerator::new(settings.problem_seed);
-    let graphs = graph_generator.random_graph_sample(
-        settings.sample_size,
-        settings.vertex_count,
-        settings.density,
-        Some(settings.max_weight_factor),
-    );
+    let graphs = graph_generator
+        .random_graph_sample(
+            settings.sample_size,
+            settings.vertex_count,
+            settings.density,
+            Some(settings.max_weight_factor),
+        )
+        .map_err(|error| format!("{error:?}"))?;
     let mut problems = Vec::with_capacity(graphs.len());
     log::info!("Generating {} problems...", settings.sample_size);
     for (index, graph) in graphs.into_iter().enumerate() {
