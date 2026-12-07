@@ -51,7 +51,9 @@ impl BellmanFord {
                 observer.on_datastructure_op(); // Read source distance.
                 observer.on_comparison();
                 if let Some(source_distance) = distances[source.0]
-                    && let candidate_distance = source_distance + weight
+                    && let candidate_distance = source_distance
+                        .checked_add(weight)
+                        .ok_or(BellmanFordError::DistanceOverflow)?
                     && {
                         observer.on_datastructure_op(); // Read destination distance.
                         observer.on_comparison();
@@ -96,7 +98,9 @@ impl BellmanFord {
             observer.on_datastructure_op(); // Read source distance.
             observer.on_comparison();
             if let Some(source_distance) = distances[source.0]
-                && let candidate_distance = source_distance + weight
+                && let candidate_distance = source_distance
+                    .checked_add(weight)
+                    .ok_or(BellmanFordError::DistanceOverflow)?
                 && {
                     observer.on_datastructure_op(); // Read destination distance.
                     observer.on_comparison();
@@ -120,6 +124,7 @@ impl BellmanFord {
 #[derive(Debug)]
 pub enum BellmanFordError {
     NegativeCycle,
+    DistanceOverflow,
 }
 
 #[cfg(test)]

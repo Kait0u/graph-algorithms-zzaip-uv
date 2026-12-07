@@ -359,6 +359,7 @@ fn run_astar<R: GraphRepresentation>(
         // An unreachable target is a valid search result, so retain its measurements.
         Ok(_) | Err(AstarError::PathNotFound) => Ok(()),
         Err(AstarError::MissingCoordinates) => Err("A* requires vertex coordinates.".to_owned()),
+        Err(AstarError::DistanceOverflow) => Err("A* distance overflow.".to_owned()),
     }
 }
 

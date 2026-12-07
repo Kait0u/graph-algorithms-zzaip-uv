@@ -58,6 +58,8 @@ Logical measurements use `metric=logic` and the existing counter columns;
 Graph generation, task preparation and representation building are outside the
 measurements. Memory excludes the input graph, stack and allocator overhead.
 
+Path-cost overflow is reported as `DistanceOverflow` by all four algorithms.
+
 `cli`, `demo`, `experiments-rq1` and `experiments-rq2` are placeholders.
 
 ## Feasibility pilots

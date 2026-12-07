@@ -11,6 +11,7 @@ use crate::{
 #[derive(Debug)]
 pub enum DijkstraError {
     NegativeWeight,
+    DistanceOverflow,
 }
 
 // -------------------------------------------------------------------------------------------------
@@ -68,7 +69,9 @@ impl LinearDijkstra {
                 let neighbor_id = arc.destination;
                 let edge_weight = arc.weight; // Cost of going from the current vertex to its neighbor.
 
-                let candidate_distance = current_distance + edge_weight;
+                let candidate_distance = current_distance
+                    .checked_add(edge_weight)
+                    .ok_or(DijkstraError::DistanceOverflow)?;
                 let known_distance = distances[neighbor_id.0];
                 observer.on_datastructure_op();
 
@@ -193,7 +196,9 @@ impl HeapDijkstra {
                 let neighbor_id = arc.destination;
                 let edge_weight = arc.weight; // Cost of going from the current vertex to its neighbor.
 
-                let candidate_distance = current_distance + edge_weight;
+                let candidate_distance = current_distance
+                    .checked_add(edge_weight)
+                    .ok_or(DijkstraError::DistanceOverflow)?;
 
                 let known_distance = distances[neighbor_id.0];
                 observer.on_datastructure_op();

@@ -11,6 +11,7 @@ use crate::{
 pub enum AstarError {
     PathNotFound,
     MissingCoordinates,
+    DistanceOverflow,
 }
 
 // -------------------------------------------------------------------------------------------------
@@ -91,7 +92,9 @@ impl LinearAstar {
                 observer.on_datastructure_op();
                 let arc_destination_id = arc.destination;
 
-                let candidate_distance = current_distance + arc.weight;
+                let candidate_distance = current_distance
+                    .checked_add(arc.weight)
+                    .ok_or(AstarError::DistanceOverflow)?;
                 let known_distance = distances[arc_destination_id.0];
                 observer.on_datastructure_op();
 
@@ -245,7 +248,10 @@ impl HeapAstar {
                 let arc_target_vtx = graph.vertices()[arc_destination_id.0];
                 observer.on_datastructure_op();
 
-                let candidate_distance = entry.distance + arc.weight;
+                let candidate_distance = entry
+                    .distance
+                    .checked_add(arc.weight)
+                    .ok_or(AstarError::DistanceOverflow)?;
                 let known_distance = distances[arc_destination_id.0];
                 observer.on_datastructure_op();
 
