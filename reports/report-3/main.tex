@@ -629,6 +629,7 @@ Na~rysunku~\ref{fig:a-star-missing-coordinates-results} wszystkie cztery kombina
   \label{fig:a-star-missing-coordinates-results}
 \end{figure}
 
+\newpage
 \section{Algorytm Floyda-Warshalla}
 
 \subsection{Podstawowy przypadek testowy}
@@ -859,8 +860,12 @@ Na~rysunku~\ref{fig:floyd-warshall-zero-weight-results} odległość z~$A$ do~$B
 \end{figure}
 
 \reportchapter{Zmiany w implementacji}
+
+Oprócz implementacji nowych algorytmów, zostały poczynione inne zmiany. W niniejszym rozdziale zostaną one skrótowo opisane.
+
 \section{Walidacja wag w~algorytmie Dijkstry}
 W~odpowiedzi na~uwagę do~Raportu~2 obie implementacje algorytmu Dijkstry uzupełniono o~sprawdzenie nieujemności wag wszystkich łuków przed rozpoczęciem obliczeń, również w~części grafu nieosiągalnej ze~źródła. Wykrycie ujemnej wagi kończy wykonanie błędem \texttt{DijkstraError::NegativeWeight}, przekazywanym także przez runner. Koszt walidacji wynosi $O(|V|+|E|)$ dla listy sąsiedztwa i~$O(|V|^2)$ dla macierzy; jest uwzględniany w~pomiarze czasu, a~każdy sprawdzony łuk zwiększa liczniki operacji na~strukturach danych i~porównań o~jeden.
+
 \section{Usprawnienie przygotowania danych}
 BFS korzysta teraz z~list sąsiadów i~tablicy odwiedzin. Zamiast przeglądać wszystkie łuki dla każdego odwiedzanego wierzchołka, sprawdza tylko jego sąsiadów, co zmniejsza koszt z~$O(|V||E|)$ do~$O(|V|+|E|)$, wraz z~budową list.
 
@@ -886,7 +891,7 @@ Generator losuje bez zwracania kody łuków\footnote{Kod jest liczbą całkowit�
 
 Powyższa zmiana usprawniła proces generowania w~szczególności grafów rzadkich, w~przypadku których tasowanie pełnej puli możliwych krawędzi i wybór $n$ pierwszych z nich nie był wydajnym rozwiązaniem. Dla grafów gęstych różnica również istnieje, ale jest mniej zauważalna.
 
-\reportchapter{Wyniki}
+\reportchapter{Wyniki eksperymentów}
 \PlaceholderNote
 \bibliographystyle{IEEEtran}
 \bibliography{../shared/references}
