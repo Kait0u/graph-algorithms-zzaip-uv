@@ -56,7 +56,9 @@ Time is exported in nanoseconds (`ns`), memory in bytes (`bytes`).
 Logical measurements use `metric=logic` and the existing counter columns;
 `value` and `unit` are empty. Time and memory rows leave logical counters empty.
 Graph generation, task preparation and representation building are outside the
-measurements. Memory excludes the input graph, stack and allocator overhead.
+measurements. Both representations are built once per problem and reused by all
+variants; execution order is problem, variant, repetition.
+Memory excludes the input graph, stack and allocator overhead.
 
 The generator returns `GraphGeneratorError` for fewer than two vertices,
 non-finite density or density outside `[0, 1]`, and a non-finite maximum weight

@@ -129,6 +129,7 @@ pub fn run_experiment<M: Measurement>(
     let problems = generate_problems(settings)?;
     output.write_problems(&problems)?;
 
+    let mut configurations = Vec::new();
     for &configuration in &ALGORITHM_CONFIGURATIONS {
         let algorithm_id = configuration.id();
         if !is_supported(configuration) {
@@ -138,10 +139,15 @@ pub fn run_experiment<M: Measurement>(
             continue;
         }
 
-        log::info!("Running {algorithm_id}.");
-        for (problem_id, problem) in problems.iter().enumerate() {
-            // Building the representations is deliberately outside the measurements.
-            let graph = PreparedGraphPair::new(problem);
+        configurations.push(configuration);
+    }
+
+    for (problem_id, problem) in problems.iter().enumerate() {
+        // Build once per problem, outside every measurement, and share across variants.
+        let graph = PreparedGraphPair::new(problem);
+        for &configuration in &configurations {
+            let algorithm_id = configuration.id();
+            log::info!("Running {algorithm_id} for problem {}.", problem_id + 1);
             for repetition in 1..=repetitions {
                 let mut run = |observer: Option<&mut MetricsAlgorithmObserver>| {
                     run_algorithm(
@@ -167,12 +173,12 @@ pub fn run_experiment<M: Measurement>(
                     comments,
                 })?;
             }
-            log::info!(
-                "{algorithm_id}: problem {} of {}.",
-                problem_id + 1,
-                problems.len()
-            );
         }
+        log::info!(
+            "Completed problem {} of {}.",
+            problem_id + 1,
+            problems.len()
+        );
     }
     Ok(output.directory().to_path_buf())
 }

@@ -894,6 +894,9 @@ Powyższa zmiana usprawniła proces generowania w~szczególności grafów rzadki
 \section{Rozdzielenie programów pomiarowych}
 Zdecydowano się zrealizować pomysł z raportu 2: pomiar czasu i~zliczanie operacji rozdzielono na~programy \texttt{performance-experiments} i~\texttt{logic-experiments}; pomiar pamięci pozostaje w~\texttt{memory-experiments}. Wszystkie trzy korzystają ze~wspólnego planu i~runnera, ale każdy zbiera tylko własne metryki, bez przeplatania pomiarów czasu przebiegami licznikowymi.
 
+\section{Ponowne wykorzystanie reprezentacji grafu}
+Runner buduje teraz listę i~macierz sąsiedztwa raz dla instancji zadaniowej i~wykorzystuje je we~wszystkich 27 wariantach, zamiast budować je ponownie dla każdego wariantu. Budowa nadal odbywa się poza pomiarem; kolejność wykonania zmieniono na: instancja, wariant, powtórzenie.
+
 \reportchapter{Wyniki eksperymentów}
 \PlaceholderNote
 \bibliographystyle{IEEEtran}
