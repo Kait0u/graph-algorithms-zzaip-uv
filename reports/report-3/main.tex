@@ -226,23 +226,25 @@ Główna część algorytmu składa się z~trzech zagnieżdżonych pętli. Pętl
 Dla każdej pary sprawdzane są odległości od~źródła do~wierzchołka pośredniego i~od~niego do~końca ścieżki. Jeżeli którejś drogi nie ma, bieżąca para jest pomijana. W~przeciwnym razie obliczana jest suma kosztów (listing~\ref{lst:floyd-intermediate-distance}).
 
 \begin{lstlisting}[style=rust,caption={Wyznaczenie kosztu drogi przez wierzchołek pośredni.},label={lst:floyd-intermediate-distance}]
-let Some(distance_source_intermediate) =
-    distance_matrix[source_idx][intermediate_idx]
-else {
-    continue;
-};
-let Some(distance_intermediate_target) =
-    distance_matrix[intermediate_idx][target_idx]
-else {
-    continue;
-};
+let distance_via_intermediate = {
+    let Some(distance_source_intermediate) =
+        distance_matrix[source_idx][intermediate_idx]
+    else {
+        continue;
+    };
+    let Some(distance_intermediate_target) =
+        distance_matrix[intermediate_idx][target_idx]
+    else {
+        continue;
+    };
 
-distance_source_intermediate
-    .checked_add(distance_intermediate_target)
-    .ok_or(FloydWarshallError::DistanceOverflow)?
+    distance_source_intermediate
+        .checked_add(distance_intermediate_target)
+        .ok_or(FloydWarshallError::DistanceOverflow)?
+};
 \end{lstlisting}
 
-Fragment stanowi wnętrze bloku wyznaczającego \texttt{distance\_via\_intermediate}. Metoda \texttt{checked\_add} zwraca sumę, jeżeli mieści się ona w~typie \texttt{i64}, lub~\texttt{None} w~przypadku przepełnienia. Przepełnienie kończy wykonanie błędem \texttt{DistanceOverflow}, zamiast zapisać niepoprawny koszt.
+Metoda \texttt{checked\_add} zwraca sumę, jeżeli mieści się ona w~typie \texttt{i64}, lub~\texttt{None} w~przypadku przepełnienia. Przepełnienie kończy wykonanie błędem \texttt{DistanceOverflow}, zamiast zapisać niepoprawny koszt.
 
 Jeżeli nowa droga jest pierwszą znaną lub~krótszą od~dotychczasowej, aktualizowane są obie macierze (listing~\ref{lst:floyd-update}). Poprzednik końca ścieżki jest kopiowany z~drogi od~wierzchołka pośredniego do~tego końca. Nie musi nim być sam wierzchołek pośredni, ponieważ końcowy fragment drogi może już zawierać inne wierzchołki.
 
@@ -254,7 +256,7 @@ if distance_source_target.is_none_or(|value| value > distance_via_intermediate) 
 }
 \end{lstlisting}
 
-Obserwator zlicza jawne odczyty i~zapisy elementów macierzy, porównania oraz~skuteczne aktualizacje. Jedno poprawienie pary odległość--poprzednik oznacza jedną aktualizację. Liczniki iteracji Bellmana--Forda i~rozwinięć A* nie są wykorzystywane przez ten algorytm.
+Obserwator zlicza jawne odczyty i~zapisy elementów macierzy, porównania oraz~skuteczne aktualizacje. Jedno poprawienie pary odległość--poprzednik oznacza jedną aktualizację.
 
 \subsection{Cykl ujemny i~zwracany wynik}
 
