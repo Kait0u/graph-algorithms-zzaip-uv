@@ -864,6 +864,9 @@ W~odpowiedzi na~uwagę do~Raportu~2 obie implementacje algorytmu Dijkstry uzupe�
 \section{Przeszukiwanie wszerz przy przygotowaniu zadań}
 Procedurę BFS zmieniono tak, aby przed przeszukiwaniem raz budowała listy sąsiadów, zamiast przeglądać wszystkie łuki dla każdego odwiedzanego wierzchołka. Zbiór odwiedzonych wierzchołków zastąpiono tablicą indeksowaną identyfikatorami, zachowując kolejność odwiedzania i~wynik sprawdzenia osiągalności. Koszt procedury, wraz z~budową list, wynosi teraz $O(|V|+|E|)$ zamiast do~$O(|V||E|)$.
 
+\section{Losowanie łuków w~generatorze grafów}
+Tworzenie i~tasowanie wszystkich możliwych par wierzchołków zastąpiono losowaniem bez zwracania kodów całkowitoliczbowych, dekodowanych na~łuki bez pętli własnych. Do~gęstości 50\% losowane są łuki obecne, powyżej tego progu łuki pomijane, a~graf pełny powstaje bez losowania zbioru łuków. Zachowano liczbę łuków oraz~zasady generowania współrzędnych i~wag, ale zmiana sposobu losowania oznacza, że to samo ziarno może dawać inne grafy niż w~Raporcie~2.
+
 \reportchapter{Wyniki}
 \PlaceholderNote
 \bibliographystyle{IEEEtran}

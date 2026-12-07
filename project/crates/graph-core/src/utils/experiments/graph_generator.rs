@@ -1,5 +1,11 @@
+use std::collections::HashSet;
+
 use log::info;
-use rand::{RngExt, SeedableRng, rngs::StdRng, seq::SliceRandom};
+use rand::{
+    RngExt, SeedableRng,
+    rngs::StdRng,
+    seq::{SliceRandom, index},
+};
 
 use crate::data_model::{
     graphs::{GraphArc, GraphDefinition, GraphVertex, VertexId},
@@ -53,6 +59,7 @@ impl RandomGraphGenerator {
         results
     }
 
+    /// Generates vertices and samples the smaller of present and absent arc sets.
     fn random_graph_internal(
         &mut self,
         vertex_count: u16,
@@ -60,7 +67,8 @@ impl RandomGraphGenerator {
         max_weight_factor: f64,
     ) -> GraphDefinition {
         let grid_side = (3f64 * (vertex_count as f64).sqrt()).ceil() as u16;
-        let arc_count = (density * vertex_count as f64 * (vertex_count - 1) as f64).ceil() as u64;
+        let possible_arc_count = usize::from(vertex_count) * usize::from(vertex_count - 1);
+        let arc_count = (density * possible_arc_count as f64).ceil() as usize;
 
         let mut coords: Vec<IntCoords2D> = coord_grid(grid_side as i32);
         coords.shuffle(&mut self.rng);
@@ -71,34 +79,58 @@ impl RandomGraphGenerator {
             vertices.push(GraphVertex::new(coords[idx]));
         }
 
-        let arcs = {
-            let mut pairs = all_nonlooping_arcs(vertex_count);
-            pairs.shuffle(&mut self.rng);
-            pairs = pairs[..arc_count as usize].to_vec();
-
-            let mut temp_arcs: Vec<GraphArc> = Vec::new();
-            for (source, destination) in pairs {
-                let source_coords = vertices[source].coords.unwrap();
-                let dest_coords = vertices[destination].coords.unwrap();
-
-                let dist = source_coords.euclidean_distance(&dest_coords);
-                let factor = self.rng.random_range(1.0..=max_weight_factor);
-                let weight = (factor * dist).ceil() as i64;
-
-                temp_arcs.push(GraphArc::new(
-                    VertexId(source),
-                    VertexId(destination),
-                    weight,
-                ));
-            }
-
-            temp_arcs
-        };
+        let mut arcs: Vec<GraphArc> = Vec::with_capacity(arc_count);
+        if arc_count == possible_arc_count {
+            // A complete graph needs no random selection of arc codes.
+            arcs.extend(
+                (0..possible_arc_count)
+                    .map(|code| self.arc_from_code(code, &vertices, max_weight_factor)),
+            );
+        } else if arc_count <= possible_arc_count / 2 {
+            let present_codes = index::sample(&mut self.rng, possible_arc_count, arc_count);
+            arcs.extend(
+                present_codes
+                    .into_iter()
+                    .map(|code| self.arc_from_code(code, &vertices, max_weight_factor)),
+            );
+        } else {
+            let absent_codes: HashSet<usize> = index::sample(
+                &mut self.rng,
+                possible_arc_count,
+                possible_arc_count - arc_count,
+            )
+            .into_iter()
+            .collect();
+            arcs.extend(
+                (0..possible_arc_count)
+                    .filter(|code| !absent_codes.contains(code))
+                    .map(|code| self.arc_from_code(code, &vertices, max_weight_factor)),
+            );
+        }
 
         GraphDefinition::new(vertices, arcs)
     }
+
+    /// Decodes an arc code and assigns its weight using the geometric weight rule.
+    fn arc_from_code(
+        &mut self,
+        code: usize,
+        vertices: &[GraphVertex],
+        max_weight_factor: f64,
+    ) -> GraphArc {
+        let (source, destination) = decode_arc_code(code, vertices.len());
+        let source_coords = vertices[source].coords.unwrap();
+        let destination_coords = vertices[destination].coords.unwrap();
+        let distance = source_coords.euclidean_distance(&destination_coords);
+        let factor = self
+            .rng
+            .random_range(Self::MIN_WEIGHT_SCALE..=max_weight_factor);
+        let weight = (factor * distance).ceil() as i64;
+        GraphArc::new(VertexId(source), VertexId(destination), weight)
+    }
 }
 
+/// Builds the coordinate grid from which distinct vertex positions are sampled.
 fn coord_grid(grid_side: i32) -> Vec<IntCoords2D> {
     let mut result: Vec<IntCoords2D> = Vec::new();
 
@@ -111,16 +143,84 @@ fn coord_grid(grid_side: i32) -> Vec<IntCoords2D> {
     result
 }
 
-fn all_nonlooping_arcs(vertex_count: u16) -> Vec<(usize, usize)> {
-    let mut possible_arcs: Vec<(usize, usize)> = Vec::new();
+/// Decodes a valid non-looping arc code for a graph with at least two vertices.
+fn decode_arc_code(code: usize, vertex_count: usize) -> (usize, usize) {
+    let targets_per_source = vertex_count - 1;
+    let source = code / targets_per_source;
+    let mut destination = code % targets_per_source;
+    if destination >= source {
+        destination += 1;
+    }
+    (source, destination)
+}
 
-    for u in 0..vertex_count as usize {
-        for v in 0..vertex_count as usize {
-            if u != v {
-                possible_arcs.push((u, v));
-            }
+#[cfg(test)]
+mod tests {
+    use std::collections::HashSet;
+
+    use super::{RandomGraphGenerator, decode_arc_code};
+
+    /// Checks the agreed three-vertex encoding and its inverse for every valid code.
+    #[test]
+    fn arc_codes_cover_every_nonlooping_pair_once() {
+        const VERTEX_COUNT: usize = 3;
+        let expected_pairs = [(0, 1), (0, 2), (1, 0), (1, 2), (2, 0), (2, 1)];
+        for (code, expected_pair) in expected_pairs.into_iter().enumerate() {
+            let (source, destination) = decode_arc_code(code, VERTEX_COUNT);
+            assert_eq!((source, destination), expected_pair);
+            let destination_offset = if destination < source {
+                destination
+            } else {
+                destination - 1
+            };
+            assert_eq!(source * (VERTEX_COUNT - 1) + destination_offset, code);
         }
     }
 
-    possible_arcs
+    /// Checks both sampling strategies, the threshold, empty/full graphs and seeded repeatability.
+    #[test]
+    fn sampling_preserves_graph_rules_and_repeatability() {
+        const VERTEX_COUNT: u16 = 3;
+        const POSSIBLE_ARC_COUNT: usize = 6;
+        const MAX_WEIGHT_FACTOR: f64 = 1.1;
+        const RANDOM_SEED: u64 = 42;
+        const DENSITIES: [f64; 5] = [0.0, 0.01, 0.5, 0.75, 1.0];
+        let mut first_generator = RandomGraphGenerator::new(RANDOM_SEED);
+        let mut second_generator = RandomGraphGenerator::new(RANDOM_SEED);
+
+        for density in DENSITIES {
+            let graph =
+                first_generator.random_graph(VERTEX_COUNT, density, Some(MAX_WEIGHT_FACTOR));
+            let repeated_graph =
+                second_generator.random_graph(VERTEX_COUNT, density, Some(MAX_WEIGHT_FACTOR));
+            assert_eq!(graph, repeated_graph, "density={density}");
+            assert_eq!(graph.vertices.len(), usize::from(VERTEX_COUNT));
+            assert_eq!(
+                graph.arcs.len(),
+                (density * POSSIBLE_ARC_COUNT as f64).ceil() as usize,
+                "density={density}"
+            );
+
+            for (vertex_index, vertex) in graph.vertices.iter().enumerate() {
+                assert!(vertex.coords.is_some());
+                assert!(
+                    graph.vertices[..vertex_index]
+                        .iter()
+                        .all(|previous| previous.coords != vertex.coords)
+                );
+            }
+            let mut pairs: HashSet<(usize, usize)> = HashSet::new();
+            for arc in &graph.arcs {
+                assert!(arc.source.0 < usize::from(VERTEX_COUNT));
+                assert!(arc.destination.0 < usize::from(VERTEX_COUNT));
+                assert_ne!(arc.source, arc.destination);
+                assert!(pairs.insert((arc.source.0, arc.destination.0)));
+                let source_coords = graph.vertices[arc.source.0].coords.unwrap();
+                let destination_coords = graph.vertices[arc.destination.0].coords.unwrap();
+                let distance = source_coords.euclidean_distance(&destination_coords);
+                assert!(arc.weight >= distance.ceil() as i64);
+                assert!(arc.weight <= (MAX_WEIGHT_FACTOR * distance).ceil() as i64);
+            }
+        }
+    }
 }
