@@ -16,13 +16,13 @@ use graph_core::{
     data_model::graphs::{
         AdjacencyListGraph, AdjacencyMatrixGraph, Graph, GraphRepresentation, VertexId,
     },
-    data_model::metrics::{AlgorithmExecutionMetrics, AlgorithmMetrics},
+    data_model::metrics::AlgorithmMetrics,
     utils::experiments::{
         algorithm_configurations::{
             ALGORITHM_CONFIGURATIONS, AlgorithmConfiguration, ExperimentGraphRepresentation,
             HeuristicScaleFactor, VertexSelection,
         },
-        algorithm_observer::{AlgorithmObserver, MetricsAlgorithmObserver},
+        algorithm_observer::MetricsAlgorithmObserver,
         graph_generator::RandomGraphGenerator,
         graph_problems::{GraphProblem, GraphProblemGenerator},
     },
@@ -102,13 +102,11 @@ pub fn run_experiment_plan<M: Measurement>(
 pub trait Measurement {
     /// Context used for naming the run and exporting its value and unit.
     fn kind(&self) -> MeasurementKind;
-    /// Whether to run an additional operation-count measurement.
-    fn collect_logic_metrics(&self) -> bool;
-    /// Measure one algorithm invocation.
+    /// Measure one invocation, supplying an observer only for logical counters.
     fn measure(
         &self,
-        run: &mut dyn FnMut() -> Result<(), String>,
-    ) -> Result<AlgorithmExecutionMetrics, String>;
+        run: &mut dyn FnMut(Option<&mut MetricsAlgorithmObserver>) -> Result<(), String>,
+    ) -> Result<AlgorithmMetrics, String>;
 }
 
 /// Run the configured sample and save each repetition.
@@ -127,7 +125,7 @@ pub fn run_experiment<M: Measurement>(
     output.write_metadata(settings, repetitions, kind.name())?;
 
     // Keep the same problems alive while every available algorithm is tested.
-    // The other binary regenerates the same sample from these settings.
+    // The other binaries regenerate the same sample from these settings.
     let problems = generate_problems(settings)?;
     output.write_problems(&problems)?;
 
@@ -145,47 +143,20 @@ pub fn run_experiment<M: Measurement>(
             // Building the representations is deliberately outside the measurements.
             let graph = PreparedGraphPair::new(problem);
             for repetition in 1..=repetitions {
-                let mut run = || {
+                let mut run = |observer: Option<&mut MetricsAlgorithmObserver>| {
                     run_algorithm(
                         configuration,
                         &graph,
                         problem.source,
                         problem.destination,
-                        None,
+                        observer,
                     )
                 };
                 let measured = measurement.measure(&mut run);
-                let mut metrics = AlgorithmMetrics::default();
-                let mut comments = String::new();
-                let mut success = false;
-                if let Ok(execution) = &measured {
-                    metrics.execution = *execution;
-                    if measurement.collect_logic_metrics() {
-                        // Counting changes the algorithm's work, so don't include it in the timing.
-                        let mut observer = MetricsAlgorithmObserver::default();
-                        match run_algorithm(
-                            configuration,
-                            &graph,
-                            problem.source,
-                            problem.destination,
-                            Some(&mut observer),
-                        ) {
-                            Ok(()) => {
-                                metrics.logic = observer.finalize();
-                                success = true;
-                            }
-                            Err(error) => comments = error,
-                        }
-                    } else {
-                        success = true;
-                    }
-                } else if let Err(error) = measured {
-                    comments = error;
-                }
-                if !success {
-                    // A failed counter run also invalidates the timing row.
-                    metrics.execution = AlgorithmExecutionMetrics::default();
-                }
+                let (metrics, success, comments) = match measured {
+                    Ok(metrics) => (metrics, true, String::new()),
+                    Err(error) => (AlgorithmMetrics::default(), false, error),
+                };
                 output.write_measurement(&MeasurementRecord {
                     problem_id: problem_id as u64,
                     algorithm_id: algorithm_id.clone(),

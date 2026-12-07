@@ -4,7 +4,10 @@ use experiment_shared::output::MeasurementKind;
 use experiment_shared::runner::{
     Measurement, REPETITION_COUNT, experiment_plan, run_experiment_plan,
 };
-use graph_core::data_model::metrics::AlgorithmExecutionMetrics;
+use graph_core::{
+    data_model::metrics::{AlgorithmExecutionMetrics, AlgorithmMetrics},
+    utils::experiments::algorithm_observer::MetricsAlgorithmObserver,
+};
 
 const RESULTS_DIRECTORY: &str = "results";
 
@@ -16,24 +19,22 @@ impl Measurement for Memory {
         MeasurementKind::Memory
     }
 
-    /// Do not collect logical counters in the memory program.
-    fn collect_logic_metrics(&self) -> bool {
-        false
-    }
-
     /// Measure peak tracked heap allocation on the current thread.
     fn measure(
         &self,
-        run: &mut dyn FnMut() -> Result<(), String>,
-    ) -> Result<AlgorithmExecutionMetrics, String> {
+        run: &mut dyn FnMut(Option<&mut MetricsAlgorithmObserver>) -> Result<(), String>,
+    ) -> Result<AlgorithmMetrics, String> {
         let mut result = Ok(());
         // Only the algorithm runs inside this closure, not graph preparation or CSV output.
         let allocations = allocation_counter::measure(|| {
-            result = run();
+            result = run(None);
         });
-        result.map(|()| AlgorithmExecutionMetrics {
-            wall_clock_time: None,
-            auxiliary_memory_bytes: Some(allocations.bytes_max),
+        result.map(|()| AlgorithmMetrics {
+            execution: AlgorithmExecutionMetrics {
+                wall_clock_time: None,
+                auxiliary_memory_bytes: Some(allocations.bytes_max),
+            },
+            logic: None,
         })
     }
 }
@@ -63,22 +64,30 @@ mod tests {
     /// Allocation totals reset between measurements.
     #[test]
     fn memory_measurements_are_independent() {
-        let mut run = || {
+        let mut run = |observer: Option<&mut super::MetricsAlgorithmObserver>| {
+            assert!(observer.is_none());
             black_box(vec![0_u8; 1024]);
             Ok(())
         };
         let first = Memory.measure(&mut run).unwrap();
         let second = Memory.measure(&mut run).unwrap();
-        assert!(first.auxiliary_memory_bytes.unwrap() > 0);
-        assert_eq!(first.auxiliary_memory_bytes, second.auxiliary_memory_bytes);
-        assert!(first.wall_clock_time.is_none());
-        assert!(second.wall_clock_time.is_none());
+        assert!(first.execution.auxiliary_memory_bytes.unwrap() > 0);
+        assert_eq!(
+            first.execution.auxiliary_memory_bytes,
+            second.execution.auxiliary_memory_bytes
+        );
+        assert!(first.execution.wall_clock_time.is_none());
+        assert!(second.execution.wall_clock_time.is_none());
+        assert!(first.logic.is_none());
+        assert!(second.logic.is_none());
     }
 
     /// Return the error reported by the measured invocation.
     #[test]
     fn memory_preserves_invocation_errors() {
-        let mut run = || Err("Expected test failure".to_owned());
+        let mut run = |_: Option<&mut super::MetricsAlgorithmObserver>| {
+            Err("Expected test failure".to_owned())
+        };
 
         assert_eq!(
             Memory.measure(&mut run).unwrap_err(),

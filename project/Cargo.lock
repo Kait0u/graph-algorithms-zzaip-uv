@@ -1368,6 +1368,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "logic-experiments"
+version = "0.1.0"
+dependencies = [
+ "experiment-shared",
+ "graph-core",
+ "log",
+ "logging-config",
+]
+
+[[package]]
 name = "lru-slab"
 version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"

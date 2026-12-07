@@ -891,6 +891,9 @@ Generator losuje bez zwracania kody łuków\footnote{Kod jest liczbą całkowit�
 
 Powyższa zmiana usprawniła proces generowania w~szczególności grafów rzadkich, w~przypadku których tasowanie pełnej puli możliwych krawędzi i wybór $n$ pierwszych z nich nie był wydajnym rozwiązaniem. Dla grafów gęstych różnica również istnieje, ale jest mniej zauważalna.
 
+\section{Rozdzielenie programów pomiarowych}
+Zdecydowano się zrealizować pomysł z raportu 2: pomiar czasu i~zliczanie operacji rozdzielono na~programy \texttt{performance-experiments} i~\texttt{logic-experiments}; pomiar pamięci pozostaje w~\texttt{memory-experiments}. Wszystkie trzy korzystają ze~wspólnego planu i~runnera, ale każdy zbiera tylko własne metryki, bez przeplatania pomiarów czasu przebiegami licznikowymi.
+
 \reportchapter{Wyniki eksperymentów}
 \PlaceholderNote
 \bibliographystyle{IEEEtran}

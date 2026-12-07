@@ -22,13 +22,15 @@ cargo test -p graph-core -- --nocapture
 
 ```sh
 cargo run --release -p performance-experiments
+cargo run --release -p logic-experiments
 cargo run --release -p memory-experiments
 ```
 
-Run these separately. The first records time and logical operation counts;
-the second records peak tracked heap allocation.
+Run these separately. They record time, logical operation counts and peak
+tracked heap allocation, respectively. Each measurement invokes the algorithm
+once; timing and memory runs do not collect logical counters.
 
-Both use the plan in `crates/experiment-shared/src/runner.rs`:
+All three use the plan in `crates/experiment-shared/src/runner.rs`:
 
 - 25, 50, 100, 250 and 500 vertices;
 - 1%, 5%, 20%, 50%, 90% and 100% density;
@@ -43,13 +45,16 @@ Bellman–Ford compute single-source distances, and Floyd–Warshall computes
 all-pairs distances. An unreachable A* destination is a valid search result:
 its time, memory and collected counters are retained.
 
-Results are saved under `results/performance_plan_YYYYMMDD_HHMMSS/` or
+Results are saved under `results/performance_plan_YYYYMMDD_HHMMSS/`,
+`results/logic_plan_YYYYMMDD_HHMMSS/` or
 `results/memory_plan_YYYYMMDD_HHMMSS/`. Each configuration has a separate
 `scenario_NN/<run>/` directory containing `metadata.csv`, `problems.csv` and
 `measurements.csv`. `skipped.csv` is created only when a variant is skipped;
 all 27 current variants are supported. New result directories are ignored by Git.
 
 Time is exported in nanoseconds (`ns`), memory in bytes (`bytes`).
+Logical measurements use `metric=logic` and the existing counter columns;
+`value` and `unit` are empty. Time and memory rows leave logical counters empty.
 Graph generation, task preparation and representation building are outside the
 measurements. Memory excludes the input graph, stack and allocator overhead.
 

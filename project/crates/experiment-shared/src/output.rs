@@ -14,6 +14,7 @@ use crate::runner::SampleSettings;
 
 const TIMING_METRIC_NAME: &str = "performance";
 const MEMORY_METRIC_NAME: &str = "memory";
+const LOGIC_METRIC_NAME: &str = "logic";
 const TIMING_UNIT: &str = "ns";
 const MEMORY_UNIT: &str = "bytes";
 
@@ -22,6 +23,7 @@ const MEMORY_UNIT: &str = "bytes";
 pub enum MeasurementKind {
     Timing,
     Memory,
+    Logic,
 }
 
 impl MeasurementKind {
@@ -30,6 +32,7 @@ impl MeasurementKind {
         match self {
             Self::Timing => TIMING_METRIC_NAME,
             Self::Memory => MEMORY_METRIC_NAME,
+            Self::Logic => LOGIC_METRIC_NAME,
         }
     }
 }
@@ -123,6 +126,8 @@ impl RunOutput {
                 TIMING_UNIT,
             ),
             MeasurementKind::Memory => (execution.auxiliary_memory_bytes, MEMORY_UNIT),
+            // Logical metrics use the existing counter columns, not a scalar value.
+            MeasurementKind::Logic => (None, ""),
         };
         let logic = record.metrics.logic;
         let mut frame = df!(

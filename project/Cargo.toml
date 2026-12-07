@@ -7,6 +7,7 @@ members = [
     # Binaries
     "crates/logging-config",
     "crates/performance-experiments",
+    "crates/logic-experiments",
     "crates/memory-experiments",
     "crates/experiments-rq1",
     "crates/experiments-rq2",
