@@ -861,6 +861,9 @@ Na~rysunku~\ref{fig:floyd-warshall-zero-weight-results} odległość z~$A$ do~$B
 \reportchapter{Zmiany w implementacji}
 \section{Walidacja wag w~algorytmie Dijkstry}
 W~odpowiedzi na~uwagę do~Raportu~2 obie implementacje algorytmu Dijkstry uzupełniono o~sprawdzenie nieujemności wag wszystkich łuków przed rozpoczęciem obliczeń, również w~części grafu nieosiągalnej ze~źródła. Wykrycie ujemnej wagi kończy wykonanie błędem \texttt{DijkstraError::NegativeWeight}, przekazywanym także przez runner. Koszt walidacji wynosi $O(|V|+|E|)$ dla listy sąsiedztwa i~$O(|V|^2)$ dla macierzy; jest uwzględniany w~pomiarze czasu, a~każdy sprawdzony łuk zwiększa liczniki operacji na~strukturach danych i~porównań o~jeden.
+\section{Przeszukiwanie wszerz przy przygotowaniu zadań}
+Procedurę BFS zmieniono tak, aby przed przeszukiwaniem raz budowała listy sąsiadów, zamiast przeglądać wszystkie łuki dla każdego odwiedzanego wierzchołka. Zbiór odwiedzonych wierzchołków zastąpiono tablicą indeksowaną identyfikatorami, zachowując kolejność odwiedzania i~wynik sprawdzenia osiągalności. Koszt procedury, wraz z~budową list, wynosi teraz $O(|V|+|E|)$ zamiast do~$O(|V||E|)$.
+
 \reportchapter{Wyniki}
 \PlaceholderNote
 \bibliographystyle{IEEEtran}
