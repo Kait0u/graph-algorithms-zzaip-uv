@@ -1,0 +1,54 @@
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.31\textwidth}
+    \centering
+    \begin{tikzpicture}[x=0.95cm,y=0.95cm,font=\small]
+      \node[text=blue!40!black]
+        at (0,1.9) {\textbf{\underline{Euklidesowa}}};
+      \draw[-{Latex[length=1.5mm]},black!55] (-1.35,0) -- (1.35,0) node[right] {$x$};
+      \draw[-{Latex[length=1.5mm]},black!55] (0,-1.35) -- (0,1.35) node[above] {$y$};
+      \draw[blue!65!black,fill=blue!10,fill opacity=0.5,line width=1pt] (0,0) circle[radius=1];
+      \fill (0,0) circle[radius=1.2pt];
+      \node[below left] at (0,0) {$0$};
+      \node[below right] at (1,0) {$1$};
+    \end{tikzpicture}
+
+    \small
+    $d_E=\sqrt{\Delta x^2+\Delta y^2}$
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.31\textwidth}
+    \centering
+    \begin{tikzpicture}[x=0.95cm,y=0.95cm,font=\small]
+      \node at (0,1.9) {Manhattan};
+      \draw[-{Latex[length=1.5mm]},black!55] (-1.35,0) -- (1.35,0) node[right] {$x$};
+      \draw[-{Latex[length=1.5mm]},black!55] (0,-1.35) -- (0,1.35) node[above] {$y$};
+      \draw[black!75,fill=black!8,fill opacity=0.5,line width=1pt]
+        (0,1) -- (1,0) -- (0,-1) -- (-1,0) -- cycle;
+      \fill (0,0) circle[radius=1.2pt];
+      \node[below left] at (0,0) {$0$};
+      \node[below right] at (1,0) {$1$};
+    \end{tikzpicture}
+
+    \small
+    $d_M=|\Delta x|+|\Delta y|$
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.31\textwidth}
+    \centering
+    \begin{tikzpicture}[x=0.95cm,y=0.95cm,font=\small]
+      \node at (0,1.9) {Czebyszewa};
+      \draw[-{Latex[length=1.5mm]},black!55] (-1.35,0) -- (1.35,0) node[right] {$x$};
+      \draw[-{Latex[length=1.5mm]},black!55] (0,-1.35) -- (0,1.35) node[above] {$y$};
+      \draw[black!75,fill=black!8,fill opacity=0.5,line width=1pt] (-1,-1) rectangle (1,1);
+      \fill (0,0) circle[radius=1.2pt];
+      \node[below left] at (0,0) {$0$};
+      \node[below right] at (1,0) {$1$};
+    \end{tikzpicture}
+
+    \small
+    $d_C=\max(|\Delta x|,|\Delta y|)$
+  \end{minipage}
+   \par\vspace{0.75\baselineskip}
+  {\small $\Delta x=x_u-x_v$, $\Delta y=y_u-y_v$. Wszystkie panele mają tę samą skalę osi.}
+  \caption{Porównanie trzech metryk przestrzennych. Kontury wyznaczają odległość 1 od~punktu $(0,0)$.}
+  \label{fig:astar-spatial-metrics}
+\end{figure}

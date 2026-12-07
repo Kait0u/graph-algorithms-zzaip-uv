@@ -19,7 +19,161 @@ Niniejszy raport obejmie implementację algorytmów A* oraz Floyda-Warshalla i p
 
 
 \reportchapter{Implementacja algorytmu A*}
-\PlaceholderNote
+Pierwszym z~dwóch algorytmów implementowanych w~ramach tego etapu jest A*, realizujący zadanie SPSP (Single Pair Shortest Path). Jego podstawy teoretyczne opisano w~Raporcie~1. Kolejność rozważania wierzchołków zależy od~dotychczasowego kosztu dojścia oraz~heurystyki, która szacuje pozostały koszt drogi do~celu. W~projekcie przewidziano dwa sposoby wyboru kolejnego wierzchołka: przeszukiwanie liniowe oraz~kopiec binarny.
+
+W~niniejszym rozdziale opisano przygotowane implementacje, zastosowane struktury danych oraz~heurystykę i~warunki jej stosowania.
+
+\section{Opis implementacji}
+
+Ze~względu na~dwa sposoby wyboru wierzchołka rozróżniono implementacje \texttt{LinearAstar} i~\texttt{HeapAstar}. Obie przyjmują referencję do~grafu implementującego cechę \texttt{GraphRepresentation}, identyfikatory źródła i~celu typu \texttt{VertexId} oraz~referencję do~obiektu implementującego cechę \texttt{Heuristic}. Dzięki wspólnemu interfejsowi grafu każda implementacja może korzystać z~listy lub~macierzy sąsiedztwa, co daje cztery warianty implementacyjne.
+
+Tak jak w~algorytmach z~Raportu~2, funkcja \texttt{run} wykonuje algorytm bez zbierania liczników logicznych, a~\texttt{run\_with\_metrics} przyjmuje dodatkowo obserwatora. Obie funkcje zwracają \texttt{Result<ResultSPSP, AstarError>}. Wynik \texttt{ResultSPSP} zawiera koszt i~odtworzoną ścieżkę od~źródła do~celu (listing~\ref{lst:astar-result}). Brak drogi jest zgłaszany jako \texttt{PathNotFound}, a~brak współrzędnych wymaganych przez heurystykę jako \texttt{MissingCoordinates}.
+
+\begin{lstlisting}[style=rust,caption={Wynik zadania SPSP zwracany przez A*.},label={lst:astar-result}]
+pub struct ResultSPSP {
+    pub distance: i64,
+    pub path: Vec<VertexId>,
+}
+\end{lstlisting}
+
+Obie implementacje przechowują tablice \texttt{distances} i~\texttt{predecessors}. Początkowo odległość źródła wynosi zero, a~pozostałe odległości i~wszyscy poprzednicy mają wartość \texttt{None}. Odległości są kosztami już przebytej drogi i~mają typ \texttt{i64}. Do~wyboru wierzchołka służy priorytet będący sumą kosztu dojścia i~heurystyki:
+\[
+  f(v)=d(v)+h_\alpha(v).
+\]
+Priorytet ma typ \texttt{f64}, ponieważ odległość euklidesowa może być niecałkowita. Wartość heurystyki nie jest dodawana do~kosztu zapisywanego w~\texttt{distances}.
+
+\subsection{Wybór liniowy}
+
+Implementacja \texttt{LinearAstar} przechowuje dodatkowo tablicę \texttt{settled}, oznaczającą wierzchołki już wybrane. Funkcja \texttt{find\_most\_preferential\_unsettled} przegląda niewybrane wierzchołki o~znanej odległości. Dla każdego oblicza priorytet i~zapamiętuje najmniejszy, zachowując również koszt dojścia potrzebny do~późniejszej relaksacji. Zmienna \texttt{premade\_heuristic} jest domknięciem wiążącym heurystykę z~celem danego zadania.
+
+Listing~\ref{lst:astar-linear-choice} przedstawia fragment wyboru kandydata. W~listingach przebiegu algorytmu pominięto wywołania obserwatora, aby pokazać samą logikę wyboru.
+
+\begin{lstlisting}[style=rust,caption={Wybór kandydata według priorytetu w~liniowym A*.},label={lst:astar-linear-choice}]
+let priority = distance as f64
+    + premade_heuristic(&vtx).ok_or(AstarError::MissingCoordinates)?;
+
+if best.is_none_or(|(_, _, best_priority)| priority < best_priority) {
+    best = Some((VertexId(vertex_index), distance, priority));
+}
+\end{lstlisting}
+
+Funkcja wyboru zwraca \texttt{Ok(None)}, gdy nie ma już kandydatów. Oznacza to wyczerpanie osiągalnej części grafu bez znalezienia celu. Błąd obliczenia heurystyki jest przekazywany oddzielnie. Wierzchołki oznaczone w~\texttt{settled} nie są ponownie rozpatrywane; poprawność takiego postępowania opiera się na~spójności zastosowanej heurystyki.
+
+\subsection{Wybór z~użyciem kopca}
+
+Implementacja \texttt{HeapAstar} korzysta z~\texttt{MinHeap} z~biblioteki \texttt{min-heap}. Wpis \texttt{HeapEntry} zawiera identyfikator wierzchołka, koszt dojścia \texttt{distance} oraz~priorytet \texttt{priority}. Kolejność ustalana jest według priorytetu za~pomocą \texttt{f64::total\_cmp}\footnote{Metoda Rusta ustalająca pełny porządek wartości typu \texttt{f64}, również dla wartości specjalnej \texttt{NaN} i~obu znaków zera. Pozwala zaimplementować cechę \texttt{Ord}, wymaganą przez kopiec. Zwykłe porównywanie liczb zmiennoprzecinkowych nie określa porządku dla \texttt{NaN}.}; implementacja równości korzysta z~tego samego porównania.
+
+Po~znalezieniu krótszej drogi aktualizowane są odległość i~poprzednik, a~do~kopca dodawany jest nowy wpis (listing~\ref{lst:astar-heap-priority}). Heurystyka jest obliczana od~wierzchołka końcowego rozpatrywanego łuku do~celu zadania.
+
+\begin{lstlisting}[style=rust,caption={Wyznaczenie priorytetu i~dodanie wpisu do~kopca A*.},label={lst:astar-heap-priority}]
+let priority = candidate_distance as f64
+    + heuristic
+        .estimate(&arc_target_vtx, &target_vtx)
+        .ok_or(AstarError::MissingCoordinates)?;
+heap.push(HeapEntry::new(
+    arc_destination_id,
+    candidate_distance,
+    priority,
+));
+\end{lstlisting}
+
+Poprzedni wpis nie jest aktualizowany ani~natychmiast usuwany. Po~pobraniu wpisu jego koszt jest porównywany z~aktualną odległością w~tablicy (listing~\ref{lst:astar-stale-entry}). Odległości mogą być poprawiane tylko na~mniejsze, więc różnica oznacza, że wpis jest nieaktualny. Porównanie całkowitoliczbowych kosztów pozwala sprawdzić to bez ponownego obliczania heurystyki.
+
+\begin{lstlisting}[style=rust,caption={Pomijanie nieaktualnego wpisu kopca A*.},label={lst:astar-stale-entry}]
+if distances[entry.vertex_id.0] != Some(entry.distance) {
+    continue;
+}
+\end{lstlisting}
+
+\subsection{Zakończenie i~odtworzenie ścieżki}
+
+W~obu implementacjach cel jest sprawdzany po~wybraniu kolejnego wierzchołka, a~nie przy pierwszym odkryciu drogi do~niego. W~wersji kopcowej wcześniej odrzucany jest nieaktualny wpis. Po~wybraniu celu wspólna funkcja \texttt{reconstruct\_path} przechodzi od~celu po~poprzednikach do~źródła, a~następnie odwraca kolejność wierzchołków.
+
+Jeżeli wybrany wierzchołek nie jest celem, przeglądane są jego łuki wychodzące. Pierwsza znaleziona lub~krótsza droga do~sąsiada powoduje zapisanie odległości i~poprzednika. Wyczerpanie kandydatów bez wybrania celu kończy się wynikiem \texttt{PathNotFound}. Licznik rozwinięć jest zwiększany przed przeglądaniem łuków, z~pominięciem celu i~nieaktualnych wpisów kopca. Na~początku wykonania jest inicjalizowany wartością zero, aby odróżnić brak rozwinięć od~braku pomiaru.
+
+\begin{center}
+  \fcolorbox{black!30}{CodeBackground}{%
+    \begin{minipage}{0.92\textwidth}
+      \small \textbf{Kod źródłowy:}\\
+      \path{project/crates/graph-core/src/algorithms/a_star/a_star.rs}\\
+      \path{project/crates/graph-core/src/algorithms/results.rs}
+    \end{minipage}%
+  }
+\end{center}
+
+\section{Zastosowana heurystyka}
+
+Na~potrzeby projektu autor zdecydował, że interpretacją grafu będzie zbiór punktów w~przestrzeni 2D i~powiązań między nimi. Położenie wierzchołka reprezentują całkowitoliczbowe współrzędne $x$ i~$y$, przechowywane w~strukturze \texttt{IntCoords2D}. Zgodnie z~Raportem~1 funkcję heurystyki pełni odległość euklidesowa od~rozpatrywanego wierzchołka do~celu.
+
+Na~rysunku~\ref{fig:astar-spatial-metrics} zestawiono ją z~metrykami Manhattan i~Czebyszewa. Kształty przedstawiają punkty o~jednostkowej odległości od~początku układu, liczonej według danej metryki.
+
+\input{figures/a-star-spatial-metrics.tex}
+
+Pole współrzędnych jest opcjonalne, ponieważ pozostałe zaimplementowane algorytmy nie potrzebują tej informacji (listing~\ref{lst:astar-vertex-coordinates}). Heurystyka euklidesowa wymaga współrzędnych obu przekazanych wierzchołków; ich brak jest sygnalizowany wartością \texttt{None}.
+
+\begin{lstlisting}[style=rust,caption={Opcjonalne współrzędne wierzchołka grafu.},label={lst:astar-vertex-coordinates}]
+pub struct GraphVertex {
+    pub coords: Option<IntCoords2D>,
+}
+\end{lstlisting}
+
+Algorytm przyjmuje heurystykę przez wspólną cechę \texttt{Heuristic}, dzięki czemu sposób obliczania oszacowania jest oddzielony od~wyboru liniowego lub~kopcowego. Strukturą implementującą tę cechę jest \texttt{EuclideanHeuristic}, która przechowuje współczynnik skalowania (listing~\ref{lst:astar-heuristic-interface}).
+
+\begin{lstlisting}[style=rust,caption={Interfejs heurystyki oraz~stan heurystyki euklidesowej.},label={lst:astar-heuristic-interface}]
+pub trait Heuristic {
+    fn estimate(&self, from: &GraphVertex, target: &GraphVertex) -> Option<f64>;
+}
+
+pub struct EuclideanHeuristic {
+    scale_factor: f64,
+}
+\end{lstlisting}
+
+Ze~względu na~plan z~Raportu~1, dotyczący zbadania wpływu skalowania heurystyki, przyjęto
+\[
+  h_\alpha(v,t)=\alpha\,d_E(v,t)
+  =\alpha\sqrt{(x_v-x_t)^2+(y_v-y_t)^2},
+  \qquad 0\leq\alpha\leq1.
+\]
+Rozważane współczynniki wynoszą 0\%, 25\%, 50\%, 75\% i~100\%. Konstruktor \texttt{EuclideanHeuristic::new} sprawdza, czy współczynnik jest skończony i~należy do~przedziału $[0,1]$; dla niepoprawnej wartości wywołuje panikę. W~runnerze współczynnik jest wybierany z~konfiguracji \texttt{HeuristicScaleFactor}, a~nie podawany dowolnie podczas przebiegu algorytmu.
+
+Listing~\ref{lst:astar-heuristic-estimate} przedstawia obliczenie oszacowania. Wywołanie \texttt{as\_ref()} pozwala odczytać współrzędne przez referencję, a~operator \texttt{?} kończy obliczenie wartością \texttt{None}, jeżeli brakuje współrzędnych. Istniejąca metoda \texttt{euclidean\_distance} oblicza odległość, którą następnie mnoży się przez skalę.
+
+\begin{lstlisting}[style=rust,caption={Obliczenie skalowanej heurystyki euklidesowej.},label={lst:astar-heuristic-estimate}]
+impl Heuristic for EuclideanHeuristic {
+    fn estimate(&self, from: &GraphVertex, target: &GraphVertex) -> Option<f64> {
+        let from_coords = from.coords.as_ref()?;
+        let target_coords = target.coords.as_ref()?;
+
+        Some(self.scale_factor * from_coords.euclidean_distance(target_coords))
+    }
+}
+\end{lstlisting}
+
+Heurystyka zerowa stanowi przypadek szczególny: nie dostarcza informacji o~położeniu celu, więc kolejność wyboru wynika wyłącznie z~kosztu dojścia. Implementacja nadal wymaga współrzędnych, ponieważ sprawdza ich obecność przed mnożeniem przez skalę.
+
+\subsection{Warunki stosowania}
+
+Poprawność zastosowanej heurystyki wiąże się ze~sposobem generowania wag opisanym w~Raporcie~1. Dla każdego łuku generator wyznacza wagę $w(u,v)=\lceil c\cdot d_E(u,v)\rceil$, gdzie $c\geq1$. Stąd $w(u,v)\geq d_E(u,v)$. Dla każdej rozważanej skali nierówność trójkąta daje
+\[
+  h_\alpha(u,t)
+  \leq \alpha\,d_E(u,v)+h_\alpha(v,t)
+  \leq w(u,v)+h_\alpha(v,t).
+\]
+Heurystyka jest zatem spójna, a~ponieważ $h_\alpha(t,t)=0$, również dopuszczalna. Własności te uzasadniają zakończenie po~wybraniu celu i~brak ponownego otwierania wierzchołków w~wersji liniowej.
+
+Zastosowanie tej samej heurystyki do~innego grafu wymaga sprawdzenia relacji wag do~odległości geometrycznych. Implementacje nie weryfikują spójności heurystyki ani~nieujemności wag podczas wykonania. Samo zapisanie współrzędnych przy wierzchołkach nie gwarantuje poprawności oszacowania. Przyjęty generator zapewnia te warunki dla grafów eksperymentalnych.
+
+\begin{center}
+  \fcolorbox{black!30}{CodeBackground}{%
+    \begin{minipage}{0.92\textwidth}
+      \small \textbf{Kod źródłowy:}\\
+      \path{project/crates/graph-core/src/algorithms/a_star/heuristics.rs}\\
+      \path{project/crates/graph-core/src/data_model/math.rs}\\
+      \path{project/crates/graph-core/src/data_model/graphs.rs}
+    \end{minipage}%
+  }
+\end{center}
 
 \reportchapter{Implementacja algorytmu Floyda--Warshalla}
 \PlaceholderNote
