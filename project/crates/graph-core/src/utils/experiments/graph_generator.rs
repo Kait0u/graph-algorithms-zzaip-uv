@@ -1,5 +1,3 @@
-use std::collections::HashSet;
-
 use log::info;
 use rand::{
     RngExt, SeedableRng,
@@ -94,16 +92,18 @@ impl RandomGraphGenerator {
                     .map(|code| self.arc_from_code(code, &vertices, max_weight_factor)),
             );
         } else {
-            let absent_codes: HashSet<usize> = index::sample(
+            let sampled_absent_codes = index::sample(
                 &mut self.rng,
                 possible_arc_count,
                 possible_arc_count - arc_count,
-            )
-            .into_iter()
-            .collect();
+            );
+            let mut absent_codes = vec![false; possible_arc_count];
+            for code in sampled_absent_codes {
+                absent_codes[code] = true;
+            }
             arcs.extend(
                 (0..possible_arc_count)
-                    .filter(|code| !absent_codes.contains(code))
+                    .filter(|&code| !absent_codes[code])
                     .map(|code| self.arc_from_code(code, &vertices, max_weight_factor)),
             );
         }

@@ -861,11 +861,30 @@ Na~rysunku~\ref{fig:floyd-warshall-zero-weight-results} odległość z~$A$ do~$B
 \reportchapter{Zmiany w implementacji}
 \section{Walidacja wag w~algorytmie Dijkstry}
 W~odpowiedzi na~uwagę do~Raportu~2 obie implementacje algorytmu Dijkstry uzupełniono o~sprawdzenie nieujemności wag wszystkich łuków przed rozpoczęciem obliczeń, również w~części grafu nieosiągalnej ze~źródła. Wykrycie ujemnej wagi kończy wykonanie błędem \texttt{DijkstraError::NegativeWeight}, przekazywanym także przez runner. Koszt walidacji wynosi $O(|V|+|E|)$ dla listy sąsiedztwa i~$O(|V|^2)$ dla macierzy; jest uwzględniany w~pomiarze czasu, a~każdy sprawdzony łuk zwiększa liczniki operacji na~strukturach danych i~porównań o~jeden.
-\section{Przeszukiwanie wszerz przy przygotowaniu zadań}
-Procedurę BFS zmieniono tak, aby przed przeszukiwaniem raz budowała listy sąsiadów, zamiast przeglądać wszystkie łuki dla każdego odwiedzanego wierzchołka. Zbiór odwiedzonych wierzchołków zastąpiono tablicą indeksowaną identyfikatorami, zachowując kolejność odwiedzania i~wynik sprawdzenia osiągalności. Koszt procedury, wraz z~budową list, wynosi teraz $O(|V|+|E|)$ zamiast do~$O(|V||E|)$.
+\section{Usprawnienie przygotowania danych}
+BFS korzysta teraz z~list sąsiadów i~tablicy odwiedzin. Zamiast przeglądać wszystkie łuki dla każdego odwiedzanego wierzchołka, sprawdza tylko jego sąsiadów, co zmniejsza koszt z~$O(|V||E|)$ do~$O(|V|+|E|)$, wraz z~budową list.
 
-\section{Losowanie łuków w~generatorze grafów}
-Tworzenie i~tasowanie wszystkich możliwych par wierzchołków zastąpiono losowaniem bez zwracania kodów całkowitoliczbowych, dekodowanych na~łuki bez pętli własnych. Do~gęstości 50\% losowane są łuki obecne, powyżej tego progu łuki pomijane, a~graf pełny powstaje bez losowania zbioru łuków. Zachowano liczbę łuków oraz~zasady generowania współrzędnych i~wag, ale zmiana sposobu losowania oznacza, że to samo ziarno może dawać inne grafy niż w~Raporcie~2.
+Generator losuje bez zwracania kody łuków\footnote{Kod jest liczbą całkowitą jednoznacznie wskazującą parę źródło--cel. Parę odtwarza się przez dzielenie całkowite i~modulo przez $|V|-1$, pomijając identyfikator źródła $(+1)$ wśród możliwych celów.} zamiast tasować wszystkie możliwe pary wierzchołków. Do~gęstości 50\% losuje łuki obecne, powyżej tego progu łuki pomijane, oznaczane w~tablicy \texttt{Vec<bool>}; dla grafu pełnego nie losuje kodów. Zachowano liczbę łuków i~zasady generowania współrzędnych oraz~wag, ale zmieniły się grafy uzyskiwane z~tego samego ziarna. Tabela~\ref{tab:generator-before-after} porównuje mediany trzech pomiarów generowania 200 grafów o~500 wierzchołkach, bez BFS.
+
+\begin{table}[H]
+  \centering
+  \caption{Czas generowania próby przed i~po~zmianach, zaokrąglony do~milisekund. Przyspieszenie obliczono jako iloraz median starej i~nowej wersji przed zaokrągleniem.}
+  \label{tab:generator-before-after}
+  \begin{tabular}{|c|r|r|r|}
+    \hline
+    \textbf{Gęstość} & \textbf{Stara wersja [ms]} & \textbf{Nowa wersja [ms]} & \textbf{Przyspieszenie} \\
+    \hline
+    1\%   & 236  & 17   & $13{,}58\times$ \\
+    5\%   & 308  & 69   & $4{,}44\times$ \\
+    20\%  & 524  & 270  & $1{,}94\times$ \\
+    50\%  & 910  & 677  & $1{,}34\times$ \\
+    90\%  & 1529 & 1153 & $1{,}33\times$ \\
+    100\% & 1657 & 1190 & $1{,}39\times$ \\
+    \hline
+  \end{tabular}
+\end{table}
+
+Powyższa zmiana usprawniła proces generowania w~szczególności grafów rzadkich, w~przypadku których tasowanie pełnej puli możliwych krawędzi i wybór $n$ pierwszych z nich nie był wydajnym rozwiązaniem. Dla grafów gęstych różnica również istnieje, ale jest mniej zauważalna.
 
 \reportchapter{Wyniki}
 \PlaceholderNote
