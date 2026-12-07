@@ -19,13 +19,13 @@ Niniejszy raport obejmie implementację algorytmów A* oraz Floyda-Warshalla i p
 
 
 \reportchapter{Implementacja algorytmu A*}
-Pierwszym z~dwóch algorytmów implementowanych w~ramach tego etapu jest A*, realizujący zadanie SPSP (Single Pair Shortest Path). Jego podstawy teoretyczne opisano w~Raporcie~1. Kolejność rozważania wierzchołków zależy od~dotychczasowego kosztu dojścia oraz~heurystyki, która szacuje pozostały koszt drogi do~celu. W~projekcie przewidziano dwa sposoby wyboru kolejnego wierzchołka: przeszukiwanie liniowe oraz~kopiec binarny.
+Pierwszym z~dwóch algorytmów implementowanych w~ramach tego etapu jest A*, realizujący zadanie SPSP (Single Pair Shortest Path). Jego podstawy teoretyczne opisano w~Raporcie~1. Przygotowano dwie implementacje, różniące się sposobem wyboru kolejnego wierzchołka.
 
 W~niniejszym rozdziale opisano przygotowane implementacje, zastosowane struktury danych oraz~heurystykę i~warunki jej stosowania.
 
 \section{Opis implementacji}
 
-Ze~względu na~dwa sposoby wyboru wierzchołka rozróżniono implementacje \texttt{LinearAstar} i~\texttt{HeapAstar}. Obie przyjmują referencję do~grafu implementującego cechę \texttt{GraphRepresentation}, identyfikatory źródła i~celu typu \texttt{VertexId} oraz~referencję do~obiektu implementującego cechę \texttt{Heuristic}. Dzięki wspólnemu interfejsowi grafu każda implementacja może korzystać z~listy lub~macierzy sąsiedztwa, co daje cztery warianty implementacyjne.
+Przygotowano implementacje \texttt{LinearAstar}, z~liniowym przeszukiwaniem kandydatów, oraz~\texttt{HeapAstar}, wykorzystującą kopiec binarny. Obie przyjmują referencję do~grafu \texttt{Graph<R>}, którego reprezentacja \texttt{R} implementuje cechę \texttt{GraphRepresentation}, identyfikatory źródła i~celu typu \texttt{VertexId} oraz~referencję do~obiektu implementującego cechę \texttt{Heuristic}. Dzięki wspólnemu interfejsowi grafu każda implementacja może korzystać z~listy lub~macierzy sąsiedztwa, co daje cztery warianty implementacyjne.
 
 Tak jak w~algorytmach z~Raportu~2, funkcja \texttt{run} wykonuje algorytm bez zbierania liczników logicznych, a~\texttt{run\_with\_metrics} przyjmuje dodatkowo obserwatora. Obie funkcje zwracają \texttt{Result<ResultSPSP, AstarError>}. Wynik \texttt{ResultSPSP} zawiera koszt i~odtworzoną ścieżkę od~źródła do~celu (listing~\ref{lst:astar-result}). Brak drogi jest zgłaszany jako \texttt{PathNotFound}, a~brak współrzędnych wymaganych przez heurystykę jako \texttt{MissingCoordinates}.
 
@@ -42,6 +42,7 @@ Obie implementacje przechowują tablice \texttt{distances} i~\texttt{predecessor
 \]
 Priorytet ma typ \texttt{f64}, ponieważ odległość euklidesowa może być niecałkowita. Wartość heurystyki nie jest dodawana do~kosztu zapisywanego w~\texttt{distances}.
 
+\newpage
 \subsection{Wybór liniowy}
 
 Implementacja \texttt{LinearAstar} przechowuje dodatkowo tablicę \texttt{settled}, oznaczającą wierzchołki już wybrane. Funkcja \texttt{find\_most\_preferential\_unsettled} przegląda niewybrane wierzchołki o~znanej odległości. Dla każdego oblicza priorytet i~zapamiętuje najmniejszy, zachowując również koszt dojścia potrzebny do~późniejszej relaksacji. Zmienna \texttt{premade\_heuristic} jest domknięciem wiążącym heurystykę z~celem danego zadania.
@@ -101,6 +102,7 @@ Jeżeli wybrany wierzchołek nie jest celem, przeglądane są jego łuki wychodz
   }
 \end{center}
 
+\newpage
 \section{Zastosowana heurystyka}
 
 Na~potrzeby projektu autor zdecydował, że interpretacją grafu będzie zbiór punktów w~przestrzeni 2D i~powiązań między nimi. Położenie wierzchołka reprezentują całkowitoliczbowe współrzędne $x$ i~$y$, przechowywane w~strukturze \texttt{IntCoords2D}. Zgodnie z~Raportem~1 funkcję heurystyki pełni odległość euklidesowa od~rozpatrywanego wierzchołka do~celu.
