@@ -178,7 +178,109 @@ Zastosowanie tej samej heurystyki do~innego grafu wymaga sprawdzenia relacji wag
 \end{center}
 
 \reportchapter{Implementacja algorytmu Floyda--Warshalla}
-\PlaceholderNote
+Algorytm Floyda--Warshalla realizuje zadanie typu APSP (All-Pairs Shortest Paths). Wynikiem tego zadania są odległości i~dane potrzebne do~odtworzenia najkrótszych ścieżek dla każdej uporządkowanej pary wierzchołków w~grafie, pod warunkiem istnienia tych ścieżek i~braku cykli ujemnych. Charakterystyczną cechą algorytmu jest praca na~macierzy odległości. W~niniejszym projekcie jej wartości początkowe są wyznaczane z~macierzy sąsiedztwa, która przechowuje wagi bezpośrednich łuków.
+
+W~ramach rozważań teoretycznych w~Raporcie~1 podjęto decyzję o~zaimplementowaniu tego algorytmu tylko dla wejściowej reprezentacji macierzowej. Jest to wybór przyjęty w~projekcie: algorytm mógłby otrzymać graf w~innej reprezentacji, ale nadal wymagałby zbudowania macierzy odległości. Zastosowanie listy sąsiedztwa sprowadzałoby się zatem do~przepisania jej danych do~postaci macierzowej, co autor uznał za~dodatkowy narzut bez konkretnej wartości dla przyjętego porównania.
+
+Macierz odległości jest aktualizowana o~koszty dróg przez wierzchołki pośrednie; wejściowa macierz sąsiedztwa nie jest modyfikowana. Osobno przechowywana jest macierz poprzedników.
+
+W~niniejszym rozdziale opisana zostanie implementacja algorytmu, powstała na~potrzeby projektu.
+
+\section{Opis implementacji}
+
+Struktura \texttt{FloydWarshall} udostępnia funkcję \texttt{run}, przyjmującą referencję do~\texttt{AdjacencyMatrixGraph}, oraz~\texttt{run\_with\_metrics}, która przyjmuje dodatkowo obserwatora. Obie wykonują tę samą wewnętrzną procedurę i~zwracają \texttt{Result<ResultAPSP, FloydWarshallError>}.
+
+Wynik \texttt{ResultAPSP} zawiera dwie macierze o~wymiarach $|V|\times|V|$, zapisane jako wektory wierszy (listing~\ref{lst:floyd-result}). Pierwszy indeks wskazuje źródło ścieżki, a~drugi jej koniec. Wartość \texttt{None} w~macierzy odległości oznacza brak drogi; w~macierzy poprzedników oznacza brak zapisanego poprzednika.
+
+\begin{lstlisting}[style=rust,caption={Macierze wynikowe zadania APSP.},label={lst:floyd-result}]
+pub struct ResultAPSP {
+    pub distances: Vec<Vec<Option<i64>>>,
+    pub predecessors: Vec<Vec<Option<VertexId>>>,
+}
+\end{lstlisting}
+
+\subsection{Inicjalizacja}
+
+Obie macierze są początkowo wypełniane wartościami \texttt{None}. Następnie dla każdej pary wierzchołków ustawiane są dane początkowe. Na~przekątnej odległość wynosi zero, a~poprzednikiem jest dany wierzchołek. Dla istniejącego łuku odległością jest jego waga, a~poprzednikiem jego początek. Pozostałe komórki zachowują wartość \texttt{None}.
+
+Listing~\ref{lst:floyd-initialization} przedstawia fragment inicjalizacji wewnątrz pętli po~parach wierzchołków. W~listingach przebiegu pominięto wywołania obserwatora.
+
+\begin{lstlisting}[style=rust,caption={Inicjalizacja odległości i~poprzedników Floyda--Warshalla.},label={lst:floyd-initialization}]
+if source_idx == target_idx {
+    distance_matrix[source_idx][target_idx] = Some(0);
+    predecessor_matrix[source_idx][target_idx] = Some(source_id);
+} else {
+    if let Some(arc) = graph.get_arc(source_id, target_id) {
+        distance_matrix[source_idx][target_idx] = Some(arc.weight);
+        predecessor_matrix[source_idx][target_idx] = Some(source_id);
+    }
+}
+\end{lstlisting}
+
+Inicjalizacja odpowiada założeniu grafów bez pętli własnych, przyjętemu w~Raporcie~1 i~spełnianemu przez generator. Implementacja nie sprawdza tego warunku podczas wykonania. Łuki o~wadze zero i~ujemnej są dopuszczalne; brak połączenia jest reprezentowany przez \texttt{None}, a~nie przez szczególną wartość liczbową.
+
+\subsection{Wierzchołki pośrednie i~aktualizacja wyniku}
+
+Główna część algorytmu składa się z~trzech zagnieżdżonych pętli. Pętla zewnętrzna wybiera \texttt{intermediate\_idx}, czyli wierzchołek pośredni. Dwie pozostałe przeglądają źródło i~koniec ścieżki. Taka kolejność pozwala w~kolejnym etapie korzystać z~dróg znalezionych z~udziałem wcześniej rozpatrzonych wierzchołków pośrednich.
+
+Dla każdej pary sprawdzane są odległości od~źródła do~wierzchołka pośredniego i~od~niego do~końca ścieżki. Jeżeli którejś drogi nie ma, bieżąca para jest pomijana. W~przeciwnym razie obliczana jest suma kosztów (listing~\ref{lst:floyd-intermediate-distance}).
+
+\begin{lstlisting}[style=rust,caption={Wyznaczenie kosztu drogi przez wierzchołek pośredni.},label={lst:floyd-intermediate-distance}]
+let Some(distance_source_intermediate) =
+    distance_matrix[source_idx][intermediate_idx]
+else {
+    continue;
+};
+let Some(distance_intermediate_target) =
+    distance_matrix[intermediate_idx][target_idx]
+else {
+    continue;
+};
+
+distance_source_intermediate
+    .checked_add(distance_intermediate_target)
+    .ok_or(FloydWarshallError::DistanceOverflow)?
+\end{lstlisting}
+
+Fragment stanowi wnętrze bloku wyznaczającego \texttt{distance\_via\_intermediate}. Metoda \texttt{checked\_add} zwraca sumę, jeżeli mieści się ona w~typie \texttt{i64}, lub~\texttt{None} w~przypadku przepełnienia. Przepełnienie kończy wykonanie błędem \texttt{DistanceOverflow}, zamiast zapisać niepoprawny koszt.
+
+Jeżeli nowa droga jest pierwszą znaną lub~krótszą od~dotychczasowej, aktualizowane są obie macierze (listing~\ref{lst:floyd-update}). Poprzednik końca ścieżki jest kopiowany z~drogi od~wierzchołka pośredniego do~tego końca. Nie musi nim być sam wierzchołek pośredni, ponieważ końcowy fragment drogi może już zawierać inne wierzchołki.
+
+\begin{lstlisting}[style=rust,caption={Aktualizacja odległości i~poprzednika Floyda--Warshalla.},label={lst:floyd-update}]
+if distance_source_target.is_none_or(|value| value > distance_via_intermediate) {
+    distance_matrix[source_idx][target_idx] = Some(distance_via_intermediate);
+    predecessor_matrix[source_idx][target_idx] =
+        predecessor_matrix[intermediate_idx][target_idx];
+}
+\end{lstlisting}
+
+Obserwator zlicza jawne odczyty i~zapisy elementów macierzy, porównania oraz~skuteczne aktualizacje. Jedno poprawienie pary odległość--poprzednik oznacza jedną aktualizację. Liczniki iteracji Bellmana--Forda i~rozwinięć A* nie są wykorzystywane przez ten algorytm.
+
+\subsection{Cykl ujemny i~zwracany wynik}
+
+Po~zakończeniu pętli algorytm sprawdza przekątną macierzy odległości (listing~\ref{lst:floyd-negative-cycle}). Ujemna odległość wierzchołka do~samego siebie oznacza wystąpienie cyklu ujemnego. W~takim przypadku zwracany jest błąd \texttt{NegativeCycle}, a żaden wynik nie jest zwracany.
+
+\begin{lstlisting}[style=rust,caption={Sprawdzenie przekątnej w~celu wykrycia cyklu ujemnego.},label={lst:floyd-negative-cycle}]
+for vertex_idx in 0..vertex_count {
+    if distance_matrix[vertex_idx][vertex_idx].is_some_and(|value| value < 0) {
+        return Err(FloydWarshallError::NegativeCycle);
+    }
+}
+\end{lstlisting}
+
+Jeżeli wcześniej wystąpi przepełnienie, wykonanie zostaje przerwane błędem \texttt{DistanceOverflow} przed sprawdzeniem przekątnej. Po~poprawnym zakończeniu zwracane są macierze odległości i~poprzedników. Nieosiągalne pary pozostają oznaczone przez \texttt{None} i~nie powodują błędu całego wykonania.
+
+Implementacja zwraca macierz poprzedników, a~nie osobną listę wierzchołków dla każdej ścieżki. Drogę dla wybranej pary odtwarza się, pozostawiając stały indeks źródła i~przechodząc po~poprzednikach od~końca do~początku. Takie odtworzenie i~sprawdzenie kosztu wykonano w~teście poprawności przedstawionym na~rysunku~\ref{fig:floyd-warshall-path-results}.
+
+\begin{center}
+  \fcolorbox{black!30}{CodeBackground}{%
+    \begin{minipage}{0.92\textwidth}
+      \small \textbf{Kod źródłowy:}\\
+      \path{project/crates/graph-core/src/algorithms/floyd_warshall.rs}\\
+      \path{project/crates/graph-core/src/algorithms/results.rs}
+    \end{minipage}%
+  }
+\end{center}
 
 \reportchapter{Weryfikacja wszystkich algorytmów}
 W niniejszym rozdziale zaprezentowana zostanie weryfikacja poprawności wszystkich czterech algorytmów. Dwa z nich - alg. Dijkstry oraz Bellmana-Forda - były już prezentowane szczczegółowo w~Raporcie~2, dlatego w~tym~raporcie zaprezentowano tylko i wyłącznie testy ich poprawności, jako forma przypomnienia. Z~kolei dla~implementowanych w~ramach tego raportu algorytmów A* oraz Floyda-Warshalla, zaprezentowane zostaną zarówno testy poprawności, jak i demonstracje przypadków szczególnych.
