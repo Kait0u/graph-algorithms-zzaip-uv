@@ -8,10 +8,22 @@ use crate::{
     },
 };
 
+#[derive(Debug)]
+pub enum DijkstraError {
+    NegativeWeight,
+}
+
+// -------------------------------------------------------------------------------------------------
+// LINEAR Dijkstra
+// -------------------------------------------------------------------------------------------------
+
 pub struct LinearDijkstra;
 
 impl LinearDijkstra {
-    pub fn run(graph: &Graph<impl GraphRepresentation>, source_id: VertexId) -> ResultSSSP {
+    pub fn run(
+        graph: &Graph<impl GraphRepresentation>,
+        source_id: VertexId,
+    ) -> Result<ResultSSSP, DijkstraError> {
         Self::run_internal(graph, source_id, &mut NoOpAlgorithmObserver)
     }
 
@@ -19,7 +31,7 @@ impl LinearDijkstra {
         graph: &Graph<impl GraphRepresentation>,
         source_id: VertexId,
         observer: &mut MetricsAlgorithmObserver,
-    ) -> ResultSSSP {
+    ) -> Result<ResultSSSP, DijkstraError> {
         Self::run_internal(graph, source_id, observer)
     }
 
@@ -27,8 +39,11 @@ impl LinearDijkstra {
         graph: &Graph<impl GraphRepresentation>,
         source_id: VertexId,
         observer: &mut O,
-    ) -> ResultSSSP {
+    ) -> Result<ResultSSSP, DijkstraError> {
         let vertex_count = graph.vertex_count();
+        if has_negative_weights(graph, observer) {
+            return Err(DijkstraError::NegativeWeight);
+        }
 
         let mut predecessors: Vec<Option<VertexId>> = vec![None; vertex_count];
         let mut distances: Vec<Option<i64>> = vec![None; vertex_count];
@@ -73,10 +88,10 @@ impl LinearDijkstra {
             }
         }
 
-        ResultSSSP {
+        Ok(ResultSSSP {
             distances,
             predecessors,
-        }
+        })
     }
 
     fn find_closest_unsettled<O: AlgorithmObserver>(
@@ -112,10 +127,17 @@ impl LinearDijkstra {
     }
 }
 
+// -------------------------------------------------------------------------------------------------
+// HEAP Dijkstra
+// -------------------------------------------------------------------------------------------------
+
 pub struct HeapDijkstra;
 
 impl HeapDijkstra {
-    pub fn run(graph: &Graph<impl GraphRepresentation>, source_id: VertexId) -> ResultSSSP {
+    pub fn run(
+        graph: &Graph<impl GraphRepresentation>,
+        source_id: VertexId,
+    ) -> Result<ResultSSSP, DijkstraError> {
         Self::run_internal(graph, source_id, &mut NoOpAlgorithmObserver)
     }
 
@@ -123,7 +145,7 @@ impl HeapDijkstra {
         graph: &Graph<impl GraphRepresentation>,
         source_id: VertexId,
         observer: &mut MetricsAlgorithmObserver,
-    ) -> ResultSSSP {
+    ) -> Result<ResultSSSP, DijkstraError> {
         Self::run_internal(graph, source_id, observer)
     }
 
@@ -131,8 +153,11 @@ impl HeapDijkstra {
         graph: &Graph<impl GraphRepresentation>,
         source_id: VertexId,
         observer: &mut O,
-    ) -> ResultSSSP {
+    ) -> Result<ResultSSSP, DijkstraError> {
         let vertex_count = graph.vertex_count();
+        if has_negative_weights(graph, observer) {
+            return Err(DijkstraError::NegativeWeight);
+        }
 
         let mut predecessors: Vec<Option<VertexId>> = vec![None; vertex_count];
         let mut distances: Vec<Option<i64>> = vec![None; vertex_count];
@@ -191,11 +216,27 @@ impl HeapDijkstra {
             }
         }
 
-        ResultSSSP {
+        Ok(ResultSSSP {
             distances,
             predecessors,
-        }
+        })
     }
+}
+
+// -------------------------------------------------------------------------------------------------
+// Dijkstra Utils
+// -------------------------------------------------------------------------------------------------
+
+/// Checks for negative weights and counts each examined arc and weight comparison.
+fn has_negative_weights<R: GraphRepresentation, O: AlgorithmObserver>(
+    graph: &Graph<R>,
+    observer: &mut O,
+) -> bool {
+    graph.arcs().any(|arc| {
+        observer.on_datastructure_op();
+        observer.on_comparison();
+        arc.weight.is_negative()
+    })
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -233,6 +274,10 @@ impl Ord for HeapEntry {
     }
 }
 
+// -------------------------------------------------------------------------------------------------
+// Dijkstra Tests
+// -------------------------------------------------------------------------------------------------
+
 #[cfg(test)]
 mod tests {
     use super::{HeapDijkstra, LinearDijkstra};
@@ -254,23 +299,26 @@ mod tests {
         let graph = AdjacencyListGraph::from_definition(&builder.build());
 
         let mut linear_observer = MetricsAlgorithmObserver::default();
-        let linear = LinearDijkstra::run_with_metrics(&graph, source, &mut linear_observer);
+        let linear = LinearDijkstra::run_with_metrics(&graph, source, &mut linear_observer).unwrap();
         let linear_metrics = linear_observer.finalize().unwrap();
         assert_eq!(
             linear.distances,
-            LinearDijkstra::run(&graph, source).distances
+            LinearDijkstra::run(&graph, source).unwrap().distances
         );
         assert_eq!(linear_metrics.update_count, 1);
-        assert_eq!(linear_metrics.comparison_count, 6);
-        assert_eq!(linear_metrics.datastructure_op_count, 10);
+        assert_eq!(linear_metrics.comparison_count, 7);
+        assert_eq!(linear_metrics.datastructure_op_count, 11);
 
         let mut heap_observer = MetricsAlgorithmObserver::default();
-        let heap = HeapDijkstra::run_with_metrics(&graph, source, &mut heap_observer);
+        let heap = HeapDijkstra::run_with_metrics(&graph, source, &mut heap_observer).unwrap();
         let heap_metrics = heap_observer.finalize().unwrap();
-        assert_eq!(heap.distances, HeapDijkstra::run(&graph, source).distances);
+        assert_eq!(
+            heap.distances,
+            HeapDijkstra::run(&graph, source).unwrap().distances
+        );
         assert_eq!(heap_metrics.update_count, 1);
-        assert_eq!(heap_metrics.comparison_count, 3);
-        assert_eq!(heap_metrics.datastructure_op_count, 12);
+        assert_eq!(heap_metrics.comparison_count, 4);
+        assert_eq!(heap_metrics.datastructure_op_count, 13);
     }
 
     fn build_small_graph() -> GraphDefinition {
@@ -359,19 +407,19 @@ mod tests {
         let expected = vec![Some(0), Some(3), Some(2), Some(5), Some(8)];
 
         assert_eq!(
-            HeapDijkstra::run(&graph_list, VertexId(0)).distances,
+            HeapDijkstra::run(&graph_list, VertexId(0)).unwrap().distances,
             expected
         );
         assert_eq!(
-            HeapDijkstra::run(&graph_matrix, VertexId(0)).distances,
+            HeapDijkstra::run(&graph_matrix, VertexId(0)).unwrap().distances,
             expected
         );
         assert_eq!(
-            LinearDijkstra::run(&graph_list, VertexId(0)).distances,
+            LinearDijkstra::run(&graph_list, VertexId(0)).unwrap().distances,
             expected
         );
         assert_eq!(
-            LinearDijkstra::run(&graph_matrix, VertexId(0)).distances,
+            LinearDijkstra::run(&graph_matrix, VertexId(0)).unwrap().distances,
             expected
         );
     }
@@ -397,19 +445,19 @@ mod tests {
         ];
 
         assert_eq!(
-            HeapDijkstra::run(&graph_list, VertexId(0)).distances,
+            HeapDijkstra::run(&graph_list, VertexId(0)).unwrap().distances,
             expected
         );
         assert_eq!(
-            HeapDijkstra::run(&graph_matrix, VertexId(0)).distances,
+            HeapDijkstra::run(&graph_matrix, VertexId(0)).unwrap().distances,
             expected
         );
         assert_eq!(
-            LinearDijkstra::run(&graph_list, VertexId(0)).distances,
+            LinearDijkstra::run(&graph_list, VertexId(0)).unwrap().distances,
             expected
         );
         assert_eq!(
-            LinearDijkstra::run(&graph_matrix, VertexId(0)).distances,
+            LinearDijkstra::run(&graph_matrix, VertexId(0)).unwrap().distances,
             expected
         );
     }

@@ -858,8 +858,9 @@ Na~rysunku~\ref{fig:floyd-warshall-zero-weight-results} odległość z~$A$ do~$B
   \label{fig:floyd-warshall-zero-weight-results}
 \end{figure}
 
-\reportchapter{Metodyka eksperymentów}
-\PlaceholderNote
+\reportchapter{Zmiany w implementacji}
+\section{Walidacja wag w~algorytmie Dijkstry}
+W~odpowiedzi na~uwagę do~Raportu~2 obie implementacje algorytmu Dijkstry uzupełniono o~sprawdzenie nieujemności wag wszystkich łuków przed rozpoczęciem obliczeń, również w~części grafu nieosiągalnej ze~źródła. Wykrycie ujemnej wagi kończy wykonanie błędem \texttt{DijkstraError::NegativeWeight}, przekazywanym także przez runner. Koszt walidacji wynosi $O(|V|+|E|)$ dla listy sąsiedztwa i~$O(|V|^2)$ dla macierzy; jest uwzględniany w~pomiarze czasu, a~każdy sprawdzony łuk zwiększa liczniki operacji na~strukturach danych i~porównań o~jeden.
 \reportchapter{Wyniki}
 \PlaceholderNote
 \bibliographystyle{IEEEtran}

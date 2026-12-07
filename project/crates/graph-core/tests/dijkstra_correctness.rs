@@ -3,8 +3,9 @@
 mod common;
 
 use graph_core::{
-    algorithms::dijkstra::{HeapDijkstra, LinearDijkstra},
+    algorithms::dijkstra::{DijkstraError, HeapDijkstra, LinearDijkstra},
     data_model::graphs::{AdjacencyListGraph, AdjacencyMatrixGraph, GraphDefinitionBuilder},
+    utils::experiments::algorithm_observer::{AlgorithmObserver, MetricsAlgorithmObserver},
 };
 
 /// Check a small graph with a hand-verifiable result.
@@ -35,10 +36,10 @@ fn finds_shortest_paths_on_a_small_graph() {
     let list_graph = AdjacencyListGraph::from_definition(&graphdef);
     let matrix_graph = AdjacencyMatrixGraph::from_definition(&graphdef);
 
-    let result_linear_list = LinearDijkstra::run(&list_graph, a);
-    let result_linear_matrix = LinearDijkstra::run(&matrix_graph, a);
-    let result_heap_list = HeapDijkstra::run(&list_graph, a);
-    let result_heap_matrix = HeapDijkstra::run(&matrix_graph, a);
+    let result_linear_list = LinearDijkstra::run(&list_graph, a).unwrap();
+    let result_linear_matrix = LinearDijkstra::run(&matrix_graph, a).unwrap();
+    let result_heap_list = HeapDijkstra::run(&list_graph, a).unwrap();
+    let result_heap_matrix = HeapDijkstra::run(&matrix_graph, a).unwrap();
 
     // The shortest paths from A are A, A → C → B, A → C, and A → C → B → D.
     let expected_distances = vec![Some(0), Some(3), Some(1), Some(4)];
@@ -82,9 +83,71 @@ fn handles_unreachable_vertices() {
         ("DIJK-LST-HEAP", HeapDijkstra::run(&list_graph, a)),
         ("DIJK-MAT-HEAP", HeapDijkstra::run(&matrix_graph, a)),
     ] {
+        let result = result.unwrap();
         common::print_sssp_result(configuration, &vertices, &result);
         assert_eq!(result.distances, expected_distances);
         assert_eq!(result.predecessors, expected_predecessors);
+    }
+}
+
+/// Reject negative weights in reachable and unreachable components for all variants.
+#[test]
+fn rejects_negative_weights_before_search_in_every_variant() {
+    for negative_arc_is_reachable in [true, false] {
+        let mut builder = GraphDefinitionBuilder::new();
+        let a = builder.add_vertex(None);
+        let b = builder.add_vertex(None);
+        let c = builder.add_vertex(None);
+        let d = builder.add_vertex(None);
+        builder.add_arc(a, b, if negative_arc_is_reachable { -1 } else { 2 });
+        builder.add_arc(c, d, if negative_arc_is_reachable { 1 } else { -1 });
+        let definition = builder.build();
+        let list_graph = AdjacencyListGraph::from_definition(&definition);
+        let matrix_graph = AdjacencyMatrixGraph::from_definition(&definition);
+        let mut linear_list_observer = MetricsAlgorithmObserver::default();
+        let mut linear_matrix_observer = MetricsAlgorithmObserver::default();
+        let mut heap_list_observer = MetricsAlgorithmObserver::default();
+        let mut heap_matrix_observer = MetricsAlgorithmObserver::default();
+
+        for (variant, result) in [
+            ("DIJK-LST-LIN", LinearDijkstra::run(&list_graph, a)),
+            ("DIJK-MAT-LIN", LinearDijkstra::run(&matrix_graph, a)),
+            ("DIJK-LST-HEAP", HeapDijkstra::run(&list_graph, a)),
+            ("DIJK-MAT-HEAP", HeapDijkstra::run(&matrix_graph, a)),
+            (
+                "DIJK-LST-LIN metrics",
+                LinearDijkstra::run_with_metrics(&list_graph, a, &mut linear_list_observer),
+            ),
+            (
+                "DIJK-MAT-LIN metrics",
+                LinearDijkstra::run_with_metrics(&matrix_graph, a, &mut linear_matrix_observer),
+            ),
+            (
+                "DIJK-LST-HEAP metrics",
+                HeapDijkstra::run_with_metrics(&list_graph, a, &mut heap_list_observer),
+            ),
+            (
+                "DIJK-MAT-HEAP metrics",
+                HeapDijkstra::run_with_metrics(&matrix_graph, a, &mut heap_matrix_observer),
+            ),
+        ] {
+            assert!(
+                matches!(result, Err(DijkstraError::NegativeWeight)),
+                "{variant}: reachable negative arc = {negative_arc_is_reachable}"
+            );
+        }
+        for observer in [
+            linear_list_observer,
+            linear_matrix_observer,
+            heap_list_observer,
+            heap_matrix_observer,
+        ] {
+            let metrics = observer.finalize().unwrap();
+            let expected_examined_arcs = if negative_arc_is_reachable { 1 } else { 2 };
+            assert_eq!(metrics.datastructure_op_count, expected_examined_arcs);
+            assert_eq!(metrics.comparison_count, expected_examined_arcs);
+            assert_eq!(metrics.update_count, 0);
+        }
     }
 }
 
@@ -113,6 +176,7 @@ fn handles_zero_weight_edges() {
         ("DIJK-LST-HEAP", HeapDijkstra::run(&list_graph, a)),
         ("DIJK-MAT-HEAP", HeapDijkstra::run(&matrix_graph, a)),
     ] {
+        let result = result.unwrap();
         common::print_sssp_result(configuration, &vertices, &result);
         assert_eq!(result.distances, expected_distances);
         assert_eq!(result.predecessors, expected_predecessors);

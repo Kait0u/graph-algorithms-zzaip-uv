@@ -319,7 +319,7 @@ pub fn run_algorithm(
     }
 }
 
-/// Run one of the two Dijkstra implementations.
+/// Run one of the two Dijkstra implementations, preserving negative-weight errors.
 fn run_dijkstra<R: GraphRepresentation>(
     graph: &Graph<R>,
     source: VertexId,
@@ -336,8 +336,9 @@ fn run_dijkstra<R: GraphRepresentation>(
             HeapDijkstra::run_with_metrics(black_box(graph), source, observer)
         }
     };
-    black_box(result);
-    Ok(())
+    black_box(result)
+        .map(|_| ())
+        .map_err(|error| format!("{error:?}"))
 }
 
 /// Run Bellman–Ford, preserving negative-cycle errors.

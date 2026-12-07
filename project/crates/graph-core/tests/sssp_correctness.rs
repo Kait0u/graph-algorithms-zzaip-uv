@@ -34,10 +34,10 @@ fn algorithms_agree_on_a_small_graph() {
     let expected_predecessors = vec![None, Some(c), Some(a), Some(b)];
     let vertices = [(a, "A"), (b, "B"), (c, "C"), (d, "D")];
     let results = [
-        ("DIJK-LST-LIN", LinearDijkstra::run(&list_graph, a)),
-        ("DIJK-MAT-LIN", LinearDijkstra::run(&matrix_graph, a)),
-        ("DIJK-LST-HEAP", HeapDijkstra::run(&list_graph, a)),
-        ("DIJK-MAT-HEAP", HeapDijkstra::run(&matrix_graph, a)),
+        ("DIJK-LST-LIN", LinearDijkstra::run(&list_graph, a).unwrap()),
+        ("DIJK-MAT-LIN", LinearDijkstra::run(&matrix_graph, a).unwrap()),
+        ("DIJK-LST-HEAP", HeapDijkstra::run(&list_graph, a).unwrap()),
+        ("DIJK-MAT-HEAP", HeapDijkstra::run(&matrix_graph, a).unwrap()),
         ("BF-LST", BellmanFord::run(&list_graph, a).unwrap()),
         ("BF-MAT", BellmanFord::run(&matrix_graph, a).unwrap()),
     ];

@@ -15,10 +15,10 @@ fn algorithms_agree_on_generated_graph() {
 
     let bf_list = BellmanFord::run(&graph_list, source).unwrap().distances;
     let bf_matrix = BellmanFord::run(&graph_matrix, source).unwrap().distances;
-    let heap_list = HeapDijkstra::run(&graph_list, source).distances;
-    let heap_matrix = HeapDijkstra::run(&graph_matrix, source).distances;
-    let linear_list = LinearDijkstra::run(&graph_list, source).distances;
-    let linear_matrix = LinearDijkstra::run(&graph_matrix, source).distances;
+    let heap_list = HeapDijkstra::run(&graph_list, source).unwrap().distances;
+    let heap_matrix = HeapDijkstra::run(&graph_matrix, source).unwrap().distances;
+    let linear_list = LinearDijkstra::run(&graph_list, source).unwrap().distances;
+    let linear_matrix = LinearDijkstra::run(&graph_matrix, source).unwrap().distances;
 
     assert_eq!(bf_list, bf_matrix);
     assert_eq!(bf_list, heap_list);
