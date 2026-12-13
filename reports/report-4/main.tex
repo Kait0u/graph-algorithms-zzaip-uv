@@ -1,23 +1,188 @@
 \documentclass[11pt,a4paper,oneside]{report}
 \input{../shared/report-resources.tex}
 \input{../shared/report-style.sty}
+% Pozwala łamać wiersze z długimi nazwami z kodu bez wychodzenia na margines.
+\setlength{\emergencystretch}{3em}
+\tolerance=2000
 
 \begin{document}
 \makeReportTitlePage{\ReportFourTitle}{\ReportFourNumber}
 \tableofcontents
 \clearpage
+
+% Struktura przygotowana na podstawie wymagań Raportu 4 (PDF), planu z Raportu 1
+% (pytania badawcze PB1 i PB2, scenariusze eksperymentów, tabela złożoności)
+% oraz wyników i ustaleń Raportów 2 i 3. Komentarze opisują zawartość sekcji
+% i źródło danych; usunąć je po napisaniu treści.
+
 \reportchapter{Wprowadzenie}
+% Cel Raportu 4: końcowa analiza porównawcza i odpowiedzi na PB1 i PB2.
+% Krótko: co zrobiono w Raportach 1-3 (bez powtarzania opisów implementacji).
+% Źródła danych: kampania z Raportu 3 (30 konfiguracji, 27 wariantów,
+% 3 rozgrzewki + 5 pomiarów czasu, liczniki i pamięć jednokrotnie) oraz nowe
+% eksperymenty dla pytań badawczych. Zapowiedź układu raportu.
 \PlaceholderNote
+
+\reportchapter{Eksperymenty dla pytań badawczych}
+% Rozdział o nowych implementacjach i pomiarach, analogiczny do rozdziału 5
+% Raportu 3. Wymagane, bo PB1 i PB2 nie mają jeszcze danych (crate'y
+% experiments-rq1 i experiments-rq2 są pustymi szkieletami).
+\PlaceholderNote
+
+\section{Kolejność przetwarzania łuków w~algorytmie Bellmana-Forda (PB1)}
+% Scenariusz z Raportu 1: kolejność pierwotna z generatora, odwrócona
+% i losowo przetasowana, na tych samych instancjach i ze wspólnym źródłem.
+% Miary: liczba iteracji (główna), liczba aktualizacji, czas.
+% Opis implementacji wariantów kolejności (krótki listing) i planu pomiarów.
+\PlaceholderNote
+
+\section{Wielokrotna Dijkstra wobec Floyda-Warshalla dla APSP (PB2)}
+% Scenariusz z Raportu 1: |V| wywołań Dijkstry (lista + kopiec) wobec jednego
+% wykonania Floyda-Warshalla; granica pomiaru: pełna macierz odległości wraz
+% z inicjalizacją. Miary: czas i pamięć w zależności od gęstości i rozmiaru.
+\PlaceholderNote
+
+\section{Pomiar i~agregacja}
+% Ta sama procedura co w Raporcie 3 (rozgrzewki, mediana median), chyba że
+% uzasadniona zmiana. Środowisko: odesłanie do Raportu 2, tylko różnice.
+\PlaceholderNote
+
 \reportchapter{Końcowe zestawienie wyników}
+% Wymaganie: końcowe zestawienie wyników wszystkich algorytmów.
+% Tabela zbiorcza: dla każdego algorytmu najlepszy wariant i jego czas oraz
+% pamięć w kilku reprezentatywnych konfiguracjach (graf rzadki i gęsty, mały
+% i duży). Pełne dane: odesłanie do dodatku A Raportu 3, bez powtarzania tabel.
+% Przypomnienie, że algorytmy rozwiązują różne zadania (SSSP, SPSP, APSP).
 \PlaceholderNote
-\reportchapter{Analiza porównawcza}
+
+\reportchapter{Porównanie z~przewidywaniami teoretycznymi}
+% Wymaganie: porównanie wyników eksperymentalnych ze złożonością teoretyczną.
 \PlaceholderNote
-\reportchapter{Wizualizacja przykładowego grafu}
+
+\section{Oczekiwania wynikające z~Raportu~1}
+% Krótkie przywołanie złożoności czasowych i pamięciowych wszystkich
+% wariantów (tabele z Raportu 1), bez ponownego wyprowadzania.
 \PlaceholderNote
-\reportchapter{Odpowiedzi na pytania badawcze}
+
+\section{Zależność od~rozmiaru grafu}
+% Wykładniki wzrostu czasu względem liczby wierzchołków, wyznaczone
+% w skali log-log przy stałej gęstości, wobec wykładników teoretycznych.
+% Przykład z Raportu 3: Floyd-Warshall przy grafie pełnym, 20 razy więcej
+% wierzchołków, czas ok. 7800 razy dłuższy, wobec 20^3 = 8000.
 \PlaceholderNote
-\reportchapter{Ograniczenia i wnioski}
+
+\section{Zależność od~liczby łuków}
+% Przy stałym rozmiarze: czas i liczniki względem liczby łuków; wariant
+% listowy wobec macierzowego (koszt O(|V|^2) przeglądu macierzy).
 \PlaceholderNote
+
+\section{Liczniki logiczne a~model teoretyczny}
+% Liczniki są deterministyczne, więc lepiej niż czas nadają się do porównania
+% z modelem: np. iteracje Bellmana-Forda (3-7 wobec górnego ograniczenia
+% |V|-1), porównania Floyda-Warshalla (stałe od 20% gęstości, rząd |V|^3),
+% rozwinięcia A* wobec skali heurystyki.
+\PlaceholderNote
+
+\section{Rozbieżności między czasem a~liczbą operacji}
+% Gdzie czas nie podąża za liczbą operacji: maksimum czasu przy gęstości 50%
+% w wariantach macierzowych (notatki: przewidywanie skoków), różnica czasu
+% kopcowej Dijkstry dla listy i macierzy przy niemal identycznych licznikach.
+% Decyzja: opisać metodę pomiaru liczników sprzętowych czy podać tylko
+% rozumowanie (patrz notes.md).
+\PlaceholderNote
+
+\reportchapter{Wpływ rozmiaru i~gęstości grafu}
+% Wymaganie: analiza wpływu rozmiaru i gęstości grafu.
+\PlaceholderNote
+
+\section{Rozmiar grafu}
+\PlaceholderNote
+
+\section{Gęstość grafu}
+% W tym niemonotoniczna zależność od gęstości wariantów macierzowych
+% i słaba zależność Floyda-Warshalla od gęstości powyżej 5%.
+\PlaceholderNote
+
+\section{Osiągalność celu w~grafach rzadkich}
+% Przy 1% cel osiągalny w 4, 2, 5, 161 i 200 przypadkach na 200: wpływ na
+% interpretację wyników dla małych i rzadkich grafów (kohorty osiągalne
+% i nieosiągalne są w agregatach z Raportu 3).
+\PlaceholderNote
+
+\reportchapter{Wpływ reprezentacji grafu}
+% Wymaganie: analiza wpływu reprezentacji grafu.
+\PlaceholderNote
+
+\section{Lista a~macierz sąsiedztwa w~poszczególnych algorytmach}
+% Ilorazy czasu macierz/lista dla Dijkstry, Bellmana-Forda i A*.
+\PlaceholderNote
+
+\section{Mapa przewagi reprezentacji}
+% Zarezerwowana w Raporcie 3: mapa (rozmiar x gęstość) wskazująca szybszą
+% reprezentację i skalę przewagi dla każdego algorytmu.
+\PlaceholderNote
+
+\section{Koszt pamięciowy reprezentacji}
+% Raport 3 mierzył pamięć algorytmu bez przygotowanej reprezentacji.
+% Analityczne oszacowanie pamięci listy i macierzy (bez nowych pomiarów,
+% zgodnie z wcześniejszą decyzją o nierozszerzaniu badań na pamięć grafu).
+\PlaceholderNote
+
+\reportchapter{Porównanie algorytmów w~obrębie typów zadań}
+% Porównanie algorytmów rozwiązujących to samo zadanie, zgodnie z uwagą
+% metodologiczną w Raporcie 1: SPSP (A* z różnymi skalami heurystyki; H000
+% działa jak Dijkstra zatrzymywana na celu), SSSP (Dijkstra wobec
+% Bellmana-Forda), APSP (Floyd-Warshall wobec wielokrotnej Dijkstry, PB2).
+\PlaceholderNote
+
+\section{Pojedyncza para wierzchołków: A*}
+% Wpływ skali heurystyki na rozwinięcia, czas i pamięć; brak spadku szczytowej
+% pamięci mimo mniejszej liczby rozwinięć.
+\PlaceholderNote
+
+\section{Jedno źródło: Dijkstra i~Bellman-Ford}
+\PlaceholderNote
+
+\section{Wszystkie pary: Floyd-Warshall i~wielokrotna Dijkstra}
+\PlaceholderNote
+
+\reportchapter{Wizualizacja przykładowego grafu i~najkrótszej ścieżki}
+% Wymaganie: wizualizacja przykładowego grafu i znalezionej ścieżki.
+% Propozycja: graf z próby (współrzędne z generatora), ścieżka znaleziona
+% przez A* oraz zaznaczone wierzchołki rozwinięte przy H000 i H100.
+% Wymaga małego programu eksportującego graf i wynik (crate'y cli i demo
+% są pustymi szkieletami).
+\PlaceholderNote
+
+\reportchapter{Odpowiedzi na~pytania badawcze}
+% Wymaganie: odpowiedzi na pytania badawcze z Raportu 1.
+\PlaceholderNote
+
+\section{PB1: kolejność przetwarzania łuków w~algorytmie Bellmana-Forda}
+\PlaceholderNote
+
+\section{PB2: warunki przewagi wielokrotnej Dijkstry nad Floydem-Warshallem}
+\PlaceholderNote
+
+\reportchapter{Warunki wyboru algorytmu}
+% Wymaganie: wskazanie warunków, w których poszczególne algorytmy są
+% właściwym wyborem. Tabela decyzyjna: typ zadania, znak wag (Dijkstra i A*
+% tylko nieujemne), dostępność heurystyki (współrzędne), gęstość, rozmiar,
+% zalecana reprezentacja.
+\PlaceholderNote
+
+\reportchapter{Ograniczenia eksperymentu}
+% Wymaganie: ograniczenia eksperymentu. Z ustaleń Raportów 2 i 3:
+% tylko dodatnie wagi geometryczne (jeden współczynnik wag), jedno stanowisko,
+% brak izolacji procesora, stała kolejność wariantów, arbitralna liczba
+% rozgrzewek, liczniki nieobejmujące wnętrza iteratorów i kopca, pomiar pamięci
+% bez reprezentacji grafu i narzutu alokatora, niska osiągalność celu
+% w małych i rzadkich grafach, mediana bez przedziałów ufności.
+\PlaceholderNote
+
+\reportchapter{Wnioski końcowe}
+\PlaceholderNote
+
 \bibliographystyle{IEEEtran}
 \bibliography{../shared/references}
 \end{document}

@@ -1,5 +1,53 @@
 # Notatki do Raportu 4
 
+## Struktura i prace wymagane przed pisaniem
+
+Struktura rozdziałów jest w `main.tex` (komentarze przy sekcjach). Mapowanie
+wymagań z PDF-u:
+
+| Wymaganie Raportu 4 | Rozdział |
+|---|---|
+| Końcowe zestawienie wyników wszystkich algorytmów | Końcowe zestawienie wyników |
+| Porównanie ze złożonością teoretyczną | Porównanie z przewidywaniami teoretycznymi |
+| Wpływ rozmiaru i gęstości | Wpływ rozmiaru i gęstości grafu |
+| Wpływ reprezentacji | Wpływ reprezentacji grafu |
+| Warunki wyboru algorytmu | Warunki wyboru algorytmu |
+| Wizualizacja grafu i ścieżki | Wizualizacja przykładowego grafu i najkrótszej ścieżki |
+| Odpowiedzi na pytania badawcze z Raportu 1 | Odpowiedzi na pytania badawcze |
+| Ograniczenia i wnioski | Ograniczenia eksperymentu, Wnioski końcowe |
+
+Dodatkowe rozdziały i dlaczego:
+
+- **Eksperymenty dla pytań badawczych:** PB1 i PB2 nie mają danych; trzeba je
+  zaimplementować i zmierzyć.
+- **Porównanie algorytmów w obrębie typów zadań:** uwaga metodologiczna z Raportu 1
+  (porównywać algorytmy rozwiązujące to samo zadanie).
+
+### Prace implementacyjne
+
+1. **PB1:** warianty Bellmana-Forda z kolejnością łuków pierwotną, odwróconą
+   i losową (crate `experiments-rq1`, obecnie pusty).
+2. **PB2:** APSP przez |V| wywołań Dijkstry (lista + kopiec) wobec Floyda-Warshalla
+   (crate `experiments-rq2`, obecnie pusty).
+3. **Wizualizacja:** program eksportujący przykładowy graf ze współrzędnymi,
+   ścieżkę A* i rozwinięte wierzchołki (crate'y `cli` i `demo` są puste).
+4. **Analiza:** dopasowanie wykładników w skali log-log, mapa przewagi
+   reprezentacji, analityczne oszacowanie pamięci listy i macierzy.
+
+### Otwarte decyzje
+
+- **Rodzaj wag:** cel projektu wymienia wpływ „rodzaju wag”, a wszystkie kampanie
+  używały wag geometrycznych z jednym współczynnikiem 1,1. Do wyboru: dodatkowa
+  kampania z innymi współczynnikami (np. 1,0 i 2,0, wpływ na A*), wagi ujemne dla
+  Bellmana-Forda i Floyda-Warshalla, albo uzasadnienie w ograniczeniach.
+- **Rozrzut wyników:** Raport 1 zapowiadał 95% przedziały ufności dla średniej
+  czasu i pamięci. Raporty 2 i 3 podają mediany. Do wyboru: dodać kwartyle lub
+  przedziały ufności dla mediany, albo opisać zmianę w ograniczeniach.
+- **Liczniki sprzętowe:** opisać metodę pomiaru czy podać tylko rozumowanie
+  (sekcja poniżej).
+- **Zakres rozmiarów PB2:** czy plan 25-500 wierzchołków wystarczy do znalezienia
+  progu gęstości, czy potrzebne są większe grafy.
+
 ## Maksimum czasu przy gęstości 50% w wariantach macierzowych
 
 ### Obserwacja (Raport 3, rozdział 6)
