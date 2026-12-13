@@ -1,0 +1,12 @@
+{
+  "python": "3.14.10",
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.5",
+  "script_sha256": "1695b738996e58d23f5a0f83e24daf75fc7c898e2336db88de53407edb3a64a4",
+  "campaign_manifest_sha256": "0f9e3ef3bb8dd476a47875d0b0b4a7b86ab79128ac70aff81ea32930774eb357",
+  "source_commit": "cff2e410abe2a6b4dd627be5d4670d6489268c5c",
+  "source_patch_sha256": "f630ed451c31fd90a69865a70a228f1f72407d3d7b72b356dffd68a5eeeb2b4d",
+  "reference_manifest_sha256": "8d9a1f6febe8f3361898c9f49929b245652082955fa34e581f67663495f1b966",
+  "diagnostics_archive_sha256": "571d46c16e781afed5fe96735e867d90e652872848ed23a38f8c32d14aa57776",
+  "command": "uv run --no-project --offline --python /usr/bin/python3 reports/report-3/analysis/analyze_results.py --manifest project/results/report3_campaign_warmup3_20261208/manifest.json --previews /tmp/opencode/report3-per-metric-tables-20261208/previews --reference-manifest project/results/report3_campaign_series_20261208/manifest.json --diagnostics-archive project/results/dijkstra-bf-anomaly-research-20261208.tar.gz"
+}

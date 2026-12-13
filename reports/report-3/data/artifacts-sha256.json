@@ -1,0 +1,20 @@
+{
+  "reports/report-3/analysis/analyze_results.py": "1695b738996e58d23f5a0f83e24daf75fc7c898e2336db88de53407edb3a64a4",
+  "reports/report-3/analysis/README.md": "ce8954244ab43e89f5094336007ccb52299d78a464e088518368e3d11d2c5ce5",
+  "reports/report-3/main.tex": "d902910ed8e9962e6e32a315844da6cd1fefe936f6daac8d6bfc59ad8e15c92d",
+  "reports/report-3/data/aggregates.csv": "153bdea252247ee17f99706be12f54f22e30b10198fda6e663fcd1602a193df3",
+  "reports/report-3/data/validation.json": "6b8e96137bc3bcb1bfc16fcf883a8cdf94e225138d61ff685da7d2f1e75ece11",
+  "reports/report-3/data/analysis-environment.json": "26d429b6ce87750b4167f21efbc430d64492b74332b755e3d607b4c1498b009a",
+  "reports/report-3/data/observations.json": "bc220ea6e1eb31474ee807603d2d7d11417ab6aabeca80c30c34d98168a632e9",
+  "reports/report-3/data/procedure-comparison.json": "6f81f581b3b0cf650f20ecabc3a018c4d87f220d078a37de1a62f0c1e0e4576d",
+  "reports/report-3/data/full-results-tables.tex": "cc1cd1ce797435185697cbe0bb5c0d6e03a59751ff4f0f579607ce20ceb021a0",
+  "reports/report-3/data/table-coverage.json": "f44d9d97b044efdbcf1cde2b445e9d6f2ffa93b7dddfaff5a142bb644ae46e5d",
+  "reports/report-3/data/timing-repetitions.csv": "258e7049b7b82760462d1a2560cb77b133dc2286ebc0603c4dae0f471e7e7739",
+  "reports/report-3/data/hardware-diagnostics.json": "62e9ead9b55b8670053bf1df31d3654dcac17eaa35093f91089a0f08748c9208",
+  "reports/report-3/data/hardware-diagnostics-tables.tex": "c9e6783c0b7fc8b1e71329e70464e03691fb0f7ba745f711f713d00387b4dda8",
+  "reports/report-3/figures/results-astar-heuristic.pdf": "05abd185f274bc82197ca17c02f5d864165f8d0edf57ab10e2ef0dcbd5306291",
+  "reports/report-3/figures/results-memory-vs-vertices.pdf": "f8076ba4acac64ac80da1589ba65df0395c0ce5aa726cd068574727387e78996",
+  "reports/report-3/figures/results-time-vs-density.pdf": "e389db2b9375d7623b065e9e495be1ab6d1f8c54f596f1b5cb0b10b6f38b5bd3",
+  "reports/report-3/figures/results-time-vs-vertices.pdf": "decc5dc11f4e20040d35c2384539b655f2ad2d715bb539c6fb1c6fe0c21444e0",
+  "reports/report-3/figures/results-timing-repetitions.pdf": "91ba304bf30b2d17dec157ca74b638926e1c102f6a5966e8db137b8552eed477"
+}

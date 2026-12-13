@@ -1,0 +1,217 @@
+{
+  "source_commit": "cff2e410abe2a6b4dd627be5d4670d6489268c5c",
+  "source_patch_sha256": "f630ed451c31fd90a69865a70a228f1f72407d3d7b72b356dffd68a5eeeb2b4d",
+  "warmups_per_timed_repetition": 0,
+  "warmups_per_series": 3,
+  "campaigns": {
+    "performance": {
+      "directory": "project/results/performance_plan_20261208_130001",
+      "scenario_count": 30,
+      "rows": 810000,
+      "repetitions": 5,
+      "failures": 0,
+      "checksums_verified": 90
+    },
+    "logic": {
+      "directory": "project/results/logic_plan_20261208_132127",
+      "scenario_count": 30,
+      "rows": 162000,
+      "repetitions": 1,
+      "failures": 0,
+      "checksums_verified": 90
+    },
+    "memory": {
+      "directory": "project/results/memory_plan_20261208_132441",
+      "scenario_count": 30,
+      "rows": 162000,
+      "repetitions": 1,
+      "failures": 0,
+      "checksums_verified": 90
+    }
+  },
+  "reachability": [
+    {
+      "vertex_count": 25,
+      "density": 0.01,
+      "reachable": 4,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 25,
+      "density": 0.05,
+      "reachable": 47,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 25,
+      "density": 0.2,
+      "reachable": 198,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 25,
+      "density": 0.5,
+      "reachable": 200,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 25,
+      "density": 0.9,
+      "reachable": 200,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 25,
+      "density": 1.0,
+      "reachable": 200,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 50,
+      "density": 0.01,
+      "reachable": 2,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 50,
+      "density": 0.05,
+      "reachable": 165,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 50,
+      "density": 0.2,
+      "reachable": 200,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 50,
+      "density": 0.5,
+      "reachable": 200,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 50,
+      "density": 0.9,
+      "reachable": 200,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 50,
+      "density": 1.0,
+      "reachable": 200,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 100,
+      "density": 0.01,
+      "reachable": 5,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 100,
+      "density": 0.05,
+      "reachable": 198,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 100,
+      "density": 0.2,
+      "reachable": 200,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 100,
+      "density": 0.5,
+      "reachable": 200,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 100,
+      "density": 0.9,
+      "reachable": 200,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 100,
+      "density": 1.0,
+      "reachable": 200,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 250,
+      "density": 0.01,
+      "reachable": 161,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 250,
+      "density": 0.05,
+      "reachable": 200,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 250,
+      "density": 0.2,
+      "reachable": 200,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 250,
+      "density": 0.5,
+      "reachable": 200,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 250,
+      "density": 0.9,
+      "reachable": 200,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 250,
+      "density": 1.0,
+      "reachable": 200,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 500,
+      "density": 0.01,
+      "reachable": 200,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 500,
+      "density": 0.05,
+      "reachable": 200,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 500,
+      "density": 0.2,
+      "reachable": 200,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 500,
+      "density": 0.5,
+      "reachable": 200,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 500,
+      "density": 0.9,
+      "reachable": 200,
+      "sample_size": 200
+    },
+    {
+      "vertex_count": 500,
+      "density": 1.0,
+      "reachable": 200,
+      "sample_size": 200
+    }
+  ],
+  "matching_problems": true,
+  "logic_repetitions_checked": false,
+  "logic_repetitions_identical": null
+}
