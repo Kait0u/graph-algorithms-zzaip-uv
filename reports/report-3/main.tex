@@ -1,6 +1,9 @@
 \documentclass[11pt,a4paper,oneside]{report}
 \input{../shared/report-resources.tex}
 \input{../shared/report-style.sty}
+% Pozwala łamać wiersze z długimi nazwami z kodu bez wychodzenia na margines.
+\setlength{\emergencystretch}{3em}
+\tolerance=2000
 
 \begin{document}
 \makeReportTitlePage{\ReportThreeTitle}{\ReportThreeNumber}
@@ -357,6 +360,7 @@ Obliczenia ręczne prowadzą do~wektora odległości $(0,3,1,4)$ oraz~wektora po
   \label{fig:dijkstra-wyniki-implementacji}
 \end{figure}
 
+\newpage
 \section{Algorytm Bellmana-Forda (Raport 2)}
 
 \subsection{Podstawowy przypadek testowy}
@@ -508,10 +512,11 @@ Po~wybraniu $T$ jego odległość wynosi 11. Korzystając z~zapisanych poprzedni
     \xleftarrow{\pi(C)=A} A
     \xleftarrow{\pi(A)=S} S.
 \]
-Po~odwróceniu kolejności otrzymujemy ścieżkę $S\to A\to C\to T$, o~koszcie $5+4+2=11$. Dwie pozostałe drogi do~celu mają koszty: $S\to B\to A\to C\to T$ --- $2+4+4+2=12$ oraz~$S\to B\to D\to T$ --- $2+5+6=13$. Otrzymana ścieżka jest zatem najkrótsza.
+Po~odwróceniu kolejności otrzymujemy ścieżkę $S\to A\to C\to T$, o~koszcie $5+4+2=11$. Dwie pozostałe drogi do~celu to $S\to B\to A\to C\to T$ o~koszcie $2+4+4+2=12$ oraz~$S\to B\to D\to T$ o~koszcie $2+5+6=13$. Otrzymana ścieżka jest zatem najkrótsza.
 
 Rozwinięto cztery wierzchołki: $S$, $B$, $A$ i~$C$. Wierzchołka $T$ nie wlicza się do~rozwinięć, ponieważ po~jego wybraniu nie przegląda się łuków wychodzących. Wierzchołek $D$ pozostaje niewybrany.
 
+\newpage
 \noindent\textbf{Wyniki implementacji.}
 
 Na~rysunku~\ref{fig:a-star-wyniki-implementacji} przedstawiono wyniki testu liniowej i~kopcowej implementacji A* dla listy i~macierzy sąsiedztwa. Cztery kombinacje oznaczone \texttt{H100} odpowiadają powyższemu przebiegowi ręcznemu. Wszystkie zwracają ścieżkę $S\to A\to C\to T$ o~koszcie 11 i~raportują 4 rozwinięte wierzchołki.
@@ -592,7 +597,7 @@ Na~rysunku~\ref{fig:a-star-disconnected-results} wszystkie cztery kombinacje imp
   \label{fig:a-star-disconnected-results}
 \end{figure}
 
-\subsection{Źródło jest celem}
+\subsection{Źródło jako cel}
 
 W~grafie z~rysunku~\ref{fig:a-star-source-equals-target-graph} zachowano wszystkie wierzchołki, współrzędne i~łuki podstawowego przypadku testowego. Zmieniono jedynie zadanie: zarówno źródłem, jak i~celem jest $S$.
 
@@ -617,7 +622,7 @@ Graf z~rysunku~\ref{fig:a-star-missing-coordinates-graph} zachowuje łuki i~wagi
 
 \input{figures/a-star-missing-coordinates-graph.tex}
 
-\textbf{Wynik oczekiwany:} obie implementacje powinny zwrócić \texttt{AstarError::MissingCoordinates}. Jest to błąd danych wymaganych przez pełną heurystykę euklidesową, a~nie brak ścieżki: graf nadal zawiera drogę $S\to A\to C\to T$. Oczekiwanie dotyczy obu reprezentacji grafu.
+\textbf{Wynik oczekiwany:} obie implementacje powinny zwrócić \texttt{AstarError::\allowbreak MissingCoordinates}. Jest to błąd danych wymaganych przez pełną heurystykę euklidesową, a~nie brak ścieżki: graf nadal zawiera drogę $S\to A\to C\to T$. Oczekiwanie dotyczy obu reprezentacji grafu.
 
 \noindent\textbf{Wyniki implementacji.}
 
@@ -771,6 +776,7 @@ Na~rysunku~\ref{fig:floyd-warshall-disconnected-results} pary nieosiągalne maj�
   \label{fig:floyd-warshall-disconnected-results}
 \end{figure}
 
+\newpage
 \subsection{Łuk o~wadze ujemnej}
 
 \input{figures/floyd-warshall-negative-weight-graph.tex}
@@ -896,7 +902,9 @@ Powyższa zmiana usprawniła proces generowania w~szczególności grafów rzadki
 Zdecydowano się zrealizować pomysł z raportu 2: pomiar czasu i~zliczanie operacji rozdzielono na~programy \texttt{performance-experiments} i~\texttt{logic-experiments}, a~pomiar pamięci pozostaje w~\texttt{memory-experiments}. Wszystkie trzy korzystają ze~wspólnego planu i~runnera, ale każdy zbiera tylko własne metryki, bez przeplatania pomiarów czasu przebiegami licznikowymi.
 
 \section{Ponowne wykorzystanie reprezentacji grafu}
-Runner buduje teraz listę i~macierz sąsiedztwa raz dla instancji zadaniowej i~wykorzystuje je we~wszystkich 27 wariantach, zamiast budować je ponownie dla każdego wariantu. Budowa nadal odbywa się poza pomiarem. Kolejność wykonania zmieniono na: instancja, wariant, powtórzenie.
+Runner buduje teraz listę i~macierz sąsiedztwa raz dla instancji zadaniowej i~wykorzystuje je we~wszystkich 27 wariantach, zamiast budować je ponownie dla każdego wariantu. Budowa nadal odbywa się poza pomiarem. Kolejność wykonania zmieniono na: instancja, wariant, powtórzenie (rysunek~\ref{fig:representation-reuse}). Dla jednej konfiguracji zmniejsza to liczbę budów reprezentacji z~5400 do~200.
+
+\input{figures/representation-reuse.tex}
 
 \section{Rozgrzewka przed pomiarem czasu}
 \label{sec:timing-warm-up}
@@ -948,7 +956,7 @@ Macierzowe warianty Dijkstry i~Bellmana-Forda osiągnęły największe czasy prz
 
 \paragraph{A*.} Przy 500 wierzchołkach pełna heurystyka H100 dawała najkrótsze czasy we~wszystkich czterech kombinacjach reprezentacji i~wyboru wierzchołka. Kopiec skracał czas względem wyboru liniowego szczególnie w~grafach rzadkich: przy 1\% około 12 razy na~liście sąsiedztwa, przy 90\% około 2 razy. Wpływ skali heurystyki omówiono w~sekcji~\ref{sec:results-logic}.
 
-\paragraph{Floyd-Warshall.} Tabela~\ref{tab:report-three-floyd-time} przedstawia czas dla wszystkich rozmiarów. Przy grafie pełnym 20-krotne zwiększenie liczby wierzchołków, z~25 do~500, wydłużyło czas około 7800 razy. Porównanie z~przewidywaniami teoretycznymi zostanie rozwinięte w~Raporcie~4. Powyżej 5\% czas prawie nie zależał od~gęstości. Przy 1\% był krótszy, ponieważ algorytm pomija pary źródło--pośredni bez znanej drogi.
+\paragraph{Floyd-Warshall.} Tabela~\ref{tab:report-three-floyd-time} przedstawia czas dla wszystkich rozmiarów. Przy grafie pełnym 20-krotne zwiększenie liczby wierzchołków, z~25 do~500, wydłużyło czas około 7800 razy. Porównanie z~przewidywaniami teoretycznymi zostanie rozwinięte w~Raporcie~4. Od 5\% czas prawie nie zależał od~gęstości. Przy 1\% był krótszy, ponieważ algorytm pomija pary źródło--pośredni bez znanej drogi.
 
 \input{data/floyd-time-table.tex}
 
@@ -994,7 +1002,7 @@ Rysunek~\ref{fig:results-memory-vs-vertices} przedstawia szczytową pamięć pom
 \section{Podsumowanie}
 Reprezentacja grafu i~sposób wyboru wierzchołka istotnie zmieniały czas Dijkstry, Bellmana-Forda i~A*, najsilniej w~grafach rzadkich. Wcześniejsze zakończenie ograniczało liczbę iteracji Bellmana-Forda do~kilku, a~pełna heurystyka zmniejszała pracę A* zwłaszcza w~grafach gęstych, bez zmniejszenia szczytowej pamięci. Floyd-Warshall wymagał najwięcej czasu i~pamięci, ale jako jedyny wyznaczał odległości dla wszystkich par.
 
-Wyniki dotyczą dodatnich wag geometrycznych i~jednego stanowiska. Pomiary nie były izolowane od~pozostałego obciążenia systemu. Porównanie z~teorią, odpowiedzi na~pytania badawcze i~warunki wyboru algorytmu pozostają przedmiotem Raportu~4.
+Wyniki dotyczą dodatnich wag geometrycznych i~jednego stanowiska. Pomiary nie były izolowane od~pozostałego obciążenia systemu. Porównanie z~teorią, odpowiedzi na~pytania badawcze i~warunki wyboru algorytmu będą przedmiotem Raportu~4. Tam również poruszona zostanie kwestia pytań badawczych, o których mowa w Raporcie~1.
 
 \appendix
 \reportchapter{Pełne wyniki eksperymentów}

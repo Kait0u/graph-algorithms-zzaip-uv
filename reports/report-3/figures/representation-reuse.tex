@@ -1,0 +1,39 @@
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+      loop frame/.style={draw=black,rounded corners=2pt,line width=0.6pt},
+      loop label/.style={anchor=north west,font=\small\itshape,inner sep=3pt},
+      step box/.style={draw=black,rounded corners=2pt,align=center,font=\small},
+      build box/.style={step box,fill=black!12},
+      panel title/.style={font=\bfseries},
+      build count/.style={font=\small}
+    ]
+    % Przed zmianą: wariant -> instancja -> budowa i pomiary.
+    \node[panel title] at (3.3,0.45) {Przed zmianą};
+    \draw[loop frame] (0,0) rectangle (6.6,-4.4);
+    \node[loop label] at (0,0) {dla każdego z~27 wariantów};
+    \draw[loop frame] (0.3,-0.7) rectangle (6.3,-4.1);
+    \node[loop label] at (0.3,-0.7) {dla każdej z~200 instancji};
+    \node[build box,minimum width=5.4cm,minimum height=0.9cm] at (3.3,-1.95)
+      {budowa listy i~macierzy sąsiedztwa};
+    \node[step box,minimum width=5.4cm,minimum height=0.9cm] at (3.3,-3.25)
+      {pomiary wariantu na~instancji};
+    \node[build count] at (3.3,-4.85) {Budowy na~konfigurację: $27\cdot200=5400$};
+
+    % Po zmianie: instancja -> budowa -> wariant -> pomiary.
+    \begin{scope}[xshift=7.4cm]
+      \node[panel title] at (3.3,0.45) {Po zmianie};
+      \draw[loop frame] (0,0) rectangle (6.6,-4.4);
+      \node[loop label] at (0,0) {dla każdej z~200 instancji};
+      \node[build box,minimum width=6.0cm,minimum height=0.9cm] at (3.3,-1.15)
+        {budowa listy i~macierzy sąsiedztwa};
+      \draw[loop frame] (0.3,-1.9) rectangle (6.3,-4.1);
+      \node[loop label] at (0.3,-1.9) {dla każdego z~27 wariantów};
+      \node[step box,minimum width=5.4cm,minimum height=0.9cm] at (3.3,-3.25)
+        {pomiary wariantu na~instancji};
+      \node[build count] at (3.3,-4.85) {Budowy na~konfigurację: $200$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Kolejność pętli runnera przed zmianą i~po~niej. Szarym tłem zaznaczono budowę reprezentacji grafu, wykonywaną poza pomiarem.}
+  \label{fig:representation-reuse}
+\end{figure}
