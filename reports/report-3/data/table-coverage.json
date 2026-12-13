@@ -15539,7 +15539,7 @@
       "campaign": "logic",
       "metric": "iteration_count",
       "algorithm_id": "BF-MAT",
-      "table_title": "Liczba iteracji Bellmana--Forda",
+      "table_title": "Liczba iteracji Bellmana-Forda",
       "raw_values": [
         1.0,
         3.0,
@@ -15562,7 +15562,7 @@
       "campaign": "logic",
       "metric": "iteration_count",
       "algorithm_id": "BF-LST",
-      "table_title": "Liczba iteracji Bellmana--Forda",
+      "table_title": "Liczba iteracji Bellmana-Forda",
       "raw_values": [
         1.0,
         3.0,
@@ -15585,7 +15585,7 @@
       "campaign": "logic",
       "metric": "iteration_count",
       "algorithm_id": "BF-MAT",
-      "table_title": "Liczba iteracji Bellmana--Forda",
+      "table_title": "Liczba iteracji Bellmana-Forda",
       "raw_values": [
         1.0,
         5.0,
@@ -15608,7 +15608,7 @@
       "campaign": "logic",
       "metric": "iteration_count",
       "algorithm_id": "BF-LST",
-      "table_title": "Liczba iteracji Bellmana--Forda",
+      "table_title": "Liczba iteracji Bellmana-Forda",
       "raw_values": [
         1.0,
         5.0,
@@ -15631,7 +15631,7 @@
       "campaign": "logic",
       "metric": "iteration_count",
       "algorithm_id": "BF-MAT",
-      "table_title": "Liczba iteracji Bellmana--Forda",
+      "table_title": "Liczba iteracji Bellmana-Forda",
       "raw_values": [
         2.0,
         5.0,
@@ -15654,7 +15654,7 @@
       "campaign": "logic",
       "metric": "iteration_count",
       "algorithm_id": "BF-LST",
-      "table_title": "Liczba iteracji Bellmana--Forda",
+      "table_title": "Liczba iteracji Bellmana-Forda",
       "raw_values": [
         2.0,
         5.0,
@@ -15677,7 +15677,7 @@
       "campaign": "logic",
       "metric": "iteration_count",
       "algorithm_id": "BF-MAT",
-      "table_title": "Liczba iteracji Bellmana--Forda",
+      "table_title": "Liczba iteracji Bellmana-Forda",
       "raw_values": [
         8.0,
         5.0,
@@ -15700,7 +15700,7 @@
       "campaign": "logic",
       "metric": "iteration_count",
       "algorithm_id": "BF-LST",
-      "table_title": "Liczba iteracji Bellmana--Forda",
+      "table_title": "Liczba iteracji Bellmana-Forda",
       "raw_values": [
         8.0,
         5.0,
@@ -15723,7 +15723,7 @@
       "campaign": "logic",
       "metric": "iteration_count",
       "algorithm_id": "BF-MAT",
-      "table_title": "Liczba iteracji Bellmana--Forda",
+      "table_title": "Liczba iteracji Bellmana-Forda",
       "raw_values": [
         7.0,
         5.0,
@@ -15746,7 +15746,7 @@
       "campaign": "logic",
       "metric": "iteration_count",
       "algorithm_id": "BF-LST",
-      "table_title": "Liczba iteracji Bellmana--Forda",
+      "table_title": "Liczba iteracji Bellmana-Forda",
       "raw_values": [
         7.0,
         5.0,

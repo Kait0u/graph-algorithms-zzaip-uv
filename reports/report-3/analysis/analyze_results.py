@@ -43,7 +43,7 @@ TABLE_METRICS = (
     ("logic", "comparison_count", "Liczba porównań", 1, 1),
     ("logic", "datastructure_op_count", "Liczba operacji na~strukturach danych", 1, 1),
     ("logic", "update_count", "Liczba aktualizacji wyniku", 1, 1),
-    ("logic", "iteration_count", "Liczba iteracji Bellmana--Forda", 1, 1),
+    ("logic", "iteration_count", "Liczba iteracji Bellmana-Forda", 1, 1),
     ("logic", "expanded_vertices_count", "Liczba rozwiniętych wierzchołków A*", 1, 1),
 )
 VARIANTS = (
@@ -503,6 +503,108 @@ def write_full_tables(
     }, indent=2) + "\n", encoding="utf-8")
 
 
+def write_slice_table(
+    index: dict[tuple[str, int, float, str, str, str], Aggregate],
+    filename: str,
+    label: str,
+    caption: str,
+    row_headings: tuple[str, ...],
+    rows: list[tuple[tuple[str, ...], tuple[str, int, str, str], float, int]],
+    column_padding_pt: int = 3,
+    group_headings: list[str] | None = None,
+) -> None:
+    """Export a full-width excerpt with six density columns from validated aggregates.
+
+    Each row gives its descriptive cells, the aggregate key (campaign, vertex count,
+    variant, metric), the display divisor and the number of decimals. Optional group
+    headings, aligned with rows, start a labelled block whenever the heading changes.
+    """
+    label_columns = len(row_headings)
+    lines = [
+        r"\begin{table}[H]",
+        r"\centering",
+        r"\caption{" + caption + r"}\label{" + label + "}",
+        r"\begingroup\footnotesize\setlength{\tabcolsep}{" + str(column_padding_pt) + "pt}",
+        r"\begin{tabularx}{\textwidth}{@{}"
+        + "l" * label_columns
+        + ">{\\raggedleft\\arraybackslash}X" * len(DENSITIES) + "@{}}",
+        r"\toprule",
+        "&" * label_columns + r"\multicolumn{" + str(len(DENSITIES)) + r"}{c}{Gęstość grafu}\\",
+        " & ".join(row_headings) + " & "
+        + " & ".join(f"{density * 100:g}" + r"\%" for density in DENSITIES) + r" \\",
+        r"\midrule",
+    ]
+    previous_heading: str | None = None
+    for row_index, (cells, (campaign, n, variant, metric), divisor, decimals) in enumerate(rows):
+        if group_headings is not None and group_headings[row_index] != previous_heading:
+            previous_heading = group_headings[row_index]
+            if row_index > 0:
+                lines.append(r"\addlinespace")
+            lines.append(
+                r"\multicolumn{" + str(label_columns + len(DENSITIES)) + r"}{@{}l}{\textit{"
+                + previous_heading + r"}}\\"
+            )
+        values: list[str] = []
+        for density in DENSITIES:
+            aggregate = index[(campaign, n, density, variant, "all", metric)]
+            assert aggregate.count == SAMPLE_SIZE
+            values.append(compact_number(aggregate.median / divisor, decimals))
+        lines.append(" & ".join(cells) + " & " + " & ".join(values) + r" \\")
+    lines.extend((r"\bottomrule", r"\end{tabularx}", r"\endgroup", r"\end{table}"))
+    (REPORT / "data" / filename).write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def write_excerpt_tables(
+    index: dict[tuple[str, int, float, str, str, str], Aggregate],
+) -> None:
+    """Export the timing, Floyd–Warshall and selected-counter excerpts used in chapter 6."""
+    largest = max(VERTEX_COUNTS)
+    counter_divisors = {"Porównania [mln]": 1_000_000, "Aktualizacje wyniku [tys.]": 1_000}
+    write_slice_table(
+        index, "summary-time-table.tex", "tab:report-three-summary-time",
+        f"Wycinek wyników: czas wykonania w~mikrosekundach dla {largest} wierzchołków. "
+        "Mediany z~200 instancji; wyniki dla pozostałych rozmiarów zawiera "
+        r"tabela~\ref{tab:report-three-full-performance-value} w~dodatku.",
+        ("Wariant algorytmu",),
+        [((r"\texttt{" + variant + "}",), ("performance", largest, variant, "value"), 1_000, 1)
+         for variant in VARIANTS],
+    )
+    write_slice_table(
+        index, "floyd-time-table.tex", "tab:report-three-floyd-time",
+        "Wycinek wyników: czas wykonania algorytmu Floyda-Warshalla w~mikrosekundach "
+        "dla wszystkich rozmiarów grafu. Mediany z~200 instancji.",
+        ("Liczba wierzchołków",),
+        [((str(n),), ("performance", n, "FW-MAT", "value"), 1_000, 1) for n in VERTEX_COUNTS],
+    )
+    counter_rows = (
+        (r"\texttt{DIJK-LST-HEAP}", "Operacje na~strukturach", "DIJK-LST-HEAP", "datastructure_op_count"),
+        (r"\texttt{DIJK-MAT-HEAP}", "Operacje na~strukturach", "DIJK-MAT-HEAP", "datastructure_op_count"),
+        (r"\texttt{BF-LST}, \texttt{BF-MAT}", "Iteracje", "BF-LST", "iteration_count"),
+        (r"\texttt{AST-LST-HEAP-H000}", "Rozwinięte wierzchołki", "AST-LST-HEAP-H000", "expanded_vertices_count"),
+        (r"\texttt{AST-LST-HEAP-H050}", "Rozwinięte wierzchołki", "AST-LST-HEAP-H050", "expanded_vertices_count"),
+        (r"\texttt{AST-LST-HEAP-H100}", "Rozwinięte wierzchołki", "AST-LST-HEAP-H100", "expanded_vertices_count"),
+        (r"\texttt{FW-MAT}", "Porównania [mln]", "FW-MAT", "comparison_count"),
+        (r"\texttt{FW-MAT}", "Aktualizacje wyniku [tys.]", "FW-MAT", "update_count"),
+    )
+    for density in DENSITIES:
+        assert (
+            index[("logic", largest, density, "BF-LST", "all", "iteration_count")].median
+            == index[("logic", largest, density, "BF-MAT", "all", "iteration_count")].median
+        )
+    write_slice_table(
+        index, "selected-counters-table.tex", "tab:report-three-selected-counters",
+        f"Wycinek wyników: wybrane liczniki logiczne dla {largest} wierzchołków. "
+        "Mediany z~200 instancji; pełne wartości zawierają tabele "
+        r"\ref{tab:report-three-full-logic-comparison-count}--"
+        r"\ref{tab:report-three-full-logic-expanded-vertices-count} w~dodatku.",
+        ("Wariant algorytmu",),
+        [((variant_name,), ("logic", largest, variant, metric),
+          counter_divisors.get(metric_name, 1), 1)
+         for variant_name, metric_name, variant, metric in counter_rows],
+        group_headings=[metric_name for _, metric_name, _, _ in counter_rows],
+    )
+
+
 def write_repetition_diagnostics(
     current_manifest: Path,
     reference_manifest: Path | None,
@@ -754,6 +856,7 @@ def write_artifact_checksums() -> None:
             "observations.json", "procedure-comparison.json",
             "full-results-tables.tex", "table-coverage.json", "timing-repetitions.csv",
             "hardware-diagnostics.json", "hardware-diagnostics-tables.tex",
+            "summary-time-table.tex", "floyd-time-table.tex", "selected-counters-table.tex",
         )),
         *sorted((REPORT / "figures").glob("results-*.pdf")),
     ]
@@ -933,6 +1036,7 @@ def main() -> None:
     plot_heuristics(index, arguments.previews)
     plot_size(index, "memory", arguments.previews)
     write_full_tables(index)
+    write_excerpt_tables(index)
     write_repetition_diagnostics(
         arguments.manifest, arguments.reference_manifest, arguments.previews,
     )

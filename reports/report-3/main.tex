@@ -9,13 +9,13 @@
 \reportchapter{Wprowadzenie}
 W poprzednim raporcie opisano początek implementacji aplikacji badawczej dotyczącej algorytmów grafowych. Jego zakres obejmował oba algorytmy klasy SSSP, czyli algorytm Dijkstry oraz Bellmana-Forda. Oprócz tego, oczekiwania stawiane raportowi nr 2 zakładały przeprowadzenie pomiarów pilotażowych, co w istocie wymagało od autora zaimplementowania nie tylko generatorów danych, ale i pierwszej wersji systemu zbierania pomiarów opartych o konfiguracje i warianty implementacyjne.
 
-Konfiguracje zostały opisane pierwotnie w pierwszym raporcie, zaś urealnione i zawężone w drugim. Poprzez pojęcie \textit{konfiguracja} autor rozumie kombinację parametrów dotyczących generowanych grafów, zgodnie z wymaganiami projektu. Kombinację tę stanowi para: rozmiar grafu $n_G$ (w liczbie wierzchołków) i gęstość grafu $\rho_G$ (decydująca o liczbie wygenerowanych łuków danego grafu $m_G$). Początkowo przewidziano 36 konfiguracji, jednak ostatecznie, po dokonaniu kilku pomiarów pilotażowych na realnie zaimplementowanym systemie, zdecydowano się zredukować liczbę konfiguracji do 30.
+Konfiguracje zostały opisane pierwotnie w pierwszym raporcie, zaś urealnione i zawężone w drugim. \textit{Konfigurację} definiują dwa parametry: liczba wierzchołków $n_G$ i gęstość grafu $\rho_G$ (decydująca o liczbie wygenerowanych łuków danego grafu $m_G$). Początkowo przewidziano 36 konfiguracji, jednak ostatecznie, po dokonaniu kilku pomiarów pilotażowych na realnie zaimplementowanym systemie, zdecydowano się zredukować liczbę konfiguracji do 30.
 
-W ramach przebiegu zbierania pomiarów, generowana jest według pewnego ziarna próbka 200 definicji grafów w danej konkretnej konfiguracji\footnote{Definicja opisuje graf z perspektywy istnienia w nim wierzchołków i krawędzi, nie zaś z perspektywy reprezentacji przydatnej w algorytmach, takiej jak lista czy macierz sąsiedztwa.}. Następnie, według tego samego ziarna grafy te przetwarzane są na instancje zadaniowe - obiekty, które zawierają definicje grafu wzbogacone o pewne losowo wybrane dane zadaniowe. Instancje zadaniowe są uniwersalne, co oznacza, że zawierają wszystkie dane potrzebne do opisania zadania SPSP, SSSP i APSP. W momencie wykonania konkretnego algorytmu, logika programu obejmuje wyłuskanie wyłącznie potrzebnych mu danych (np. tylko wierzchołek początkowy w SSSP, a w SPSP - początkowy i końcowy). Instancja zadaniowa zawiera także informację przydatną przy weryfikacji, mówiącą o tym, czy dla założonego wierzchołka początkowego wierzchołek docelowy jest osiągalny. W trakcie pełnego przebiegu czas każdego wariantu jest mierzony pięciokrotnie, po trzech wykonaniach rozgrzewkowych na tej samej instancji; liczniki logiczne i pamięć są mierzone jednokrotnie, bez rozgrzewki.
+W ramach przebiegu zbierania pomiarów, generowana jest przy ustalonym ziarnie generatora pseudolosowego próbka 200 definicji grafów w danej konkretnej konfiguracji\footnote{Definicja opisuje graf z perspektywy istnienia w nim wierzchołków i krawędzi, nie zaś z perspektywy reprezentacji przydatnej w algorytmach, takiej jak lista czy macierz sąsiedztwa.}. Następnie osobny generator, z~ziarnem o~tej samej wartości, przetwarza grafy na instancje zadaniowe - obiekty, które zawierają definicje grafu wzbogacone o pewne losowo wybrane dane zadaniowe. Instancje zadaniowe są uniwersalne, co oznacza, że zawierają wszystkie dane potrzebne do opisania zadania SPSP, SSSP i APSP. W momencie wykonania konkretnego algorytmu, logika programu obejmuje wyłuskanie wyłącznie potrzebnych mu danych (np. tylko wierzchołek początkowy w SSSP, a w SPSP - początkowy i końcowy). Instancja zadaniowa zawiera także informację przydatną przy weryfikacji, mówiącą o tym, czy dla założonego wierzchołka początkowego wierzchołek docelowy jest osiągalny. W trakcie pełnego przebiegu czas każdego wariantu jest mierzony pięciokrotnie, po trzech wykonaniach rozgrzewkowych na tej samej instancji; liczniki logiczne i pamięć są mierzone jednokrotnie, bez rozgrzewki.
 
-Dane są zbierane do plików CSV, a proces ich zbierania jest obecnie podzielony na trzy programy wykonujące podobne pętle. Osobno mierzone są czas wykonania, metryki logiczne (takie jak liczba dostępów do zastosowanych struktur danych) i zużycie pamięci. Pomiar pamięci wykorzystuje zmodyfikowany globalny alokator, dlatego odbywa się w osobnym programie. Zastosowanie wspólnego ziarna gwarantuje, że programy te wygenerują identyczne dane do zadań, wskutek czego metryki będą zebrane z takich samych prób.
+Dane są zbierane do plików CSV, a proces ich zbierania jest obecnie podzielony na trzy programy wykonujące podobne pętle. Osobno mierzone są czas wykonania, metryki logiczne (takie jak liczba dostępów do zastosowanych struktur danych) i zużycie pamięci. Pomiar pamięci wykorzystuje zmodyfikowany globalny alokator, dlatego odbywa się w osobnym programie. Zastosowanie wspólnego ziarna gwarantuje, że programy te wygenerują identyczne dane do zadań. Dzięki temu wszystkie metryki dotyczą tych samych instancji.
 
-Niniejszy raport obejmie implementację algorytmów A* oraz Floyda-Warshalla i pełniejsze zebranie metryk. Planowane są także zmiany w samym systemie zbierania metryk w celu jego usprawnienia. Finalnie, zebrane dane zostaną zestawione i zaprezentowane w formie graficznej.
+Niniejszy raport obejmuje implementację algorytmów A* oraz Floyda-Warshalla, zmiany w systemie zbierania metryk oraz wyniki eksperymentów dla wszystkich czterech algorytmów. Wyniki omówiono w rozdziale~\ref{chap:results} na podstawie wybranych zestawień, a pełne dane zamieszczono w dodatku~\ref{app:full-results}.
 
 
 \reportchapter{Implementacja algorytmu A*}
@@ -47,7 +47,7 @@ Priorytet ma typ \texttt{f64}, ponieważ odległość euklidesowa może być nie
 
 Implementacja \texttt{LinearAstar} przechowuje dodatkowo tablicę \texttt{settled}, oznaczającą wierzchołki już wybrane. Funkcja \texttt{find\_most\_preferential\_unsettled} przegląda niewybrane wierzchołki o~znanej odległości. Dla każdego oblicza priorytet i~zapamiętuje najmniejszy, zachowując również koszt dojścia potrzebny do~późniejszej relaksacji. Zmienna \texttt{premade\_heuristic} jest domknięciem wiążącym heurystykę z~celem danego zadania.
 
-Listing~\ref{lst:astar-linear-choice} przedstawia fragment wyboru kandydata. W~listingach przebiegu algorytmu pominięto wywołania obserwatora, aby pokazać samą logikę wyboru.
+Listing~\ref{lst:astar-linear-choice} przedstawia fragment wyboru kandydata. Dla czytelności w~listingach pominięto wywołania obserwatora.
 
 \begin{lstlisting}[style=rust,caption={Wybór kandydata według priorytetu w~liniowym A*.},label={lst:astar-linear-choice}]
 let priority = distance as f64
@@ -90,7 +90,7 @@ if distances[entry.vertex_id.0] != Some(entry.distance) {
 
 W~obu implementacjach cel jest sprawdzany po~wybraniu kolejnego wierzchołka, a~nie przy pierwszym odkryciu drogi do~niego. W~wersji kopcowej wcześniej odrzucany jest nieaktualny wpis. Po~wybraniu celu wspólna funkcja \texttt{reconstruct\_path} przechodzi od~celu po~poprzednikach do~źródła, a~następnie odwraca kolejność wierzchołków.
 
-Jeżeli wybrany wierzchołek nie jest celem, przeglądane są jego łuki wychodzące. Pierwsza znaleziona lub~krótsza droga do~sąsiada powoduje zapisanie odległości i~poprzednika. Wyczerpanie kandydatów bez wybrania celu kończy się wynikiem \texttt{PathNotFound}. Licznik rozwinięć jest zwiększany przed przeglądaniem łuków, z~pominięciem celu i~nieaktualnych wpisów kopca. Na~początku wykonania jest inicjalizowany wartością zero, aby odróżnić brak rozwinięć od~braku pomiaru.
+Jeżeli wybrany wierzchołek nie jest celem, przeglądane są jego łuki wychodzące. Pierwsza znaleziona lub~krótsza droga do~sąsiada powoduje zapisanie odległości i~poprzednika. Wyczerpanie kandydatów bez wybrania celu kończy się wynikiem \texttt{PathNotFound}. Licznik rozwinięć jest zwiększany przed przeglądaniem łuków, z~pominięciem celu i~nieaktualnych wpisów kopca.
 
 \begin{center}
   \fcolorbox{black!30}{CodeBackground}{%
@@ -105,7 +105,7 @@ Jeżeli wybrany wierzchołek nie jest celem, przeglądane są jego łuki wychodz
 \newpage
 \section{Zastosowana heurystyka}
 
-Na~potrzeby projektu autor zdecydował, że interpretacją grafu będzie zbiór punktów w~przestrzeni 2D i~powiązań między nimi. Położenie wierzchołka reprezentują całkowitoliczbowe współrzędne $x$ i~$y$, przechowywane w~strukturze \texttt{IntCoords2D}. Zgodnie z~Raportem~1 funkcję heurystyki pełni odległość euklidesowa od~rozpatrywanego wierzchołka do~celu.
+Na~potrzeby projektu autor zdecydował, że interpretacją grafu będzie zbiór punktów w~przestrzeni dwuwymiarowej i~powiązań między nimi. Położenie wierzchołka reprezentują całkowitoliczbowe współrzędne $x$ i~$y$, przechowywane w~strukturze \texttt{IntCoords2D}. Zgodnie z~Raportem~1 funkcję heurystyki pełni odległość euklidesowa od~rozpatrywanego wierzchołka do~celu.
 
 Na~rysunku~\ref{fig:astar-spatial-metrics} zestawiono ją z~metrykami Manhattan i~Czebyszewa. Kształty przedstawiają punkty o~jednostkowej odległości od~początku układu, liczonej według danej metryki.
 
@@ -137,9 +137,9 @@ Ze~względu na~plan z~Raportu~1, dotyczący zbadania wpływu skalowania heurysty
   =\alpha\sqrt{(x_v-x_t)^2+(y_v-y_t)^2},
   \qquad 0\leq\alpha\leq1.
 \]
-Rozważane współczynniki wynoszą 0\%, 25\%, 50\%, 75\% i~100\%. Konstruktor \texttt{EuclideanHeuristic::new} sprawdza, czy współczynnik jest skończony i~należy do~przedziału $[0,1]$; dla niepoprawnej wartości wywołuje panikę. W~runnerze współczynnik jest wybierany z~konfiguracji \texttt{HeuristicScaleFactor}, a~nie podawany dowolnie podczas przebiegu algorytmu.
+Rozważane współczynniki wynoszą 0\%, 25\%, 50\%, 75\% i~100\%. Konstruktor \texttt{EuclideanHeuristic::new} sprawdza, czy współczynnik jest skończony i~należy do~przedziału $[0,1]$; dla niepoprawnej wartości wywołuje panikę.
 
-Listing~\ref{lst:astar-heuristic-estimate} przedstawia obliczenie oszacowania. Wywołanie \texttt{as\_ref()} pozwala odczytać współrzędne przez referencję, a~operator \texttt{?} kończy obliczenie wartością \texttt{None}, jeżeli brakuje współrzędnych. Istniejąca metoda \texttt{euclidean\_distance} oblicza odległość, którą następnie mnoży się przez skalę.
+Listing~\ref{lst:astar-heuristic-estimate} przedstawia obliczenie oszacowania: odległość euklidesowa jest mnożona przez skalę, a~brak współrzędnych któregoś wierzchołka daje wynik \texttt{None}.
 
 \begin{lstlisting}[style=rust,caption={Obliczenie skalowanej heurystyki euklidesowej.},label={lst:astar-heuristic-estimate}]
 impl Heuristic for EuclideanHeuristic {
@@ -177,8 +177,8 @@ Zastosowanie tej samej heurystyki do~innego grafu wymaga sprawdzenia relacji wag
   }
 \end{center}
 
-\reportchapter{Implementacja algorytmu Floyda--Warshalla}
-Algorytm Floyda--Warshalla realizuje zadanie typu APSP (All-Pairs Shortest Paths). Wynikiem tego zadania są odległości i~dane potrzebne do~odtworzenia najkrótszych ścieżek dla każdej uporządkowanej pary wierzchołków w~grafie, pod warunkiem istnienia tych ścieżek i~braku cykli ujemnych. Charakterystyczną cechą algorytmu jest praca na~macierzy odległości. W~niniejszym projekcie jej wartości początkowe są wyznaczane z~macierzy sąsiedztwa, która przechowuje wagi bezpośrednich łuków.
+\reportchapter{Implementacja algorytmu Floyda-Warshalla}
+Algorytm Floyda-Warshalla realizuje zadanie typu APSP (All-Pairs Shortest Paths). Wynikiem tego zadania są odległości i~dane potrzebne do~odtworzenia najkrótszych ścieżek dla każdej uporządkowanej pary wierzchołków w~grafie, pod warunkiem istnienia tych ścieżek i~braku cykli ujemnych. Charakterystyczną cechą algorytmu jest praca na~macierzy odległości. W~niniejszym projekcie jej wartości początkowe są wyznaczane z~macierzy sąsiedztwa, która przechowuje wagi bezpośrednich łuków.
 
 W~ramach rozważań teoretycznych w~Raporcie~1 podjęto decyzję o~zaimplementowaniu tego algorytmu tylko dla wejściowej reprezentacji macierzowej. Jest to wybór przyjęty w~projekcie: algorytm mógłby otrzymać graf w~innej reprezentacji, ale nadal wymagałby zbudowania macierzy odległości. Zastosowanie listy sąsiedztwa sprowadzałoby się zatem do~przepisania jej danych do~postaci macierzowej, co autor uznał za~dodatkowy narzut bez konkretnej wartości dla przyjętego porównania.
 
@@ -203,9 +203,9 @@ pub struct ResultAPSP {
 
 Obie macierze są początkowo wypełniane wartościami \texttt{None}. Następnie dla każdej pary wierzchołków ustawiane są dane początkowe. Na~przekątnej odległość wynosi zero, a~poprzednikiem jest dany wierzchołek. Dla istniejącego łuku odległością jest jego waga, a~poprzednikiem jego początek. Pozostałe komórki zachowują wartość \texttt{None}.
 
-Listing~\ref{lst:floyd-initialization} przedstawia fragment inicjalizacji wewnątrz pętli po~parach wierzchołków. W~listingach przebiegu pominięto wywołania obserwatora.
+Listing~\ref{lst:floyd-initialization} przedstawia fragment inicjalizacji wewnątrz pętli po~parach wierzchołków. Dla czytelności w~listingach pominięto wywołania obserwatora.
 
-\begin{lstlisting}[style=rust,caption={Inicjalizacja odległości i~poprzedników Floyda--Warshalla.},label={lst:floyd-initialization}]
+\begin{lstlisting}[style=rust,caption={Inicjalizacja odległości i~poprzedników Floyda-Warshalla.},label={lst:floyd-initialization}]
 if source_idx == target_idx {
     distance_matrix[source_idx][target_idx] = Some(0);
     predecessor_matrix[source_idx][target_idx] = Some(source_id);
@@ -217,7 +217,7 @@ if source_idx == target_idx {
 }
 \end{lstlisting}
 
-Inicjalizacja odpowiada założeniu grafów bez pętli własnych, przyjętemu w~Raporcie~1 i~spełnianemu przez generator. Implementacja nie sprawdza tego warunku podczas wykonania. Łuki o~wadze zero i~ujemnej są dopuszczalne; brak połączenia jest reprezentowany przez \texttt{None}, a~nie przez szczególną wartość liczbową.
+Inicjalizacja odpowiada założeniu grafów bez pętli własnych, przyjętemu w~Raporcie~1 i~spełnianemu przez generator.
 
 \subsection{Wierzchołki pośrednie i~aktualizacja wyniku}
 
@@ -242,7 +242,6 @@ for intermediate_idx in 0..vertex_count {
             let distance_via_intermediate = distance_source_intermediate
                 .checked_add(distance_intermediate_target)
                 .ok_or(FloydWarshallError::DistanceOverflow)?;
-            // Aktualizacja macierzy na listingu ponizej.
         }
     }
 }
@@ -252,7 +251,7 @@ Metoda \texttt{checked\_add} zwraca sumę, jeżeli mieści się ona w~typie \tex
 
 Jeżeli nowa droga jest pierwszą znaną lub~krótszą od~dotychczasowej, aktualizowane są obie macierze (listing~\ref{lst:floyd-update}). Poprzednik końca ścieżki jest kopiowany z~drogi od~wierzchołka pośredniego do~tego końca. Nie musi nim być sam wierzchołek pośredni, ponieważ końcowy fragment drogi może już zawierać inne wierzchołki.
 
-\begin{lstlisting}[style=rust,caption={Aktualizacja odległości i~poprzednika Floyda--Warshalla.},label={lst:floyd-update}]
+\begin{lstlisting}[style=rust,caption={Aktualizacja odległości i~poprzednika Floyda-Warshalla.},label={lst:floyd-update}]
 if distance_source_target.is_none_or(|value| value > distance_via_intermediate) {
     distance_matrix[source_idx][target_idx] = Some(distance_via_intermediate);
     predecessor_matrix[source_idx][target_idx] =
@@ -260,11 +259,9 @@ if distance_source_target.is_none_or(|value| value > distance_via_intermediate) 
 }
 \end{lstlisting}
 
-Obserwator zlicza jawne odczyty i~zapisy elementów macierzy, porównania oraz~skuteczne aktualizacje. Jedno poprawienie pary odległość--poprzednik oznacza jedną aktualizację.
-
 \subsection{Cykl ujemny i~zwracany wynik}
 
-Po~zakończeniu pętli algorytm sprawdza przekątną macierzy odległości (listing~\ref{lst:floyd-negative-cycle}). Ujemna odległość wierzchołka do~samego siebie oznacza wystąpienie cyklu ujemnego. W~takim przypadku zwracany jest błąd \texttt{NegativeCycle}, a żaden wynik nie jest zwracany.
+Po~zakończeniu pętli algorytm sprawdza przekątną macierzy odległości (listing~\ref{lst:floyd-negative-cycle}). Ujemna odległość wierzchołka do~samego siebie oznacza wystąpienie cyklu ujemnego. W~takim przypadku zwracany jest błąd \texttt{NegativeCycle}.
 
 \begin{lstlisting}[style=rust,caption={Sprawdzenie przekątnej w~celu wykrycia cyklu ujemnego.},label={lst:floyd-negative-cycle}]
 for vertex_idx in 0..vertex_count {
@@ -274,7 +271,7 @@ for vertex_idx in 0..vertex_count {
 }
 \end{lstlisting}
 
-Jeżeli wcześniej wystąpi przepełnienie, wykonanie zostaje przerwane błędem \texttt{DistanceOverflow} przed sprawdzeniem przekątnej. Po~poprawnym zakończeniu zwracane są macierze odległości i~poprzedników. Nieosiągalne pary pozostają oznaczone przez \texttt{None} i~nie powodują błędu całego wykonania.
+Po~poprawnym zakończeniu zwracane są macierze odległości i~poprzedników. Nieosiągalne pary pozostają oznaczone przez \texttt{None} i~nie powodują błędu całego wykonania.
 
 Implementacja zwraca macierz poprzedników, a~nie osobną listę wierzchołków dla każdej ścieżki. Drogę dla wybranej pary odtwarza się, pozostawiając stały indeks źródła i~przechodząc po~poprzednikach od~końca do~początku. Takie odtworzenie i~sprawdzenie kosztu wykonano w~teście poprawności przedstawionym na~rysunku~\ref{fig:floyd-warshall-path-results}.
 
@@ -289,13 +286,13 @@ Implementacja zwraca macierz poprzedników, a~nie osobną listę wierzchołków 
 \end{center}
 
 \reportchapter{Weryfikacja wszystkich algorytmów}
-W niniejszym rozdziale zaprezentowana zostanie weryfikacja poprawności wszystkich czterech algorytmów. Dwa z nich - alg. Dijkstry oraz Bellmana-Forda - były już prezentowane szczczegółowo w~Raporcie~2, dlatego w~tym~raporcie zaprezentowano tylko i wyłącznie testy ich poprawności, jako forma przypomnienia. Z~kolei dla~implementowanych w~ramach tego raportu algorytmów A* oraz Floyda-Warshalla, zaprezentowane zostaną zarówno testy poprawności, jak i demonstracje przypadków szczególnych.
+W niniejszym rozdziale zaprezentowana zostanie weryfikacja poprawności wszystkich czterech algorytmów. Dwa z nich - alg. Dijkstry oraz Bellmana-Forda - były już prezentowane szczegółowo w~Raporcie~2, dlatego dla przypomnienia przedstawiono ich podstawowe testy poprawności. Z~kolei dla~implementowanych w~ramach tego raportu algorytmów A* oraz Floyda-Warshalla, zaprezentowane zostaną zarówno testy poprawności, jak i demonstracje przypadków szczególnych.
 
 \section{Algorytm Dijkstry (Raport 2)}
 
 \subsection{Podstawowy przypadek testowy}
 
-Dla przypomnienia wykorzystano podstawowy przypadek testowy z~Raportu~2. Źródłem jest wierzchołek $A$, a~wszystkie wagi łuków są nieujemne. Ten sam graf posłużył do~sprawdzenia algorytmu Bellmana--Forda w~następnej sekcji.
+Dla przypomnienia wykorzystano podstawowy przypadek testowy z~Raportu~2. Źródłem jest wierzchołek $A$, a~wszystkie wagi łuków są nieujemne. Ten sam graf posłużył do~sprawdzenia algorytmu Bellmana-Forda w~następnej sekcji.
 
 \input{figures/dijkstra-small-graph.tex}
 
@@ -326,7 +323,7 @@ Początkowo tylko odległość źródła jest znana: $d(A)=0$. W~każdym kroku w
   \label{tab:dijkstra-reczny-przebieg}
 \end{table}
 
-W~drugim kroku droga do~$B$ przez $C$ okazuje się krótsza od~łuku bezpośredniego z~$A$. W~trzecim kroku poprawiona zostaje odległość do~$D$. Wariant liniowy wykonuje najwyżej $|V|-1$ iteracji, więc dla tego grafu kończy po~przetworzeniu $B$. Wariant kopcowy pobiera również $D$; nie zmienia to wyniku. Pobiera też i~pomija nieaktualne wpisy, między innymi dla $B$ z~odległością 4. Tabela przedstawia aktualizacje odległości, a~nie wszystkie operacje na~kopcu.
+W~drugim kroku droga do~$B$ przez $C$ okazuje się krótsza od~łuku bezpośredniego z~$A$. W~trzecim kroku poprawiona zostaje odległość do~$D$.
 
 \noindent\textbf{Wynik oczekiwany i~wyniki implementacji.}
 
@@ -391,7 +388,7 @@ W~każdym przejściu odległość może zostać użyta przez kolejne łuki w~tym
     Przejście 3 & Brak aktualizacji & 0 & 3 & 1 & 4 \\
     \hline
   \end{tabularx}
-  \caption{Ręczne wyznaczanie odległości algorytmem Bellmana--Forda, przykład z~Raportu~2.}
+  \caption{Ręczne wyznaczanie odległości algorytmem Bellmana-Forda, przykład z~Raportu~2.}
   \label{tab:bellman-ford-reczny-przebieg}
 \end{table}
 
@@ -399,12 +396,12 @@ Ponieważ trzecie przejście nie zmieniło żadnej odległości, dalsze przejśc
 
 \noindent\textbf{Wyniki implementacji.}
 
-Na~rysunku~\ref{fig:bellman-ford-wyniki-implementacji} przypomniano wyniki testu z~Raportu~2 dla dwóch wariantów implementacyjnych Bellmana--Forda: dla listy i~macierzy sąsiedztwa. Oba zwracają odległości $(0,3,1,4)$ i~poprzedników $(\text{brak},C,A,B)$, zgodnie z~obliczeniami ręcznymi oraz~wynikami Dijkstry.
+Na~rysunku~\ref{fig:bellman-ford-wyniki-implementacji} przypomniano wyniki testu z~Raportu~2 dla dwóch wariantów implementacyjnych Bellmana-Forda: dla listy i~macierzy sąsiedztwa. Oba zwracają odległości $(0,3,1,4)$ i~poprzedników $(\text{brak},C,A,B)$, zgodnie z~obliczeniami ręcznymi oraz~wynikami Dijkstry.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/bellman-ford-correctness-results.png}
-  \caption{Wyniki testu podstawowego dla dwóch wariantów implementacyjnych Bellmana--Forda, z~Raportu~2.}
+  \caption{Wyniki testu podstawowego dla dwóch wariantów implementacyjnych Bellmana-Forda, z~Raportu~2.}
   \label{fig:bellman-ford-wyniki-implementacji}
 \end{figure}
 
@@ -624,7 +621,7 @@ Graf z~rysunku~\ref{fig:a-star-missing-coordinates-graph} zachowuje łuki i~wagi
 
 \noindent\textbf{Wyniki implementacji.}
 
-Na~rysunku~\ref{fig:a-star-missing-coordinates-results} wszystkie cztery kombinacje z~pełną heurystyką zwracają \texttt{MissingCoordinates}. Potwierdza to oczekiwaną obsługę braku współrzędnych źródła.
+Na~rysunku~\ref{fig:a-star-missing-coordinates-results} wszystkie cztery kombinacje z~pełną heurystyką zwracają \texttt{MissingCoordinates}.
 
 \begin{figure}[H]
   \centering
@@ -638,7 +635,7 @@ Na~rysunku~\ref{fig:a-star-missing-coordinates-results} wszystkie cztery kombina
 
 \subsection{Podstawowy przypadek testowy}
 
-Wykorzystano cały graf znany z~Raportu~2, przedstawiony ponownie na~rysunku~\ref{fig:floyd-warshall-basic-graph}: łuki $A\to B$ o~wadze 4, $A\to C$ o~wadze 1, $B\to D$ o~wadze 1, $C\to B$ o~wadze 2 oraz~$C\to D$ o~wadze 5. W~odróżnieniu od~Dijkstry i~Bellmana--Forda nie wskazuje się tutaj źródła: Floyd--Warshall wyznacza wyniki dla wszystkich uporządkowanych par wierzchołków.
+Wykorzystano cały graf znany z~Raportu~2, przedstawiony ponownie na~rysunku~\ref{fig:floyd-warshall-basic-graph}: łuki $A\to B$ o~wadze 4, $A\to C$ o~wadze 1, $B\to D$ o~wadze 1, $C\to B$ o~wadze 2 oraz~$C\to D$ o~wadze 5. W~odróżnieniu od~Dijkstry i~Bellmana-Forda nie wskazuje się tutaj źródła: Floyd-Warshall wyznacza wyniki dla wszystkich uporządkowanych par wierzchołków.
 
 \input{figures/floyd-warshall-basic-graph.tex}
 
@@ -689,7 +686,7 @@ Jeżeli jedna z~części drogi nie istnieje, para jest pomijana. Przy poprawie o
     $D$ & Brak: z~$D$ nie wychodzą łuki & brak \\
     \hline
   \end{tabularx}
-  \caption{Wszystkie skuteczne aktualizacje w~ręcznym przebiegu Floyda--Warshalla.}
+  \caption{Wszystkie skuteczne aktualizacje w~ręcznym przebiegu Floyda-Warshalla.}
   \label{tab:floyd-warshall-reczny-przebieg}
 \end{table}
 
@@ -721,27 +718,27 @@ W~etapie z~$C$ można już wykorzystać poprawioną odległość $d(C,D)=3$, otr
     - & - & - & D
   \end{pmatrix}.
 \]
-Na~przekątnej macierzy odległości nie ma wartości ujemnych, więc nie wykryto cyklu ujemnego. Wiersz $A$ daje odległości $(0,3,1,4)$, zgodne z~wcześniejszymi wynikami Dijkstry i~Bellmana--Forda.
+Na~przekątnej macierzy odległości nie ma wartości ujemnych, więc nie wykryto cyklu ujemnego. Wiersz $A$ daje odległości $(0,3,1,4)$, zgodne z~wcześniejszymi wynikami Dijkstry i~Bellmana-Forda.
 
 \noindent\textbf{Odtworzenie ścieżki i~wyniki implementacji.}
 
 Dla pary $A,D$ odczytujemy kolejno $\pi(A,D)=B$, $\pi(A,B)=C$ i~$\pi(A,C)=A$. Otrzymujemy kolejność $D,B,C,A$, którą odwracamy do~ścieżki $A\to C\to B\to D$. Jej koszt wynosi $1+2+1=4$.
 
-Test \texttt{finds\_all\_pairs\_distances\_on\_a\_small\_graph} porównuje całe macierze odległości i~poprzedników z~powyższymi wartościami, zarówno przy zwykłym wykonaniu, jak i~z~obserwatorem. Oczekiwana liczba skutecznych aktualizacji wynosi 4. Test \texttt{reconstructs\_a\_shortest\_path} dodatkowo odtwarza ścieżkę z~macierzy poprzedników i~sprawdza sumę wag jej łuków.
+Test porównuje całe macierze odległości i~poprzedników z~powyższymi wartościami. Drugi test odtwarza ścieżkę z~macierzy poprzedników i~sprawdza sumę wag jej łuków.
 
 Na~rysunku~\ref{fig:floyd-warshall-correctness-results} macierze odległości i~poprzedników są zgodne z~obliczeniami ręcznymi. W~wynikach znak \texttt{-} oznacza brak drogi lub~poprzednika, zależnie od~macierzy. Rysunek~\ref{fig:floyd-warshall-path-results} potwierdza odtworzenie ścieżki $A\to C\to B\to D$ o~koszcie 4.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/floyd-warshall-correctness-results.png}
-  \caption{Macierze wynikowe podstawowego testu poprawności Floyda--Warshalla.}
+  \caption{Macierze wynikowe podstawowego testu poprawności Floyda-Warshalla.}
   \label{fig:floyd-warshall-correctness-results}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/floyd-warshall-path-results.png}
-  \caption{Wynik testu odtworzenia ścieżki z~macierzy poprzedników Floyda--Warshalla.}
+  \caption{Wynik testu odtworzenia ścieżki z~macierzy poprzedników Floyda-Warshalla.}
   \label{fig:floyd-warshall-path-results}
 \end{figure}
 
@@ -761,7 +758,7 @@ Graf z~rysunku~\ref{fig:floyd-warshall-disconnected-graph} zawiera tylko łuki $
     \infty & \infty & \infty & 0
   \end{pmatrix}.
 \]
-Poprzedniki dla par $A,B$ i~$C,D$ to odpowiednio $A$ i~$C$. Na~przekątnej pozostają identyfikatory wierzchołków; dla pozostałych par poprzednik nie istnieje. Test \texttt{handles\_disconnected\_vertex\_pairs} sprawdza obie pełne macierze.
+Poprzedniki dla par $A,B$ i~$C,D$ to odpowiednio $A$ i~$C$. Na~przekątnej pozostają identyfikatory wierzchołków; dla pozostałych par poprzednik nie istnieje. Test sprawdza obie pełne macierze.
 
 \noindent\textbf{Wyniki implementacji.}
 
@@ -770,7 +767,7 @@ Na~rysunku~\ref{fig:floyd-warshall-disconnected-results} pary nieosiągalne maj�
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/floyd-warshall-disconnected-results.png}
-  \caption{Wyniki testu Floyda--Warshalla dla grafu niespójnego.}
+  \caption{Wyniki testu Floyda-Warshalla dla grafu niespójnego.}
   \label{fig:floyd-warshall-disconnected-results}
 \end{figure}
 
@@ -794,7 +791,7 @@ Na~rysunku~\ref{fig:floyd-warshall-disconnected-results} pary nieosiągalne maj�
     - & - & C
   \end{pmatrix}.
 \]
-Graf nie zawiera cyklu, a~wszystkie wartości na~przekątnej wynoszą 0. Test \texttt{handles\_negative\_edges} sprawdza powyższe macierze; sam ujemny łuk nie powinien powodować błędu.
+Graf nie zawiera cyklu, a~wszystkie wartości na~przekątnej wynoszą 0. Sam ujemny łuk nie powinien powodować błędu.
 
 \noindent\textbf{Wyniki implementacji.}
 
@@ -803,7 +800,7 @@ Na~rysunku~\ref{fig:floyd-warshall-negative-weight-results} odległość z~$A$ d
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/floyd-warshall-negative-weight-results.png}
-  \caption{Wyniki testu Floyda--Warshalla dla łuku ujemnego bez cyklu ujemnego.}
+  \caption{Wyniki testu Floyda-Warshalla dla łuku ujemnego bez cyklu ujemnego.}
   \label{fig:floyd-warshall-negative-weight-results}
 \end{figure}
 
@@ -817,7 +814,7 @@ W~grafie z~rysunku~\ref{fig:floyd-warshall-negative-cycle-graph} cykl $B\to C\to
 \[
   d(C,B)+d(B,C)=1+(-2)=-1<d(C,C)=0.
 \]
-W~kolejnym etapie, z~$C$ jako pośrednim, również $d(B,B)$ staje się ujemne. Po~zakończeniu etapów sprawdzenie przekątnej wykrywa cykl. Oczekiwany wynik to \texttt{FloydWarshallError::NegativeCycle}, a~nie macierz najkrótszych odległości. Nie odtwarza się wtedy ścieżek z~macierzy poprzedników. Test \texttt{detects\_a\_negative\_cycle} sprawdza zwrócony błąd.
+W~kolejnym etapie, z~$C$ jako pośrednim, również $d(B,B)$ staje się ujemne. Po~zakończeniu etapów sprawdzenie przekątnej wykrywa cykl. Oczekiwany wynik to \texttt{FloydWarshallError::NegativeCycle}, a~nie macierz najkrótszych odległości. Nie odtwarza się wtedy ścieżek z~macierzy poprzedników.
 
 \noindent\textbf{Wyniki implementacji.}
 
@@ -826,7 +823,7 @@ Na~rysunku~\ref{fig:floyd-warshall-negative-cycle-results} algorytm zwraca oczek
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/floyd-warshall-negative-cycle-results.png}
-  \caption{Wynik testu wykrywania cyklu ujemnego przez Floyda--Warshalla.}
+  \caption{Wynik testu wykrywania cyklu ujemnego przez Floyda-Warshalla.}
   \label{fig:floyd-warshall-negative-cycle-results}
 \end{figure}
 
@@ -850,7 +847,7 @@ Na~rysunku~\ref{fig:floyd-warshall-negative-cycle-results} algorytm zwraca oczek
     - & - & C
   \end{pmatrix}.
 \]
-Test \texttt{handles\_zero\_weight\_edges} sprawdza obie macierze. Wartość \texttt{Some(0)} oznacza istniejącą drogę o~koszcie zero i~nie może być utożsamiana z~\texttt{None}.
+Wartość \texttt{Some(0)} oznacza istniejącą drogę o~koszcie zero i~nie może być utożsamiana z~\texttt{None}.
 
 \noindent\textbf{Wyniki implementacji.}
 
@@ -859,16 +856,16 @@ Na~rysunku~\ref{fig:floyd-warshall-zero-weight-results} odległość z~$A$ do~$B
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/floyd-warshall-zero-weight-results.png}
-  \caption{Wyniki testu Floyda--Warshalla dla łuku o~wadze zerowej.}
+  \caption{Wyniki testu Floyda-Warshalla dla łuku o~wadze zerowej.}
   \label{fig:floyd-warshall-zero-weight-results}
 \end{figure}
 
 \reportchapter{Zmiany w implementacji}
 
-Oprócz implementacji nowych algorytmów, zostały poczynione inne zmiany. W niniejszym rozdziale zostaną one skrótowo opisane.
+Wprowadzono również zmiany w dotychczasowej implementacji. W niniejszym rozdziale zostaną one skrótowo opisane.
 
 \section{Walidacja wag w~algorytmie Dijkstry}
-W~odpowiedzi na~uwagę do~Raportu~2 obie implementacje algorytmu Dijkstry uzupełniono o~sprawdzenie nieujemności wag wszystkich łuków przed rozpoczęciem obliczeń, również w~części grafu nieosiągalnej ze~źródła. Wykrycie ujemnej wagi kończy wykonanie błędem \texttt{DijkstraError::NegativeWeight}, przekazywanym także przez runner. Koszt walidacji wynosi $O(|V|+|E|)$ dla listy sąsiedztwa i~$O(|V|^2)$ dla macierzy; jest uwzględniany w~pomiarze czasu, a~każdy sprawdzony łuk zwiększa liczniki operacji na~strukturach danych i~porównań o~jeden.
+W~odpowiedzi na~uwagę do~Raportu~2 obie implementacje algorytmu Dijkstry uzupełniono o~sprawdzenie nieujemności wag wszystkich łuków przed rozpoczęciem obliczeń, również w~części grafu nieosiągalnej ze~źródła. Wykrycie ujemnej wagi kończy wykonanie błędem \texttt{DijkstraError::NegativeWeight}. Koszt walidacji wynosi $O(|V|+|E|)$ dla listy sąsiedztwa i~$O(|V|^2)$ dla macierzy; jest uwzględniany w~pomiarze czasu, a~każdy sprawdzony łuk zwiększa liczniki operacji na~strukturach danych i~porównań o~jeden.
 
 \section{Usprawnienie przygotowania danych}
 BFS korzysta teraz z~list sąsiadów i~tablicy odwiedzin. Zamiast przeglądać wszystkie łuki dla każdego odwiedzanego wierzchołka, sprawdza tylko jego sąsiadów, co zmniejsza koszt z~$O(|V||E|)$ do~$O(|V|+|E|)$, wraz z~budową list.
@@ -877,7 +874,7 @@ Generator losuje bez zwracania kody łuków\footnote{Kod jest liczbą całkowit�
 
 \begin{table}[H]
   \centering
-  \caption{Czas generowania próby przed i~po~zmianach, zaokrąglony do~milisekund. Przyspieszenie obliczono jako iloraz median starej i~nowej wersji przed zaokrągleniem.}
+  \caption{Czas generowania próby przed i~po~zmianach: mediany trzech pomiarów, przyspieszenie jako iloraz median.}
   \label{tab:generator-before-after}
   \begin{tabular}{|c|r|r|r|}
     \hline
@@ -899,31 +896,39 @@ Powyższa zmiana usprawniła proces generowania w~szczególności grafów rzadki
 Zdecydowano się zrealizować pomysł z raportu 2: pomiar czasu i~zliczanie operacji rozdzielono na~programy \texttt{performance-experiments} i~\texttt{logic-experiments}; pomiar pamięci pozostaje w~\texttt{memory-experiments}. Wszystkie trzy korzystają ze~wspólnego planu i~runnera, ale każdy zbiera tylko własne metryki, bez przeplatania pomiarów czasu przebiegami licznikowymi.
 
 \section{Ponowne wykorzystanie reprezentacji grafu}
-Runner buduje teraz listę i~macierz sąsiedztwa raz dla instancji zadaniowej i~wykorzystuje je we~wszystkich 27 wariantach, zamiast budować je ponownie dla każdego wariantu. Budowa nadal odbywa się poza pomiarem; kolejność wykonania zmieniono na: instancja, wariant, powtórzenie. Nazwy katalogów scenariuszy zawierają rozmiar i~gęstość, np.~\path{scenario_25_n500_density_1pct}.
+Runner buduje teraz listę i~macierz sąsiedztwa raz dla instancji zadaniowej i~wykorzystuje je we~wszystkich 27 wariantach, zamiast budować je ponownie dla każdego wariantu. Budowa nadal odbywa się poza pomiarem; kolejność wykonania zmieniono na: instancja, wariant, powtórzenie.
 
 \section{Rozgrzewka przed pomiarem czasu}
 \label{sec:timing-warm-up}
-Przed serią pięciu pomiarów czasu wykonywane są trzy niemierzone uruchomienia tego samego wariantu na~tej samej instancji. Każde ma osobny wpis w~logu i~nie zwiększa liczby rekordów; cała seria obejmuje osiem wywołań algorytmu. Liczbę trzech rozgrzewek przyjęto arbitralnie na~podstawie obserwowanych różnic między początkowymi wykonaniami, bez gwarancji pełnej stabilizacji; liczniki i~pamięć są mierzone jednokrotnie, bez rozgrzewki.
-
-\section{Ograniczenie powtórnych odczytów we~Floydzie--Warshallu}
-Odczyt i~sprawdzenie odległości od~źródła do~wierzchołka pośredniego przeniesiono przed pętlę po~celach. Zamiast powtarzać je dla każdego celu, wykonuje się je raz dla pary źródło--pośredni, a~brak drogi pozwala pominąć całą pętlę po~celach; liczniki uwzględniają zmniejszoną liczbę operacji.
+Przed serią pięciu pomiarów czasu wykonywane są trzy niemierzone uruchomienia tego samego wariantu na~tej samej instancji. Liczbę trzech rozgrzewek przyjęto arbitralnie na~podstawie obserwowanych różnic między początkowymi wykonaniami, bez gwarancji pełnej stabilizacji.
 
 \reportchapter{Wyniki eksperymentów}
-\section{Zakres i~agregacja wyników}
-Wykonano plan obejmujący 25, 50, 100, 250 i~500 wierzchołków oraz~gęstości 1\%, 5\%, 20\%, 50\%, 90\% i~100\%. Dla każdej z~30 konfiguracji wygenerowano 200 grafów o~dodatnich wagach geometrycznych i~uruchomiono wszystkie 27 wariantów. Pełne wyniki czasu, pamięci i~liczników zamieszczono w~sekcji~\ref{sec:full-results}.
+\label{chap:results}
+W~niniejszym rozdziale przedstawiono wyniki eksperymentów dla wszystkich czterech algorytmów: czas wykonania, metryki logiczne i~zapotrzebowanie pamięciowe.
 
-Czas mierzono pięciokrotnie po~trzech rozgrzewkach dla tej samej instancji i~wariantu, bez zbierania liczników logicznych i~śledzenia alokacji. Najpierw obliczono medianę pięciu powtórzeń, następnie medianę 200 wyników instancji. Liczniki i~pamięć mierzono jednokrotnie w~osobnych wykonaniach na~tych samych danych, a~ich mediany wyznaczono bezpośrednio z~200 instancji.
+Wykonano plan obejmujący 25, 50, 100, 250 i~500 wierzchołków oraz~gęstości 1\%, 5\%, 20\%, 50\%, 90\% i~100\%. Dla każdej z~30 konfiguracji wylosowano próbę 200 definicji grafów o~dodatnich wagach geometrycznych. Każda definicja wraz z~wylosowanym wierzchołkiem początkowym i~docelowym tworzy instancję zadaniową opisaną w~rozdziale~1; dla każdej instancji uruchomiono wszystkie 27 wariantów. Określenie \textit{instancja} w~tym rozdziale i~w~dodatku oznacza jedną taką wylosowaną instancję zadaniową.
 
-Miary przyjęto zgodnie z~sekcją \textit{Pomiary} Raportu~1. Liczniki obejmują jawnie oznaczone czynności algorytmu, nie wszystkie operacje wykonywane wewnątrz iteratorów i~kopca. Pomiar pamięci obejmuje szczytową pamięć sterty algorytmu wraz z~wynikiem, bez przygotowanej reprezentacji grafu; przygotowanie danych i~zapis CSV pozostają również poza pomiarem czasu.
+Warianty oznaczono identyfikatorami z~tabeli \textit{Zestawienie ujednoliconych identyfikatorów instancji algorytmów} w~Raporcie~1. Tabele w~tym rozdziale są wycinkami wybranymi do~omówienia. Pełne wyniki wszystkich konfiguracji, wariantów i~miar zawiera dodatek~\ref{app:full-results}. Wykresy względem rozmiaru pokazują tylko gęstości 1\% i~90\%, ponieważ sześć krzywych dla każdego wariantu uczyniłoby je nieczytelnymi; pełną zależność od~gęstości przedstawiają wykres i~tabela dla 500 wierzchołków.
+
+\section{Pomiar i~agregacja wyników}
+\label{sec:results-aggregation}
+Czas mierzono pięciokrotnie po~trzech rozgrzewkach dla tej samej instancji i~wariantu. Najpierw obliczono medianę pięciu powtórzeń, następnie medianę 200 wyników instancji. Liczniki i~pamięć mierzono jednokrotnie w~osobnych wykonaniach na~tych samych danych, a~ich mediany wyznaczono bezpośrednio z~200 instancji.
+
+Miary przyjęto zgodnie z~sekcją \textit{Pomiary} Raportu~1. Liczniki obejmują jawnie oznaczone czynności algorytmu, nie wszystkie operacje wykonywane wewnątrz iteratorów i~kopca. Pomiar pamięci obejmuje szczytową pamięć sterty algorytmu wraz z~wynikiem, bez przygotowanej reprezentacji grafu. Przygotowanie danych i~zapis wyników pozostają poza pomiarami.
 
 Sprzęt i~biblioteki odpowiadają opisowi z~Raportu~2. Pomiary wykonano w~Rust~1.96.0, w~wersji \texttt{release}, na~systemie z~jądrem Linux~\texttt{7.3.7-2-cachyos}.
 
-Zestawienia ogólne obejmują również zadania z~nieosiągalnym celem, co dla A* jest poprawnym wynikiem wyszukiwania. Przy gęstości 1\% cel był osiągalny w~4, 2, 5, 161 i~200 przypadkach na~200, odpowiednio dla kolejnych rozmiarów grafu. Zmiana rozmiaru oznacza więc także zmianę osiągalności, a~nie tylko większą liczbę wierzchołków. Dla 500 wierzchołków i~gęstości 1\% oraz~90\% wszystkie cele były osiągalne.
+Zestawienia obejmują również zadania z~nieosiągalnym celem. Przy gęstości 1\% cel był osiągalny w~4, 2, 5, 161 i~200 przypadkach na~200, odpowiednio dla kolejnych rozmiarów grafu, co należy uwzględnić przy odczycie wyników dla grafów najrzadszych.
 
+\newpage
 \section{Czas wykonania}
-Tabela~\ref{tab:report-three-full-performance-value} obejmuje czasy wszystkich wariantów dla całego planu. Dijkstra i~Bellman--Ford rozwiązują SSSP, A* rozwiązuje SPSP dla jednej pary, a~Floyd--Warshall wyznacza APSP. Ich czasy dotyczą zatem różnych zakresów obliczeń i~nie stanowią wspólnego rankingu rozwiązywania tego samego zadania.
+Dijkstra i~Bellman-Ford rozwiązują SSSP, A* rozwiązuje SPSP dla jednej pary, a~Floyd-Warshall wyznacza APSP, więc ich czasy nie tworzą wspólnego rankingu. Tabela~\ref{tab:report-three-summary-time} zestawia czasy wszystkich wariantów dla 500 wierzchołków.
 
-Na~rysunku~\ref{fig:results-time-vs-vertices} pokazano wpływ rozmiaru dla grafów rzadkich i~gęstych. Dla Dijkstry przy 500 wierzchołkach kopiec na~liście sąsiedztwa skrócił medianę czasu względem wyboru liniowego ze~162,6 do~14,4~$\mu$s przy gęstości 1\%, czyli 11,26 raza. Przy gęstości 90\% różnica zmalała do~1,42 raza: 385,4 wobec~271,7~$\mu$s. Zastąpienie listy macierzą w~wersji kopcowej zwiększyło czas odpowiednio 15,60 i~1,95 raza.
+\input{data/summary-time-table.tex}
+
+\paragraph{Dijkstra.} Najszybszy był wariant z~listą sąsiedztwa i~kopcem. Przy 500 wierzchołkach i~gęstości 1\% okazał się około 11 razy szybszy od~wyboru liniowego na~tej samej liście, ale przy 90\% już tylko około 1,4 raza. Zastąpienie listy macierzą w~wariancie kopcowym wydłużyło czas przy 1\% około 16 razy, ponieważ przegląd sąsiadów wymaga sprawdzenia całego wiersza macierzy.
+
+\paragraph{Bellman-Ford.} Lista sąsiedztwa była przy gęstości 1\% około 40 razy szybsza od~macierzy, a~przy grafie pełnym różnica zmalała do~około 1,2 raza. Przy 500 wierzchołkach oba warianty Bellmana-Forda były wolniejsze od~kopcowej Dijkstry na~tej samej reprezentacji, przy każdej gęstości.
 
 \begin{figure}[H]
   \centering
@@ -932,70 +937,72 @@ Na~rysunku~\ref{fig:results-time-vs-vertices} pokazano wpływ rozmiaru dla graf�
   \label{fig:results-time-vs-vertices}
 \end{figure}
 
-Zależność od~gęstości nie jest monotoniczna (rysunek~\ref{fig:results-time-vs-density}). Przy 500 wierzchołkach macierzowe warianty Dijkstry i~Bellmana--Forda osiągnęły największe mediany czasu przy 50\%, po~czym czas zmalał dla 90\% i~100\%, mimo większej liczby łuków. Dodatkowe pomiary na~20 instancjach każdej gęstości wskazały na~istotny koszt błędnego przewidywania skoków przy przeglądaniu losowo wypełnionej macierzy. Jest to zjawisko związane z~działaniem procesora, którego skala zależy od~sprzętu i~wygenerowanego kodu. Floyd--Warshall wymagał 79,4~ms przy 1\% oraz~110,8~ms przy 90\%, wyznaczając odległości dla wszystkich par.
+Macierzowe warianty Dijkstry i~Bellmana-Forda osiągnęły największe czasy przy gęstości 50\%, mimo większej liczby łuków przy 90\% i~100\% (rysunek~\ref{fig:results-time-vs-density}).
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/results-time-vs-density.pdf}
-  \caption{Mediany czasu względem gęstości dla 500 wierzchołków. Dijkstra, Bellman--Ford i~A* mają logarytmiczną oś czasu w~$\mu$s; panel Floyda--Warshalla ma liniową oś w~ms. Dla A* pokazano H100.}
+  \caption{Mediany czasu względem gęstości dla 500 wierzchołków. Dijkstra, Bellman-Ford i~A* mają logarytmiczną oś czasu w~$\mu$s; panel Floyda-Warshalla ma liniową oś w~ms. Dla A* pokazano H100.}
   \label{fig:results-time-vs-density}
 \end{figure}
 
-\section{Metryki logiczne i~heurystyka A*}
-Rysunek~\ref{fig:results-astar-heuristic} zestawia pięć skal heurystyki dla 500 wierzchołków. W~kopcowej wersji listowej przejście z~H000 do~H100 zmniejszyło medianę rozwinięć z~261 do~75 przy gęstości 1\%, a~czas z~12,8 do~5,0~$\mu$s, czyli 2,59 raza. Przy 90\% mediana rozwinięć spadła z~247,5 do~9, a~czas ze~148,9 do~10,7~$\mu$s, czyli 13,93 raza. Redukcję czasu i~rozwinięć odnotowano także w~pozostałych trzech wariantach.
+\paragraph{A*.} Przy 500 wierzchołkach pełna heurystyka H100 dawała najkrótsze czasy we~wszystkich czterech kombinacjach reprezentacji i~wyboru wierzchołka. Kopiec skracał czas względem wyboru liniowego szczególnie w~grafach rzadkich: przy 1\% około 12 razy na~liście sąsiedztwa, przy 90\% około 2 razy. Wpływ skali heurystyki omówiono w~sekcji~\ref{sec:results-logic}.
+
+\paragraph{Floyd-Warshall.} Tabela~\ref{tab:report-three-floyd-time} przedstawia czas dla wszystkich rozmiarów. Przy grafie pełnym 20-krotne zwiększenie liczby wierzchołków, z~25 do~500, wydłużyło czas około 7800 razy; porównanie z~przewidywaniami teoretycznymi zostanie rozwinięte w~Raporcie~4. Powyżej 5\% czas prawie nie zależał od~gęstości. Przy 1\% był krótszy, ponieważ algorytm pomija pary źródło--pośredni bez znanej drogi.
+
+\input{data/floyd-time-table.tex}
+
+\section{Metryki logiczne}
+\label{sec:results-logic}
+Tabela~\ref{tab:report-three-selected-counters} zawiera liczniki wybrane do~omówienia poszczególnych algorytmów, a~rysunek~\ref{fig:results-astar-heuristic} wpływ skali heurystyki na~A*.
+
+\input{data/selected-counters-table.tex}
+
+\paragraph{Dijkstra.} Warianty kopcowe na~liście i~macierzy miały niemal identyczne liczby operacji na~strukturach, a~przy 1\% różniły się czasem około 16 razy. Liczniki opisują pracę algorytmu, ale nie koszt jej realizacji w~danej reprezentacji.
+
+\paragraph{Bellman-Ford.} Mediana liczby iteracji wynosiła od~3 do~7, podczas gdy górne ograniczenie dla 500 wierzchołków to 499. O~czasie decydowało więc wcześniejsze zakończenie po~iteracji bez zmian. Liczba iteracji malała wraz z~gęstością; prawdopodobną przyczyną jest mniejsza liczba łuków na~najkrótszych ścieżkach w~grafach gęstszych.
+
+\paragraph{A*.} Większa skala heurystyki zmniejszała liczbę rozwiniętych wierzchołków, znacznie silniej w~grafach gęstych. Dla H100 mediana spadła z~75 rozwinięć przy 1\% do~9 przy 90\%, podczas gdy H000 rozwijała około 210--275 wierzchołków niezależnie od~gęstości. Na~rysunku~\ref{fig:results-astar-heuristic} spadek liczby rozwinięć przekłada się na~krótszy czas we~wszystkich czterech wariantach.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/results-astar-heuristic.pdf}
-  \caption{Wpływ skali heurystyki na~czas i~liczbę rozwiniętych wierzchołków A* dla 500 wierzchołków. Uwzględniono wyłącznie osiągalne cele; w~obu konfiguracjach było ich 200 na~200. Krzywe o~tych samych wartościach nakładają się.}
+  \caption{Wpływ skali heurystyki na~czas i~liczbę rozwiniętych wierzchołków A* dla 500 wierzchołków. Uwzględniono wyłącznie osiągalne cele; w~obu konfiguracjach było ich 200 na~200.}
   \label{fig:results-astar-heuristic}
 \end{figure}
 
-Kopcowa Dijkstra dla 500 wierzchołków i~gęstości 1\% miała niemal identyczne mediany operacji na~strukturach dla listy i~macierzy: 10\,687,5 oraz~10\,688, mimo czasów 14,4 i~225,3~$\mu$s. Podobna liczba zliczonych czynności nie oznacza więc takiego samego kosztu ich realizacji w~danej reprezentacji.
-
-Dla Bellmana--Forda znaczenie ma również wcześniejsze zakończenie: przy 500 wierzchołkach mediana liczby przejść po~łukach maleje z~czterech przy gęstości 50\% do~trzech przy 100\%. Nie tłumaczy to jednak całej różnicy czasu, ponieważ mediana liczby operacji na~strukturach rośnie z~1\,409\,858 do~2\,240\,422,5, podczas gdy czas spada. Pełne liczniki zawiera tabela~\ref{tab:report-three-full-logic-datastructure-op-count}.
+\paragraph{Floyd-Warshall.} Liczba porównań była od~20\% niemal stała, co odpowiada przeglądaniu wszystkich trójek wierzchołków. Liczba aktualizacji malała natomiast wraz z~gęstością, prawdopodobnie dlatego, że w~gęstym grafie bezpośrednie łuki są już najkrótszymi lub~bliskimi najkrótszym drogami.
 
 \section{Zapotrzebowanie pamięciowe}
-Rysunek~\ref{fig:results-memory-vs-vertices} przedstawia szczytową pamięć pomocniczą i~wynikową. Nie jest to całkowita pamięć aplikacji: poza przygotowanym grafem pomiar nie obejmuje stosu ani~narzutu alokatora.
-
-Dla 500 wierzchołków Bellman--Ford wymagał 15,6~KiB, liniowa Dijkstra 16,1~KiB, a~liniowe A* około~16,2~KiB. Warianty kopcowe zużywały więcej: Dijkstra 27,6~KiB przy 1\% i~39,6~KiB przy 90\%, a~A* z~H100 odpowiednio 24,6 i~51,6~KiB. Przy 90\% przejście A* z~H000 do~H100 nie zmieniło mediany pamięci kopcowej, mimo dużego spadku liczby rozwinięć.
+Rysunek~\ref{fig:results-memory-vs-vertices} przedstawia szczytową pamięć pomocniczą i~wynikową. Pełne wartości zawiera tabela~\ref{tab:report-three-full-memory-value} w~dodatku.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/results-memory-vs-vertices.pdf}
-  \caption{Szczytowa pamięć pomocnicza i~wynikowa względem rozmiaru dla gęstości 1\% i~90\%, bez reprezentacji grafu wejściowego. Obie osie są logarytmiczne; krzywe o~tych samych wartościach nakładają się. Dla A* pokazano H100.}
+  \caption{Szczytowa pamięć pomocnicza i~wynikowa względem rozmiaru dla gęstości 1\% i~90\%, bez reprezentacji grafu wejściowego. Obie osie są logarytmiczne. Dla A* pokazano H100.}
   \label{fig:results-memory-vs-vertices}
 \end{figure}
 
-Floyd--Warshall wymagał 317,2~KiB dla 100 wierzchołków i~7835,9~KiB dla 500, niezależnie od~tych dwóch gęstości. Różnica względem pozostałych algorytmów dotyczy także zakresu wyniku: zwraca dwie macierze dla wszystkich par, zamiast tablic SSSP lub~pojedynczej ścieżki SPSP.
+\paragraph{Dijkstra.} Wariant z~wyborem liniowym zależał tylko od~rozmiaru grafu: 16,1~KiB dla 500 wierzchołków. Wariant kopcowy rósł z~gęstością, z~27,6~KiB przy 1\% do~39,6~KiB przy 90\%, ponieważ kopiec przechowuje nieaktualne wpisy.
 
-\section{Kolejne wykonania tej samej instancji}
-W~listowych wariantach Dijkstry z~kopcem i~Bellmana--Forda czas początkowych wykonań malał mimo niezmiennej liczby operacji logicznych. Powtarzanie tego samego przebiegu pozwala procesorowi lepiej przewidywać skoki. Na~rysunku~\ref{fig:results-timing-repetitions} różnice między kolejnymi pomiarami są mniejsze po~trzech rozgrzewkach niż po~jednej, choć porównanie osobnych przebiegów nie izoluje wyłącznie wpływu rozgrzewki.
+\paragraph{Bellman-Ford.} Pamięć zależała tylko od~rozmiaru i~wynosiła 15,6~KiB dla 500 wierzchołków.
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth]{figures/results-timing-repetitions.pdf}
-  \caption{Mediany kolejnych pomiarów na~200 instancjach przy 500 wierzchołkach i~gęstości 1\%, po~jednej lub~trzech rozgrzewkach. Są to osobne kampanie; punkty nie zastępują median pięciu powtórzeń użytych w~głównych zestawieniach.}
-  \label{fig:results-timing-repetitions}
-\end{figure}
+\paragraph{A*.} Warianty zachowywały się jak odpowiednie warianty Dijkstry. Przy 90\% kopcowe A* z~H000 i~z~H100 miało tę samą medianę 51,6~KiB, więc mniejsza liczba rozwinięć nie zmniejszyła szczytowego zużycia pamięci.
 
-\section{Najważniejsze obserwacje}
-Wybór reprezentacji i~mechanizmu wyboru wierzchołka istotnie zmieniał czas, a~dla 500 wierzchołków H100 ograniczała pracę A* względem H000. Mniejsza liczba rozwinięć nie oznaczała jednak automatycznie mniejszego szczytowego zużycia pamięci.
+\paragraph{Floyd-Warshall.} Algorytm zwraca macierze odległości i~poprzedników dla wszystkich par, dlatego wymagał 7835,9~KiB dla 500 wierzchołków, niezależnie od~gęstości.
 
-Po~trzech rozgrzewkach, przy 500 wierzchołkach i~gęstości 1\%, mediana ilorazów czasu pierwszego i~piątego pomiaru wynosiła 1,05 dla kopcowej Dijkstry na~liście, 1,03 dla listowego Bellmana--Forda i~1,00 dla listowego A* z~kopcem i~H100. Po~jednej rozgrzewce było to odpowiednio 1,79, 1,58 i~1,07. Różnice początku i~końca zmalały, ale mediana ilorazów najdłuższego i~najkrótszego pomiaru Dijkstry nadal wynosiła 1,56; procedura nie gwarantuje pełnej stabilności.
+\section{Podsumowanie}
+Reprezentacja grafu i~sposób wyboru wierzchołka istotnie zmieniały czas Dijkstry, Bellmana-Forda i~A*, najsilniej w~grafach rzadkich. Wcześniejsze zakończenie ograniczało liczbę iteracji Bellmana-Forda do~kilku, a~pełna heurystyka zmniejszała pracę A* zwłaszcza w~grafach gęstych, bez zmniejszenia szczytowej pamięci. Floyd-Warshall wymagał najwięcej czasu i~pamięci, ale jako jedyny wyznaczał odległości dla wszystkich par.
 
-Wyniki dotyczą dodatnich wag geometrycznych, jednego stanowiska i~stałej kolejności wariantów; pomiary czasu nie były izolowane od~pozostałego obciążenia systemu. Niewielkich różnic czasowych nie należy traktować jako rozstrzygających. Porównanie z~teorią, odpowiedzi na~pytania badawcze i~warunki wyboru algorytmu pozostają przedmiotem Raportu~4.
+Wyniki dotyczą dodatnich wag geometrycznych i~jednego stanowiska; pomiary nie były izolowane od~pozostałego obciążenia systemu. Porównanie z~teorią, odpowiedzi na~pytania badawcze i~warunki wyboru algorytmu pozostają przedmiotem Raportu~4.
 
-\section{Pełne wyniki wszystkich konfiguracji}
-\label{sec:full-results}
-Każda z~poniższych siedmiu tabel przedstawia jedną miarę dla całego planu. Wiersze wskazują wariant algorytmu i~liczbę wierzchołków, a~kolumny sześć gęstości. Każda mediana pochodzi z~200 instancji, również z~zadań z~nieosiągalnym celem.
+\appendix
+\reportchapter{Pełne wyniki eksperymentów}
+\label{app:full-results}
+Każda z~poniższych tabel przedstawia jedną miarę dla wszystkich 30 konfiguracji. Wiersze wskazują wariant algorytmu i~liczbę wierzchołków, a~kolumny sześć gęstości. Każda wartość jest medianą z~200 instancji, wyznaczoną zgodnie z~sekcją~\ref{sec:results-aggregation}, również z~zadaniami z~nieosiągalnym celem.
 
-Oznaczenia \texttt{DIJK}, \texttt{BF}, \texttt{AST} i~\texttt{FW} wskazują algorytm; \texttt{LST} i~\texttt{MAT} oznaczają listę i~macierz sąsiedztwa, a~\texttt{LIN} i~\texttt{HEAP} wybór liniowy i~kopiec. W~A* oznaczenia od~\texttt{H000} do~\texttt{H100} określają skalę heurystyki od~0\% do~100\%.
-
-Pełną nazwę miary i~jednostkę podano w~podpisie każdej tabeli; jeden kibibajt to~1024 bajty. Tabela iteracji obejmuje tylko Bellmana--Forda, a~tabela rozwiniętych wierzchołków tylko A*, ponieważ pozostałe algorytmy nie zbierają tych miar.
+Identyfikatory wariantów odpowiadają tabeli z~Raportu~1, przywołanej we~wstępie rozdziału~\ref{chap:results}. Pełną nazwę miary i~jednostkę podano w~podpisie każdej tabeli; jeden kibibajt to~1024 bajty. Tabela iteracji obejmuje tylko Bellmana-Forda, a~tabela rozwiniętych wierzchołków tylko A*, ponieważ pozostałe algorytmy nie zbierają tych miar.
 
 \input{data/full-results-tables.tex}
 
-\bibliographystyle{IEEEtran}
-\bibliography{../shared/references}
 \end{document}

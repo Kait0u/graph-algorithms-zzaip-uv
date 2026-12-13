@@ -42,6 +42,10 @@ It exports:
   columns. Each caption spells out its metric and unit. No numbered variant
   references or merged data cells are used. All 30 configurations, 27 variants
   and applicable metrics remain covered;
+- `../data/summary-time-table.tex`, `floyd-time-table.tex` and
+  `selected-counters-table.tex`: excerpts used in chapter 6 (timing of all
+  variants at 500 vertices, Floyd–Warshall timing for every size, and selected
+  logical counters at 500 vertices); the complete tables form appendix A;
 - `../data/table-coverage.json`: automatic verification that every available
   all-instance aggregate metric appears in the complete tables, including the
   explicit variant identifiers and raw values of each row;

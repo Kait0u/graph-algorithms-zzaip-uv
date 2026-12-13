@@ -1,0 +1,30 @@
+\begin{table}[H]
+\centering
+\caption{Wycinek wyników: wybrane liczniki logiczne dla 500 wierzchołków. Mediany z~200 instancji; pełne wartości zawierają tabele \ref{tab:report-three-full-logic-comparison-count}--\ref{tab:report-three-full-logic-expanded-vertices-count} w~dodatku.}\label{tab:report-three-selected-counters}
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X@{}}
+\toprule
+&\multicolumn{6}{c}{Gęstość grafu}\\
+Wariant algorytmu & 1\% & 5\% & 20\% & 50\% & 90\% & 100\% \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Operacje na~strukturach}}\\
+\texttt{DIJK-LST-HEAP} & 10\,687{,}5 & 42\,555 & 155\,800 & 379\,817{,}5 & 678\,292{,}5 & 752\,925 \\
+\texttt{DIJK-MAT-HEAP} & 10\,688 & 42\,555 & 155\,807{,}5 & 379\,780 & 678\,292{,}5 & 752\,925 \\
+\addlinespace
+\multicolumn{7}{@{}l}{\textit{Iteracje}}\\
+\texttt{BF-LST}, \texttt{BF-MAT} & 7 & 5 & 4 & 4 & 3 & 3 \\
+\addlinespace
+\multicolumn{7}{@{}l}{\textit{Rozwinięte wierzchołki}}\\
+\texttt{AST-LST-HEAP-H000} & 261 & 275{,}5 & 208{,}5 & 245{,}5 & 247{,}5 & 250 \\
+\texttt{AST-LST-HEAP-H050} & 134{,}5 & 80 & 64 & 116{,}5 & 111{,}5 & 114{,}5 \\
+\texttt{AST-LST-HEAP-H100} & 75 & 20 & 9 & 8 & 9 & 9 \\
+\addlinespace
+\multicolumn{7}{@{}l}{\textit{Porównania [mln]}}\\
+\texttt{FW-MAT} & 206{,}4 & 343 & 369 & 374{,}1 & 375{,}6 & 375{,}8 \\
+\addlinespace
+\multicolumn{7}{@{}l}{\textit{Aktualizacje wyniku [tys.]}}\\
+\texttt{FW-MAT} & 1\,259{,}3 & 1\,687 & 1\,300{,}7 & 764{,}7 & 301{,}9 & 197{,}7 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{table}

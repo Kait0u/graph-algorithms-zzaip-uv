@@ -1,0 +1,40 @@
+\begin{table}[H]
+\centering
+\caption{Wycinek wyników: czas wykonania w~mikrosekundach dla 500 wierzchołków. Mediany z~200 instancji; wyniki dla pozostałych rozmiarów zawiera tabela~\ref{tab:report-three-full-performance-value} w~dodatku.}\label{tab:report-three-summary-time}
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X@{}}
+\toprule
+&\multicolumn{6}{c}{Gęstość grafu}\\
+Wariant algorytmu & 1\% & 5\% & 20\% & 50\% & 90\% & 100\% \\
+\midrule
+\texttt{DIJK-MAT-LIN} & 415{,}6 & 497{,}6 & 963{,}9 & 1\,557{,}8 & 681{,}4 & 455{,}6 \\
+\texttt{DIJK-MAT-HEAP} & 225{,}3 & 325 & 741{,}4 & 1\,322{,}5 & 528{,}9 & 322{,}5 \\
+\texttt{DIJK-LST-LIN} & 162{,}6 & 169 & 218{,}1 & 292 & 385{,}4 & 407 \\
+\texttt{DIJK-LST-HEAP} & 14{,}4 & 35{,}3 & 93{,}2 & 174{,}6 & 271{,}7 & 289{,}6 \\
+\texttt{BF-MAT} & 836{,}7 & 877{,}9 & 1\,695{,}7 & 3\,122{,}4 & 1\,155{,}3 & 876 \\
+\texttt{BF-LST} & 21{,}2 & 72{,}6 & 223{,}9 & 473{,}4 & 705{,}5 & 707{,}2 \\
+\texttt{AST-MAT-LIN-H000} & 357{,}8 & 555{,}3 & 572{,}1 & 826{,}8 & 597{,}6 & 559{,}5 \\
+\texttt{AST-MAT-LIN-H025} & 259 & 343 & 331{,}7 & 600{,}4 & 434{,}1 & 415{,}2 \\
+\texttt{AST-MAT-LIN-H050} & 167{,}1 & 158{,}5 & 153{,}2 & 407{,}1 & 290{,}8 & 286 \\
+\texttt{AST-MAT-LIN-H075} & 115{,}3 & 67 & 74{,}3 & 173{,}4 & 160{,}3 & 181{,}1 \\
+\texttt{AST-MAT-LIN-H100} & 75{,}5 & 25{,}5 & 17 & 20{,}3 & 24{,}4 & 27{,}1 \\
+\texttt{AST-MAT-HEAP-H000} & 64{,}4 & 92{,}2 & 140{,}7 & 351{,}5 & 184{,}8 & 154{,}4 \\
+\texttt{AST-MAT-HEAP-H025} & 44{,}7 & 50{,}7 & 65 & 239{,}3 & 120{,}6 & 107{,}2 \\
+\texttt{AST-MAT-HEAP-H050} & 32{,}3 & 23{,}6 & 27{,}3 & 147 & 78{,}4 & 75{,}7 \\
+\texttt{AST-MAT-HEAP-H075} & 22{,}4 & 13{,}1 & 15 & 50{,}4 & 44{,}8 & 48{,}5 \\
+\texttt{AST-MAT-HEAP-H100} & 16{,}8 & 7{,}3 & 6{,}9 & 10 & 11 & 11{,}1 \\
+\texttt{AST-LST-LIN-H000} & 286 & 442{,}9 & 409{,}4 & 489{,}5 & 534{,}8 & 562{,}2 \\
+\texttt{AST-LST-LIN-H025} & 205{,}2 & 290{,}3 & 256{,}6 & 373{,}6 & 387{,}5 & 406{,}4 \\
+\texttt{AST-LST-LIN-H050} & 136{,}8 & 138{,}8 & 138{,}6 & 263{,}7 & 271{,}2 & 280{,}2 \\
+\texttt{AST-LST-LIN-H075} & 87{,}7 & 59{,}4 & 69{,}7 & 146{,}7 & 157{,}8 & 176{,}1 \\
+\texttt{AST-LST-LIN-H100} & 60{,}6 & 22{,}1 & 15{,}1 & 18{,}1 & 23{,}6 & 25{,}3 \\
+\texttt{AST-LST-HEAP-H000} & 12{,}8 & 26{,}2 & 43{,}9 & 94{,}6 & 148{,}9 & 157 \\
+\texttt{AST-LST-HEAP-H025} & 10{,}1 & 17{,}5 & 28{,}1 & 68{,}5 & 99{,}1 & 112 \\
+\texttt{AST-LST-HEAP-H050} & 8 & 11{,}1 & 17{,}5 & 45{,}9 & 68 & 77{,}3 \\
+\texttt{AST-LST-HEAP-H075} & 6{,}1 & 7{,}4 & 11{,}3 & 27{,}7 & 41{,}1 & 47{,}5 \\
+\texttt{AST-LST-HEAP-H100} & 5 & 4{,}4 & 5{,}9 & 9{,}1 & 10{,}7 & 11 \\
+\texttt{FW-MAT} & 79\,398{,}3 & 114\,353{,}9 & 114\,296{,}4 & 113\,571{,}1 & 110\,785{,}8 & 105\,524{,}3 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{table}
