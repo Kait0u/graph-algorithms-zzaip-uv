@@ -62,19 +62,19 @@ impl FloydWarshall {
 
         for intermediate_idx in 0..vertex_count {
             for source_idx in 0..vertex_count {
+                observer.on_datastructure_op();
+                observer.on_comparison();
+                let Some(distance_source_intermediate) =
+                    distance_matrix[source_idx][intermediate_idx]
+                else {
+                    continue;
+                };
                 for target_idx in 0..vertex_count {
                     let distance_source_target = distance_matrix[source_idx][target_idx];
                     observer.on_datastructure_op();
 
                     // If any intermediate result is None, we will not improve, so skip
                     let distance_via_intermediate = {
-                        observer.on_datastructure_op();
-                        observer.on_comparison();
-                        let Some(distance_source_intermediate) =
-                            distance_matrix[source_idx][intermediate_idx]
-                        else {
-                            continue;
-                        };
                         observer.on_datastructure_op();
                         observer.on_comparison();
                         let Some(distance_intermediate_target) =
