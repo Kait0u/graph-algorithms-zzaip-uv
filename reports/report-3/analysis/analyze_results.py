@@ -563,7 +563,7 @@ def write_excerpt_tables(
     write_slice_table(
         index, "summary-time-table.tex", "tab:report-three-summary-time",
         f"Wycinek wyników: czas wykonania w~mikrosekundach dla {largest} wierzchołków. "
-        "Mediany z~200 instancji; wyniki dla pozostałych rozmiarów zawiera "
+        "Mediany z~200 instancji. Wyniki dla pozostałych rozmiarów zawiera "
         r"tabela~\ref{tab:report-three-full-performance-value} w~dodatku.",
         ("Wariant algorytmu",),
         [((r"\texttt{" + variant + "}",), ("performance", largest, variant, "value"), 1_000, 1)
@@ -594,7 +594,7 @@ def write_excerpt_tables(
     write_slice_table(
         index, "selected-counters-table.tex", "tab:report-three-selected-counters",
         f"Wycinek wyników: wybrane liczniki logiczne dla {largest} wierzchołków. "
-        "Mediany z~200 instancji; pełne wartości zawierają tabele "
+        "Mediany z~200 instancji. Pełne wartości zawierają tabele "
         r"\ref{tab:report-three-full-logic-comparison-count}--"
         r"\ref{tab:report-three-full-logic-expanded-vertices-count} w~dodatku.",
         ("Wariant algorytmu",),
