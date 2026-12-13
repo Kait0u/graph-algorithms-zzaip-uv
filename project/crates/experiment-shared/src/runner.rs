@@ -50,7 +50,10 @@ const SAMPLE_SIZE: u64 = 200;
 const MAX_WEIGHT_FACTOR: f64 = 1.1;
 /// Seed used independently for graphs and problem endpoints.
 const RANDOM_SEED: u64 = 42;
-pub const REPETITION_COUNT: u32 = 3;
+/// Single deterministic measurement of logical counters or tracked allocation.
+pub const REPETITION_COUNT: u32 = 1;
+/// Timed repetitions following an unmeasured warm-up sequence per problem-variant series.
+pub const TIMING_REPETITION_COUNT: u32 = 5;
 
 /// Return the common size-density matrix used by both measurement programs.
 pub fn experiment_plan() -> Vec<SampleSettings> {
@@ -90,9 +93,12 @@ pub fn run_experiment_plan<M: Measurement>(
             settings.density,
             settings.sample_size
         );
-        let scenario_root = campaign
-            .directory()
-            .join(format!("scenario_{:02}", index + 1));
+        let scenario_root = campaign.directory().join(format!(
+            "scenario_{:02}_n{}_density_{}pct",
+            index + 1,
+            settings.vertex_count,
+            settings.density * 100.0
+        ));
         run_experiment(*settings, repetitions, &scenario_root, measurement)?;
     }
     Ok(campaign.directory().to_path_buf())
@@ -102,6 +108,13 @@ pub fn run_experiment_plan<M: Measurement>(
 pub trait Measurement {
     /// Context used for naming the run and exporting its value and unit.
     fn kind(&self) -> MeasurementKind;
+    /// Prepare a problem-variant series once; only timing needs unmeasured invocations.
+    fn warm_up(
+        &self,
+        _run: &mut dyn FnMut(Option<&mut MetricsAlgorithmObserver>) -> Result<(), String>,
+    ) -> Result<(), String> {
+        Ok(())
+    }
     /// Measure one invocation, supplying an observer only for logical counters.
     fn measure(
         &self,
@@ -148,17 +161,28 @@ pub fn run_experiment<M: Measurement>(
         for &configuration in &configurations {
             let algorithm_id = configuration.id();
             log::info!("Running {algorithm_id} for problem {}.", problem_id + 1);
+            let mut run = |observer: Option<&mut MetricsAlgorithmObserver>| {
+                run_algorithm(
+                    configuration,
+                    &graph,
+                    problem.source,
+                    problem.destination,
+                    observer,
+                )
+            };
+            let warmup = measurement.warm_up(&mut run);
             for repetition in 1..=repetitions {
-                let mut run = |observer: Option<&mut MetricsAlgorithmObserver>| {
-                    run_algorithm(
-                        configuration,
-                        &graph,
-                        problem.source,
-                        problem.destination,
-                        observer,
-                    )
+                if kind == crate::output::MeasurementKind::Timing {
+                    log::info!(
+                        "{algorithm_id}: problem {} of {}, timing repetition {repetition}/{repetitions}.",
+                        problem_id + 1,
+                        problems.len()
+                    );
+                }
+                let measured = match &warmup {
+                    Ok(()) => measurement.measure(&mut run),
+                    Err(error) => Err(error.clone()),
                 };
-                let measured = measurement.measure(&mut run);
                 let (metrics, success, comments) = match measured {
                     Ok(metrics) => (metrics, true, String::new()),
                     Err(error) => (AlgorithmMetrics::default(), false, error),

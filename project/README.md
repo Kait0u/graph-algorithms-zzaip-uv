@@ -28,13 +28,21 @@ cargo run --release -p memory-experiments
 
 Run these separately. They record time, logical operation counts and peak
 tracked heap allocation, respectively. Each measurement invokes the algorithm
-once; timing and memory runs do not collect logical counters.
+once; each problem-variant timing series starts with three unmeasured warm-ups,
+followed by all five timed invocations. Each warm-up is logged and produces no
+CSV row. Timing and memory runs do not collect logical counters;
+logical and memory measurements have no warm-up.
+
+The fixed count of three warm-ups is a pragmatic, documented choice informed by
+the observed early-repetition effects, not a guarantee of steady-state timing.
+All five measured repetitions are retained; none is removed after inspection.
 
 All three use the plan in `crates/experiment-shared/src/runner.rs`:
 
 - 25, 50, 100, 250 and 500 vertices;
 - 1%, 5%, 20%, 50%, 90% and 100% density;
-- 200 graphs per configuration, three repetitions per algorithm variant;
+- 200 graphs per configuration; five timed repetitions per algorithm variant,
+  one execution for logical counters and memory;
 - graph and problem seeds: 42; maximum weight factor: 1.1.
 
 Each configuration runs 27 variants: four Dijkstra, two Bellman–Ford,
@@ -48,7 +56,8 @@ its time, memory and collected counters are retained.
 Results are saved under `results/performance_plan_YYYYMMDD_HHMMSS/`,
 `results/logic_plan_YYYYMMDD_HHMMSS/` or
 `results/memory_plan_YYYYMMDD_HHMMSS/`. Each configuration has a separate
-`scenario_NN/<run>/` directory containing `metadata.csv`, `problems.csv` and
+`scenario_NN_nN_density_Dpct/<run>/` directory, for example
+`scenario_25_n500_density_1pct/`, containing `metadata.csv`, `problems.csv` and
 `measurements.csv`. `skipped.csv` is created only when a variant is skipped;
 all 27 current variants are supported. New result directories are ignored by Git.
 
@@ -64,6 +73,12 @@ The generator returns `GraphGeneratorError` for fewer than two vertices,
 non-finite density or density outside `[0, 1]`, and a non-finite maximum weight
 factor or one below `1`. Invalid parameters are rejected, not silently corrected.
 Path-cost overflow is reported as `DistanceOverflow` by all four algorithms.
+
+## Report 3 analysis
+
+The reproducible validation, aggregation and plotting script is documented in
+[`reports/report-3/analysis/README.md`](../reports/report-3/analysis/README.md).
+It reads the three completed campaigns without modifying their CSV files.
 
 `cli`, `demo`, `experiments-rq1` and `experiments-rq2` are placeholders.
 
