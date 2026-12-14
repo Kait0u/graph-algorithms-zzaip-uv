@@ -62,11 +62,11 @@ impl<R: GraphRepresentation> Graph<R> {
     }
 
     pub fn outgoing_arcs(&self, from: VertexId) -> impl Iterator<Item = GraphArc> + '_ {
-        self.representation().outgoing_arcs(from)
+        self.representation.outgoing_arcs(from)
     }
 
     pub fn arcs(&self) -> impl Iterator<Item = GraphArc> + '_ {
-        (0..self.vertex_count()).flat_map(move |id: usize| self.outgoing_arcs(VertexId(id)))
+        self.representation.arcs()
     }
 
     pub fn arc_exists(&self, from: VertexId, to: VertexId) -> bool {
@@ -136,6 +136,7 @@ impl AdjacencyMatrixGraph {
 }
 
 pub trait GraphRepresentation {
+    fn arcs(&self) -> impl Iterator<Item = GraphArc> + '_;
     fn outgoing_arcs(&self, from: VertexId) -> impl Iterator<Item = GraphArc> + '_;
     fn arc_exists(&self, from: VertexId, to: VertexId) -> bool;
     fn get_arc(&self, from: VertexId, to: VertexId) -> Option<GraphArc>;
@@ -150,6 +151,11 @@ pub struct AdjacencyList {
 }
 
 impl GraphRepresentation for AdjacencyList {
+    fn arcs(&self) -> impl Iterator<Item = GraphArc> + '_ {
+        let vertex_count = self.outgoing.len();
+        (0..vertex_count).flat_map(move |id: usize| self.outgoing_arcs(VertexId(id)))
+    }
+
     fn outgoing_arcs(&self, from: VertexId) -> impl Iterator<Item = GraphArc> + '_ {
         self.outgoing[from.0].iter().copied()
     }
@@ -178,6 +184,10 @@ pub struct AdjacencyMatrix {
 }
 
 impl GraphRepresentation for AdjacencyMatrix {
+    fn arcs(&self) -> impl Iterator<Item = GraphArc> + '_ {
+        (0..self.vertex_count).flat_map(move |id: usize| self.outgoing_arcs(VertexId(id)))
+    }
+
     fn outgoing_arcs(&self, from: VertexId) -> impl Iterator<Item = GraphArc> + '_ {
         let n = self.vertex_count;
         assert!(from.0 < n);
@@ -214,7 +224,10 @@ impl AdjacencyMatrix {
 
     /// Validates both coordinates before calculating the row-major storage index.
     fn calculate_idx(&self, row_idx: usize, col_idx: usize) -> usize {
-        assert!(row_idx < self.vertex_count, "Adjacency matrix row out of bounds");
+        assert!(
+            row_idx < self.vertex_count,
+            "Adjacency matrix row out of bounds"
+        );
         assert!(
             col_idx < self.vertex_count,
             "Adjacency matrix column out of bounds"
