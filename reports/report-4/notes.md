@@ -25,8 +25,9 @@ Dodatkowe rozdziały i dlaczego:
 
 ### Prace implementacyjne
 
-1. **PB1:** warianty Bellmana-Forda z kolejnością łuków pierwotną, odwróconą
-   i losową (crate `experiments-rq1`, obecnie pusty).
+1. **PB1:** Bellman-Ford przechodzący po liście łuków przygotowanej przed pomiarem
+   w kilku kolejnościach (crate `experiments-rq1`, obecnie pusty). Szczegóły
+   w sekcji „Ustalenia dla PB1”.
 2. **PB2:** APSP przez |V| wywołań Dijkstry (lista + kopiec) wobec Floyda-Warshalla
    (crate `experiments-rq2`, obecnie pusty).
 3. **Wizualizacja:** program eksportujący przykładowy graf ze współrzędnymi,
@@ -34,19 +35,75 @@ Dodatkowe rozdziały i dlaczego:
 4. **Analiza:** dopasowanie wykładników w skali log-log, mapa przewagi
    reprezentacji, analityczne oszacowanie pamięci listy i macierzy.
 
+### Podjęte decyzje
+
+- **Rodzaj wag:** eksperymenty prowadzimy na grafach poprawnych dla wszystkich
+  czterech algorytmów (dodatnie wagi geometryczne). Wagi ujemne są obsłużone
+  testami poprawności. W R4 opisać jako świadome zawężenie, w uzasadnieniu
+  i ograniczeniach.
+- **Zakres PB2:** ten sam plan konfiguracji co w badaniach głównych (25-500
+  wierzchołków, sześć gęstości).
+- **Rozrzut wyników:** liczony na etapie analizy z zachowanych pomiarów R3, bez
+  nowych pomiarów. Metoda (kwartyle czy przedziały ufności) do wyboru w analizie.
+  R1 zapowiadał 95% przedziały ufności dla średniej, R2 i R3 podają mediany.
+
 ### Otwarte decyzje
 
-- **Rodzaj wag:** cel projektu wymienia wpływ „rodzaju wag”, a wszystkie kampanie
-  używały wag geometrycznych z jednym współczynnikiem 1,1. Do wyboru: dodatkowa
-  kampania z innymi współczynnikami (np. 1,0 i 2,0, wpływ na A*), wagi ujemne dla
-  Bellmana-Forda i Floyda-Warshalla, albo uzasadnienie w ograniczeniach.
-- **Rozrzut wyników:** Raport 1 zapowiadał 95% przedziały ufności dla średniej
-  czasu i pamięci. Raporty 2 i 3 podają mediany. Do wyboru: dodać kwartyle lub
-  przedziały ufności dla mediany, albo opisać zmianę w ograniczeniach.
 - **Liczniki sprzętowe:** opisać metodę pomiaru czy podać tylko rozumowanie
   (sekcja poniżej).
-- **Zakres rozmiarów PB2:** czy plan 25-500 wierzchołków wystarczy do znalezienia
-  progu gęstości, czy potrzebne są większe grafy.
+- **Profil aktualizacji w PB1:** czy zapisywać liczbę aktualizacji w każdym
+  przejściu (patrz „Ustalenia dla PB1”).
+
+## Ustalenia dla PB1
+
+### Miary (Raport 1)
+
+- Scenariusz PB1: liczba iteracji pętli głównej przed wcześniejszym zakończeniem
+  oraz łączny czas działania. To miary główne.
+- Tabela mierzonych wielkości: iteracje jako „kluczowy wskaźnik dynamiki
+  zbieżności w zależności od kolejności łuków w PB1”; aktualizacje „pozwalają
+  śledzić postęp zbieżności w kolejnych iteracjach Bellmana–Forda (PB1)”.
+- Zdanie po tabeli: PB1 i PB2 mierzone „dokładnie w tych samych kategoriach” co
+  badania główne. Stąd uzupełniająco: aktualizacje, porównania, operacje na
+  strukturach i pamięć.
+- Liczba iteracji obejmuje ostatnie przejście bez zmian, więc dla osiągalnych
+  wierzchołków wynosi co najmniej 2.
+- **Do decyzji:** profil aktualizacji w każdym przejściu. Zdanie z tabeli R1 jest
+  wieloznaczne i nie wymaga go wprost. Wymagałby rozszerzenia obserwatora
+  i formatu wyników tylko w programie PB1.
+
+### Realizacja
+
+- Dla każdej instancji, przed pomiarem i poza nim, runner buduje listę łuków
+  (`Vec<GraphArc>`) w każdej z kolejności. Algorytm tylko iteruje po gotowej
+  sekwencji; nie permutuje niczego w trakcie pomiaru.
+- Relaksacja, wcześniejsze zakończenie i liczniki jak w obecnym Bellmanie-Fordzie.
+- Wyniki porównują kolejności między sobą; nie zastępują porównania lista-macierz
+  z R3.
+
+### Kolejności (8 wariantów)
+
+1. Według wierzchołka początkowego (odniesienie, jak warianty z R3).
+2. Odwrócona względem pierwszej (R1).
+3. Losowa, przetasowana z ustalonym ziarnem osobno dla każdej instancji (R1).
+4. Według stopnia wychodzącego wierzchołka początkowego łuku, malejąco.
+5. Jak 4, rosnąco.
+6. Według stopnia wychodzącego wierzchołka końcowego łuku, malejąco.
+7. Jak 6, rosnąco.
+8. Według odległości początku łuku od źródła w liczbie łuków (BFS), rosnąco.
+   Odniesienie sprzyjające propagacji; zależy od źródła i wykracza poza R1.
+
+Uwagi:
+
+- R1 mówi o „kolejności pierwotnej z generatora”, ale nie jest ona jednolita:
+  do 50% gęstości generator losuje kody łuków w praktycznie losowej kolejności,
+  powyżej 50% dodaje je rosnąco. Dlatego kolejność 1 zdefiniowano wprost; w R4
+  opisać zmianę jednym zdaniem.
+- Generator losuje zadaną liczbę łuków spośród wszystkich par, więc stopnie są
+  prawie jednakowe (np. 500 wierzchołków i 50%: średnio ok. 250, odchylenie
+  ok. 11). Efektu kolejności 4-7 należy się spodziewać głównie w grafach rzadkich.
+- Do ustalenia przy implementacji: sposób rozstrzygania remisów w kolejnościach
+  4-8 (np. według identyfikatora wierzchołka, dla powtarzalności).
 
 ## Maksimum czasu przy gęstości 50% w wariantach macierzowych
 
