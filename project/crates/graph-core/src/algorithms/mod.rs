@@ -6,3 +6,6 @@ pub mod floyd_warshall;
 
 // Algorithm-related data
 pub mod results;
+
+// Experimental
+pub mod experimental;
