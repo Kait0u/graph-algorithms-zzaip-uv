@@ -27,7 +27,11 @@ cargo run --release -p memory-experiments -- general
 ```
 
 The suite name after `--` is required; the programs refuse to start without it.
-`general` is the experiment set of Reports 2 and 3. `rq2` compares all-pairs
+`general` is the experiment set of Reports 2 and 3. `rq1` runs Bellman–Ford over
+an arc list in eight orders (`RQ1-BF-SRC`, `-REV`, `-RND`, `-SRCDEG-DESC`,
+`-SRCDEG-ASC`, `-DSTDEG-DESC`, `-DSTDEG-ASC`, `-BFS`) together with the list variant
+from the main study (`RQ1-BF-LST`) as a reference. The arc lists are built for each
+graph before the measurement. `rq2` compares all-pairs
 shortest paths by running heap Dijkstra on the adjacency list from every vertex
 (`RQ2-APSPDIJK-LST-HEAP`) with Floyd–Warshall on the matrix (`RQ2-FW-MAT`); it uses
 the same plan, seeds and measurements as `general`, and its identifiers carry the
