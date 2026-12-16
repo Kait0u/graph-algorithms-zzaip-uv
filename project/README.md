@@ -27,8 +27,11 @@ cargo run --release -p memory-experiments -- general
 ```
 
 The suite name after `--` is required; the programs refuse to start without it.
-`general` is the experiment set of Reports 2 and 3. Run the three programs
-separately. They record time, logical operation counts and peak
+`general` is the experiment set of Reports 2 and 3. `rq2` compares all-pairs
+shortest paths by running heap Dijkstra on the adjacency list from every vertex
+(`RQ2-APSPDIJK-LST-HEAP`) with Floyd–Warshall on the matrix (`RQ2-FW-MAT`); it uses
+the same plan, seeds and measurements as `general`, and its identifiers carry the
+`RQ2-` prefix. Run the three programs separately. They record time, logical operation counts and peak
 tracked heap allocation, respectively. Each measurement invokes the algorithm
 once; each problem-variant timing series starts with three unmeasured warm-ups,
 followed by all five timed invocations. Each warm-up is logged and produces no

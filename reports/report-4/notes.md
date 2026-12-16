@@ -52,12 +52,14 @@ Dodatkowe rozdziały i dlaczego:
   Wybierają zestaw obowiązkowym pierwszym argumentem: `general` (badania
   główne z R2 i R3), `rq1` (PB1) lub `rq2` (PB2). Bez argumentu program się
   nie uruchamia. Puste crate'y `experiments-rq1` i `experiments-rq2` usunięto.
-  Zaimplementowany jest na razie tylko `general`.
+  Zaimplementowane są `general` i `rq2`, a `rq1` jeszcze nie.
+  Zestaw sam określa listę konfiguracji i prefiks identyfikatorów w wynikach
+  (`rq2`: `RQ2-APSPDIJK-LST-HEAP` i `RQ2-FW-MAT`).
 - **Nazwy katalogów wyników:** zaczynają się od nazwy zestawu, potem rodzaj
   pomiaru, np. `general_logic_plan_YYYYMMDD_HHMMSS`. Wyniki z R2 i R3 mają
   dawne nazwy, bez prefiksu.
 - **Identyfikatory wariantów:** prefiksy `RQ1-` i `RQ2-` (np. `RQ1-BF-SRC`,
-  `RQ1-BF-BFS`, `RQ2-DIJK-LST-HEAP`, `RQ2-FW-MAT`).
+  `RQ1-BF-BFS`, `RQ2-APSPDIJK-LST-HEAP`, `RQ2-FW-MAT`).
 
 - **Sprawdzenie wag ujemnych w APSP przez Dijkstrę:** sprawdzamy raz na początku
   APSP, jako część wykonania algorytmu (sekcja „Ustalenia dla PB2”).
@@ -143,7 +145,7 @@ Uwagi:
 - Miary główne: czas i pamięć. Uzupełniająco liczniki logiczne (jak w R1 dla PB2).
 - Ten sam plan konfiguracji co w badaniach głównych (25-500 wierzchołków, sześć
   gęstości, 200 grafów na konfigurację).
-- Porównanie: |V| wywołań Dijkstry z kopcem na liście sąsiedztwa (`RQ2-DIJK-LST-HEAP`)
+- Porównanie: |V| wywołań Dijkstry z kopcem na liście sąsiedztwa (`RQ2-APSPDIJK-LST-HEAP`)
   wobec Floyda-Warshalla na macierzy (`RQ2-FW-MAT`).
 
 ### Realizacja
