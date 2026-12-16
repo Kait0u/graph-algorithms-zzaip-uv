@@ -71,6 +71,11 @@ pub enum AlgorithmConfiguration {
     },
     /// Floyd–Warshall using a distance matrix.
     FloydWarshall,
+    /// Bellman–Ford over an arc list in a given order.
+    BellmanFordArcOrder {
+        /// Order in which the arcs are listed.
+        order: ArcOrder,
+    },
     /// All-pairs shortest paths by running Dijkstra's algorithm from every vertex.
     DijkstraApsp {
         /// Input graph representation.
@@ -83,7 +88,9 @@ pub enum AlgorithmConfiguration {
 impl AlgorithmConfiguration {
     /// Returns the segment identifier used in Report 1.
     pub fn id(self) -> String {
-        use AlgorithmConfiguration::{AStar, BellmanFord, Dijkstra, DijkstraApsp, FloydWarshall};
+        use AlgorithmConfiguration::{
+            AStar, BellmanFord, BellmanFordArcOrder, Dijkstra, DijkstraApsp, FloydWarshall,
+        };
         use ExperimentGraphRepresentation::{List, Matrix};
         use HeuristicScaleFactor::{H000, H025, H050, H075, H100};
         use VertexSelection::{Heap, Linear};
@@ -119,6 +126,16 @@ impl AlgorithmConfiguration {
                 )
             }
             BellmanFord { representation } => format!("BF-{}", representation_id(representation)),
+            BellmanFordArcOrder { order } => String::from(match order {
+                ArcOrder::BySource => "BF-SRC",
+                ArcOrder::Reversed => "BF-REV",
+                ArcOrder::Random => "BF-RND",
+                ArcOrder::SourceOutdegree(SortDirection::Descending) => "BF-SRCDEG-DESC",
+                ArcOrder::SourceOutdegree(SortDirection::Ascending) => "BF-SRCDEG-ASC",
+                ArcOrder::DestinationOutdegree(SortDirection::Descending) => "BF-DSTDEG-DESC",
+                ArcOrder::DestinationOutdegree(SortDirection::Ascending) => "BF-DSTDEG-ASC",
+                ArcOrder::BfsHopDistance => "BF-BFS",
+            }),
             AStar {
                 representation,
                 selection,
@@ -143,12 +160,15 @@ impl AlgorithmConfiguration {
     }
 }
 
-use AlgorithmConfiguration::{AStar, BellmanFord, Dijkstra, DijkstraApsp, FloydWarshall};
+use AlgorithmConfiguration::{
+    AStar, BellmanFord, BellmanFordArcOrder, Dijkstra, DijkstraApsp, FloydWarshall,
+};
 use ExperimentGraphRepresentation::{List, Matrix};
 use HeuristicScaleFactor::{H000, H025, H050, H075, H100};
 use VertexSelection::{Heap, Linear};
 
 use crate::algorithms::a_star::heuristics::EuclideanHeuristic;
+use crate::utils::experiments::arc_orders::{ArcOrder, SortDirection};
 
 /// Dijkstra with matrix and linear selection.
 pub const DIJK_MAT_LIN: AlgorithmConfiguration = Dijkstra {
@@ -302,6 +322,53 @@ pub const AST_LST_HEAP_H100: AlgorithmConfiguration = AStar {
 
 /// Floyd–Warshall with a distance matrix.
 pub const FW_MAT: AlgorithmConfiguration = FloydWarshall;
+
+/// Bellman–Ford over arcs ordered by source vertex.
+pub const BF_SRC: AlgorithmConfiguration = BellmanFordArcOrder {
+    order: ArcOrder::BySource,
+};
+/// Bellman–Ford over arcs in the reverse of the source-vertex order.
+pub const BF_REV: AlgorithmConfiguration = BellmanFordArcOrder {
+    order: ArcOrder::Reversed,
+};
+/// Bellman–Ford over arcs in a seeded random order.
+pub const BF_RND: AlgorithmConfiguration = BellmanFordArcOrder {
+    order: ArcOrder::Random,
+};
+/// Bellman–Ford over arcs by descending outdegree of the source vertex.
+pub const BF_SRCDEG_DESC: AlgorithmConfiguration = BellmanFordArcOrder {
+    order: ArcOrder::SourceOutdegree(SortDirection::Descending),
+};
+/// Bellman–Ford over arcs by ascending outdegree of the source vertex.
+pub const BF_SRCDEG_ASC: AlgorithmConfiguration = BellmanFordArcOrder {
+    order: ArcOrder::SourceOutdegree(SortDirection::Ascending),
+};
+/// Bellman–Ford over arcs by descending outdegree of the destination vertex.
+pub const BF_DSTDEG_DESC: AlgorithmConfiguration = BellmanFordArcOrder {
+    order: ArcOrder::DestinationOutdegree(SortDirection::Descending),
+};
+/// Bellman–Ford over arcs by ascending outdegree of the destination vertex.
+pub const BF_DSTDEG_ASC: AlgorithmConfiguration = BellmanFordArcOrder {
+    order: ArcOrder::DestinationOutdegree(SortDirection::Ascending),
+};
+/// Bellman–Ford over arcs by ascending BFS hop distance of the source vertex.
+pub const BF_BFS: AlgorithmConfiguration = BellmanFordArcOrder {
+    order: ArcOrder::BfsHopDistance,
+};
+
+/// The configurations compared in RQ1: the list variant from the main study as a
+/// reference, followed by the eight arc orders.
+pub const RQ1_CONFIGURATIONS: [AlgorithmConfiguration; 9] = [
+    BF_LST,
+    BF_SRC,
+    BF_REV,
+    BF_RND,
+    BF_SRCDEG_DESC,
+    BF_SRCDEG_ASC,
+    BF_DSTDEG_DESC,
+    BF_DSTDEG_ASC,
+    BF_BFS,
+];
 
 /// All-pairs Dijkstra with list and heap selection.
 pub const APSP_DIJK_LST_HEAP: AlgorithmConfiguration = DijkstraApsp {

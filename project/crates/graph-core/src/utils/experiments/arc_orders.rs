@@ -17,14 +17,14 @@ use crate::data_model::graphs::{GraphArc, GraphDefinition, VertexId};
 const UNREACHABLE_HOP_DISTANCE: usize = usize::MAX;
 
 /// Direction in which arcs are sorted by a numeric criterion.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum SortDirection {
     Ascending,
     Descending,
 }
 
 /// Order in which Bellman-Ford goes through the arcs.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum ArcOrder {
     /// By source vertex, then by destination vertex.
     BySource,

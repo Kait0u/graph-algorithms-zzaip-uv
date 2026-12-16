@@ -52,7 +52,7 @@ Dodatkowe rozdziały i dlaczego:
   Wybierają zestaw obowiązkowym pierwszym argumentem: `general` (badania
   główne z R2 i R3), `rq1` (PB1) lub `rq2` (PB2). Bez argumentu program się
   nie uruchamia. Puste crate'y `experiments-rq1` i `experiments-rq2` usunięto.
-  Zaimplementowane są `general` i `rq2`, a `rq1` jeszcze nie.
+  Zaimplementowane są wszystkie trzy zestawy: `general`, `rq1` i `rq2`.
   Zestaw sam określa listę konfiguracji i prefiks identyfikatorów w wynikach
   (`rq2`: `RQ2-APSPDIJK-LST-HEAP` i `RQ2-FW-MAT`).
 - **Nazwy katalogów wyników:** zaczynają się od nazwy zestawu, potem rodzaj
@@ -104,6 +104,12 @@ Dodatkowe rozdziały i dlaczego:
 - Dla każdej instancji, przed pomiarem i poza nim, runner buduje graf `ArcList`
   w każdej z kolejności i zwalnia go po pomiarze tej kolejności. Algorytm tylko
   iteruje po gotowej sekwencji; nie permutuje niczego w trakcie pomiaru.
+- Zestaw `rq1` zawiera też `BF-LST` z badań głównych (w wynikach `RQ1-BF-LST`)
+  jako odniesienie do R3 na tych samych grafach. Kolejność `RQ1-BF-SRC` jest ta
+  sama co `RQ1-BF-LST`, więc ich liczniki logiczne są identyczne, a różni je
+  tylko struktura w pamięci.
+- Ziarno kolejności losowej to ziarno problemów powiększone o numer instancji,
+  więc trzy programy pomiarowe budują tę samą listę.
 - Relaksacja, wcześniejsze zakończenie i liczniki jak w obecnym Bellmanie-Fordzie.
 - Wyniki porównują kolejności między sobą; nie zastępują porównania lista-macierz
   z R3.

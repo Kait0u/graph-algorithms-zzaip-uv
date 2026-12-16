@@ -15,7 +15,8 @@ use graph_core::{
         floyd_warshall::FloydWarshall,
     },
     data_model::graphs::{
-        AdjacencyListGraph, AdjacencyMatrixGraph, Graph, GraphRepresentation, VertexId,
+        AdjacencyListGraph, AdjacencyMatrixGraph, ArcListGraph, Graph, GraphRepresentation,
+        VertexId,
     },
     data_model::metrics::AlgorithmMetrics,
     utils::experiments::{
@@ -24,6 +25,7 @@ use graph_core::{
             VertexSelection,
         },
         algorithm_observer::MetricsAlgorithmObserver,
+        arc_orders::{ArcOrder, ordered_arcs},
         graph_generator::RandomGraphGenerator,
         graph_problems::{GraphProblem, GraphProblemGenerator},
     },
@@ -164,9 +166,21 @@ pub fn run_experiment<M: Measurement>(
         configurations.push(configuration);
     }
 
+    // Arc lists are needed only by configurations that run on a given arc order.
+    let arc_orders: Vec<ArcOrder> = configurations
+        .iter()
+        .filter_map(|configuration| match configuration {
+            AlgorithmConfiguration::BellmanFordArcOrder { order } => Some(*order),
+            _ => None,
+        })
+        .collect();
+
     for (problem_id, problem) in problems.iter().enumerate() {
         // Build once per problem, outside every measurement, and share across variants.
-        let graph = PreparedGraphPair::new(problem);
+        // The random order is seeded per problem, so every program builds the same list.
+        let arc_order_seed: u64 = settings.problem_seed.wrapping_add(problem_id as u64);
+        let graph =
+            PreparedGraphPair::new(problem).with_arc_orders(problem, &arc_orders, arc_order_seed);
         for &configuration in &configurations {
             let algorithm_id = suite.algorithm_id(configuration);
             log::info!("Running {algorithm_id} for problem {}.", problem_id + 1);
@@ -254,13 +268,17 @@ pub fn is_supported(configuration: AlgorithmConfiguration) -> bool {
             | AlgorithmConfiguration::AStar { .. }
             | AlgorithmConfiguration::FloydWarshall
             | AlgorithmConfiguration::DijkstraApsp { .. }
+            | AlgorithmConfiguration::BellmanFordArcOrder { .. }
     )
 }
 
 /// Both representations of a problem, built before measurements begin.
+///
+/// Arc lists, one per requested arc order, are added by `with_arc_orders`.
 pub struct PreparedGraphPair {
     pub list: AdjacencyListGraph,
     pub matrix: AdjacencyMatrixGraph,
+    arc_lists: Vec<(ArcOrder, ArcListGraph)>,
 }
 
 impl PreparedGraphPair {
@@ -269,7 +287,33 @@ impl PreparedGraphPair {
         Self {
             list: AdjacencyListGraph::from_definition(&problem.graph_definition),
             matrix: AdjacencyMatrixGraph::from_definition(&problem.graph_definition),
+            arc_lists: Vec::new(),
         }
+    }
+
+    /// Build an arc list for each order. `seed` is used only by the random order.
+    pub fn with_arc_orders(
+        mut self,
+        problem: &GraphProblem,
+        orders: &[ArcOrder],
+        seed: u64,
+    ) -> Self {
+        for &order in orders {
+            let arcs = ordered_arcs(&problem.graph_definition, order, problem.source, seed);
+            self.arc_lists.push((
+                order,
+                ArcListGraph::from_definition_with_arcs(&problem.graph_definition, arcs),
+            ));
+        }
+        self
+    }
+
+    /// The arc list built for `order`, if one was requested.
+    fn arc_list(&self, order: ArcOrder) -> Option<&ArcListGraph> {
+        self.arc_lists
+            .iter()
+            .find(|(candidate, _)| *candidate == order)
+            .map(|(_, graph)| graph)
     }
 }
 
@@ -323,6 +367,12 @@ pub fn run_algorithm(
             observer,
         ),
         AlgorithmConfiguration::FloydWarshall => run_floyd_warshall(&graph.matrix, observer),
+        AlgorithmConfiguration::BellmanFordArcOrder { order } => {
+            let arc_list = graph
+                .arc_list(order)
+                .ok_or_else(|| format!("No arc list was prepared for {order:?}."))?;
+            run_bellman_ford(arc_list, source, observer)
+        }
         AlgorithmConfiguration::DijkstraApsp {
             representation: List,
             selection,
