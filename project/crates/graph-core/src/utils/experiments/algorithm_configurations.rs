@@ -71,12 +71,19 @@ pub enum AlgorithmConfiguration {
     },
     /// Floyd–Warshall using a distance matrix.
     FloydWarshall,
+    /// All-pairs shortest paths by running Dijkstra's algorithm from every vertex.
+    DijkstraApsp {
+        /// Input graph representation.
+        representation: ExperimentGraphRepresentation,
+        /// Next-vertex selection method.
+        selection: VertexSelection,
+    },
 }
 
 impl AlgorithmConfiguration {
-    /// Returns the exact segment identifier used in Report 1.
+    /// Returns the segment identifier used in Report 1.
     pub fn id(self) -> String {
-        use AlgorithmConfiguration::{AStar, BellmanFord, Dijkstra, FloydWarshall};
+        use AlgorithmConfiguration::{AStar, BellmanFord, Dijkstra, DijkstraApsp, FloydWarshall};
         use ExperimentGraphRepresentation::{List, Matrix};
         use HeuristicScaleFactor::{H000, H025, H050, H075, H100};
         use VertexSelection::{Heap, Linear};
@@ -97,6 +104,16 @@ impl AlgorithmConfiguration {
             } => {
                 format!(
                     "DIJK-{}-{}",
+                    representation_id(representation),
+                    selection_id(selection)
+                )
+            }
+            DijkstraApsp {
+                representation,
+                selection,
+            } => {
+                format!(
+                    "APSPDIJK-{}-{}",
                     representation_id(representation),
                     selection_id(selection)
                 )
@@ -126,7 +143,7 @@ impl AlgorithmConfiguration {
     }
 }
 
-use AlgorithmConfiguration::{AStar, BellmanFord, Dijkstra, FloydWarshall};
+use AlgorithmConfiguration::{AStar, BellmanFord, Dijkstra, DijkstraApsp, FloydWarshall};
 use ExperimentGraphRepresentation::{List, Matrix};
 use HeuristicScaleFactor::{H000, H025, H050, H075, H100};
 use VertexSelection::{Heap, Linear};
@@ -285,6 +302,15 @@ pub const AST_LST_HEAP_H100: AlgorithmConfiguration = AStar {
 
 /// Floyd–Warshall with a distance matrix.
 pub const FW_MAT: AlgorithmConfiguration = FloydWarshall;
+
+/// All-pairs Dijkstra with list and heap selection.
+pub const APSP_DIJK_LST_HEAP: AlgorithmConfiguration = DijkstraApsp {
+    representation: List,
+    selection: Heap,
+};
+
+/// The two configurations compared in RQ2, in report order.
+pub const RQ2_CONFIGURATIONS: [AlgorithmConfiguration; 2] = [APSP_DIJK_LST_HEAP, FW_MAT];
 
 /// All named algorithm configurations, in the order specified by Report 1.
 pub const ALGORITHM_CONFIGURATIONS: [AlgorithmConfiguration; 27] = [

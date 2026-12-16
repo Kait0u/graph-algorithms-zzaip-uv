@@ -11,6 +11,7 @@ use graph_core::{
         a_star::a_star::{AstarError, HeapAstar, LinearAstar},
         bellman_ford::BellmanFord,
         dijkstra::{HeapDijkstra, LinearDijkstra},
+        experimental::apsp_dijkstra::{HeapDijkstraAPSP, LinearDijkstraAPSP},
         floyd_warshall::FloydWarshall,
     },
     data_model::graphs::{
@@ -19,8 +20,8 @@ use graph_core::{
     data_model::metrics::AlgorithmMetrics,
     utils::experiments::{
         algorithm_configurations::{
-            ALGORITHM_CONFIGURATIONS, AlgorithmConfiguration, ExperimentGraphRepresentation,
-            HeuristicScaleFactor, VertexSelection,
+            AlgorithmConfiguration, ExperimentGraphRepresentation, HeuristicScaleFactor,
+            VertexSelection,
         },
         algorithm_observer::MetricsAlgorithmObserver,
         graph_generator::RandomGraphGenerator,
@@ -106,7 +107,7 @@ pub fn run_experiment_plan<M: Measurement>(
             settings.vertex_count,
             settings.density * 100.0
         ));
-        run_experiment(*settings, repetitions, &scenario_root, measurement)?;
+        run_experiment(suite, *settings, repetitions, &scenario_root, measurement)?;
     }
     Ok(campaign.directory().to_path_buf())
 }
@@ -131,6 +132,7 @@ pub trait Measurement {
 
 /// Run the configured sample and save each repetition.
 pub fn run_experiment<M: Measurement>(
+    suite: Suite,
     settings: SampleSettings,
     repetitions: u32,
     results_root: &Path,
@@ -150,8 +152,8 @@ pub fn run_experiment<M: Measurement>(
     output.write_problems(&problems)?;
 
     let mut configurations = Vec::new();
-    for &configuration in &ALGORITHM_CONFIGURATIONS {
-        let algorithm_id = configuration.id();
+    for &configuration in suite.configurations() {
+        let algorithm_id = suite.algorithm_id(configuration);
         if !is_supported(configuration) {
             let reason = "Not implemented yet.";
             log::info!("Skipping {algorithm_id}: {reason}");
@@ -166,7 +168,7 @@ pub fn run_experiment<M: Measurement>(
         // Build once per problem, outside every measurement, and share across variants.
         let graph = PreparedGraphPair::new(problem);
         for &configuration in &configurations {
-            let algorithm_id = configuration.id();
+            let algorithm_id = suite.algorithm_id(configuration);
             log::info!("Running {algorithm_id} for problem {}.", problem_id + 1);
             let mut run = |observer: Option<&mut MetricsAlgorithmObserver>| {
                 run_algorithm(
@@ -251,6 +253,7 @@ pub fn is_supported(configuration: AlgorithmConfiguration) -> bool {
             | AlgorithmConfiguration::BellmanFord { .. }
             | AlgorithmConfiguration::AStar { .. }
             | AlgorithmConfiguration::FloydWarshall
+            | AlgorithmConfiguration::DijkstraApsp { .. }
     )
 }
 
@@ -320,6 +323,14 @@ pub fn run_algorithm(
             observer,
         ),
         AlgorithmConfiguration::FloydWarshall => run_floyd_warshall(&graph.matrix, observer),
+        AlgorithmConfiguration::DijkstraApsp {
+            representation: List,
+            selection,
+        } => run_dijkstra_apsp(&graph.list, selection, observer),
+        AlgorithmConfiguration::DijkstraApsp {
+            representation: Matrix,
+            selection,
+        } => run_dijkstra_apsp(&graph.matrix, selection, observer),
     }
 }
 
@@ -394,6 +405,27 @@ fn run_astar<R: GraphRepresentation>(
         Err(AstarError::MissingCoordinates) => Err("A* requires vertex coordinates.".to_owned()),
         Err(AstarError::DistanceOverflow) => Err("A* distance overflow.".to_owned()),
     }
+}
+
+/// Run all-pairs Dijkstra with the chosen selection method, preserving negative-weight errors.
+fn run_dijkstra_apsp<R: GraphRepresentation>(
+    graph: &Graph<R>,
+    selection: VertexSelection,
+    observer: Option<&mut MetricsAlgorithmObserver>,
+) -> Result<(), String> {
+    let result = match (selection, observer) {
+        (VertexSelection::Linear, None) => LinearDijkstraAPSP::run(black_box(graph)),
+        (VertexSelection::Heap, None) => HeapDijkstraAPSP::run(black_box(graph)),
+        (VertexSelection::Linear, Some(observer)) => {
+            LinearDijkstraAPSP::run_with_metrics(black_box(graph), observer)
+        }
+        (VertexSelection::Heap, Some(observer)) => {
+            HeapDijkstraAPSP::run_with_metrics(black_box(graph), observer)
+        }
+    };
+    black_box(result)
+        .map(|_| ())
+        .map_err(|error| format!("{error:?}"))
 }
 
 /// Run Floyd–Warshall, preserving negative-cycle and distance-overflow errors.
