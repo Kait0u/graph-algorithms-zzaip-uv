@@ -135,6 +135,35 @@ impl AdjacencyMatrixGraph {
     }
 }
 
+pub type ArcListGraph = Graph<ArcList>;
+impl ArcListGraph {
+    pub fn new(vertices: Vec<GraphVertex>, arc_list: ArcList) -> ArcListGraph {
+        ArcListGraph {
+            vertices,
+            representation: arc_list,
+        }
+    }
+
+    pub fn from_definition(definition: &GraphDefinition) -> ArcListGraph {
+        let vertices = definition.vertices.clone();
+        let arc_list = ArcList::new(definition.arcs.clone());
+
+        ArcListGraph::new(vertices, arc_list)
+    }
+
+    pub fn from_definition_with_arcs(
+        definition: &GraphDefinition,
+        arcs_reordered: Vec<GraphArc>,
+    ) -> ArcListGraph {
+        debug_assert_eq!(arcs_reordered.len(), definition.arcs.len());
+
+        let vertices = definition.vertices.clone();
+        let arc_list = ArcList::new(arcs_reordered);
+
+        ArcListGraph::new(vertices, arc_list)
+    }
+}
+
 pub trait GraphRepresentation {
     fn arcs(&self) -> impl Iterator<Item = GraphArc> + '_;
     fn outgoing_arcs(&self, from: VertexId) -> impl Iterator<Item = GraphArc> + '_;
@@ -243,6 +272,43 @@ impl AdjacencyMatrix {
     pub fn set(&mut self, row_idx: usize, col_idx: usize, value: Option<i64>) {
         let idx = self.calculate_idx(row_idx, col_idx);
         self.matrix[idx] = value;
+    }
+}
+
+/// Simple list of arcs. Taken verbatim from the definition, unless otherwise reordered.
+pub struct ArcList {
+    arcs: Vec<GraphArc>,
+}
+
+impl GraphRepresentation for ArcList {
+    fn arcs(&self) -> impl Iterator<Item = GraphArc> + '_ {
+        self.arcs.iter().copied()
+    }
+
+    fn outgoing_arcs(&self, from: VertexId) -> impl Iterator<Item = GraphArc> + '_ {
+        self.arcs
+            .iter()
+            .filter(move |&arc| arc.source == from)
+            .copied()
+    }
+
+    fn arc_exists(&self, from: VertexId, to: VertexId) -> bool {
+        self.arcs
+            .iter()
+            .any(move |&arc| arc.source == from && arc.destination == to)
+    }
+
+    fn get_arc(&self, from: VertexId, to: VertexId) -> Option<GraphArc> {
+        self.arcs
+            .iter()
+            .find(move |&arc| arc.source == from && arc.destination == to)
+            .copied()
+    }
+}
+
+impl ArcList {
+    pub fn new(arcs: Vec<GraphArc>) -> ArcList {
+        ArcList { arcs }
     }
 }
 
