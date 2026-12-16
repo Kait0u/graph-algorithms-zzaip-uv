@@ -14,6 +14,13 @@ pub enum DijkstraError {
     DistanceOverflow,
 }
 
+/// Whether a run starts by scanning the graph for negative weights.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum WeightCheck {
+    Perform,
+    Skip,
+}
+
 // -------------------------------------------------------------------------------------------------
 // LINEAR Dijkstra
 // -------------------------------------------------------------------------------------------------
@@ -25,7 +32,12 @@ impl LinearDijkstra {
         graph: &Graph<impl GraphRepresentation>,
         source_id: VertexId,
     ) -> Result<ResultSSSP, DijkstraError> {
-        Self::run_internal(graph, source_id, &mut NoOpAlgorithmObserver)
+        Self::run_internal(
+            graph,
+            source_id,
+            &mut NoOpAlgorithmObserver,
+            WeightCheck::Perform,
+        )
     }
 
     pub fn run_with_metrics(
@@ -33,16 +45,41 @@ impl LinearDijkstra {
         source_id: VertexId,
         observer: &mut MetricsAlgorithmObserver,
     ) -> Result<ResultSSSP, DijkstraError> {
-        Self::run_internal(graph, source_id, observer)
+        Self::run_internal(graph, source_id, observer, WeightCheck::Perform)
+    }
+
+    /// Like `run`, but trusts the caller that the graph has no negative weights.
+    ///
+    /// Crate-private, because a negative weight would give a wrong result without an error.
+    pub(crate) fn run_unchecked(
+        graph: &Graph<impl GraphRepresentation>,
+        source_id: VertexId,
+    ) -> Result<ResultSSSP, DijkstraError> {
+        Self::run_internal(
+            graph,
+            source_id,
+            &mut NoOpAlgorithmObserver,
+            WeightCheck::Skip,
+        )
+    }
+
+    /// Like `run_with_metrics`, but trusts the caller that there are no negative weights.
+    pub(crate) fn run_unchecked_with_metrics(
+        graph: &Graph<impl GraphRepresentation>,
+        source_id: VertexId,
+        observer: &mut MetricsAlgorithmObserver,
+    ) -> Result<ResultSSSP, DijkstraError> {
+        Self::run_internal(graph, source_id, observer, WeightCheck::Skip)
     }
 
     fn run_internal<O: AlgorithmObserver>(
         graph: &Graph<impl GraphRepresentation>,
         source_id: VertexId,
         observer: &mut O,
+        weight_check: WeightCheck,
     ) -> Result<ResultSSSP, DijkstraError> {
         let vertex_count = graph.vertex_count();
-        if has_negative_weights(graph, observer) {
+        if weight_check == WeightCheck::Perform && has_negative_weights(graph, observer) {
             return Err(DijkstraError::NegativeWeight);
         }
 
@@ -141,7 +178,12 @@ impl HeapDijkstra {
         graph: &Graph<impl GraphRepresentation>,
         source_id: VertexId,
     ) -> Result<ResultSSSP, DijkstraError> {
-        Self::run_internal(graph, source_id, &mut NoOpAlgorithmObserver)
+        Self::run_internal(
+            graph,
+            source_id,
+            &mut NoOpAlgorithmObserver,
+            WeightCheck::Perform,
+        )
     }
 
     pub fn run_with_metrics(
@@ -149,16 +191,41 @@ impl HeapDijkstra {
         source_id: VertexId,
         observer: &mut MetricsAlgorithmObserver,
     ) -> Result<ResultSSSP, DijkstraError> {
-        Self::run_internal(graph, source_id, observer)
+        Self::run_internal(graph, source_id, observer, WeightCheck::Perform)
+    }
+
+    /// Like `run`, but trusts the caller that the graph has no negative weights.
+    ///
+    /// Crate-private, because a negative weight would give a wrong result without an error.
+    pub(crate) fn run_unchecked(
+        graph: &Graph<impl GraphRepresentation>,
+        source_id: VertexId,
+    ) -> Result<ResultSSSP, DijkstraError> {
+        Self::run_internal(
+            graph,
+            source_id,
+            &mut NoOpAlgorithmObserver,
+            WeightCheck::Skip,
+        )
+    }
+
+    /// Like `run_with_metrics`, but trusts the caller that there are no negative weights.
+    pub(crate) fn run_unchecked_with_metrics(
+        graph: &Graph<impl GraphRepresentation>,
+        source_id: VertexId,
+        observer: &mut MetricsAlgorithmObserver,
+    ) -> Result<ResultSSSP, DijkstraError> {
+        Self::run_internal(graph, source_id, observer, WeightCheck::Skip)
     }
 
     fn run_internal<O: AlgorithmObserver>(
         graph: &Graph<impl GraphRepresentation>,
         source_id: VertexId,
         observer: &mut O,
+        weight_check: WeightCheck,
     ) -> Result<ResultSSSP, DijkstraError> {
         let vertex_count = graph.vertex_count();
-        if has_negative_weights(graph, observer) {
+        if weight_check == WeightCheck::Perform && has_negative_weights(graph, observer) {
             return Err(DijkstraError::NegativeWeight);
         }
 
@@ -233,7 +300,7 @@ impl HeapDijkstra {
 // -------------------------------------------------------------------------------------------------
 
 /// Checks for negative weights and counts each examined arc and weight comparison.
-fn has_negative_weights<R: GraphRepresentation, O: AlgorithmObserver>(
+pub(crate) fn has_negative_weights<R: GraphRepresentation, O: AlgorithmObserver>(
     graph: &Graph<R>,
     observer: &mut O,
 ) -> bool {
@@ -304,7 +371,8 @@ mod tests {
         let graph = AdjacencyListGraph::from_definition(&builder.build());
 
         let mut linear_observer = MetricsAlgorithmObserver::default();
-        let linear = LinearDijkstra::run_with_metrics(&graph, source, &mut linear_observer).unwrap();
+        let linear =
+            LinearDijkstra::run_with_metrics(&graph, source, &mut linear_observer).unwrap();
         let linear_metrics = linear_observer.finalize().unwrap();
         assert_eq!(
             linear.distances,
@@ -412,19 +480,27 @@ mod tests {
         let expected = vec![Some(0), Some(3), Some(2), Some(5), Some(8)];
 
         assert_eq!(
-            HeapDijkstra::run(&graph_list, VertexId(0)).unwrap().distances,
+            HeapDijkstra::run(&graph_list, VertexId(0))
+                .unwrap()
+                .distances,
             expected
         );
         assert_eq!(
-            HeapDijkstra::run(&graph_matrix, VertexId(0)).unwrap().distances,
+            HeapDijkstra::run(&graph_matrix, VertexId(0))
+                .unwrap()
+                .distances,
             expected
         );
         assert_eq!(
-            LinearDijkstra::run(&graph_list, VertexId(0)).unwrap().distances,
+            LinearDijkstra::run(&graph_list, VertexId(0))
+                .unwrap()
+                .distances,
             expected
         );
         assert_eq!(
-            LinearDijkstra::run(&graph_matrix, VertexId(0)).unwrap().distances,
+            LinearDijkstra::run(&graph_matrix, VertexId(0))
+                .unwrap()
+                .distances,
             expected
         );
     }
@@ -450,19 +526,27 @@ mod tests {
         ];
 
         assert_eq!(
-            HeapDijkstra::run(&graph_list, VertexId(0)).unwrap().distances,
+            HeapDijkstra::run(&graph_list, VertexId(0))
+                .unwrap()
+                .distances,
             expected
         );
         assert_eq!(
-            HeapDijkstra::run(&graph_matrix, VertexId(0)).unwrap().distances,
+            HeapDijkstra::run(&graph_matrix, VertexId(0))
+                .unwrap()
+                .distances,
             expected
         );
         assert_eq!(
-            LinearDijkstra::run(&graph_list, VertexId(0)).unwrap().distances,
+            LinearDijkstra::run(&graph_list, VertexId(0))
+                .unwrap()
+                .distances,
             expected
         );
         assert_eq!(
-            LinearDijkstra::run(&graph_matrix, VertexId(0)).unwrap().distances,
+            LinearDijkstra::run(&graph_matrix, VertexId(0))
+                .unwrap()
+                .distances,
             expected
         );
     }
