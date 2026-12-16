@@ -4,6 +4,7 @@ use experiment_shared::output::MeasurementKind;
 use experiment_shared::runner::{
     Measurement, REPETITION_COUNT, experiment_plan, run_experiment_plan,
 };
+use experiment_shared::suite::Suite;
 use graph_core::{
     data_model::metrics::{AlgorithmExecutionMetrics, AlgorithmMetrics},
     utils::experiments::algorithm_observer::MetricsAlgorithmObserver,
@@ -42,7 +43,9 @@ impl Measurement for Memory {
 /// Run memory measurements for all graph configurations.
 fn main() -> Result<(), Box<dyn Error>> {
     logging_config::configure_logging();
+    let suite: Suite = Suite::from_args(std::env::args().skip(1))?;
     let directory = run_experiment_plan(
+        suite,
         &experiment_plan(),
         REPETITION_COUNT,
         Path::new(RESULTS_DIRECTORY),

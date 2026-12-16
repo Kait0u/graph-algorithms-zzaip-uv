@@ -29,6 +29,7 @@ use graph_core::{
 };
 
 use crate::output::{MeasurementKind, MeasurementRecord, RunOutput};
+use crate::suite::Suite;
 
 /// Everything needed to generate one sample.
 #[derive(Clone, Copy, Debug)]
@@ -74,7 +75,10 @@ pub fn experiment_plan() -> Vec<SampleSettings> {
 }
 
 /// Execute scenarios sequentially, preserving independent output for each one.
+///
+/// The campaign directory starts with the suite name, then the measurement kind.
 pub fn run_experiment_plan<M: Measurement>(
+    suite: Suite,
     scenarios: &[SampleSettings],
     repetitions: u32,
     results_root: &Path,
@@ -83,7 +87,10 @@ pub fn run_experiment_plan<M: Measurement>(
     if scenarios.is_empty() || repetitions == 0 {
         return Err("The plan and repetition count must be nonempty and positive.".into());
     }
-    let campaign = RunOutput::new(results_root, &format!("{}_plan", measurement.kind().name()))?;
+    let campaign = RunOutput::new(
+        results_root,
+        &format!("{}_{}_plan", suite.name(), measurement.kind().name()),
+    )?;
     for (index, settings) in scenarios.iter().enumerate() {
         log::info!(
             "Scenario {} of {}: vertices={}, density={}, graphs={}.",
@@ -411,9 +418,12 @@ mod tests {
     };
 
     use super::{
-        PreparedGraphPair, SampleSettings, experiment_plan, generate_problems, is_supported,
-        run_algorithm,
+        Measurement, PreparedGraphPair, SampleSettings, experiment_plan, generate_problems,
+        is_supported, run_algorithm, run_experiment_plan,
     };
+    use crate::output::MeasurementKind;
+    use crate::suite::Suite;
+    use graph_core::data_model::metrics::AlgorithmMetrics;
 
     /// The common plan must contain every retained size-density pair exactly once.
     #[test]
@@ -554,6 +564,35 @@ mod tests {
                 }
             }
         }
+    }
+
+    /// Measurement that only runs the algorithm once, for directory-naming tests.
+    struct Probe;
+
+    impl Measurement for Probe {
+        fn kind(&self) -> MeasurementKind {
+            MeasurementKind::Logic
+        }
+
+        fn measure(
+            &self,
+            run: &mut dyn FnMut(Option<&mut MetricsAlgorithmObserver>) -> Result<(), String>,
+        ) -> Result<AlgorithmMetrics, String> {
+            run(None)?;
+            Ok(AlgorithmMetrics::default())
+        }
+    }
+
+    /// The campaign directory starts with the suite name, then the measurement kind.
+    #[test]
+    fn campaign_directory_starts_with_the_suite_name() {
+        let root = std::env::temp_dir().join(format!("suite-naming-{}", std::process::id()));
+        let directory =
+            run_experiment_plan(Suite::General, &[settings()], 1, &root, &Probe).unwrap();
+
+        let name = directory.file_name().unwrap().to_str().unwrap().to_owned();
+        std::fs::remove_dir_all(&root).unwrap();
+        assert!(name.starts_with("general_logic_plan_"), "{name}");
     }
 
     /// Two four-vertex graphs for runner tests.
