@@ -21,12 +21,14 @@ cargo test -p graph-core -- --nocapture
 ## Experiments
 
 ```sh
-cargo run --release -p performance-experiments
-cargo run --release -p logic-experiments
-cargo run --release -p memory-experiments
+cargo run --release -p performance-experiments -- general
+cargo run --release -p logic-experiments -- general
+cargo run --release -p memory-experiments -- general
 ```
 
-Run these separately. They record time, logical operation counts and peak
+The suite name after `--` is required; the programs refuse to start without it.
+`general` is the experiment set of Reports 2 and 3. Run the three programs
+separately. They record time, logical operation counts and peak
 tracked heap allocation, respectively. Each measurement invokes the algorithm
 once; each problem-variant timing series starts with three unmeasured warm-ups,
 followed by all five timed invocations. Each warm-up is logged and produces no
@@ -53,9 +55,10 @@ Bellman–Ford compute single-source distances, and Floyd–Warshall computes
 all-pairs distances. An unreachable A* destination is a valid search result:
 its time, memory and collected counters are retained.
 
-Results are saved under `results/performance_plan_YYYYMMDD_HHMMSS/`,
-`results/logic_plan_YYYYMMDD_HHMMSS/` or
-`results/memory_plan_YYYYMMDD_HHMMSS/`. Each configuration has a separate
+Results are saved under `results/<suite>_performance_plan_YYYYMMDD_HHMMSS/`,
+`results/<suite>_logic_plan_YYYYMMDD_HHMMSS/` or
+`results/<suite>_memory_plan_YYYYMMDD_HHMMSS/`, where `<suite>` is the suite
+given on the command line (for example `general`). Each configuration has a separate
 `scenario_NN_nN_density_Dpct/<run>/` directory, for example
 `scenario_25_n500_density_1pct/`, containing `metadata.csv`, `problems.csv` and
 `measurements.csv`. `skipped.csv` is created only when a variant is skipped;
@@ -80,7 +83,7 @@ The reproducible validation, aggregation and plotting script is documented in
 [`reports/report-3/analysis/README.md`](../reports/report-3/analysis/README.md).
 It reads the three completed campaigns without modifying their CSV files.
 
-`cli`, `demo`, `experiments-rq1` and `experiments-rq2` are placeholders.
+`cli` and `demo` are placeholders.
 
 ## Feasibility pilots
 

@@ -9,8 +9,6 @@ members = [
     "crates/performance-experiments",
     "crates/logic-experiments",
     "crates/memory-experiments",
-    "crates/experiments-rq1",
-    "crates/experiments-rq2",
     "crates/cli",
     "crates/demo",
 ]

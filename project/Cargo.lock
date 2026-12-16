@@ -678,24 +678,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "experiments-rq1"
-version = "0.1.0"
-dependencies = [
- "graph-core",
- "log",
- "logging-config",
-]
-
-[[package]]
-name = "experiments-rq2"
-version = "0.1.0"
-dependencies = [
- "graph-core",
- "log",
- "logging-config",
-]
-
-[[package]]
 name = "fallible-streaming-iterator"
 version = "0.1.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
