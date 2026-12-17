@@ -64,6 +64,14 @@ Dodatkowe rozdziały i dlaczego:
 - **Sprawdzenie wag ujemnych w APSP przez Dijkstrę:** sprawdzamy raz na początku
   APSP, jako część wykonania algorytmu (sekcja „Ustalenia dla PB2”).
 
+- **Rysunek przykładowego grafu:** graf nr 182 z próby (25 wierzchołków,
+  gęstość 5%, ziarno 42), źródło 21 i cel 4, dwa panele z A*: heurystyka 0% i 100%
+  na tym samym problemie. Ścieżka ma 7 łuków, a A* rozwija 13 wierzchołków
+  przy 0% i 7 przy 100% (wszystkie leżą na ścieżce). Graf wybrano ze względu na
+  czytelność, więc to ilustracja, nie przykład reprezentatywny. W raporcie
+  napisać to jednym zdaniem. Dane i rysunek: program `demo` oraz
+  `reports/report-4/analysis/plot_example_graph.py`.
+
 ### Otwarte decyzje
 
 - **Liczniki sprzętowe:** opisać metodę pomiaru czy podać tylko rozumowanie
@@ -105,9 +113,10 @@ Dodatkowe rozdziały i dlaczego:
   w każdej z kolejności i zwalnia go po pomiarze tej kolejności. Algorytm tylko
   iteruje po gotowej sekwencji; nie permutuje niczego w trakcie pomiaru.
 - Zestaw `rq1` zawiera też `BF-LST` z badań głównych (w wynikach `RQ1-BF-LST`)
-  jako odniesienie do R3 na tych samych grafach. Kolejność `RQ1-BF-SRC` jest ta
-  sama co `RQ1-BF-LST`, więc ich liczniki logiczne są identyczne, a różni je
-  tylko struktura w pamięci.
+  jako odniesienie do R3 na tych samych grafach. `RQ1-BF-SRC` i `RQ1-BF-LST`
+  różnią się tylko kolejnością łuków wewnątrz jednego wierzchołka, która nie
+  wpływa na wynik przejścia, więc ich liczniki logiczne są identyczne, a różni je
+  tylko układ w pamięci. Opis zmian w implementacji: `implementation-changes.md`.
 - Ziarno kolejności losowej to ziarno problemów powiększone o numer instancji,
   więc trzy programy pomiarowe budują tę samą listę.
 - Relaksacja, wcześniejsze zakończenie i liczniki jak w obecnym Bellmanie-Fordzie.
