@@ -41,8 +41,11 @@ Dodatkowe rozdziały i dlaczego:
   czterech algorytmów (dodatnie wagi geometryczne). Wagi ujemne są obsłużone
   testami poprawności. W R4 opisać jako świadome zawężenie, w uzasadnieniu
   i ograniczeniach.
-- **Zakres PB2:** ten sam plan konfiguracji co w badaniach głównych (25-500
-  wierzchołków, sześć gęstości).
+- **Zakres PB2:** te same rozmiary (25-500 wierzchołków) i ziarna co w badaniach
+  głównych, ale jedenaście gęstości: dotychczasowe sześć oraz 30%, 40%, 60%, 70%
+  i 80%. Dodatkowe punkty leżą wokół spodziewanego progu gęstości, przy którym
+  wielokrotna Dijkstra może przestać wyprzedzać Floyda-Warshalla (orientacyjny
+  szacunek 60-75% dla 500 wierzchołków, do sprawdzenia pomiarem).
 - **Rozrzut wyników:** liczony na etapie analizy z zachowanych pomiarów R3, bez
   nowych pomiarów. Metoda (kwartyle czy przedziały ufności) do wyboru w analizie.
   R1 zapowiadał 95% przedziały ufności dla średniej, R2 i R3 podają mediany.

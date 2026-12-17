@@ -49,6 +49,11 @@ pub struct SampleSettings {
 const VERTEX_COUNTS: [u16; 5] = [25, 50, 100, 250, 500];
 /// Density levels retained from the Report 1 plan.
 const DENSITIES: [f64; 6] = [0.01, 0.05, 0.20, 0.50, 0.90, 1.0];
+/// Densities of the RQ2 suite: the common ones plus 30, 40, 60, 70 and 80 percent,
+/// which surround the density at which repeated Dijkstra may stop beating Floyd-Warshall.
+const RQ2_DENSITIES: [f64; 11] = [
+    0.01, 0.05, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 1.0,
+];
 const SAMPLE_SIZE: u64 = 200;
 /// Upper bound of the geometric weight multiplier.
 const MAX_WEIGHT_FACTOR: f64 = 1.1;
@@ -59,11 +64,15 @@ pub const REPETITION_COUNT: u32 = 1;
 /// Timed repetitions following an unmeasured warm-up sequence per problem-variant series.
 pub const TIMING_REPETITION_COUNT: u32 = 5;
 
-/// Return the common size-density matrix used by both measurement programs.
-pub fn experiment_plan() -> Vec<SampleSettings> {
+/// Return the size-density matrix of a suite, shared by the three measurement programs.
+pub fn experiment_plan(suite: Suite) -> Vec<SampleSettings> {
+    let densities: &[f64] = match suite {
+        Suite::General | Suite::Rq1 => &DENSITIES,
+        Suite::Rq2 => &RQ2_DENSITIES,
+    };
     let mut scenarios = Vec::new();
     for vertex_count in VERTEX_COUNTS {
-        for density in DENSITIES {
+        for &density in densities {
             scenarios.push(SampleSettings {
                 sample_size: SAMPLE_SIZE,
                 vertex_count,
@@ -510,7 +519,7 @@ mod tests {
     /// The common plan must contain every retained size-density pair exactly once.
     #[test]
     fn experiment_plan_matches_report_two_scope() {
-        let scenarios = experiment_plan();
+        let scenarios = experiment_plan(Suite::General);
         assert_eq!(scenarios.len(), 30);
         for vertex_count in [25, 50, 100, 250, 500] {
             for density in [0.01, 0.05, 0.20, 0.50, 0.90, 1.0] {

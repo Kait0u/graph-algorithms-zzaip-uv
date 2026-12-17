@@ -34,8 +34,9 @@ from the main study (`RQ1-BF-LST`) as a reference. The arc lists are built for e
 graph before the measurement. `rq2` compares all-pairs
 shortest paths by running heap Dijkstra on the adjacency list from every vertex
 (`RQ2-APSPDIJK-LST-HEAP`) with Floyd–Warshall on the matrix (`RQ2-FW-MAT`); it uses
-the same plan, seeds and measurements as `general`, and its identifiers carry the
-`RQ2-` prefix. Run the three programs separately. They record time, logical operation counts and peak
+the same sizes, seeds and measurements as `general` with five additional densities
+(30%, 40%, 60%, 70% and 80%) around the expected density threshold, and its
+identifiers carry the `RQ2-` prefix. Run the three programs separately. They record time, logical operation counts and peak
 tracked heap allocation, respectively. Each measurement invokes the algorithm
 once; each problem-variant timing series starts with three unmeasured warm-ups,
 followed by all five timed invocations. Each warm-up is logged and produces no
@@ -46,7 +47,8 @@ The fixed count of three warm-ups is a pragmatic, documented choice informed by
 the observed early-repetition effects, not a guarantee of steady-state timing.
 All five measured repetitions are retained; none is removed after inspection.
 
-All three use the plan in `crates/experiment-shared/src/runner.rs`:
+All three use the plan in `crates/experiment-shared/src/runner.rs`
+(`general` and `rq1`; `rq2` adds the densities listed above):
 
 - 25, 50, 100, 250 and 500 vertices;
 - 1%, 5%, 20%, 50%, 90% and 100% density;

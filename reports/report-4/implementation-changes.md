@@ -18,10 +18,12 @@ dla pytań badawczych i ograniczeniach Raportu 4, a nie gotowym tekstem raportu.
   `general_logic_plan_RRRRMMDD_GGMMSS`. Wyniki z Raportów 2 i 3 mają dawne nazwy bez
   prefiksu, więc analiza R4 musi obsłużyć oba układy.
 - **Usunięto** puste crate'y `experiments-rq1` i `experiments-rq2`.
-- **Plan pomiarowy** jest wspólny dla wszystkich zestawów: 25, 50, 100, 250 i 500
-  wierzchołków, gęstości 1%, 5%, 20%, 50%, 90% i 100%, 200 grafów na konfigurację,
-  te same ziarna i ten sam współczynnik wag. Dzięki temu zestawy `rq1` i `rq2` działają
-  na tych samych grafach co badania główne.
+- **Plan pomiarowy:** 25, 50, 100, 250 i 500 wierzchołków, 200 grafów na konfigurację,
+  te same ziarna i ten sam współczynnik wag we wszystkich zestawach. Zestawy `general`
+  i `rq1` mają gęstości 1%, 5%, 20%, 50%, 90% i 100%, więc `rq1` działa na tych samych
+  grafach co badania główne. Zestaw `rq2` ma jedenaście gęstości: te same sześć oraz
+  30%, 40%, 60%, 70% i 80%, żeby dokładniej znaleźć próg gęstości dla PB2. Grafy dla
+  wspólnych gęstości są takie same jak w pozostałych zestawach.
 - **Pliki:** `suite.rs`, `runner.rs`, trzy `main.rs`, `algorithm_configurations.rs`.
 
 ## 2. Kolejność łuków w Bellmanie-Fordzie (PB1)
