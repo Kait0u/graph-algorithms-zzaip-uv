@@ -141,6 +141,67 @@ pub trait Measurement {
     ) -> Result<AlgorithmMetrics, String>;
 }
 
+/// One scenario's measurement procedure and output, shared by its problem-variant series.
+struct SeriesRunner<'a, M: Measurement> {
+    measurement: &'a M,
+    output: &'a RunOutput,
+    kind: MeasurementKind,
+    repetitions: u32,
+    problem_count: usize,
+}
+
+impl<M: Measurement> SeriesRunner<'_, M> {
+    /// Run one problem-variant series, including its warm-up and all repetitions.
+    fn run(
+        &self,
+        configuration: AlgorithmConfiguration,
+        graph: &PreparedGraphPair,
+        problem: &GraphProblem,
+        problem_id: usize,
+        algorithm_id: &str,
+    ) -> Result<(), Box<dyn Error>> {
+        log::info!("Running {algorithm_id} for problem {}.", problem_id + 1);
+        let mut run = |observer: Option<&mut MetricsAlgorithmObserver>| {
+            run_algorithm(
+                configuration,
+                graph,
+                problem.source,
+                problem.destination,
+                observer,
+            )
+        };
+        let warmup = self.measurement.warm_up(&mut run);
+        for repetition in 1..=self.repetitions {
+            if self.kind == MeasurementKind::Timing {
+                log::info!(
+                    "{algorithm_id}: problem {} of {}, timing repetition {repetition}/{}.",
+                    problem_id + 1,
+                    self.problem_count,
+                    self.repetitions
+                );
+            }
+            let measured = match &warmup {
+                Ok(()) => self.measurement.measure(&mut run),
+                Err(error) => Err(error.clone()),
+            };
+            let (metrics, success, comments) = match measured {
+                Ok(metrics) => (metrics, true, String::new()),
+                Err(error) => (AlgorithmMetrics::default(), false, error),
+            };
+            self.output.write_measurement(&MeasurementRecord {
+                problem_id: problem_id as u64,
+                algorithm_id: algorithm_id.to_owned(),
+                repetition,
+                kind: self.kind,
+                metrics,
+                success,
+                comments,
+            })?;
+        }
+        Ok(())
+    }
+}
+
 /// Run the configured sample and save each repetition.
 pub fn run_experiment<M: Measurement>(
     suite: Suite,
@@ -184,6 +245,13 @@ pub fn run_experiment<M: Measurement>(
         })
         .collect();
 
+    let series = SeriesRunner {
+        measurement,
+        output: &output,
+        kind,
+        repetitions,
+        problem_count: problems.len(),
+    };
     for (problem_id, problem) in problems.iter().enumerate() {
         // Build once per problem, outside every measurement, and share across variants.
         // The random order is seeded per problem, so every program builds the same list.
@@ -192,43 +260,7 @@ pub fn run_experiment<M: Measurement>(
             PreparedGraphPair::new(problem).with_arc_orders(problem, &arc_orders, arc_order_seed);
         for &configuration in &configurations {
             let algorithm_id = suite.algorithm_id(configuration);
-            log::info!("Running {algorithm_id} for problem {}.", problem_id + 1);
-            let mut run = |observer: Option<&mut MetricsAlgorithmObserver>| {
-                run_algorithm(
-                    configuration,
-                    &graph,
-                    problem.source,
-                    problem.destination,
-                    observer,
-                )
-            };
-            let warmup = measurement.warm_up(&mut run);
-            for repetition in 1..=repetitions {
-                if kind == crate::output::MeasurementKind::Timing {
-                    log::info!(
-                        "{algorithm_id}: problem {} of {}, timing repetition {repetition}/{repetitions}.",
-                        problem_id + 1,
-                        problems.len()
-                    );
-                }
-                let measured = match &warmup {
-                    Ok(()) => measurement.measure(&mut run),
-                    Err(error) => Err(error.clone()),
-                };
-                let (metrics, success, comments) = match measured {
-                    Ok(metrics) => (metrics, true, String::new()),
-                    Err(error) => (AlgorithmMetrics::default(), false, error),
-                };
-                output.write_measurement(&MeasurementRecord {
-                    problem_id: problem_id as u64,
-                    algorithm_id: algorithm_id.clone(),
-                    repetition,
-                    kind,
-                    metrics,
-                    success,
-                    comments,
-                })?;
-            }
+            series.run(configuration, &graph, problem, problem_id, &algorithm_id)?;
         }
         log::info!(
             "Completed problem {} of {}.",

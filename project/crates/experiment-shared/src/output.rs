@@ -2,6 +2,7 @@ use std::{
     error::Error,
     fs::{self, File, OpenOptions},
     path::{Path, PathBuf},
+    sync::Mutex,
 };
 
 use chrono::Local;
@@ -49,6 +50,7 @@ pub struct MeasurementRecord {
 
 pub struct RunOutput {
     directory: PathBuf,
+    measurements: Mutex<Option<File>>,
 }
 
 impl RunOutput {
@@ -61,7 +63,10 @@ impl RunOutput {
             Local::now().format("%Y%m%d_%H%M%S")
         ));
         fs::create_dir(&directory)?;
-        Ok(Self { directory })
+        Ok(Self {
+            directory,
+            measurements: Mutex::new(None),
+        })
     }
 
     /// Directory containing this run's CSV files.
@@ -145,7 +150,28 @@ impl RunOutput {
             "success" => [record.success],
             "comments" => [record.comments.as_str()]
         )?;
-        self.write("measurements.csv", &mut frame, true)
+        // Keep the file open across records, but write each row immediately as before.
+        // Rebuilding the DataFrame retains Polars' existing CSV formatting.
+        let mut measurements = self
+            .measurements
+            .lock()
+            .map_err(|_| "The measurement writer lock is poisoned.")?;
+        let write_header = if measurements.is_none() {
+            let path = self.directory.join("measurements.csv");
+            let write_header = !path.exists();
+            let file = OpenOptions::new().create(true).append(true).open(path)?;
+            *measurements = Some(file);
+            write_header
+        } else {
+            false
+        };
+        let writer = measurements
+            .as_mut()
+            .expect("The measurement file was just opened.");
+        CsvWriter::new(writer)
+            .include_header(write_header)
+            .finish(&mut frame)?;
+        Ok(())
     }
 
     /// Write a frame, adding a header only when creating a CSV.
