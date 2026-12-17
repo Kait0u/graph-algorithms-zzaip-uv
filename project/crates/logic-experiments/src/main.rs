@@ -43,7 +43,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let suite: Suite = Suite::from_args(std::env::args().skip(1))?;
     let directory = run_experiment_plan(
         suite,
-        &experiment_plan(),
+        &experiment_plan(suite),
         REPETITION_COUNT,
         Path::new(RESULTS_DIRECTORY),
         &Logic,
