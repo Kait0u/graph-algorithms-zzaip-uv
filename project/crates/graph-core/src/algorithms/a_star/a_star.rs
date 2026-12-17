@@ -87,7 +87,7 @@ impl LinearAstar {
                 return Ok(result);
             }
 
-            observer.on_vertex_expanded();
+            observer.on_vertex_expanded(current_id);
             for arc in graph.outgoing_arcs(current_id) {
                 observer.on_datastructure_op();
                 let arc_destination_id = arc.destination;
@@ -240,7 +240,7 @@ impl HeapAstar {
             }
 
             // Count only vertices whose outgoing arcs are examined (even if there are none)
-            observer.on_vertex_expanded();
+            observer.on_vertex_expanded(entry.vertex_id);
 
             for arc in graph.outgoing_arcs(entry.vertex_id) {
                 observer.on_datastructure_op();
