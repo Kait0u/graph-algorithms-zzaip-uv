@@ -5,6 +5,7 @@ edition.workspace = true
 
 [dependencies]
 graph-core = { path = "../graph-core" }
+experiment-shared = { path = "../experiment-shared" }
 
 # Logging
 logging-config = { path = "../logging-config" }

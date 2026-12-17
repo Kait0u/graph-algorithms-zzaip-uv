@@ -11,6 +11,14 @@ impl IntCoords2D {
 
     // [INSTANCE FUNCTIONS]
 
+    pub fn x(&self) -> i32 {
+        self.x
+    }
+
+    pub fn y(&self) -> i32 {
+        self.y
+    }
+
     pub fn euclidean_distance(&self, other: &Self) -> f64 {
         let dx = f64::from(other.x) - f64::from(self.x);
         let dy = f64::from(other.y) - f64::from(self.y);
