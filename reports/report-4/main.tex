@@ -33,27 +33,28 @@ Istotną częścią raportu będzie odpowiedź na dwa pytania badawcze postawion
 % eksperymenty dla pytań badawczych. Zapowiedź układu raportu.
 
 \reportchapter{Eksperymenty dla pytań badawczych}
-% Rozdział o nowych implementacjach i pomiarach, analogiczny do rozdziału 5
-% Raportu 3. Wymagane, bo PB1 i PB2 nie mają jeszcze danych (crate'y
-% experiments-rq1 i experiments-rq2 są pustymi szkieletami).
+% Rozdział o wykonanych eksperymentach rq1 i rq2: konfiguracje, metoda,
+% granice pomiaru i sposób agregacji. Interpretacja wyników i odpowiedzi
+% na PB1 i PB2 są w osobnym rozdziale.
 \PlaceholderNote
 
 \section{Kolejność przetwarzania łuków w~algorytmie Bellmana-Forda (PB1)}
-% Scenariusz z Raportu 1: kolejność pierwotna z generatora, odwrócona
-% i losowo przetasowana, na tych samych instancjach i ze wspólnym źródłem.
-% Miary: liczba iteracji (główna), liczba aktualizacji, czas.
-% Opis implementacji wariantów kolejności (krótki listing) i planu pomiarów.
+% Osiem kolejności łuków i BF-LST jako odniesienie, na tych samych
+% instancjach i ze wspólnym źródłem. Miary: iteracje, czas oraz liczniki
+% uzupełniające. Przygotowanie kolejności przed pomiarem, a nie w nim.
 \PlaceholderNote
 
 \section{Wielokrotna Dijkstra wobec Floyda-Warshalla dla APSP (PB2)}
-% Scenariusz z Raportu 1: |V| wywołań Dijkstry (lista + kopiec) wobec jednego
-% wykonania Floyda-Warshalla; granica pomiaru: pełna macierz odległości wraz
-% z inicjalizacją. Miary: czas i pamięć w zależności od gęstości i rozmiaru.
+% Zestaw rq2: |V| wywołań Dijkstry (lista + kopiec) wobec jednego
+% wykonania Floyda-Warshalla. Jedenaście gęstości i pięć rozmiarów.
+% Granica pomiaru: pełny wynik APSP wraz z inicjalizacją, bez
+% przygotowania reprezentacji grafu. Miary główne: czas i pamięć.
 \PlaceholderNote
 
 \section{Pomiar i~agregacja}
-% Ta sama procedura co w Raporcie 3 (rozgrzewki, mediana median), chyba że
-% uzasadniona zmiana. Środowisko: odesłanie do Raportu 2, tylko różnice.
+% Trzy rozgrzewki serii, pięć powtórzeń czasu, mediana powtórzeń dla
+% instancji, mediana po instancjach. Ilorazy sparowane na tych samych
+% problemach. Środowisko: podać tylko potwierdzone parametry nowej kampanii.
 \PlaceholderNote
 
 \reportchapter{Końcowe zestawienie wyników}
@@ -96,8 +97,7 @@ Istotną częścią raportu będzie odpowiedź na dwa pytania badawcze postawion
 % Gdzie czas nie podąża za liczbą operacji: maksimum czasu przy gęstości 50%
 % w wariantach macierzowych (notatki: przewidywanie skoków), różnica czasu
 % kopcowej Dijkstry dla listy i macierzy przy niemal identycznych licznikach.
-% Decyzja: opisać metodę pomiaru liczników sprzętowych czy podać tylko
-% rozumowanie (patrz notes.md).
+% Liczniki sprzętowe pozostają poza podstawowym planem R4 (notes.md).
 \PlaceholderNote
 
 \reportchapter{Wpływ rozmiaru i~gęstości grafu}
@@ -157,10 +157,10 @@ Istotną częścią raportu będzie odpowiedź na dwa pytania badawcze postawion
 
 \reportchapter{Wizualizacja przykładowego grafu i~najkrótszej ścieżki}
 % Wymaganie: wizualizacja przykładowego grafu i znalezionej ścieżki.
-% Propozycja: graf z próby (współrzędne z generatora), ścieżka znaleziona
-% przez A* oraz zaznaczone wierzchołki rozwinięte przy H000 i H100.
-% Wymaga małego programu eksportującego graf i wynik (crate'y cli i demo
-% są pustymi szkieletami).
+% Gotowy graf nr 182 z próby 25 wierzchołków i 5% gęstości, ścieżka
+% A* i wierzchołki rozwinięte przy H000 i H100 na tym samym problemie.
+% Eksport przez program demo, rysunek w figures/example-graph.pdf.
+% Zaznaczyć, że to ilustracja dobrana dla czytelności.
 \PlaceholderNote
 
 \reportchapter{Odpowiedzi na~pytania badawcze}

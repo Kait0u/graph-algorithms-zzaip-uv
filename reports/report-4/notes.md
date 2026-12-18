@@ -1,6 +1,6 @@
 # Notatki do Raportu 4
 
-## Struktura i prace wymagane przed pisaniem
+## Struktura i stan prac
 
 Struktura rozdziałów jest w `main.tex` (komentarze przy sekcjach). Mapowanie
 wymagań z PDF-u:
@@ -18,22 +18,26 @@ wymagań z PDF-u:
 
 Dodatkowe rozdziały i dlaczego:
 
-- **Eksperymenty dla pytań badawczych:** PB1 i PB2 nie mają danych; trzeba je
-  zaimplementować i zmierzyć.
+- **Eksperymenty dla pytań badawczych:** PB1 i PB2 mają już kompletne kampanie
+  `rq1` i `rq2`. W tym rozdziale opisać warianty, metodę i granice pomiaru,
+  a wyniki zinterpretować w rozdziale z odpowiedziami na pytania badawcze.
 - **Porównanie algorytmów w obrębie typów zadań:** uwaga metodologiczna z Raportu 1
   (porównywać algorytmy rozwiązujące to samo zadanie).
 
-### Prace implementacyjne
+### Stan implementacji i analizy
 
-1. **PB1:** Bellman-Ford przechodzący po liście łuków przygotowanej przed pomiarem
+1. **PB1:** Bellman-Ford przechodzi po liście łuków przygotowanej przed pomiarem
    w kilku kolejnościach (zestaw `rq1` w istniejących programach pomiarowych).
-   Szczegóły w sekcji „Ustalenia dla PB1”.
-2. **PB2:** APSP przez |V| wywołań Dijkstry (lista + kopiec) wobec Floyda-Warshalla
-   (zestaw `rq2` w tych samych programach).
-3. **Wizualizacja:** program eksportujący przykładowy graf ze współrzędnymi,
-   ścieżkę A* i rozwinięte wierzchołki (crate'y `cli` i `demo` są puste).
-4. **Analiza:** dopasowanie wykładników w skali log-log, mapa przewagi
+   Zebrano pełne wyniki. Szczegóły w sekcji „Ustalenia dla PB1”.
+2. **PB2:** APSP przez |V| wywołań Dijkstry (lista + kopiec) porównano
+   z Floydem-Warshallem w zestawie `rq2`. Zebrano pełne wyniki.
+3. **Wizualizacja:** program `demo` wyeksportował przykładowy graf,
+   ścieżkę A* i rozwinięte wierzchołki. Rysunek jest już przygotowany.
+4. **Dalsza analiza:** dopasowanie wykładników w skali log-log, mapa przewagi
    reprezentacji, analityczne oszacowanie pamięci listy i macierzy.
+   Wstępna kontrola i interpretacja danych PB1 i PB2:
+   `analysis-review.md`. Przed przeniesieniem liczb do `main.tex`
+   utrwalić agregację w odtwarzalnym skrypcie.
 
 ### Podjęte decyzje
 
@@ -43,12 +47,19 @@ Dodatkowe rozdziały i dlaczego:
   i ograniczeniach.
 - **Zakres PB2:** te same rozmiary (25-500 wierzchołków) i ziarna co w badaniach
   głównych, ale jedenaście gęstości: dotychczasowe sześć oraz 30%, 40%, 60%, 70%
-  i 80%. Dodatkowe punkty leżą wokół spodziewanego progu gęstości, przy którym
-  wielokrotna Dijkstra może przestać wyprzedzać Floyda-Warshalla (orientacyjny
-  szacunek 60-75% dla 500 wierzchołków, do sprawdzenia pomiarem).
+  i 80%. Pomiar wykazał, że granica przewagi zależy od rozmiaru grafu.
+  Przy 250 i 500 wierzchołkach wielokrotna Dijkstra pozostała szybsza
+  według mediany sparowanych czasów także przy 100% gęstości.
+  Wcześniejszy szacunek progu 60-75% dla 500 wierzchołków nie potwierdził się.
 - **Rozrzut wyników:** liczony na etapie analizy z zachowanych pomiarów R3, bez
   nowych pomiarów. Metoda (kwartyle czy przedziały ufności) do wyboru w analizie.
   R1 zapowiadał 95% przedziały ufności dla średniej, R2 i R3 podają mediany.
+- **Profil aktualizacji w PB1:** nie zapisujemy liczby aktualizacji osobno
+  w każdym przejściu. Do analizy używamy liczby iteracji i łącznej liczby
+  aktualizacji.
+- **Liczniki sprzętowe:** nie włączamy osobnego badania do podstawowego planu R4.
+  Zachowujemy istniejące materiały jako możliwy dodatek, jeśli później
+  zdecydujemy się wyjaśnić nimi zachowanie wariantów macierzowych.
 
 - **Organizacja programów:** trzy programy pomiarowe (czas, liczniki logiczne,
   pamięć) zostają, bo pomiar pamięci musi działać w osobnym procesie.
@@ -75,12 +86,11 @@ Dodatkowe rozdziały i dlaczego:
   napisać to jednym zdaniem. Dane i rysunek: program `demo` oraz
   `reports/report-4/analysis/plot_example_graph.py`.
 
-### Otwarte decyzje
-
-- **Liczniki sprzętowe:** opisać metodę pomiaru czy podać tylko rozumowanie
-  (sekcja poniżej).
-- **Profil aktualizacji w PB1:** czy zapisywać liczbę aktualizacji w każdym
-  przejściu (patrz „Ustalenia dla PB1”).
+- **Pełne kampanie:** wszystkie sześć kampanii `rq1` i `rq2` ukończono
+  (łącznie 532 000 udanych rekordów) i zapisano w commicie `02df6d4`.
+  Wspólne konfiguracje mają zgodne listy problemów, również z kampanią R3.
+  Surowe wyniki są w `project/results/`, a robocze obserwacje
+  i plan ich opracowania w `analysis-review.md`.
 
 ## Ustalenia dla PB1
 
@@ -96,9 +106,8 @@ Dodatkowe rozdziały i dlaczego:
   strukturach i pamięć.
 - Liczba iteracji obejmuje ostatnie przejście bez zmian, więc dla osiągalnych
   wierzchołków wynosi co najmniej 2.
-- **Do decyzji:** profil aktualizacji w każdym przejściu. Zdanie z tabeli R1 jest
-  wieloznaczne i nie wymaga go wprost. Wymagałby rozszerzenia obserwatora
-  i formatu wyników tylko w programie PB1.
+- Nie zbieramy profilu aktualizacji w poszczególnych przejściach. Zdanie z tabeli
+  R1 jest wieloznaczne i nie wymaga go wprost.
 
 ### Realizacja
 
@@ -113,13 +122,17 @@ Dodatkowe rozdziały i dlaczego:
   `ordered_arcs`); `ArcList` nie zna kryteriów sortowania. Wszystkie kolejności
   zaczynają od łuków posortowanych po (początek, koniec).
 - Dla każdej instancji, przed pomiarem i poza nim, runner buduje graf `ArcList`
-  w każdej z kolejności i zwalnia go po pomiarze tej kolejności. Algorytm tylko
-  iteruje po gotowej sekwencji; nie permutuje niczego w trakcie pomiaru.
+  w każdej z ośmiu kolejności. Wszystkie przygotowane listy pozostają
+  dostępne podczas pomiarów wariantów tej instancji i są zwalniane dopiero
+  po jej zakończeniu. Algorytm tylko iteruje po gotowej sekwencji,
+  nie permutuje niczego w trakcie pomiaru.
 - Zestaw `rq1` zawiera też `BF-LST` z badań głównych (w wynikach `RQ1-BF-LST`)
-  jako odniesienie do R3 na tych samych grafach. `RQ1-BF-SRC` i `RQ1-BF-LST`
-  różnią się tylko kolejnością łuków wewnątrz jednego wierzchołka, która nie
-  wpływa na wynik przejścia, więc ich liczniki logiczne są identyczne, a różni je
-  tylko układ w pamięci. Opis zmian w implementacji: `implementation-changes.md`.
+  jako odniesienie do R3 na odpowiadających im instancjach. `RQ1-BF-SRC`
+  korzysta z listy łuków, a `RQ1-BF-LST` z listy sąsiedztwa.
+  Ich liczniki logiczne są identyczne na wszystkich 6000 sparowanych
+  instancjach, ale zmierzone czasy się różnią. Nie przypisujemy tej
+  różnicy jednej niezweryfikowanej przyczynie. Opis zmian w implementacji:
+  `implementation-changes.md`.
 - Ziarno kolejności losowej to ziarno problemów powiększone o numer instancji,
   więc trzy programy pomiarowe budują tę samą listę.
 - Relaksacja, wcześniejsze zakończenie i liczniki jak w obecnym Bellmanie-Fordzie.
@@ -161,8 +174,9 @@ Uwagi:
 ### Miary i plan
 
 - Miary główne: czas i pamięć. Uzupełniająco liczniki logiczne (jak w R1 dla PB2).
-- Ten sam plan konfiguracji co w badaniach głównych (25-500 wierzchołków, sześć
-  gęstości, 200 grafów na konfigurację).
+- Te same rozmiary (25-500 wierzchołków), ziarna i liczba 200 grafów
+  na konfigurację co w badaniach głównych, ale jedenaście gęstości
+  (wspólne sześć oraz 30%, 40%, 60%, 70% i 80%).
 - Porównanie: |V| wywołań Dijkstry z kopcem na liście sąsiedztwa (`RQ2-APSPDIJK-LST-HEAP`)
   wobec Floyda-Warshalla na macierzy (`RQ2-FW-MAT`).
 
@@ -260,11 +274,12 @@ Drugi przebieg dał prawie identyczne wartości.
   efektów sprzętowych.
 - Badanie nie jest częścią oddawanego kodu.
 
-### Pomysł na Raport 4
+### Możliwy dodatek do Raportu 4
 
-Wykorzystać jako przykład, że liczba operacji logicznych nie przekłada się
-wprost na czas: koszt pojedynczej operacji zależy od przewidywalności skoków.
-Rozważyć, czy opisać metodę badania, czy przedstawić tylko jako hipotezę.
+Na razie nie uwzględniamy osobnego badania liczników sprzętowych w R4. Zachowujemy
+je jako możliwy dodatek o zależności między liczbą operacji logicznych a czasem.
+Jeśli z niego skorzystamy, trzeba będzie odróżnić wyniki pomiaru od hipotezy
+dotyczącej przyczyny obserwowanego efektu.
 
 ## Kolejne wykonania tej samej instancji
 
