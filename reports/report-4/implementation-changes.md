@@ -76,10 +76,12 @@ używają sortowania stabilnego, więc remisy zostają ułożone po (początek, 
   Do 50% gęstości generator losuje łuki, więc ich kolejność jest losowa (sprawdzono
   na próbach: grafy poniżej 50% prawie nigdy nie są posortowane), a przy 90% i 100%
   łuki są posortowane. Dlatego kolejność wyjściową zdefiniowano wprost jako `SRC`.
-- Liczniki logiczne `RQ1-BF-SRC` i `RQ1-BF-LST` są identyczne. Różnią się tylko kolejnością
-  łuków wewnątrz jednego wierzchołka (u listy sąsiedztwa zależy ona od generatora),
-  a łuki wychodzące z tego samego wierzchołka w jednym przejściu nie wpływają na siebie.
-  Różnić je może więc tylko układ w pamięci, czyli czas.
+- Liczniki logiczne `RQ1-BF-SRC` i `RQ1-BF-LST` są identyczne na wszystkich
+  6000 sparowanych instancjach. `SRC` korzysta z listy łuków, a `LST`
+  z listy sąsiedztwa. Kolejność łuków wewnątrz jednego wierzchołka
+  może się różnić, lecz nie zmienia liczników relaksacji w tej próbie.
+  Czas wykonania jest różny. Same pomiary nie rozstrzygają,
+  jaki jest udział układu danych i innych cech wykonania.
 
 ## 3. Wszystkie pary najkrótszych ścieżek przez wielokrotną Dijkstrę (PB2)
 
@@ -141,4 +143,8 @@ używają sortowania stabilnego, więc remisy zostają ułożone po (początek, 
   a przy wadze ujemnej zgłasza błąd.
 - Trzy programy pomiarowe uruchomiono krótko dla `rq1` i `rq2`: wszystkie konfiguracje dają
   wyniki bez błędów, a identyfikatory mają właściwe prefiksy.
-- Nie przeprowadzono jeszcze pełnych kampanii pomiarowych dla `rq1` i `rq2`.
+- Przeprowadzono sześć pełnych kampanii dla `rq1` i `rq2`, po trzy rodzaje
+  pomiaru na zestaw. Ich 532 000 rekordów nie zawiera błędów wykonania.
+  Surowe CSV zapisano w commicie `02df6d4`. Wspólne 30 konfiguracji mają
+  identyczne listy problemów w sześciu przebiegach i w kampanii R3.
+  Wstępne wyniki i plan dalszej analizy: `reports/report-4/analysis-review.md`.
