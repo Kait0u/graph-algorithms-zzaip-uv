@@ -16,12 +16,21 @@
 % i źródło danych; usunąć je po napisaniu treści.
 
 \reportchapter{Wprowadzenie}
+
+Raport 4 jest ostatnim z~cyklu raportów dotyczących projektu algorytmicznego poświęconego badaniu algorytmów najkrótszej ścieżki. W~poprzednich trzech raportach opisano kolejne etapy prac:
+\begin{itemize}
+	\item \textbf{Raport 1:} przygotowano opracowanie podstaw teoretycznych zagadnień grafowych oraz algorytmów najkrótszej ścieżki rozwiązujących problemy typu SSSP, SPSP oraz APSP. Wiedza zgromadzona w~tym raporcie stanowiła punkt wyjścia dla~prac implementacyjnych oraz~późniejszych prac analitycznych.
+	\item \textbf{Raport 2:} rozpoczęto prace implementacyjne. Ograniczono się początkowo do dwóch algorytmów SSSP, algorytmu Dijkstry oraz Bellmana-Forda. Przygotowano także pierwszą wersję pętli realizującej eksperymenty oraz aparatury do zbierania danych pomiarowych.
+	\item \textbf{Raport 3:} kontynuowano prace implementacyjne, poszerzając repertuar algorytmów o algorytm A* (SPSP) oraz Floyda-Warshalla (APSP). Ponadto, usprawniono mechanizm generowania prób badawczych, który następnie wykorzystano do~zebrania danych ze~standardowych przebiegów, które zaplanowano w Raporcie 1, a~urealniono w~Raporcie~2.
+\end{itemize}
+Niniejszy raport skupi się na~bardziej szczegółowej analizie zebranych danych. Wyniki zostaną zestawione z~materiałem teoretycznym opracowanym we~wcześniejszych fazach prac, aby ocenić ich zgodność z~przewidywaniami.
+
+Istotną częścią raportu będzie odpowiedź na dwa pytania badawcze postawione w~Raporcie~1, których rozstrzygnięcie stanowi jeden z~głównych celów tego projektu. Pierwsze dotyczy wpływu kolejności przetwarzania łuków na działanie algorytmu Bellmana-Forda, a~drugie warunków przewagi wielokrotnie uruchamianego algorytmu Dijkstry nad algorytmem Floyda-Warshalla w~problemie APSP.
 % Cel Raportu 4: końcowa analiza porównawcza i odpowiedzi na PB1 i PB2.
 % Krótko: co zrobiono w Raportach 1-3 (bez powtarzania opisów implementacji).
 % Źródła danych: kampania z Raportu 3 (30 konfiguracji, 27 wariantów,
 % 3 rozgrzewki + 5 pomiarów czasu, liczniki i pamięć jednokrotnie) oraz nowe
 % eksperymenty dla pytań badawczych. Zapowiedź układu raportu.
-\PlaceholderNote
 
 \reportchapter{Eksperymenty dla pytań badawczych}
 % Rozdział o nowych implementacjach i pomiarach, analogiczny do rozdziału 5
