@@ -43,6 +43,13 @@ ponowne użycie sprawdzonego wejścia przy rysowaniu wykresów, bez ponownego
 łączenia walidacji z kodem graficznym. Skrypt nie wykonuje pomiarów,
 nie buduje raportu ani nie uruchamia testów projektu.
 
+Obecna wersja zapisuje 2170 agregatów i 380 porównań sparowanych.
+Dla czasu PB1 porównuje każdą z ośmiu pozostałych kolejności łuków
+z kolejnością `SRC` na tych samych 200 instancjach w każdym scenariuszu.
+Porównanie pamięci `SRC/BFS` pozostaje bez zmian. Czas przygotowania
+kolejności, w tym przejścia BFS i sortowania, nie należy do zmierzonego
+czasu Bellmana-Forda.
+
 Można wskazać inne położenie repozytorium lub katalogu wyników:
 
 ```sh
@@ -66,3 +73,47 @@ uv run --no-project --offline --python /usr/bin/python3 \
 Wynik to `reports/report-4/figures/example-graph.pdf`. Rysunek jest
 ilustracją wybraną dla czytelności, a nie reprezentatywną próbką.
 Analiza PB1/PB2 nie używa Matplotliba.
+
+## Wykresy wyników
+
+Po wykonaniu analizy odtwórz cztery wykresy wektorowe:
+
+```sh
+uv run --no-project --offline --python /usr/bin/python3 \
+  reports/report-4/analysis/plot_results.py
+```
+
+Wymagany jest Matplotlib dostępny w wybranym interpreterze. Skrypt zapisuje
+pliki PDF w `reports/report-4/figures/`:
+
+- `results-rq1-arc-order.pdf`: liczba iteracji i mediana sparowanych
+  ilorazów czasu dla dziewięciu kolejności łuków, przy 500 wierzchołkach,
+- `results-rq2-time-ratio.pdf`: mediana sparowanych ilorazów czasu
+  wielokrotnej Dijkstry i Floyda-Warshalla dla pięciu rozmiarów
+  i jedenastu gęstości,
+- `results-rq2-selected-times.pdf`: mediany bezwzględnych czasów obu
+  algorytmów przy 100 i 500 wierzchołkach,
+- `results-representation-map.pdf`: mapa pięciu par macierz/lista
+  z osobnej kampanii Raportu 3, przy pięciu rozmiarach i sześciu
+  gęstościach.
+
+Mapa przedstawia **iloraz dwóch median** czasu, macierz/lista, dla kohorty
+`all` z `reports/report-3/data/aggregates.csv`. To inna statystyka
+niż **mediana 200 ilorazów sparowanych** użyta dla PB1 i PB2. Kolor
+na mapie ma wspólną skalę logarytmiczną dla pięciu par, nasyconą
+przy czterokrotnej przewadze. Tekst w komórce podaje rzeczywisty iloraz
+zaokrąglony tylko do prezentacji. Wykresy nie łączą w ranking algorytmów
+rozwiązujących różne zadania SPSP, SSSP i APSP.
+
+Opcjonalny podgląd PNG można zapisać poza repozytorium:
+
+```sh
+uv run --no-project --offline --python /usr/bin/python3 \
+  reports/report-4/analysis/plot_results.py \
+  --previews /tmp/opencode/report4-figures
+```
+
+Pozostałe wykresy czasu, pamięci i wpływu heurystyki z Raportu 3
+znajdują się w `reports/report-3/figures/`. Osobny dwupanelowy rysunek
+jednego grafu z tą samą parą S–T i heurystykami H000/H100 pozostaje
+w `reports/report-4/figures/example-graph.pdf`.
