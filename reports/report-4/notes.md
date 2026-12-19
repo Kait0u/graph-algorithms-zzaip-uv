@@ -33,11 +33,12 @@ Dodatkowe rozdziały i dlaczego:
    z Floydem-Warshallem w zestawie `rq2`. Zebrano pełne wyniki.
 3. **Wizualizacja:** program `demo` wyeksportował przykładowy graf,
    ścieżkę A* i rozwinięte wierzchołki. Rysunek jest już przygotowany.
-4. **Dalsza analiza:** dopasowanie wykładników w skali log-log, mapa przewagi
-   reprezentacji, analityczne oszacowanie pamięci listy i macierzy.
-   Wstępna kontrola i interpretacja danych PB1 i PB2:
-   `analysis-review.md`. Przed przeniesieniem liczb do `main.tex`
-   utrwalić agregację w odtwarzalnym skrypcie.
+4. **Dalsza analiza:** walidacja, agregacja PB1/PB2 i mapa przewagi
+   reprezentacji są już wykonane. Skrypty, metoda i dane pochodne są
+   w `analysis/` oraz `data/rq/`, a wykresy w `figures/`.
+   Do opracowania pozostają porównanie wzrostu czasu z teorią i analityczne
+   oszacowanie pamięci wejściowej reprezentacji. Robocza interpretacja
+   danych PB1 i PB2 znajduje się w `analysis-review.md`.
 
 ### Podjęte decyzje
 
@@ -51,8 +52,10 @@ Dodatkowe rozdziały i dlaczego:
   Przy 250 i 500 wierzchołkach wielokrotna Dijkstra pozostała szybsza
   według mediany sparowanych czasów także przy 100% gęstości.
   Wcześniejszy szacunek progu 60-75% dla 500 wierzchołków nie potwierdził się.
-- **Rozrzut wyników:** liczony na etapie analizy z zachowanych pomiarów R3, bez
-  nowych pomiarów. Metoda (kwartyle czy przedziały ufności) do wyboru w analizie.
+- **Rozrzut wyników:** dla PB1 i PB2 zapisano kwartyle sparowanych
+  ilorazów z 200 instancji oraz liczby wygranych, remisów i przegranych.
+  Kwartyle opisują rozrzut instancji, a nie przedział ufności mediany.
+  Dla danych R3 nie wyznaczono nowych przedziałów ufności.
   R1 zapowiadał 95% przedziały ufności dla średniej, R2 i R3 podają mediany.
 - **Profil aktualizacji w PB1:** nie zapisujemy liczby aktualizacji osobno
   w każdym przejściu. Do analizy używamy liczby iteracji i łącznej liczby
@@ -130,9 +133,10 @@ Dodatkowe rozdziały i dlaczego:
   jako odniesienie do R3 na odpowiadających im instancjach. `RQ1-BF-SRC`
   korzysta z listy łuków, a `RQ1-BF-LST` z listy sąsiedztwa.
   Ich liczniki logiczne są identyczne na wszystkich 6000 sparowanych
-  instancjach, ale zmierzone czasy się różnią. Nie przypisujemy tej
-  różnicy jednej niezweryfikowanej przyczynie. Opis zmian w implementacji:
-  `implementation-changes.md`.
+  instancjach, ale zmierzone czasy się różnią. `LST` nie jest dziewiątą
+  kolejnością łuków i tej różnicy nie należy przedstawiać jako efektu
+  porządkowania. Nie przypisujemy jej jednej niezweryfikowanej przyczynie.
+  Opis zmian w implementacji: `implementation-changes.md`.
 - Ziarno kolejności losowej to ziarno problemów powiększone o numer instancji,
   więc trzy programy pomiarowe budują tę samą listę.
 - Relaksacja, wcześniejsze zakończenie i liczniki jak w obecnym Bellmanie-Fordzie.

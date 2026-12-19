@@ -1,7 +1,8 @@
 # Robocza analiza wyników i plan Raportu 4
 
-Stan na 18 grudnia 2026 r. To dokument do dyskusji, nie gotowy tekst raportu
-ani zamiennik danych źródłowych. Wnioski poniżej dotyczą zmierzonych konfiguracji
+Robocza analiza sporządzona 18 grudnia 2026 r., uaktualniona po przygotowaniu
+skryptów i wykresów. To dokument do dyskusji, nie gotowy tekst raportu ani
+zamiennik danych źródłowych. Wnioski poniżej dotyczą zmierzonych konfiguracji
 i opisanej granicy pomiaru.
 
 ## 1. Źródła i sposób czytania liczb
@@ -17,9 +18,10 @@ i opisanej granicy pomiaru.
   interpretować bezwzględnych różnic czasu między kampanią R3 i nowymi
   kampaniami jako skutku zmiany algorytmu.
 - Dla czasu najpierw biorę medianę pięciu powtórzeń **tej samej instancji**,
-  potem medianę po 200 instancjach. Każdy podany iloraz czasów jest medianą
-  **200 ilorazów sparowanych instancji**, a nie ilorazem dwóch median grupowych.
+  potem medianę po 200 instancjach. Ilorazy PB1 i PB2 są medianami
+  **200 ilorazów sparowanych instancji**, a nie ilorazami median grupowych.
   Stąd niewielkie różnice między ilorazem a podanymi obok czasami.
+  Mapa reprezentacji wykorzystuje osobne **ilorazy median** czasu z R3.
   Liczniki i pamięć mają jeden pomiar na instancję. Czasy w tabelach podaję
   w mikrosekundach, pamięć w bajtach.
 - Porównania między wariantami w ramach jednego zestawu obejmują te same
@@ -87,6 +89,8 @@ Istotne doprecyzowania:
    logiczne na wszystkich 6000 sparowanych instancji. Mimo tego `SRC`
    jest w przykładowej tabeli szybszy od `LST`. Jest to różnica wykonania
    wariantów i reprezentacji, nie dowód na zmianę liczby relaksacji.
+   `LST` korzysta z listy sąsiedztwa i nie jest dziewiątą badaną kolejnością
+   łuków.
    Nie przypisywałbym jej bez pomiarów konkretnej przyczyny sprzętowej.
 2. Sortowanie łuków i wyznaczenie kolejności BFS odbywa się **przed pomiarem**.
    Wynik czasu dotyczy uruchomienia algorytmu na gotowej reprezentacji, nie
@@ -152,6 +156,10 @@ kilkudziesięciu mikrosekund, a rozrzut pięciu powtórzeń jest
 znaczny. O granicach przewagi małych grafów warto pisać ostrożnie,
 podając również udział sparowanych przypadków i nie utożsamiając
 nieznacznej różnicy median z uniwersalnym wyborem.
+W szczególności przy `n=50`, 60% mediana ilorazu wynosi 0,994,
+kwartyle 0,893 i 1,083, a Dijkstra wygrywa na 103 z 200 instancji.
+Jest to wynik bliski remisowi. Kwartyle opisują rozrzut instancji,
+nie przedział ufności mediany.
 
 Pamięć pomocnicza jest zbliżona. Przy `n=500`, 100% gęstości mediana
 wynosi 8 048 576 bajtów dla Dijkstry i 8 024 000 bajtów dla
@@ -199,44 +207,31 @@ Rysunek przykładowego grafu jest już przygotowany w
 `reports/report-4/figures/example-graph.pdf` i pozostaje ilustracją,
 nie losowo wybraną reprezentatywną instancją.
 
-## 6. Co zmienić w planie i układzie tekstu
+## 6. Stan wykresów i dalsze kroki
 
-1. **Najpierw odtwarzalna analiza, potem zdania do PDF.** Utrwalić
-   walidację, agregaty dwustopniowe i sparowane porównania w skrypcie
-   oraz plikach pochodnych. Powyższe liczby są wstępną analizą
-   surowych CSV, a nie jeszcze tabelami wygenerowanymi do raportu.
-   Surowych kampanii nie nadpisywać.
-2. **PB1 przedstawić w dwóch miarach.** Wykres lub tabela pokazująca
-   medianę liczby przejść i liczbę sparowanych wygranych, remisów
-   i przegranych wobec `SRC`, a obok czasy wykonania na gotowym grafie.
-   Osobno wyjaśnić różnicę między `SRC` i `LST` przy identycznych
-   licznikach oraz granicę pomiaru dla BFS. Wystarczą reprezentatywne
-   liczby w tekście, pełne dane mogą znaleźć się w dodatku.
-3. **PB2 pokazać jako mapę rozmiar × gęstość.** Wykres ilorazu czasów
-   sparowanych z linią odniesienia równą 1 dla pięciu rozmiarów
-   dobrze pokaże zmianę granicy. Dodać tabelę dla punktów blisko
-   zmiany przewagi oraz wybranych wyników pamięci. Nie rysować
-   „progu 500 wierzchołków”, którego w danych nie ma.
-4. **Nie powtarzać tych samych wyników w kilku rozdziałach.**
-   W `Eksperymentach dla pytań badawczych` opisać metodę,
-   warianty i granicę pomiaru. W `Odpowiedziach na pytania badawcze`
-   podać dane, interpretację i odpowiedź PB1/PB2. W rozdziale
-   `Porównanie algorytmów w obrębie typów zadań` odwołać się do PB2
-   zamiast drugi raz drukować tabelę APSP. Dane główne R3
-   wykorzystywać w osobnych rozdziałach o teorii, gęstości,
-   reprezentacji i A*, z odsyłaczem do jego pełnych tabel.
-5. **Zakres dalszych ustaleń.** Wybrać sposób podawania niepewności
-   blisko granicy, na przykład kwartyle sparowanych ilorazów
-   oraz udział instancji z przewagą, ewentualnie przedział
-   wyznaczony metodą bootstrap na poziomie instancji.
-   Nie potrzebujemy nowych pomiarów, aby zacząć pisać R4.
-   Suplement z licznikami sprzętowymi pozostaje opcjonalny.
+1. **Analiza i wykresy są gotowe.** Zweryfikowane agregaty,
+   porównania sparowane i metoda ich obliczenia są w `data/rq/` i `analysis/`.
+   Raport 4 zawiera rysunki PB1 i PB2, mapę przewagi reprezentacji,
+   wybrane rysunki z R3 oraz przykładowy graf. Surowych kampanii nie
+   nadpisywać.
+2. **Dokończyć opis metody i granic pomiaru.** W rozdziale o eksperymentach
+   opisać warianty PB1/PB2, agregację i wyłączenie przygotowania kolejności
+   BFS z czasu. W rozdziale z odpowiedziami zachować rozdział między ośmioma
+   kolejnościami a wariantem kontrolnym `LST` na liście sąsiedztwa.
+   Przy PB2 punkty bliskie remisowi opisywać z kwartylami i udziałem
+   sparowanych wygranych. Wybrane wyniki pamięci omówić osobno,
+   z zaznaczeniem wyłączenia grafu wejściowego.
+3. **Dokończyć pozostałe rozdziały bez powielania wyników.** W części
+   porównującej algorytmy rozwiązujące APSP odesłać do PB2. Wykresy
+   rozmiaru, gęstości i heurystyki pochodzą z R3. Mapa podaje ilorazy
+   median, a komórka `1,00` może skrywać małą różnicę po zaokrągleniu.
+   Nie łączyć SSSP, SPSP i APSP w jeden ranking.
+4. **Po napisaniu tekstu sprawdzić skład.** Usunąć pozostałe znaczniki
+   `\PlaceholderNote`, sprawdzić położenie rysunków, podpisy i odsyłacze.
 
 ### Uwaga o istniejących notatkach
 
 `reports/report-4/notes.md` i `implementation-changes.md` powstały
-przed pełną kampanią. Zawierają między innymi nieaktualny szacunek
-progu PB2, wzmianki o braku danych oraz opis czasu życia list łuków,
-który trzeba skonfrontować z bieżącym `runner.rs`. Nie poprawiałem
-tych plików, ponieważ są osobnym materiałem roboczym. Przed
-przenoszeniem ich fragmentów do `main.tex` trzeba je zaktualizować.
+przed pełną kampanią. Historyczny szacunek progu PB2 nie potwierdził
+się w wynikach. Opis czasu życia list łuków warto skonfrontować
+z bieżącym `runner.rs` przed wykorzystaniem go w tekście raportu.
