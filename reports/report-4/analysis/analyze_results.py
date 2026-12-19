@@ -28,6 +28,7 @@ from experiment_campaigns import (
     COUNTERS,
     DENSITIES,
     SAMPLE_SIZE,
+    VARIANTS,
     VERTEX_COUNTS,
     LoadedCampaigns,
     Scenario,
@@ -221,6 +222,12 @@ def paired_comparisons(
         metric = "time_ns" if kind == "performance" else "auxiliary_memory_bytes"
         if suite == "rq2":
             comparisons.append(compare_pair(suite, key, metric, values, DIJKSTRA, FLOYD_WARSHALL))
+        elif kind == "performance":
+            for variant in VARIANTS[suite]:
+                if variant != REFERENCE_ARC_ORDER:
+                    comparisons.append(compare_pair(
+                        suite, key, metric, values, variant, REFERENCE_ARC_ORDER,
+                    ))
         else:
             comparisons.append(compare_pair(
                 suite, key, metric, values, REFERENCE_ARC_ORDER, BFS_ARC_ORDER,

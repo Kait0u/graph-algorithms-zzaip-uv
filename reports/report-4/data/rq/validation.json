@@ -56,7 +56,7 @@
   },
   "generated_counts": {
     "aggregates": 2170,
-    "paired_comparisons": 170,
+    "paired_comparisons": 380,
     "iteration_outcomes": 240
   },
   "analysis_environment": {
@@ -65,7 +65,7 @@
     "external_dependencies": []
   },
   "input_sha256": {
-    "reports/report-4/analysis/analyze_results.py": "ced2352fe690ea861dc0913a8aab448d4e51df8c2d85708fe91edda5b13ced9d",
+    "reports/report-4/analysis/analyze_results.py": "714760abdc86adf23df2217a66e4489c5dc796bf8ec41d46fd233ab4a6643d0c",
     "reports/report-4/analysis/experiment_campaigns.py": "255abf7136c8ea608d23e7d66c2c6a4559d8629fcf39f22e0a86472ed7923029",
     "project/results/rq1_logic_plan_20261217_231133/scenario_01_n25_density_1pct/logic_20261217_231133/measurements.csv": "cdd8410ff6c19fee5bc4637fd7d2ceeedf708809c7168a07721e815731789a2e",
     "project/results/rq1_logic_plan_20261217_231133/scenario_01_n25_density_1pct/logic_20261217_231133/metadata.csv": "9c0bca13207a0e24f8aa87bcd662325c18e471b84b8c1a1e3756f34d63264122",
