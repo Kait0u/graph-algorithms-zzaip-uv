@@ -147,4 +147,6 @@ używają sortowania stabilnego, więc remisy zostają ułożone po (początek, 
   pomiaru na zestaw. Ich 532 000 rekordów nie zawiera błędów wykonania.
   Surowe CSV zapisano w commicie `02df6d4`. Wspólne 30 konfiguracji mają
   identyczne listy problemów w sześciu przebiegach i w kampanii R3.
-  Wstępne wyniki i plan dalszej analizy: `reports/report-4/analysis-review.md`.
+  Zweryfikowana analiza i dane pochodne: `reports/report-4/analysis/`
+  oraz `reports/report-4/data/rq/`. Uwagi interpretacyjne:
+  `reports/report-4/analysis-review.md`.

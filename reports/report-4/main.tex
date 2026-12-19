@@ -107,10 +107,35 @@ Istotną częścią raportu będzie odpowiedź na dwa pytania badawcze postawion
 \section{Rozmiar grafu}
 \PlaceholderNote
 
+Zależność czasu od liczby wierzchołków pokazano na rysunku~\ref{fig:r4-time-vertices}, a pamięci pomocniczej na rysunku~\ref{fig:r4-memory-vertices}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{../report-3/figures/results-time-vs-vertices.pdf}
+  \caption{Mediany czasu względem liczby wierzchołków przy gęstości 1\% i 90\% z~Raportu~3. Osie rozmiaru i czasu są logarytmiczne, a panele mają niezależne skale pionowe. Dla A* pokazano H100.}
+  \label{fig:r4-time-vertices}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{../report-3/figures/results-memory-vs-vertices.pdf}
+  \caption{Szczytowa pamięć pomocnicza i wynikowa względem rozmiaru przy gęstości 1\% i 90\% z~Raportu~3. Pomiar nie obejmuje reprezentacji grafu wejściowego. Dla A* pokazano H100.}
+  \label{fig:r4-memory-vertices}
+\end{figure}
+
 \section{Gęstość grafu}
 % W tym niemonotoniczna zależność od gęstości wariantów macierzowych
 % i słaba zależność Floyda-Warshalla od gęstości powyżej 5%.
 \PlaceholderNote
+
+Zależność zmierzonego czasu od gęstości przedstawiono na rysunku~\ref{fig:r4-time-density}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{../report-3/figures/results-time-vs-density.pdf}
+  \caption{Mediany czasu względem gęstości przy 500 wierzchołkach z~Raportu~3. Dla Dijkstry, Bellmana-Forda i A* oś czasu w~$\mu$s jest logarytmiczna, a dla Floyda-Warshalla oś w~ms jest liniowa. Dla A* pokazano H100.}
+  \label{fig:r4-time-density}
+\end{figure}
 
 \section{Osiągalność celu w~grafach rzadkich}
 % Przy 1% cel osiągalny w 4, 2, 5, 161 i 200 przypadkach na 200: wpływ na
@@ -129,7 +154,15 @@ Istotną częścią raportu będzie odpowiedź na dwa pytania badawcze postawion
 \section{Mapa przewagi reprezentacji}
 % Zarezerwowana w Raporcie 3: mapa (rozmiar x gęstość) wskazująca szybszą
 % reprezentację i skalę przewagi dla każdego algorytmu.
-\PlaceholderNote
+Ilorazy median czasu dla tych samych wariantów algorytmu w obu reprezentacjach przedstawiono na rysunku~\ref{fig:r4-representation-map}.
+Lista była szybsza od macierzy we wszystkich pokazanych konfiguracjach Dijkstry i Bellmana-Forda. Dla A* H100 różnice są zwykle znacznie mniejsze i w części konfiguracji przewagę uzyskała macierz. Wartość wyświetlona jako $1{,}00$ może być wynikiem zaokrąglenia niewielkiej różnicy, a nie dokładnym remisem. Mapa opiera się na ilorazach osobnych median z~Raportu~3, nie na medianach sparowanych ilorazów użytych w PB1 i PB2.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figures/results-representation-map.pdf}
+  \caption{Ilorazy median czasu macierz/lista z~osobnej kampanii Raportu~3 dla pięciu rozmiarów i sześciu gęstości. Wartość większa od 1 oznacza przewagę listy. Wspólna logarytmiczna skala koloru nasyca się przy czterokrotnej przewadze, a liczby w komórkach podają rzeczywiste ilorazy zaokrąglone do dwóch miejsc. Nie są to mediany sparowanych ilorazów używane dla PB1 i PB2.}
+  \label{fig:r4-representation-map}
+\end{figure}
 
 \section{Koszt pamięciowy reprezentacji}
 % Raport 3 mierzył pamięć algorytmu bez przygotowanej reprezentacji.
@@ -149,6 +182,15 @@ Istotną częścią raportu będzie odpowiedź na dwa pytania badawcze postawion
 % pamięci mimo mniejszej liczby rozwinięć.
 \PlaceholderNote
 
+Wpływ skali heurystyki na czas i liczbę rozwinięć przedstawiono na rysunku~\ref{fig:r4-astar-heuristic}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{../report-3/figures/results-astar-heuristic.pdf}
+  \caption{Czas i liczba rozwiniętych wierzchołków A* w zależności od skali heurystyki przy 500 wierzchołkach z~Raportu~3. Uwzględniono wyłącznie osiągalne cele, po 200 na 200 w obu konfiguracjach.}
+  \label{fig:r4-astar-heuristic}
+\end{figure}
+
 \section{Jedno źródło: Dijkstra i~Bellman-Ford}
 \PlaceholderNote
 
@@ -163,15 +205,68 @@ Istotną częścią raportu będzie odpowiedź na dwa pytania badawcze postawion
 % Zaznaczyć, że to ilustracja dobrana dla czytelności.
 \PlaceholderNote
 
+Na rysunku~\ref{fig:r4-example-graph} pokazano ten sam graf oraz tę samą parę źródła i celu dla dwóch skal heurystyki.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/example-graph.pdf}
+  \caption{Jeden graf o 25 wierzchołkach i gęstości 5\%, ta sama para S–T i wyniki A* dla H000 oraz H100. Kolorem zaznaczono znalezioną najkrótszą ścieżkę, a liczby w wierzchołkach oznaczają kolejność rozwijania. Graf wybrano dla czytelności ilustracji, nie jako reprezentatywną próbkę.}
+  \label{fig:r4-example-graph}
+\end{figure}
+
 \reportchapter{Odpowiedzi na~pytania badawcze}
 % Wymaganie: odpowiedzi na pytania badawcze z Raportu 1.
-\PlaceholderNote
 
 \section{PB1: kolejność przetwarzania łuków w~algorytmie Bellmana-Forda}
-\PlaceholderNote
+Liczbę iteracji i sparowane ilorazy czasu dla ośmiu kolejności łuków oraz wariantu kontrolnego LST na liście sąsiedztwa przedstawiono na rysunku~\ref{fig:r4-rq1-arc-order}. Wariant SRC jest punktem odniesienia, a wiersz LST nie stanowi dziewiątej reguły porządkowania. Mimo jednakowych liczników logicznych LST i SRC różnią się czasem wykonania, więc ich różnicy nie należy przypisywać samej kolejności łuków.
+
+Kolejność BFS zmniejszyła liczbę iteracji względem SRC na 4309 z 6000 sparowanych grafów, dała 1690 remisów i jeden wynik gorszy. Oznacza to, że kolejność łuków wpływa na zbieżność Bellmana-Forda, ale BFS nie poprawia jej na każdej instancji. Przy 500 wierzchołkach mediana sparowanego ilorazu czasu BFS/SRC wynosi od $0{,}72$ do $0{,}86$ w sześciu badanych gęstościach. Są to czasy uruchomienia na gotowych listach łuków. Nie zmierzono kosztu wyznaczenia kolejności BFS i sortowania, dlatego z tych danych nie wynika przewaga czasu całego procesu od przygotowania grafu do otrzymania wyniku.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/results-rq1-arc-order.pdf}
+  \caption{Mediana liczby iteracji i mediana sparowanych ilorazów czasu wariant/SRC przy 500 wierzchołkach. Osiem wariantów określa kolejność łuków, a LST korzysta z listy sąsiedztwa. Każda komórka obejmuje 200 instancji. Wartość czasu poniżej 1 oznacza przewagę badanego wariantu nad SRC. Przygotowanie kolejności łuków, w tym BFS i sortowanie, nie należy do zmierzonego czasu Bellmana-Forda.}
+  \label{fig:r4-rq1-arc-order}
+\end{figure}
 
 \section{PB2: warunki przewagi wielokrotnej Dijkstry nad Floydem-Warshallem}
-\PlaceholderNote
+Zależność przewagi od rozmiaru i gęstości pokazuje rysunek~\ref{fig:r4-rq2-time-ratio}. Skalę bezwzględnego czasu w dwóch wybranych rozmiarach przedstawia rysunek~\ref{fig:r4-rq2-selected-times}.
+
+Przy 25 wierzchołkach zmiana znaku przewagi w medianie sparowanego ilorazu występuje między zmierzonymi gęstościami 5\% i 20\%, przy 50 między 60\% i 70\%, a przy 100 między 80\% i 90\%. Nie są to dokładnie wyznaczone progi. Przy 250 i 500 wierzchołkach wielokrotna Dijkstra pozostała szybsza według tego kryterium nawet przy 100\% gęstości. Punkty bliskie remisowi wymagają ostrożności. Tabela~\ref{tab:r4-rq2-near-ties} zestawia mediany, kwartyle ilorazów liczonych dla tych samych instancji oraz liczbę grafów, na których szybsza była Dijkstra.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabular}{rrrrrr}
+    \toprule
+    Wierzchołki & Gęstość & Mediana & Kwartyl dolny & Kwartyl górny & Wygrane Dijkstry \\
+    \midrule
+    25  & 20\%  & $1{,}033$ & $0{,}903$ & $1{,}173$ & 90/200 \\
+    50  & 60\%  & $0{,}994$ & $0{,}893$ & $1{,}083$ & 103/200 \\
+    100 & 90\%  & $1{,}008$ & $0{,}983$ & $1{,}038$ & 76/200 \\
+    250 & 100\% & $0{,}945$ & $0{,}935$ & $0{,}970$ & 177/200 \\
+    500 & 100\% & $0{,}963$ & $0{,}938$ & $0{,}993$ & 174/200 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Sparowane ilorazy czasu wielokrotna Dijkstra/Floyd-Warshall dla wybranych konfiguracji PB2. Wartości poniżej 1 oznaczają krótszy czas Dijkstry. Kwartyle opisują rozrzut po instancjach, nie przedział ufności mediany.}
+  \label{tab:r4-rq2-near-ties}
+\end{table}
+
+Przy 50 wierzchołkach i 60\% gęstości iloraz $0{,}994$ oraz 103 wygrane na 200 grafów wskazują na wynik bliski remisowi, a nie wyraźną przewagę. Różnice przy małych grafach trzeba dodatkowo interpretować w kontekście bardzo krótkich czasów wykonania. Wynik przy 500 wierzchołkach i pełnym grafie jest wyraźniejszy w tej próbie, lecz nie stanowi gwarancji przewagi na innym sprzęcie ani dla innych zakresów rozmiarów.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/results-rq2-time-ratio.pdf}
+  \caption{Mediana sparowanych ilorazów czasu wielokrotnej Dijkstry na liście z kopcem i Floyda-Warshalla na macierzy dla pięciu rozmiarów i jedenastu gęstości. Każdy punkt obejmuje 200 tych samych instancji. Iloraz poniżej 1 oznacza przewagę Dijkstry. Linie łączą tylko zmierzone konfiguracje i nie wyznaczają dokładnego progu zmiany przewagi.}
+  \label{fig:r4-rq2-time-ratio}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/results-rq2-selected-times.pdf}
+  \caption{Mediany bezwzględnego czasu rozwiązania APSP przy 100 i 500 wierzchołkach dla wielokrotnej Dijkstry i Floyda-Warshalla. Oś czasu w milisekundach jest logarytmiczna, a panele mają niezależne skale pionowe. Są to mediany czasów wariantów, nie sparowane ilorazy z rysunku~\ref{fig:r4-rq2-time-ratio}.}
+  \label{fig:r4-rq2-selected-times}
+\end{figure}
 
 \reportchapter{Warunki wyboru algorytmu}
 % Wymaganie: wskazanie warunków, w których poszczególne algorytmy są
@@ -192,6 +287,4 @@ Istotną częścią raportu będzie odpowiedź na dwa pytania badawcze postawion
 \reportchapter{Wnioski końcowe}
 \PlaceholderNote
 
-\bibliographystyle{IEEEtran}
-\bibliography{../shared/references}
 \end{document}
