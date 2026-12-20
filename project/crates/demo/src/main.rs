@@ -1,7 +1,7 @@
 //! Exports the example graph for the Report 4 figure.
 //!
 //! The program takes one graph from the 25-vertex, 5% density sample used in the
-//! experiments, runs A* on it with two heuristic scales and writes the graph, the
+//! experiments, runs A* on it with four heuristic scales and writes the graph, the
 //! problem, the found paths and the expanded vertices to CSV files in the directory
 //! given as the first argument.
 
@@ -30,8 +30,10 @@ const RANDOM_SEED: u64 = 42;
 const EXAMPLE_PROBLEM_INDEX: usize = 182;
 
 /// Heuristic scales shown in the figure, with the labels used in the CSV files.
-const HEURISTICS: [(&str, HeuristicScaleFactor); 2] = [
+const HEURISTICS: [(&str, HeuristicScaleFactor); 4] = [
     ("H000", HeuristicScaleFactor::H000),
+    ("H025", HeuristicScaleFactor::H025),
+    ("H050", HeuristicScaleFactor::H050),
     ("H100", HeuristicScaleFactor::H100),
 ];
 

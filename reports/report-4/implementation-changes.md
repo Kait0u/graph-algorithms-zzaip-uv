@@ -114,13 +114,16 @@ używają sortowania stabilnego, więc remisy zostają ułożone po (początek, 
   więc liczniki w pomiarach są bez zmian. Zmiana dotyczy tylko A*, bo tylko on zgłasza
   rozwijanie wierzchołków. Współrzędne wierzchołków dostały metody `x()` i `y()`.
 - **Po co:** rysunek przykładowego grafu wymaga zaznaczenia, które wierzchołki A* rozwinął.
-- **Program `demo`** generuje graf nr 182 z próby (25 wierzchołków, 5%, ziarno 42), uruchamia
-  A* z kopcem z heurystyką 0% i 100% dla tej samej pary źródło i cel i zapisuje graf,
+- **Program `demo`** generuje instancję o indeksie 182 z próby
+  (25 wierzchołków, 5%, ziarno 42), uruchamia A* z kopcem
+  z heurystyką H000, H025, H050 i H100 dla tej samej pary źródła i celu i zapisuje graf,
   ścieżkę i rozwinięte wierzchołki do plików CSV w `reports/report-4/data/example-graph/`.
 - **Skrypt** `reports/report-4/analysis/plot_example_graph.py` rysuje z nich
-  `reports/report-4/figures/example-graph.pdf`.
-- **Wynik:** źródło 21, cel 4, odległość 63, ścieżka z 7 łuków. A* rozwija 13 wierzchołków
-  przy heurystyce 0% i 7 przy 100% (wszystkie leżą na ścieżce).
+  `reports/report-4/figures/example-graph.pdf` dla H000/H025 oraz
+  `reports/report-4/figures/example-graph-h050-h100.pdf` dla H050/H100.
+- **Wynik:** źródło 21, cel 4, odległość 63, ścieżka z 7 łuków. A* rozwija
+  13 wierzchołków przy H000, 9 przy H025, 8 przy H050 i 7 przy H100.
+  Przy H025 poza ścieżką rozwijane są 10 i 22, a przy H050 tylko 10.
 - **Uwaga do tekstu raportu:** graf wybrano ze względu na czytelność, więc to ilustracja,
   a nie przykład reprezentatywny. Liczby rozwinięć dotyczą A* z kopcem, wersja liniowa
   przy remisach mogłaby rozwijać wierzchołki w innej kolejności.

@@ -7,7 +7,9 @@ reports/**/*.log
 reports/**/*.lol
 reports/**/*.out
 reports/**/*.pdf
+!reports/report-4/figures/example-graph-h050-h100.pdf
 reports/**/*.synctex.gz
+reports/**/*.synctex(busy)
 reports/**/*.toc
 __pycache__/
 /AGENTS.MD

@@ -62,16 +62,19 @@ uv run --no-project --offline --python /usr/bin/python3 \
 ## Rysunek przykładowego grafu
 
 Istniejący `plot_example_graph.py` rysuje wcześniej wyeksportowany graf
-z `data/example-graph/`. Do tego rysunku potrzebny jest istniejący
-Matplotlib w wybranym interpreterze Pythona:
+z `data/example-graph/`. Eksport powstaje z programu `demo` dla tej samej
+instancji i czterech skal heurystyki H000, H025, H050 oraz H100. Do rysunków
+potrzebny jest istniejący Matplotlib w wybranym interpreterze Pythona:
 
 ```sh
 uv run --no-project --offline --python /usr/bin/python3 \
   reports/report-4/analysis/plot_example_graph.py
 ```
 
-Wynik to `reports/report-4/figures/example-graph.pdf`. Rysunek jest
-ilustracją wybraną dla czytelności, a nie reprezentatywną próbką.
+Wyniki to `reports/report-4/figures/example-graph.pdf` dla H000/H025
+oraz `reports/report-4/figures/example-graph-h050-h100.pdf` dla H050/H100.
+Obie ilustracje pokazują tę samą instancję wybraną dla czytelności,
+a nie reprezentatywną próbkę.
 Analiza PB1/PB2 nie używa Matplotliba.
 
 ## Wykresy wyników
@@ -87,7 +90,8 @@ Wymagany jest Matplotlib dostępny w wybranym interpreterze. Skrypt zapisuje
 pliki PDF w `reports/report-4/figures/`:
 
 - `results-rq1-arc-order.pdf`: liczba iteracji i mediana sparowanych
-  ilorazów czasu dla dziewięciu kolejności łuków, przy 500 wierzchołkach,
+  ilorazów czasu dla ośmiu kolejności łuków oraz wariantu kontrolnego LST
+  na liście sąsiedztwa, przy 500 wierzchołkach,
 - `results-rq2-time-ratio.pdf`: mediana sparowanych ilorazów czasu
   wielokrotnej Dijkstry i Floyda-Warshalla dla pięciu rozmiarów
   i jedenastu gęstości,
@@ -114,6 +118,5 @@ uv run --no-project --offline --python /usr/bin/python3 \
 ```
 
 Pozostałe wykresy czasu, pamięci i wpływu heurystyki z Raportu 3
-znajdują się w `reports/report-3/figures/`. Osobny dwupanelowy rysunek
-jednego grafu z tą samą parą S–T i heurystykami H000/H100 pozostaje
-w `reports/report-4/figures/example-graph.pdf`.
+znajdują się w `reports/report-3/figures/`. Dwie dwupanelowe ilustracje
+tego samego grafu i pary S–T pokazują kolejno H000/H025 oraz H050/H100.
