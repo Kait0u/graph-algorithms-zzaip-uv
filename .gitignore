@@ -10,6 +10,7 @@ reports/**/*.pdf
 !reports/report-4/figures/example-graph-h050-h100.pdf
 !reports/report-4/figures/results-summary-*.pdf
 !reports/report-4/figures/results-rq2-*-map.pdf
+!reports/report-4/figures/results-rq1-*.pdf
 reports/**/*.synctex.gz
 reports/**/*.synctex(busy)
 reports/**/*.toc

@@ -44,9 +44,9 @@ Przeprowadzono dwa zestawy eksperymentów odpowiadające pytaniom z~Raportu~1. W
 % uzupełniające. Przygotowanie kolejności przed pomiarem, a nie w nim.
 Zbadano pięć rozmiarów grafu: 25, 50, 100, 250 i~500 wierzchołków. Dla każdego rozmiaru zastosowano gęstości 1\%, 5\%, 20\%, 50\%, 90\% i~100\%, co daje 30 konfiguracji. Warianty danej konfiguracji otrzymywały te same grafy i~to samo źródło.
 
-Porównano osiem kolejności łuków. Punktem odniesienia był wariant \texttt{SRC}, w~którym łuki posortowano rosnąco według numeru wierzchołka początkowego, a~przy remisie według końcowego. Dzięki temu punkt odniesienia nie zależał od kolejności łuków zwracanej przez generator, która różniła się między gęstościami. Pozostałe warianty obejmowały odwrócenie tej kolejności (\texttt{REV}), przetasowanie z~ustalonym ziarnem dla każdej instancji (\texttt{RND}), sortowanie malejące i~rosnące według stopnia wychodzącego początku łuku (\texttt{SRCDEG-DESC}, \texttt{SRCDEG-ASC}), analogiczne sortowanie według stopnia wychodzącego jego końca (\texttt{DSTDEG-DESC}, \texttt{DSTDEG-ASC}) oraz sortowanie według liczby łuków dzielących początek łuku od źródła zadania (\texttt{BFS}). W~wariancie \texttt{BFS} łuki wychodzące z~wierzchołków nieosiągalnych od źródła umieszczono na końcu. W~sortowaniach według stopnia i~\texttt{BFS} przy remisie zachowywano kolejność \texttt{SRC}.
+Porównano osiem kolejności łuków. Wszystkie porównania odniesiono do jednej kolejności, w~której łuki posortowano rosnąco według numeru wierzchołka początkowego, a~łuki o~tym samym początku rosnąco według numeru wierzchołka końcowego. W~dalszej części raportu nazywana jest ona \emph{kolejnością odniesienia} (\texttt{SRC}). Ustalone sortowanie sprawia, że punkt odniesienia nie zależy od kolejności łuków zwracanej przez generator, która różniła się między gęstościami. Pozostałe siedem kolejności to kolejność odwrócona, czyli kolejność odniesienia czytana od końca (\texttt{REV}), kolejność losowa, uzyskana przez przetasowanie łuków z~ustalonym ziarnem dla każdej instancji (\texttt{RND}), sortowanie malejące i~rosnące według stopnia wychodzącego początku łuku (\texttt{SRCDEG-DESC}, \texttt{SRCDEG-ASC}), takie samo sortowanie według stopnia wychodzącego końca łuku (\texttt{DSTDEG-DESC}, \texttt{DSTDEG-ASC}) oraz kolejność BFS, w~której łuki uporządkowano według liczby łuków dzielących ich początek od źródła zadania (\texttt{BFS}). W~kolejności BFS łuki wychodzące z~wierzchołków nieosiągalnych od źródła umieszczono na końcu. W~sortowaniach według stopnia i~w~kolejności BFS łuki o~równym kluczu zachowały kolejność odniesienia. Kody w~nawiasach identyfikują warianty w~plikach wyników, a~w~dalszej części raportu używane są nazwy opisowe.
 
-Każdą kolejność zapisano przed pomiarem w~reprezentacji listy łuków. Algorytm Bellmana-Forda przeglądał gotową sekwencję, bez sortowania jej podczas wykonania. Dodatkowo zmierzono wariant \texttt{LST} na liście sąsiedztwa z~Raportu~3, aby porównać jego czas z~wariantami na liście łuków dla tych samych grafów. Głównymi miarami PB1 były liczba przejść po~łukach do~wcześniejszego zakończenia i~czas wykonania. Liczba przejść obejmuje ostatnie przejście, w~którym nie nastąpiła już żadna aktualizacja odległości. Zebrano również liczniki logiczne i~pomiar pamięci. Wyniki czasu nie obejmują przygotowania kolejności łuków, w~tym sortowania ani przejścia BFS.
+Każdą kolejność zapisano przed pomiarem w~reprezentacji listy łuków. Algorytm Bellmana-Forda przeglądał gotową sekwencję, bez sortowania jej podczas wykonania. Dodatkowo zmierzono algorytm Bellmana-Forda na liście sąsiedztwa z~Raportu~3 (\texttt{LST}), aby porównać jego czas z~wariantami na liście łuków dla tych samych grafów. Głównymi miarami PB1 były liczba przejść po~łukach do~wcześniejszego zakończenia i~czas wykonania. Liczba przejść obejmuje ostatnie przejście, w~którym nie nastąpiła już żadna aktualizacja odległości. Zebrano również liczniki logiczne i~pomiar pamięci. Wyniki czasu nie obejmują przygotowania kolejności łuków, w~tym sortowania ani przejścia BFS.
 
 \newpage
 \section{Wielokrotna Dijkstra wobec Floyda-Warshalla dla APSP (PB2)}
@@ -66,11 +66,11 @@ Dla każdej instancji i~każdego wariantu wykonano trzy niemierzone uruchomienia
 
 Dla czasu porównywano te same instancje parami. Obliczano ilorazy:
 \[
-  \frac{T_{\text{wariant}}}{T_{\text{SRC}}}\quad\text{w PB1},
+  \frac{T_{\text{wariant}}}{T_{\text{kolejność odniesienia}}}\quad\text{w PB1},
   \qquad
   \frac{T_{\text{wielokrotna Dijkstra}}}{T_{\text{Floyd-Warshall}}}\quad\text{w PB2}.
 \]
-Iloraz poniżej 1 oznacza krótszy czas wariantu w~liczniku. Dla każdej konfiguracji wyznaczono medianę i~kwartyle 200 ilorazów. Mediana sparowanych ilorazów nie jest na ogół równa ilorazowi osobno podanych median obu wariantów. Dla pamięci sparowano \texttt{SRC} z~\texttt{BFS} w~PB1 oraz wielokrotną Dijkstrę z~Floydem-Warshallem w~PB2. Liczbę iteracji wariantów PB1 zestawiano ze \texttt{SRC} na tych samych instancjach, licząc przypadki poprawy, remisu i~pogorszenia. Kwartyle opisują rozrzut między instancjami, a~nie przedział ufności mediany. Dla PB1 i~PB2 uwzględniono wszystkie zadania bez podziału według osiągalności pojedynczego celu, ponieważ badane algorytmy rozwiązują odpowiednio zadania SSSP i~APSP.
+Iloraz poniżej 1 oznacza krótszy czas wariantu w~liczniku. Dla każdej konfiguracji wyznaczono medianę i~kwartyle 200 ilorazów. Mediana sparowanych ilorazów nie jest na ogół równa ilorazowi osobno podanych median obu wariantów. Dla pamięci sparowano kolejność odniesienia z~kolejnością BFS w~PB1 oraz wielokrotną Dijkstrę z~Floydem-Warshallem w~PB2. Liczbę przejść wariantów PB1 zestawiano z~kolejnością odniesienia na tych samych instancjach, licząc przypadki poprawy, remisu i~pogorszenia. Kwartyle opisują rozrzut między instancjami, a~nie przedział ufności mediany. Dla PB1 i~PB2 uwzględniono wszystkie zadania bez podziału według osiągalności pojedynczego celu, ponieważ badane algorytmy rozwiązują odpowiednio zadania SSSP i~APSP.
 
 Surowe wyniki kampanii \texttt{rq1} i~\texttt{rq2} znajdują się w~\texttt{project/results/}, a~wyniki agregacji w~\texttt{reports/report-4/data/rq/}. Sprawdzono kompletność zapisanych pomiarów, identyfikatory wariantów, jednostki, flagi powodzenia i~zgodność metadanych problemów między kampaniami. Sześć kampanii zawiera łącznie 532\,000 udanych rekordów. Zgodność metadanych i~ustawień generatora nie stanowi jednak niezależnego porównania pełnych definicji grafów. Ponadto stała kolejność wykonywania wariantów i~brak pełnej izolacji stanowiska ograniczają interpretację niewielkich różnic czasu.
 
@@ -194,16 +194,55 @@ Wpływ wyboru wierzchołka również był największy w~grafach rzadkich. Przy 5
 
 \section{Kampania PB1}
 \label{sec:r4-results-rq1}
-Liczbę iteracji i~sparowane ilorazy czasu dla ośmiu kolejności łuków oraz wariantu kontrolnego LST na liście sąsiedztwa przedstawiono na rysunku~\ref{fig:r4-rq1-arc-order}. Wariant SRC jest punktem odniesienia, a~wiersz LST nie stanowi dziewiątej reguły porządkowania. LST i~SRC mają jednakowe liczniki logiczne, ale różnią się czasem wykonania.
+Kampania PB1 objęła te same 30 konfiguracji co kampania benchmarkowa, z~200 grafami w~każdej. Na każdym grafie zmierzono osiem kolejności łuków oraz algorytm Bellmana-Forda na liście sąsiedztwa. Wszystkie porównania odnoszą się do kolejności odniesienia, czyli łuków posortowanych rosnąco według numeru wierzchołka początkowego, a~przy równym początku według numeru wierzchołka końcowego. Pozostałe kolejności zdefiniowano w~rozdziale~2. Rysunki~\ref{fig:r4-rq1-iterations}--\ref{fig:r4-rq1-update-ratio} mają ten sam układ: panel odpowiada rozmiarowi grafu, wiersz wariantowi, a~kolumna gęstości.
 
-Kolejność BFS zmniejszyła liczbę iteracji względem SRC na 4309 z~6000 sparowanych grafów, dała 1690 remisów i~jeden wynik gorszy. Przy 500 wierzchołkach mediana sparowanego ilorazu czasu BFS/SRC wynosi od $0{,}72$ do $0{,}86$ w~sześciu badanych gęstościach. Są to czasy uruchomienia na gotowych listach łuków, bez kosztu wyznaczenia kolejności BFS i~sortowania.
+\subsection{Liczba przejść}
+W~kolejności odniesienia mediana liczby przejść wynosiła od 1 do 8 i~była największa w~dużych grafach rzadkich (rysunek~\ref{fig:r4-rq1-iterations}). Wraz ze wzrostem gęstości malała do 2 lub 3. Przy 25 i~50 wierzchołkach i~gęstości 1\% zwykle już w~pierwszym przejściu nie zmieniła się żadna odległość, więc kolejność łuków nie miała tam na co wpłynąć.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/results-rq1-arc-order.pdf}
-  \caption{Mediana liczby iteracji i mediana sparowanych ilorazów czasu wariant/SRC przy 500 wierzchołkach. Osiem wariantów określa kolejność łuków, a LST korzysta z listy sąsiedztwa. Każda komórka obejmuje 200 instancji. Wartość czasu poniżej 1 oznacza przewagę badanego wariantu nad SRC. Przygotowanie kolejności łuków, w tym BFS i sortowanie, nie należy do zmierzonego czasu Bellmana-Forda.}
-  \label{fig:r4-rq1-arc-order}
+  \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{figures/results-rq1-iterations.pdf}
+  \caption{Kampania PB1: mediana liczby przejść po łukach dla każdej kolejności i~konfiguracji. Liczba obejmuje ostatnie przejście, w~którym nie zmieniła się już żadna odległość. Każda komórka obejmuje 200 grafów.}
+  \label{fig:r4-rq1-iterations}
 \end{figure}
+
+Kolejność BFS była jedyną, która systematycznie zmniejszała liczbę przejść. Na 6000 grafów potrzebowała mniej przejść niż kolejność odniesienia na 4309, tyle samo na 1690 i~więcej tylko na jednym (rysunek~\ref{fig:r4-rq1-iteration-balance}). Tabela~\ref{tab:r4-rq1-bfs-pass-ratio} pokazuje, o~ile mniej. Mediana sparowanego ilorazu liczby przejść wynosiła zwykle od $0{,}60$ do $0{,}80$, czyli kolejność BFS potrzebowała od 20 do 40\% przejść mniej. Najmniejszy iloraz, $0{,}50$, wystąpił przy 50 wierzchołkach i~gęstości 5\% oraz przy 250 wierzchołkach i~gęstości 1\%. Mediana równa 1 wystąpiła tylko przy gęstości 1\% w~grafach do 100 wierzchołków, gdzie kolejność odniesienia kończyła po jednym lub dwóch przejściach, oraz przy 25 wierzchołkach i~gęstości 100\%.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{figures/results-rq1-iteration-balance.pdf}
+  \caption{Kampania PB1: porównanie liczby przejść z~kolejnością odniesienia na tych samych grafach. Górna liczba w~komórce to liczba grafów, na których wariant potrzebował mniej przejść niż kolejność odniesienia, a~dolna liczba grafów, na których potrzebował więcej. Pozostałe z~200 grafów to remisy. Kolor odpowiada różnicy tych dwóch liczb. Niebieski oznacza, że wariant częściej potrzebował mniej przejść, a~pomarańczowy, że częściej potrzebował ich więcej. Listę sąsiedztwa pominięto, ponieważ na każdym grafie wykonała tyle samo przejść co kolejność odniesienia.}
+  \label{fig:r4-rq1-iteration-balance}
+\end{figure}
+
+\input{data/summary/rq1-bfs-pass-ratio-table.tex}
+
+W~pozostałych kolejnościach mediana sparowanego ilorazu liczby przejść wynosiła 1 we wszystkich konfiguracjach, a~różnice dotyczyły pojedynczych grafów. Rysunek~\ref{fig:r4-rq1-iteration-balance} dzieli te kolejności na dwie grupy. Kolejność odwrócona i~oba sortowania według stopnia początku łuku były mniej więcej równie często lepsze, jak gorsze od kolejności odniesienia, na przykład kolejność odwrócona na 1510 i~1431 grafach. Kolejność losowa i~oba sortowania według stopnia końca łuku częściej zwiększały liczbę przejść, niż ją zmniejszały, najwyraźniej sortowanie rosnące według stopnia końca łuku, na 1285 wobec 581 grafów. Przy gęstości 100\% wszystkie sortowania według stopnia dały na każdym grafie wynik kolejności odniesienia, ponieważ w~grafie pełnym stopnie są równe, a~przy równym kluczu zostaje kolejność odniesienia. Mediana liczby porównań zmieniała się zgodnie z~medianą liczby przejść we wszystkich 39 przypadkach, w~których mediany przejść wariantu i~kolejności odniesienia się różniły, dlatego nie przedstawiono jej osobno.
+
+\subsection{Czas wykonania}
+Pomiary czasu w~tej kampanii były znacznie mniej stabilne niż w~kampanii benchmarkowej. Rozstęp pięciu powtórzeń jednej instancji wynosił typowo 49\% ich mediany, a~nawet przy 500 wierzchołkach 31\%, wobec $6{,}8\%$ w~kampanii benchmarkowej (sekcja~\ref{sec:r4-summary-spread}). Najkrótsze czasy, przy 25 wierzchołkach i~gęstości 1\%, wynosiły około $0{,}1$~$\mu$s, a~zmierzone wartości przyjmowały w~przybliżeniu wielokrotności 10~ns. Mediana z~pięciu powtórzeń i~mediana ilorazów z~200 grafów ograniczają wpływ tego szumu. Pojedyncze ilorazy różniące się od 1 o~kilka procent mogą jednak z~niego wynikać, a~wiarygodne są tylko różnice powtarzające się w~wielu konfiguracjach.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{figures/results-rq1-time-ratio.pdf}
+  \caption{Kampania PB1: mediana sparowanych ilorazów czasu wariantu do czasu kolejności odniesienia z~200 grafów. Wartość poniżej 1 oznacza krótszy czas wariantu. Przygotowanie kolejności łuków, w~tym przejście BFS i~sortowanie, nie należy do zmierzonego czasu.}
+  \label{fig:r4-rq1-time-ratio}
+\end{figure}
+
+Takie powtarzalne różnice wystąpiły w~tych samych grupach co przy liczbie przejść (rysunek~\ref{fig:r4-rq1-time-ratio}). Kolejność BFS była szybsza od kolejności odniesienia w~28 z~30 konfiguracji, zwykle o~15 do 30\%. Wolniejsza była tylko w~dwóch konfiguracjach z~25 wierzchołkami, w~których liczba przejść na większości grafów się nie zmieniła. Kolejność odwrócona i~sortowania według stopnia początku łuku miały ilorazy od $0{,}90$ do $1{,}10$ bez stałego kierunku, czyli w~granicach szumu. Kolejność losowa była przy gęstości co najmniej 20\% wolniejsza o~11 do 57\%, a~sortowania według stopnia końca łuku przy gęstościach od 20 do 90\% o~4 do 30\%. Czasy nie obejmują wyznaczenia kolejności BFS ani sortowania.
+
+\subsection{Aktualizacje odległości}
+Kolejność losowa i~sortowania według stopnia końca łuku były wolniejsze także tam, gdzie liczba przejść się nie zmieniła. Wykonywały za to więcej aktualizacji odległości, a~różnica rosła z~gęstością (rysunek~\ref{fig:r4-rq1-update-ratio}). Przy 500 wierzchołkach i~gęstości 100\% kolejność losowa wykonała $5{,}2$ raza więcej aktualizacji niż kolejność odniesienia. Więcej aktualizacji przy tej samej liczbie przejść oznacza, że odległości pośrednie były poprawiane wielokrotnie, zanim osiągnęły wartość końcową. Pomiar nie pozwala jednak oddzielić udziału tych aktualizacji w~czasie od innych czynników, na przykład kolejności dostępu do pamięci. Kolejność BFS wykonywała zwykle mniej aktualizacji przy gęstości do 50\%, a~przy większych gęstościach tyle samo co kolejność odniesienia.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{figures/results-rq1-update-ratio.pdf}
+  \caption{Kampania PB1: iloraz mediany liczby aktualizacji odległości wariantu do mediany kolejności odniesienia. Kreska oznacza konfiguracje, w~których mediana kolejności odniesienia wynosiła 0. Kolor nasyca się przy ilorazie 4 i~$0{,}25$. Listę sąsiedztwa pominięto, ponieważ jej mediany były równe medianom kolejności odniesienia.}
+  \label{fig:r4-rq1-update-ratio}
+\end{figure}
+
+\subsection{Lista sąsiedztwa i~pamięć}
+Bellman-Ford na liście sąsiedztwa wykonał na każdym grafie tyle samo przejść co kolejność odniesienia na liście łuków, a~mediany jego pozostałych liczników były równe jej medianom. Mimo to był wolniejszy we wszystkich 30 konfiguracjach, o~8 do 60\%, najbardziej w~grafach rzadkich (rysunek~\ref{fig:r4-rq1-time-ratio}). Tę różnicę trzeba więc przypisać reprezentacji grafu, a~nie kolejności łuków. Szczytowa pamięć pomocnicza i~wynikowa była identyczna we wszystkich dziewięciu wariantach i~wynosiła 32~B na wierzchołek.
 
 \section{Kampania PB2}
 \label{sec:r4-results-rq2}
@@ -376,7 +415,13 @@ H050 rozwija siedem wierzchołków na ścieżce i~jeden poza nią. Przy H100 roz
 % Wymaganie: odpowiedzi na pytania badawcze z Raportu 1.
 
 \section{PB1: kolejność przetwarzania łuków w~algorytmie Bellmana-Forda}
-Kolejność łuków wpływa na zbieżność algorytmu Bellmana-Forda. Kolejność BFS zmniejszyła liczbę iteracji względem SRC na 4309 z~6000 grafów i~tylko na jednym dała wynik gorszy (sekcja~\ref{sec:r4-results-rq1}), ale nie poprawia zbieżności na każdej instancji. Różnicy czasu między LST i~SRC nie należy przypisywać samej kolejności łuków, ponieważ oba warianty mają jednakowe liczniki logiczne. Nie zmierzono kosztu wyznaczenia kolejności BFS i~sortowania, dlatego z~tych danych nie wynika przewaga czasu całego procesu od przygotowania grafu do otrzymania wyniku.
+Odpowiedź na PB1 jest twierdząca. Kolejność przetwarzania łuków wpływa na szybkość zbieżności algorytmu Bellmana-Forda, ale tylko jedna z~ośmiu badanych kolejności przyspieszała ją systematycznie. Kolejność BFS zmniejszyła liczbę przejść względem kolejności odniesienia na 4309 z~6000 grafów i~tylko na jednym dała wynik gorszy (sekcja~\ref{sec:r4-results-rq1}). Pozostałe kolejności albo nie różniły się od kolejności odniesienia, albo częściej spowalniały zbieżność.
+
+Raport~1 uzasadniał to pytanie tym, że poprawiona odległość jest widoczna jeszcze w~tym samym przejściu i~może wpłynąć na sprawdzenie kolejnych łuków. Kolejność BFS wykorzystuje ten mechanizm wprost. Łuki wychodzące z~wierzchołków położonych bliżej źródła, licząc liczbę łuków, są sprawdzane wcześniej. Gdy przychodzi kolej na łuk wychodzący z~danego wierzchołka, jego odległość została już w~tym samym przejściu poprawiona przez łuki z~poprzedniej warstwy. Dlatego już pierwsze przejście nadaje skończoną odległość każdemu wierzchołkowi osiągalnemu ze źródła. Kolejne przejścia są potrzebne tylko tam, gdzie najkrótsza ścieżka według wag składa się z~większej liczby łuków niż ścieżka o~najmniejszej liczbie łuków. W~pozostałych kolejnościach poprawiona odległość przesuwa się w~jednym przejściu wzdłuż ścieżki tylko tak daleko, jak daleko kolejność łuków przypadkiem zgadza się z~kierunkiem tej ścieżki. Zgodnie z~tym największy zysk wystąpił w~dużych grafach rzadkich, w~których kolejność odniesienia potrzebowała najwięcej przejść.
+
+Pozostałe kolejności dzielą się według tego, czy łuki o~wspólnym początku pozostają obok siebie. Kolejność odwrócona i~sortowania według stopnia początku łuku zachowują je w~jednym bloku, ponieważ klucz sortowania zależy tylko od początku łuku, a~przy równym kluczu zostaje kolejność odniesienia. Te kolejności nie różniły się istotnie od kolejności odniesienia. Kolejność losowa i~sortowania według stopnia końca łuku rozpraszają łuki jednego wierzchołka po całej sekwencji. Te kolejności częściej zwiększały liczbę przejść, wykonywały więcej aktualizacji odległości i~działały wolniej. Przy gęstości 100\% sortowania według stopnia końca łuku przeglądały łuki w~kolejności odniesienia i~nie różniły się od niej. Ten podział jest obserwacją zgodną z~wynikami, a~nie zbadanym mechanizmem, ponieważ eksperyment nie porównywał kolejności różniących się wyłącznie tą cechą.
+
+Wynik dotyczy samego przeglądania gotowej listy łuków. Nie zmierzono kosztu wyznaczenia kolejności BFS i~sortowania, dlatego z~tych danych nie wynika przewaga czasu całego procesu od przygotowania grafu do otrzymania wyniku. Różnicy czasu między listą sąsiedztwa a~kolejnością odniesienia na liście łuków nie należy przypisywać kolejności łuków, ponieważ oba warianty mają jednakowe liczniki logiczne.
 
 \section{PB2: warunki przewagi wielokrotnej Dijkstry nad Floydem-Warshallem}
 Przewaga zależała od rozmiaru i~gęstości grafu (sekcja~\ref{sec:r4-results-rq2}, rysunek~\ref{fig:r4-rq2-time-ratio}). Przy 25 wierzchołkach zmiana znaku przewagi w medianie sparowanego ilorazu występuje między zmierzonymi gęstościami 5\% i 20\%, przy 50 między 60\% i 70\%, a przy 100 między 80\% i 90\%. Nie są to dokładnie wyznaczone progi. Przy 250 i 500 wierzchołkach wielokrotna Dijkstra pozostała szybsza według tego kryterium nawet przy 100\% gęstości. Punkty bliskie remisowi wymagają ostrożności. Tabela~\ref{tab:r4-rq2-near-ties} zestawia mediany, kwartyle ilorazów liczonych dla tych samych instancji oraz liczbę grafów, na których szybsza była Dijkstra.

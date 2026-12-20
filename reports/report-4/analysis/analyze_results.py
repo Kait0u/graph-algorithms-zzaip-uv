@@ -2,7 +2,8 @@
 
 The timing aggregate is a median over five repetitions of one instance,
 followed by a median over 200 instances. Logical and memory measurements have
-one value per instance. Timing comparisons use paired per-instance ratios:
+one value per instance. Timing comparisons, and PB1 pass-count comparisons
+with the source order, use paired per-instance ratios:
 the median of A/B is not replaced by the ratio of the two group medians.
 
 The generated files are data, not prose. They separate observed values from
@@ -235,6 +236,27 @@ def paired_comparisons(
     return comparisons
 
 
+def iteration_comparisons(loaded: LoadedCampaigns) -> list[PairedComparison]:
+    """Compare PB1 pass counts of every candidate with the source order on the same graphs.
+
+    A pass count is at least one, so the ratio candidate/source order is always defined.
+    """
+    comparisons: list[PairedComparison] = []
+    scenarios = loaded.campaigns[("rq1", "logic")].scenarios
+    for key in sorted(scenarios, key=lambda item: (item.vertex_count, item.density)):
+        values: dict[tuple[int, str], float] = {}
+        for row in scenarios[key].rows:
+            iterations = row.counters["iteration_count"]
+            assert iterations is not None
+            values[(row.problem_id, row.variant)] = iterations
+        for variant in VARIANTS["rq1"]:
+            if variant != REFERENCE_ARC_ORDER:
+                comparisons.append(compare_pair(
+                    "rq1", key, "iteration_count", values, variant, REFERENCE_ARC_ORDER,
+                ))
+    return comparisons
+
+
 def iteration_outcomes(loaded: LoadedCampaigns) -> list[dict[str, int | float | str]]:
     """Count per-instance iteration changes for every candidate against source order."""
     rows: list[dict[str, int | float | str]] = []
@@ -326,7 +348,7 @@ def write_outputs(repository: Path, output_directory: Path, loaded: LoadedCampai
         )
         aggregates.extend(aggregate_values(suite, key, values, metric, unit))
     aggregates.extend(aggregate_logic(loaded))
-    comparisons = paired_comparisons(reduced)
+    comparisons = paired_comparisons(reduced) + iteration_comparisons(loaded)
     outcomes = iteration_outcomes(loaded)
 
     output_directory.mkdir(parents=True, exist_ok=True)
@@ -341,6 +363,7 @@ def write_outputs(repository: Path, output_directory: Path, loaded: LoadedCampai
             "timing": "median of five repetitions per instance, then median of 200 instances",
             "logic_and_memory": "one measurement per instance, then median of 200 instances",
             "paired_comparison": "median, lower and upper quartiles of per-instance numerator/denominator ratios",
+            "paired_metrics": "time and memory for PB1 and PB2, PB1 pass counts against the source order",
             "win_definition": "numerator_wins counts lower numerator values",
             "scope": "all 200 tasks; destination accessibility cohorts are not used for PB1 or PB2",
             "memory_boundary": "tracked auxiliary allocation including the result, excluding the input graph",
