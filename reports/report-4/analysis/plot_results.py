@@ -20,7 +20,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.axes import Axes
-from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
+from matplotlib.colors import LinearSegmentedColormap, LogNorm, TwoSlopeNorm
 from matplotlib.figure import Figure
 
 REPORT: Final = Path(__file__).resolve().parents[1]
@@ -66,17 +66,171 @@ SIZE_STYLES: Final = (
     LineStyle("500", "#000000", "X", "-"),
 )
 ALGORITHM_STYLES: Final = {
-    DIJKSTRA: LineStyle("Dijkstra, lista i kopiec", "#0072B2", "o", "-"),
-    FLOYD_WARSHALL: LineStyle("Floyd-Warshall, macierz", "#D55E00", "s", "--"),
+    DIJKSTRA: LineStyle("wielokrotna Dijkstra, lista sąsiedztwa, wybór kopcowy", "#0072B2", "o", "-"),
+    FLOYD_WARSHALL: LineStyle("Floyd-Warshall, macierz sąsiedztwa", "#D55E00", "s", "--"),
 }
 REPRESENTATION_PAIRS: Final = (
-    ("Dijkstra, wybór liniowy", "DIJK-MAT-LIN", "DIJK-LST-LIN"),
-    ("Dijkstra, kopiec", "DIJK-MAT-HEAP", "DIJK-LST-HEAP"),
+    ("Dijkstra\nliniowy wybór wierzchołka", "DIJK-MAT-LIN", "DIJK-LST-LIN"),
+    ("Dijkstra\nkopcowy wybór wierzchołka", "DIJK-MAT-HEAP", "DIJK-LST-HEAP"),
     ("Bellman-Ford", "BF-MAT", "BF-LST"),
-    ("A* H100, wybór liniowy", "AST-MAT-LIN-H100", "AST-LST-LIN-H100"),
-    ("A* H100, kopiec", "AST-MAT-HEAP-H100", "AST-LST-HEAP-H100"),
+    ("A* H100\nliniowy wybór wierzchołka", "AST-MAT-LIN-H100", "AST-LST-LIN-H100"),
+    ("A* H100\nkopcowy wybór wierzchołka", "AST-MAT-HEAP-H100", "AST-LST-HEAP-H100"),
 )
 REPORT_THREE_AGGREGATES: Final = REPORT.parent / "report-3" / "data" / "aggregates.csv"
+SAMPLE_SIZE: Final = 200
+NANOSECONDS_PER_MICROSECOND: Final = 1_000.0
+BYTES_PER_KIBIBYTE: Final = 1_024.0
+REPORT_THREE: Final = "R3"
+RESEARCH_QUESTION_TWO: Final = "rq2"
+
+
+@dataclass(frozen=True)
+class SummaryPanel:
+    """One variant shown as a size-by-density map in the summary figures.
+
+    Variants listed in ``identical_to`` must have exactly the same medians.
+    They are checked and represented by this single panel, for example list
+    and matrix variants whose measured memory excludes the input graph.
+    """
+
+    source: str
+    variant: str
+    title: str = ""
+    identical_to: tuple[tuple[str, str], ...] = ()
+
+
+@dataclass(frozen=True)
+class SummaryMetric:
+    """How one metric is read from both campaigns and shown in a summary figure."""
+
+    report_three_campaign: str
+    research_question_metric: str
+    divisor: float
+    colorbar_label: str
+
+
+@dataclass(frozen=True)
+class SummaryFigure:
+    """One problem class and one metric drawn as a grid of size-by-density maps."""
+
+    name: str
+    metric: SummaryMetric
+    panels: tuple[tuple[SummaryPanel | None, ...], ...]
+    height: float
+    column_titles: tuple[str, ...] = ()
+    row_titles: tuple[str, ...] = ()
+    width: float = 7.4
+    densities: tuple[float, ...] = DENSITIES_RQ1
+
+
+TIME: Final = SummaryMetric(
+    "performance", "time_ns", NANOSECONDS_PER_MICROSECOND,
+    "Mediana czasu wykonania [µs], skala log.",
+)
+MEMORY: Final = SummaryMetric(
+    "memory", "auxiliary_memory_bytes", BYTES_PER_KIBIBYTE,
+    "Mediana szczytowej pamięci pomocniczej i wynikowej [KiB], skala log.",
+)
+HEURISTIC_SCALES: Final = ("H000", "H025", "H050", "H075", "H100")
+LIST_AND_MATRIX: Final = "lista i macierz\nsąsiedztwa"
+
+
+def r3_panel(variant: str, title: str = "", identical: tuple[str, ...] = ()) -> SummaryPanel:
+    """Describe a Report 3 panel, optionally standing for identical R3 variants."""
+    return SummaryPanel(
+        REPORT_THREE, variant, title,
+        tuple((REPORT_THREE, other) for other in identical),
+    )
+
+
+def astar_variant(representation: str, selection: str, scale: str) -> str:
+    """Build a Report 3 A* identifier from its three independent features."""
+    return f"AST-{representation}-{selection}-{scale}"
+
+
+SUMMARY_FIGURES: Final = (
+    SummaryFigure(
+        "results-summary-sssp-time", TIME,
+        ((r3_panel("DIJK-LST-LIN"), r3_panel("DIJK-LST-HEAP"), r3_panel("BF-LST")),
+         (r3_panel("DIJK-MAT-LIN"), r3_panel("DIJK-MAT-HEAP"), r3_panel("BF-MAT"))),
+        4.7,
+        ("Dijkstra\nwybór liniowy", "Dijkstra\nwybór kopcowy", "Bellman-Ford"),
+        ("lista sąsiedztwa", "macierz sąsiedztwa"),
+    ),
+    SummaryFigure(
+        "results-summary-sssp-memory", MEMORY,
+        ((r3_panel("DIJK-LST-LIN", identical=("DIJK-MAT-LIN",)),
+          r3_panel("DIJK-LST-HEAP", identical=("DIJK-MAT-HEAP",)),
+          r3_panel("BF-LST", identical=("BF-MAT",))),),
+        2.9,
+        ("Dijkstra\nwybór liniowy", "Dijkstra\nwybór kopcowy", "Bellman-Ford"),
+        (LIST_AND_MATRIX,),
+    ),
+    SummaryFigure(
+        "results-summary-spsp-time", TIME,
+        tuple(
+            tuple(r3_panel(astar_variant(representation, selection, scale))
+                  for representation in ("LST", "MAT") for selection in ("LIN", "HEAP"))
+            for scale in HEURISTIC_SCALES
+        ),
+        9.6,
+        ("lista sąsiedztwa\nwybór liniowy", "lista sąsiedztwa\nwybór kopcowy",
+         "macierz sąsiedztwa\nwybór liniowy", "macierz sąsiedztwa\nwybór kopcowy"),
+        HEURISTIC_SCALES,
+    ),
+    SummaryFigure(
+        "results-summary-spsp-memory", MEMORY,
+        (
+            (r3_panel(
+                astar_variant("LST", "LIN", "H000"),
+                "wybór liniowy, każda skala\nlista i macierz sąsiedztwa",
+                tuple(astar_variant(representation, "LIN", scale)
+                      for representation in ("LST", "MAT") for scale in HEURISTIC_SCALES
+                      if (representation, scale) != ("LST", "H000")),
+            ),
+             *(r3_panel(astar_variant("LST", "HEAP", scale),
+                        f"wybór kopcowy, {scale}\nlista i macierz sąsiedztwa",
+                        (astar_variant("MAT", "HEAP", scale),))
+               for scale in HEURISTIC_SCALES[:2])),
+            tuple(r3_panel(astar_variant("LST", "HEAP", scale),
+                           f"wybór kopcowy, {scale}\nlista i macierz sąsiedztwa",
+                           (astar_variant("MAT", "HEAP", scale),))
+                  for scale in HEURISTIC_SCALES[2:]),
+        ),
+        4.9,
+    ),
+    SummaryFigure(
+        "results-summary-apsp-time", TIME,
+        ((r3_panel("FW-MAT", "Floyd-Warshall\nmacierz sąsiedztwa"),),),
+        3.1, width=4.4,
+    ),
+    SummaryFigure(
+        "results-summary-apsp-memory", MEMORY,
+        ((r3_panel("FW-MAT", "Floyd-Warshall\nmacierz sąsiedztwa"),),),
+        3.1, width=4.4,
+    ),
+    SummaryFigure(
+        "results-rq2-time-map", TIME,
+        ((SummaryPanel(RESEARCH_QUESTION_TWO, DIJKSTRA,
+                       "Wielokrotna Dijkstra, lista sąsiedztwa, wybór kopcowy"),),
+         (SummaryPanel(RESEARCH_QUESTION_TWO, FLOYD_WARSHALL,
+                       "Floyd-Warshall, macierz sąsiedztwa"),)),
+        4.8, densities=DENSITIES_RQ2,
+    ),
+    SummaryFigure(
+        "results-rq2-memory-map", MEMORY,
+        ((SummaryPanel(RESEARCH_QUESTION_TWO, DIJKSTRA,
+                       "Wielokrotna Dijkstra, lista sąsiedztwa, wybór kopcowy"),),
+         (SummaryPanel(RESEARCH_QUESTION_TWO, FLOYD_WARSHALL,
+                       "Floyd-Warshall, macierz sąsiedztwa"),)),
+        4.8, densities=DENSITIES_RQ2,
+    ),
+)
+SUMMARY_DARK_TEXT_THRESHOLD: Final = 0.62
+SUMMARY_FONT: Final = 6.4
+SUMMARY_TITLE_FONT: Final = 7.2
+SUMMARY_SMALL_FONT: Final = 5.7
+SUMMARY_LONG_LABEL_LENGTH: Final = 6
 REPRESENTATION_COLOR_SATURATION: Final = 2.0  # log2(4)
 REPRESENTATION_COLORS: Final = LinearSegmentedColormap.from_list(
     "representation", ("#28649A", "#FFFFFF", "#B65018"),
@@ -93,7 +247,7 @@ def read_aggregates() -> dict[tuple[str, int, float, str, str], float]:
     """Index median metrics by suite, size, density, variant and metric name."""
     result: dict[tuple[str, int, float, str, str], float] = {}
     for row in read_csv(DATA_DIRECTORY / "aggregates.csv"):
-        if int(row["instance_count"]) != 200:
+        if int(row["instance_count"]) != SAMPLE_SIZE:
             raise ValueError("A figure input does not cover all 200 instances")
         key = (
             row["suite"], int(row["vertex_count"]), float(row["density"]),
@@ -351,8 +505,163 @@ def plot_apsp_absolute_times(
     save_figure(figure, "results-rq2-selected-times", previews)
 
 
+def read_report_three_summary() -> dict[tuple[str, int, float, str], float]:
+    """Read Report 3 medians in the cohort used by the summary figures.
+
+    A* uses tasks with a reachable target, the other algorithms all tasks.
+    """
+    result: dict[tuple[str, int, float, str], float] = {}
+    for row in read_csv(REPORT_THREE_AGGREGATES):
+        if row["metric"] != "value":
+            continue
+        cohort = "reachable" if row["algorithm_id"].startswith("AST-") else "all"
+        if row["cohort"] != cohort:
+            continue
+        key = (
+            row["campaign"], int(row["vertex_count"]), float(row["density"]),
+            row["algorithm_id"],
+        )
+        result[key] = float(row["median"])
+    return result
+
+
+def format_summary_value(value: float) -> str:
+    """Show about three significant digits with a Polish decimal comma."""
+    if value < 10:
+        text = f"{value:.2f}"
+    elif value < 100:
+        text = f"{value:.1f}"
+    else:
+        text = f"{value:.0f}"
+    return text.replace(".", ",")
+
+
+def raw_median(
+    source: str,
+    variant: str,
+    metric: SummaryMetric,
+    vertex_count: int,
+    density: float,
+    report_three: dict[tuple[str, int, float, str], float],
+    aggregates: dict[tuple[str, int, float, str, str], float],
+) -> float:
+    """Return one stored median, before unit conversion, from either campaign."""
+    if source == REPORT_THREE:
+        return report_three[(metric.report_three_campaign, vertex_count, density, variant)]
+    return aggregates[(source, vertex_count, density, variant, metric.research_question_metric)]
+
+
+def summary_grid(
+    panel: SummaryPanel,
+    metric: SummaryMetric,
+    densities: tuple[float, ...],
+    report_three: dict[tuple[str, int, float, str], float],
+    aggregates: dict[tuple[str, int, float, str, str], float],
+) -> list[list[float]]:
+    """Build one size-by-density grid and verify the variants it stands for."""
+    grid: list[list[float]] = []
+    for vertex_count in VERTEX_COUNTS:
+        row: list[float] = []
+        for density in densities:
+            value = raw_median(panel.source, panel.variant, metric, vertex_count, density,
+                               report_three, aggregates)
+            for source, variant in panel.identical_to:
+                other = raw_median(source, variant, metric, vertex_count, density,
+                                   report_three, aggregates)
+                if other != value:
+                    raise ValueError(
+                        f"{variant} differs from {panel.variant} at {vertex_count}, {density}"
+                    )
+            row.append(value / metric.divisor)
+        grid.append(row)
+    return grid
+
+
+def draw_summary_panel(
+    axis: Axes,
+    grid: list[list[float]],
+    densities: tuple[float, ...],
+    normalization: LogNorm,
+) -> None:
+    """Draw one map with its median values written into the cells."""
+    axis.imshow(grid, cmap=plt.get_cmap("YlGnBu"), norm=normalization, aspect="auto")
+    axis.set_xticks(range(len(densities)),
+                    [f"{density * 100:g}" for density in densities])
+    axis.set_yticks(range(len(VERTEX_COUNTS)), [str(count) for count in VERTEX_COUNTS])
+    axis.tick_params(axis="both", labelsize=6.5)
+    axis.set_xticks([position - 0.5 for position in range(1, len(densities))], minor=True)
+    axis.set_yticks([position - 0.5 for position in range(1, len(VERTEX_COUNTS))], minor=True)
+    axis.grid(which="minor", color="white", linewidth=1)
+    axis.tick_params(which="minor", length=0)
+    for row_index, row in enumerate(grid):
+        for column_index, value in enumerate(row):
+            label = format_summary_value(value)
+            axis.text(
+                column_index, row_index, label, ha="center", va="center",
+                fontsize=SUMMARY_SMALL_FONT if len(label) >= SUMMARY_LONG_LABEL_LENGTH
+                else SUMMARY_FONT,
+                color="white" if normalization(value) > SUMMARY_DARK_TEXT_THRESHOLD
+                else "#202020",
+            )
+
+
+def plot_summary(
+    figure_spec: SummaryFigure,
+    report_three: dict[tuple[str, int, float, str], float],
+    aggregates: dict[tuple[str, int, float, str, str], float],
+    previews: Path | None,
+) -> None:
+    """Draw one problem class and one metric with its own logarithmic color scale."""
+    rows = figure_spec.panels
+    column_count = max(len(row) for row in rows)
+    grids = {
+        (row_index, column_index): summary_grid(panel, figure_spec.metric,
+                                                figure_spec.densities,
+                                                report_three, aggregates)
+        for row_index, row in enumerate(rows)
+        for column_index, panel in enumerate(row) if panel is not None
+    }
+    all_values = [value for grid in grids.values() for row in grid for value in row]
+    normalization = LogNorm(vmin=min(all_values), vmax=max(all_values))
+    figure, axes = plt.subplots(
+        len(rows), column_count, figsize=(figure_spec.width, figure_spec.height),
+        squeeze=False, layout="constrained",
+    )
+    used_axes: list[Axes] = []
+    for row_index, row in enumerate(rows):
+        for column_index in range(column_count):
+            axis = axes[row_index][column_index]
+            panel = row[column_index] if column_index < len(row) else None
+            if panel is None:
+                axis.set_axis_off()
+                continue
+            used_axes.append(axis)
+            draw_summary_panel(axis, grids[(row_index, column_index)], figure_spec.densities,
+                               normalization)
+            title = panel.title
+            if not title and row_index == 0 and figure_spec.column_titles:
+                title = figure_spec.column_titles[column_index]
+            if title:
+                axis.set_title(title, fontsize=SUMMARY_TITLE_FONT)
+            if column_index == 0:
+                label = "Wierzchołki"
+                if figure_spec.row_titles:
+                    label = f"{figure_spec.row_titles[row_index]}\n{label}"
+                axis.set_ylabel(label, fontsize=7.5)
+            if row_index == len(rows) - 1:
+                axis.set_xlabel("Gęstość [%]", fontsize=7.5)
+    colorbar = figure.colorbar(
+        plt.cm.ScalarMappable(norm=normalization, cmap=plt.get_cmap("YlGnBu")),
+        ax=used_axes, orientation="horizontal", shrink=0.6, aspect=45, pad=0.02,
+    )
+    colorbar.ax.tick_params(labelsize=7)
+    colorbar.ax.xaxis.set_major_formatter(plt.FuncFormatter(decimal_tick))
+    colorbar.set_label(figure_spec.metric.colorbar_label, fontsize=8)
+    save_figure(figure, figure_spec.name, previews)
+
+
 def main() -> None:
-    """Read validated derived data and render the four independent figures."""
+    """Read validated derived data and render the independent result figures."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--previews", type=Path, default=None,
@@ -369,6 +678,9 @@ def main() -> None:
     plot_apsp_ratios(time_ratios, arguments.previews)
     plot_apsp_absolute_times(aggregates, arguments.previews)
     plot_representation_map(read_report_three_times(), arguments.previews)
+    report_three = read_report_three_summary()
+    for figure_spec in SUMMARY_FIGURES:
+        plot_summary(figure_spec, report_three, aggregates, arguments.previews)
     print(f"Figures saved in {FIGURE_DIRECTORY}")
 
 

@@ -56,7 +56,7 @@ Każdą kolejność zapisano przed pomiarem w~reprezentacji listy łuków. Algor
 % przygotowania reprezentacji grafu. Miary główne: czas i pamięć.
 PB2 obejmuje te same pięć rozmiarów grafu i~200 instancji na konfigurację. Oprócz gęstości 1\%, 5\%, 20\%, 50\%, 90\% i~100\% zbadano 30\%, 40\%, 60\%, 70\% i~80\%. Łącznie daje to 55 konfiguracji. Dla gęstości wspólnych z~badaniami głównymi zastosowano te same ustawienia generatora i~ziarna.
 
-Pierwszy wariant uruchamia algorytm Dijkstry z~kopcem na liście sąsiedztwa osobno dla każdego wierzchołka źródłowego i~składa otrzymane wyniki w~macierze odległości i~poprzedników. Drugi uruchamia algorytm Floyda-Warshalla na macierzy sąsiedztwa. Oba warianty rozwiązują to samo zadanie APSP. Porównanie dotyczy więc łącznie wyboru algorytmu i~reprezentacji grafu. Wielokrotna Dijkstra sprawdza brak wag ujemnych raz na początku całego wykonania. Koszt tego sprawdzenia, wszystkich uruchomień Dijkstry oraz złożenia wyniku należy do pomiaru. W~przypadku Floyda-Warshalla mierzono pełne wykonanie algorytmu wraz z~inicjalizacją wyniku. Przygotowanie wejściowych reprezentacji grafu pozostawało poza granicą pomiaru. Głównymi miarami PB2 były czas i~pamięć, uzupełnione o~liczniki logiczne.
+Pierwszy wariant uruchamia algorytm Dijkstry z~kopcowym wyborem wierzchołka na liście sąsiedztwa osobno dla każdego wierzchołka źródłowego i~składa otrzymane wyniki w~macierze odległości i~poprzedników. Drugi uruchamia algorytm Floyda-Warshalla na macierzy sąsiedztwa. Oba warianty rozwiązują to samo zadanie APSP. Porównanie dotyczy więc łącznie wyboru algorytmu i~reprezentacji grafu. Wielokrotna Dijkstra sprawdza brak wag ujemnych raz na początku całego wykonania. Koszt tego sprawdzenia, wszystkich uruchomień Dijkstry oraz złożenia wyniku należy do pomiaru. W~przypadku Floyda-Warshalla mierzono pełne wykonanie algorytmu wraz z~inicjalizacją wyniku. Przygotowanie wejściowych reprezentacji grafu pozostawało poza granicą pomiaru. Głównymi miarami PB2 były czas i~pamięć, uzupełnione o~liczniki logiczne.
 
 \section{Pomiar i~agregacja}
 % Trzy rozgrzewki serii, pięć powtórzeń czasu, mediana powtórzeń dla
@@ -75,12 +75,171 @@ Iloraz poniżej 1 oznacza krótszy czas wariantu w~liczniku. Dla każdej konfigu
 Surowe wyniki kampanii \texttt{rq1} i~\texttt{rq2} znajdują się w~\texttt{project/results/}, a~wyniki agregacji w~\texttt{reports/report-4/data/rq/}. Sprawdzono kompletność zapisanych pomiarów, identyfikatory wariantów, jednostki, flagi powodzenia i~zgodność metadanych problemów między kampaniami. Sześć kampanii zawiera łącznie 532\,000 udanych rekordów. Zgodność metadanych i~ustawień generatora nie stanowi jednak niezależnego porównania pełnych definicji grafów. Ponadto stała kolejność wykonywania wariantów i~brak pełnej izolacji stanowiska ograniczają interpretację niewielkich różnic czasu.
 
 \reportchapter{Końcowe zestawienie wyników}
+\label{chap:r4-final-summary}
 % Wymaganie: końcowe zestawienie wyników wszystkich algorytmów.
-% Tabela zbiorcza: dla każdego algorytmu najlepszy wariant i jego czas oraz
-% pamięć w kilku reprezentatywnych konfiguracjach (graf rzadki i gęsty, mały
-% i duży). Pełne dane: odesłanie do dodatku A Raportu 3, bez powtarzania tabel.
-% Przypomnienie, że algorytmy rozwiązują różne zadania (SSSP, SPSP, APSP).
-\PlaceholderNote
+Raport~3 przedstawił wyniki osobno dla każdej miary i~każdego algorytmu, a~pełne tabele umieścił w~dodatku. W~tym rozdziale zebrano je w~jedno zestawienie, do którego odwołują się kolejne części raportu: porównanie z~przewidywaniami teoretycznymi, analiza wpływu rozmiaru, gęstości i~reprezentacji grafu, odpowiedzi na pytania badawcze oraz warunki wyboru algorytmu. Poprawność wszystkich wariantów sprawdzono na przykładach testowych w~Raportach~2 i~3, dlatego zestawienie dotyczy wyłącznie kosztu obliczeń, czyli czasu wykonania, szczytowej pamięci pomocniczej i~wynikowej oraz liczników logicznych.
+
+Zestawienie obejmuje trzy kampanie: benchmarkową kampanię Raportu~3 oraz kampanie PB1 i~PB2 opisane w~rozdziale~2. Każdą przedstawiono w~osobnej sekcji, a~danych z~różnych kampanii nie łączono na jednym rysunku ani w~jednej tabeli. Rozdział przedstawia zmierzone wartości, a~wnioski dotyczące pytań badawczych zawiera rozdział~\ref{chap:r4-research-answers}.
+
+Badane algorytmy nie rozwiązują tego samego zadania. A* wyznacza najkrótszą ścieżkę między dwoma wierzchołkami (SPSP), Dijkstra i~Bellman-Ford odległości od jednego źródła do wszystkich wierzchołków (SSSP), a~Floyd-Warshall i~badana w~PB2 wielokrotna Dijkstra odległości między wszystkimi parami wierzchołków (APSP). Różnice rzędów wielkości między tymi grupami wynikają przede wszystkim z~zakresu wyniku. Dlatego wyniki omówiono osobno dla każdego typu zadania, a~algorytmy z~różnych grup zestawiono tylko wtedy, gdy wynik jednego zawiera rozwiązanie zadania drugiego.
+
+\section{Sposób przedstawienia}
+Wyniki przedstawiono jako mapy, w~których wiersz odpowiada liczbie wierzchołków, kolumna gęstości grafu, a~liczba w~komórce medianie z~200 instancji. W~kampanii Raportu~3, tak jak w~kampaniach PB1 i~PB2, czas jednej instancji jest medianą pięciu pomiarów wykonanych po trzech uruchomieniach rozgrzewkowych. Liczniki logiczne i~pamięć zmierzono jednokrotnie dla każdej instancji, w~osobnych wykonaniach na tych samych danych. Procedurę i~środowisko pomiarowe tej kampanii opisano w~Raporcie~3. Dla każdej klasy problemu przygotowano osobny rysunek czasu i~osobny rysunek pamięci, każdy z~własną logarytmiczną skalą koloru. Wspólna skala dla wszystkich klas obejmowałaby zakres od dziesiątych części mikrosekundy do ponad 100~ms i~zacierałaby różnice wewnątrz klasy. Rysunki kampanii Raportu~3 obejmują wszystkie 27 wariantów. Sekcja~\ref{sec:r4-summary-spread} zbiera wyniki największych grafów w~tabelach, z~kwartylami i~licznikami logicznymi. Liczniki dla wszystkich konfiguracji zawiera dodatek~A Raportu~3. W~kampaniach PB1 i~PB2 oprócz median wariantów przedstawiono mediany sparowanych ilorazów, zdefiniowanych w~rozdziale~2.
+
+Warianty różnią się dwiema niezależnymi cechami: reprezentacją grafu, czyli listą albo macierzą sąsiedztwa, oraz sposobem wyboru kolejnego wierzchołka do rozwinięcia, liniowym albo kopcowym. W~A* dochodzi trzecia cecha, skala heurystyki. Pomiar pamięci nie obejmuje wejściowej reprezentacji grafu, dlatego warianty różniące się tylko reprezentacją miały we wszystkich konfiguracjach identyczne mediany pamięci. Takie warianty przedstawiono na wspólnym panelu, a~skrypt rysujący sprawdza tę równość przed połączeniem paneli.
+
+Przedstawione mediany A* obejmują tylko zadania z~osiągalnym celem. Gdy cel jest nieosiągalny, A* kończy pracę dopiero po wyczerpaniu osiągalnej części grafu, a~czas takiego zadania zależy głównie od jej wielkości, a~nie od skuteczności heurystyki. Wspólna mediana łączyłaby więc dwa różne rodzaje zadań. Liczba takich zadań zależy wyłącznie od konfiguracji, a~nie od wariantu. Była mniejsza od 200 w~ośmiu konfiguracjach: przy 25 wierzchołkach wynosiła 4, 47 i~198 dla gęstości 1\%, 5\% i~20\%, przy 50 wierzchołkach 2 i~165 dla gęstości 1\% i~5\%, przy 100 wierzchołkach 5 i~198 dla tych samych gęstości, a~przy 250 wierzchołkach i~gęstości 1\% 161. W~kilku z~tych konfiguracji medianę A* wyznaczono z~bardzo małej liczby zadań. Przy gęstości 1\% i~co najwyżej 100 wierzchołkach było ich od 2 do 5, a~przy 25 wierzchołkach i~gęstości 5\% było ich 47. Inna próba grafów mogłaby dać tam wyraźnie inną medianę, dlatego te wartości należy traktować tylko jako orientacyjne. Dodatek Raportu~3 podaje mediany ze wszystkich 200 zadań, więc dla A* w~grafach najrzadszych wartości mogą się różnić. Na~przykład przy 100 wierzchołkach i~gęstości 1\% mediana czasu kopcowego wariantu A* z~H100 na liście sąsiedztwa wynosi $0{,}46$~$\mu$s dla zadań z~osiągalnym celem i~$0{,}23$~$\mu$s dla wszystkich zadań.
+
+\section{Kampania benchmarkowa Raportu~3}
+\label{sec:r4-results-benchmark}
+Kampania objęła 27 wariantów czterech algorytmów, pięć rozmiarów grafu i~sześć gęstości, z~200 instancjami w~każdej z~30 konfiguracji.
+
+\subsection{Zadanie SSSP}
+Rysunki~\ref{fig:r4-summary-sssp-time} i~\ref{fig:r4-summary-sssp-memory} obejmują wszystkie warianty Dijkstry i~Bellmana-Forda. Dijkstra z~kopcowym wyborem wierzchołka na liście sąsiedztwa była najszybszym wariantem w~23 z~30 konfiguracji, w~tym we wszystkich przy co najmniej 100 wierzchołkach. Bellman-Ford na liście sąsiedztwa był najszybszy w~czterech konfiguracjach o~25 i~50 wierzchołkach i~gęstości nie większej niż 20\%, a~Dijkstra z~liniowym wyborem wierzchołka na liście sąsiedztwa w~trzech gęstych konfiguracjach o~25 wierzchołkach. W~grafach o~co najmniej 100 wierzchołkach iloraz median czasu Bellmana-Forda do kopcowego wariantu Dijkstry, obu na liście sąsiedztwa, wynosił od $1{,}14$ do $2{,}71$. Najmniejszy był w~grafach o~gęstości 1\% i~5\%, a~największy przy 500 wierzchołkach i~gęstości 50\%.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figures/results-summary-sssp-time.pdf}
+  \caption{Zadanie SSSP: mediany czasu wykonania w~$\mu$s dla wszystkich rozmiarów i~gęstości grafu. Wiersze odpowiadają reprezentacji grafu, a~kolumny algorytmowi i~sposobowi wyboru wierzchołka.}
+  \label{fig:r4-summary-sssp-time}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.3\textheight,keepaspectratio]{figures/results-summary-sssp-memory.pdf}
+  \caption{Zadanie SSSP: mediany szczytowej pamięci pomocniczej i~wynikowej w~KiB. Pomiar nie obejmuje wejściowej reprezentacji grafu, dlatego warianty na liście i~na macierzy sąsiedztwa mają równe wartości i~przedstawiono je na wspólnym panelu.}
+  \label{fig:r4-summary-sssp-memory}
+\end{figure}
+
+
+Różnica między algorytmami była znacznie mniejsza, niż sugerowałaby pesymistyczna złożoność Bellmana-Forda. Algorytm kończył pracę po pierwszym przejściu bez aktualizacji odległości, a~mediana liczby przejść wynosiła od 1 do 8 we wszystkich konfiguracjach. Przy 500 wierzchołkach było to od 3 do 7 przejść, podczas gdy górne ograniczenie wynosi 499 (tabela~\ref{tab:r4-counters}).
+
+Liniowy wybór wierzchołka wydłużał czas Dijkstry na liście sąsiedztwa w~26 z~30 konfiguracji. Przy 500 wierzchołkach liniowy wariant potrzebował od 163 do 407~$\mu$s, a~kopcowy od $14{,}4$ do 290~$\mu$s. Wybór liniowy był za to oszczędniejszy pamięciowo. Liniowy wariant Dijkstry i~Bellman-Ford zajmowały pamięć zależną wyłącznie od liczby wierzchołków, przy 500 wierzchołkach odpowiednio $16{,}1$ i~$15{,}6$~KiB. Kopcowy wariant Dijkstry zajmował więcej i~zależał także od gęstości, przy 500 wierzchołkach $27{,}6$~KiB przy gęstości 1\% i~$39{,}6$~KiB przy gęstości co najmniej 5\%. Raport~3 wiąże tę różnicę z~nieaktualnymi wpisami przechowywanymi w~kopcu.
+
+\subsection{Zadanie SPSP}
+\label{sec:r4-summary-spsp}
+Rysunek~\ref{fig:r4-summary-spsp-time} przedstawia czas wszystkich 20 wariantów A*. Większa skala heurystyki skracała czas. Przy co najmniej 100 wierzchołkach skala H100 była najszybsza we wszystkich konfiguracjach i~wszystkich czterech połączeniach reprezentacji i~wyboru wierzchołka. Przy 25 i~50 wierzchołkach i~gęstości 1\% lub 5\% w~ośmiu połączeniach konfiguracji i~wariantu szybsza była skala H025 albo H075. Przy 500 wierzchołkach liniowy wariant na liście sąsiedztwa potrzebował od 286 do 562~$\mu$s z~H000 i~od $15{,}1$ do $60{,}6$~$\mu$s z~H100. Dla wariantu kopcowego były to odpowiednio zakresy od $12{,}8$ do 157~$\mu$s i~od $4{,}44$ do $11{,}0$~$\mu$s. Skrócenie wynikało z~mniejszej liczby rozwinięć. Przy 500 wierzchołkach mediana liczby rozwiniętych wierzchołków dla H100 wynosiła od 8 do 75, a~dla H000 od około 210 do 275, niezależnie od gęstości. Wraz z~rozwinięciami malały pozostałe liczniki, na przykład przy gęstości 90\% liczba porównań spadała z~około 222 tysięcy dla H000 do około 7,6 tysiąca dla H100 (tabela~\ref{tab:r4-counters}). Zależność czasu i~liczby rozwinięć od skali heurystyki przy 500 wierzchołkach przedstawia rysunek~\ref{fig:r4-astar-heuristic}.
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{figures/results-summary-spsp-time.pdf}
+  \caption{Zadanie SPSP: mediany czasu wykonania A* w~$\mu$s dla pięciu skal heurystyki (wiersze) oraz czterech połączeń reprezentacji i~wyboru wierzchołka (kolumny). Mediany obejmują zadania z~osiągalnym celem, których liczbę podano w~sekcji~\ref{sec:r4-summary-spsp}.}
+  \label{fig:r4-summary-spsp-time}
+\end{figure}
+
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{../report-3/figures/results-astar-heuristic.pdf}
+  \caption{Czas i~liczba rozwiniętych wierzchołków A* w~zależności od skali heurystyki przy 500 wierzchołkach z~kampanii Raportu~3. Uwzględniono wyłącznie osiągalne cele, po 200 na 200 w~obu konfiguracjach.}
+  \label{fig:r4-astar-heuristic}
+\end{figure}
+
+Kopcowe warianty A* z~H100 nie przekraczały 17~$\mu$s w~żadnej konfiguracji. Kopiec skracał czas względem wyboru liniowego w~23 z~30 konfiguracji na liście sąsiedztwa i~w~24 na macierzy, a~wybór liniowy był szybszy tylko w~grafach o~25 i~50 wierzchołkach przy gęstości co najmniej 20\%.
+
+Zadanie SPSP rozwiązuje również Dijkstra, ponieważ jej wynik zawiera najkrótszą ścieżkę do celu. Przy 500 wierzchołkach cel był osiągalny we wszystkich 200 zadaniach, więc oba algorytmy podsumowano na tych samych zadaniach. Czas kopcowego wariantu A* z~H100 na liście sąsiedztwa wynosił tam od $4{,}44$ do $11{,}0$~$\mu$s, a~czas kopcowego wariantu Dijkstry na liście sąsiedztwa od $14{,}4$ do 290~$\mu$s. Iloraz tych median malał wraz z~gęstością z~$0{,}34$ przy 1\% do $0{,}04$ przy 100\%.
+
+
+Rysunek~\ref{fig:r4-summary-spsp-memory} pokazuje, że krótszy czas nie oznaczał mniejszej szczytowej pamięci. Liniowe warianty A* zajmowały przy 500 wierzchołkach $16{,}2$~KiB niezależnie od gęstości i~skali heurystyki. Kopcowe warianty zajmowały przy tym rozmiarze do $51{,}6$~KiB, więcej niż kopcowa Dijkstra przy gęstości co najmniej 20\%. Skala heurystyki zmieniała pamięć kopcowego A* tylko w~5 z~30 konfiguracji. Na przykład przy 500 wierzchołkach i~gęstości 5\% skale od H000 do H075 zajmowały $51{,}6$~KiB, a~H100 $33{,}6$~KiB.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{figures/results-summary-spsp-memory.pdf}
+  \caption{Zadanie SPSP: mediany szczytowej pamięci pomocniczej i~wynikowej A* w~KiB. Przy wyborze liniowym pamięć nie zależała ani od skali heurystyki, ani od reprezentacji, dlatego pokazano ją na jednym panelu. Przy wyborze kopcowym nie zależała od reprezentacji.}
+  \label{fig:r4-summary-spsp-memory}
+\end{figure}
+
+\clearpage
+\subsection{Zadanie APSP}
+Czas Floyda-Warshalla rósł z~$2{,}05$~$\mu$s przy 25 wierzchołkach i~gęstości 1\% do 114~ms przy 500 wierzchołkach i~gęstości 5\% (rysunek~\ref{fig:r4-summary-apsp-time}). Przy 250 i~500 wierzchołkach i~gęstości co najmniej 5\% mediany różniły się między gęstościami najwyżej o~21\%. Przy 1\% czas był wyraźnie krótszy, ponieważ algorytm pomija pary wierzchołków, między którymi nie zna jeszcze drogi. W~mniejszych grafach zależność od gęstości była silniejsza, na przykład przy 25 wierzchołkach czas wzrósł z~$3{,}02$~$\mu$s przy 5\% do $15{,}8$~$\mu$s przy 90\%.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth,height=0.3\textheight,keepaspectratio]{figures/results-summary-apsp-time.pdf}
+  \caption{Zadanie APSP: mediany czasu wykonania Floyda-Warshalla w~$\mu$s.}
+  \label{fig:r4-summary-apsp-time}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth,height=0.3\textheight,keepaspectratio]{figures/results-summary-apsp-memory.pdf}
+  \caption{Zadanie APSP: mediany szczytowej pamięci pomocniczej i~wynikowej Floyda-Warshalla w~KiB.}
+  \label{fig:r4-summary-apsp-memory}
+\end{figure}
+
+
+Liczniki potwierdzają, że praca Floyda-Warshalla zależy głównie od liczby wierzchołków. Przy 500 wierzchołkach i~gęstości co najmniej 20\% liczba porównań różniła się między gęstościami o~mniej niż 2\%. Liczba aktualizacji odległości malała natomiast od gęstości 5\% wraz z~jej wzrostem, z~1,69~mln do 0,20~mln przy grafie pełnym. Wartości liczników przy 500 wierzchołkach podaje tabela~\ref{tab:r4-counters}. Pamięć zależała wyłącznie od liczby wierzchołków i~wynosiła od $20{,}7$~KiB do 7836~KiB, co odpowiada macierzom odległości i~poprzedników o~wymiarach $|V|\times|V|$ (rysunek~\ref{fig:r4-summary-apsp-memory}).
+
+Drugi badany sposób rozwiązania zadania APSP, wielokrotną Dijkstrę, porównano z~Floydem-Warshallem w~osobnej kampanii PB2. Wyniki tej kampanii przedstawia sekcja~\ref{sec:r4-results-rq2}.
+
+\subsection{Zestawienie zbiorcze i~rozrzut wyników}
+\label{sec:r4-summary-spread}
+Tabela~\ref{tab:r4-summary} zbiera czas i~pamięć głównych wariantów przy największym badanym rozmiarze, 500 wierzchołkach, dla grafu rzadkiego o~gęstości 1\% i~gęstego o~gęstości 90\%. Oprócz mediany podaje kwartyle, które pokazują, jak bardzo wyniki różniły się między instancjami tej samej konfiguracji. Tabela~\ref{tab:r4-counters} uzupełnia ją o~liczniki logiczne. Dodatek Raportu~3 podaje tylko medianę, minimum i~maksimum, dlatego kwartyle wyznaczono ponownie z~surowych wyników kampanii. Ponownie obliczone mediany są równe medianom opublikowanym w~Raporcie~3.
+
+Rozrzut czasu między instancjami opisano rozstępem międzykwartylowym odniesionym do mediany. Jego mediana po wszystkich konfiguracjach i~wariantach wynosiła $5{,}1\%$ dla Dijkstry i~$3{,}7\%$ dla Floyda-Warshalla. Algorytmy te przeglądają cały osiągalny graf, więc instancje o~tym samym rozmiarze i~gęstości wymagały podobnej pracy. W~Bellmanie-Fordzie mediana tej miary wynosiła 20\%, ponieważ liczba przejść po łukach zależy od budowy grafu i~położenia źródła. Największy rozrzut miał A*, z~medianą 93\%, a~przy 500 wierzchołkach z~wartościami od 61\% do 306\%. Liczba rozwinięć zależy tam od położenia źródła i~celu. Na przykład liniowy A* z~H100 przy 500 wierzchołkach i~gęstości 1\% miał medianę $60{,}6$~$\mu$s przy kwartylach $19{,}1$ i~159~$\mu$s.
+
+Na tle tych różnic trzeba ocenić zmienność samego pomiaru. Dla każdej instancji obliczono rozstęp jej pięciu pomiarów czasu odniesiony do ich mediany. Mediana tego rozstępu po wszystkich wariantach i~konfiguracjach wynosiła $6{,}8\%$, a~przy 25 wierzchołkach, gdzie czasy wynoszą ułamki mikrosekundy, 11\%. W~Dijkstrze i~Floydzie-Warshallu różnice między instancjami są więc tego samego rzędu co zmienność pomiaru, a~większość omawianych w~tym rozdziale różnic między wariantami jest od niej wielokrotnie większa. Różnic rzędu kilku procent, takich jak część ilorazów reprezentacji w~A*, nie należy interpretować jako przewagi jednego wariantu. Mediana jest odporna na pojedyncze odstające pomiary, dlatego przyjęto ją jako miarę główną.
+
+Pamięć Bellmana-Forda, liniowej Dijkstry i~Floyda-Warshalla była jednakowa we wszystkich instancjach danej konfiguracji. Rozrzut pamięci wystąpił tylko w~wariantach kopcowych i~w~A*. Przy 500 wierzchołkach był największy w~kopcowym A* z~H100 przy gęstości 1\%, z~kwartylami $20{,}1$ i~$33{,}6$~KiB.
+
+\input{data/summary/summary-table.tex}
+
+\input{data/summary/counter-table.tex}
+
+\subsection{Reprezentacja grafu i~wybór wierzchołka}
+Lista sąsiedztwa dawała krótszy czas od macierzy sąsiedztwa dla obu wariantów Dijkstry i~dla Bellmana-Forda we wszystkich 30 konfiguracjach. W~A* przewaga listy była mniejsza i~nie występowała wszędzie: wariant kopcowy był na liście szybszy w~20 z~30 konfiguracji, a~liniowy w~25. Największa różnica wystąpiła przy 500 wierzchołkach i~gęstości 1\%, gdzie Bellman-Ford na macierzy był około 40 razy wolniejszy, a~Dijkstra z~kopcowym wyborem wierzchołka około 16 razy. Reprezentacja nie zmieniała zmierzonej pamięci żadnego z~pokazanych algorytmów, ponieważ pomiar nie obejmuje wejściowej reprezentacji grafu.
+
+Wpływ wyboru wierzchołka również był największy w~grafach rzadkich. Przy 500 wierzchołkach i~gęstości 1\% kopiec skracał czas na liście sąsiedztwa około 11 razy w~Dijkstrze i~około 12 razy w~A*. Przy gęstości 90\% skrócenie wynosiło odpowiednio około $1{,}4$ i~$2{,}2$ raza. Wpływ reprezentacji omówiono szczegółowo w~rozdziale~\ref{chap:r4-representation}, a~ilorazy dla wszystkich konfiguracji przedstawiono na rysunku~\ref{fig:r4-representation-map}.
+
+\section{Kampania PB1}
+\label{sec:r4-results-rq1}
+Liczbę iteracji i~sparowane ilorazy czasu dla ośmiu kolejności łuków oraz wariantu kontrolnego LST na liście sąsiedztwa przedstawiono na rysunku~\ref{fig:r4-rq1-arc-order}. Wariant SRC jest punktem odniesienia, a~wiersz LST nie stanowi dziewiątej reguły porządkowania. LST i~SRC mają jednakowe liczniki logiczne, ale różnią się czasem wykonania.
+
+Kolejność BFS zmniejszyła liczbę iteracji względem SRC na 4309 z~6000 sparowanych grafów, dała 1690 remisów i~jeden wynik gorszy. Przy 500 wierzchołkach mediana sparowanego ilorazu czasu BFS/SRC wynosi od $0{,}72$ do $0{,}86$ w~sześciu badanych gęstościach. Są to czasy uruchomienia na gotowych listach łuków, bez kosztu wyznaczenia kolejności BFS i~sortowania.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/results-rq1-arc-order.pdf}
+  \caption{Mediana liczby iteracji i mediana sparowanych ilorazów czasu wariant/SRC przy 500 wierzchołkach. Osiem wariantów określa kolejność łuków, a LST korzysta z listy sąsiedztwa. Każda komórka obejmuje 200 instancji. Wartość czasu poniżej 1 oznacza przewagę badanego wariantu nad SRC. Przygotowanie kolejności łuków, w tym BFS i sortowanie, nie należy do zmierzonego czasu Bellmana-Forda.}
+  \label{fig:r4-rq1-arc-order}
+\end{figure}
+
+\section{Kampania PB2}
+\label{sec:r4-results-rq2}
+Rysunki~\ref{fig:r4-rq2-time-map} i~\ref{fig:r4-rq2-memory-map} przedstawiają mediany czasu i~pamięci wielokrotnej Dijkstry i~Floyda-Warshalla we wszystkich 55 konfiguracjach PB2. Floyd-Warshall z~tej kampanii ma inne mediany czasu niż w~kampanii Raportu~3. Przy 500 wierzchołkach i~gęstości 5\% jego mediana wynosi $102{,}8$~ms, wobec $114{,}4$~ms w~Raporcie~3 (sekcja~\ref{sec:r4-results-benchmark}). Dlatego wielokrotną Dijkstrę zestawiono wyłącznie z~Floydem-Warshallem z~kampanii PB2.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.5\textheight,keepaspectratio]{figures/results-rq2-time-map.pdf}
+  \caption{Mediany czasu wykonania w~$\mu$s obu sposobów rozwiązania APSP w~kampanii PB2, dla pięciu rozmiarów i~jedenastu gęstości. Każda komórka obejmuje 200 instancji.}
+  \label{fig:r4-rq2-time-map}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.5\textheight,keepaspectratio]{figures/results-rq2-memory-map.pdf}
+  \caption{Mediany szczytowej pamięci pomocniczej i~wynikowej w~KiB obu sposobów rozwiązania APSP w~kampanii PB2. Pomiar nie obejmuje wejściowej reprezentacji grafu.}
+  \label{fig:r4-rq2-memory-map}
+\end{figure}
+
+Sparowane ilorazy czasu dla wszystkich konfiguracji przedstawia rysunek~\ref{fig:r4-rq2-time-ratio}, a~bezwzględne czasy przy 100 i~500 wierzchołkach rysunek~\ref{fig:r4-rq2-selected-times}. Przy 250 i~500 wierzchołkach mediana sparowanego ilorazu była mniejsza od 1 we wszystkich jedenastu gęstościach. W~mniejszych grafach przekraczała 1 przy większych gęstościach.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/results-rq2-time-ratio.pdf}
+  \caption{Mediana sparowanych ilorazów czasu wielokrotnej Dijkstry z~kopcowym wyborem wierzchołka na liście sąsiedztwa i~Floyda-Warshalla na macierzy sąsiedztwa dla pięciu rozmiarów i jedenastu gęstości. Każdy punkt obejmuje 200 tych samych instancji. Iloraz poniżej 1 oznacza przewagę Dijkstry. Linie łączą tylko zmierzone konfiguracje i nie wyznaczają dokładnego progu zmiany przewagi.}
+  \label{fig:r4-rq2-time-ratio}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/results-rq2-selected-times.pdf}
+  \caption{Mediany bezwzględnego czasu rozwiązania APSP przy 100 i 500 wierzchołkach dla wielokrotnej Dijkstry i Floyda-Warshalla. Oś czasu w milisekundach jest logarytmiczna, a panele mają niezależne skale pionowe. Są to mediany czasów wariantów, nie sparowane ilorazy z rysunku~\ref{fig:r4-rq2-time-ratio}.}
+  \label{fig:r4-rq2-selected-times}
+\end{figure}
+
+We wszystkich 55 konfiguracjach mediana sparowanego ilorazu szczytowej pamięci pomocniczej i~wynikowej wielokrotnej Dijkstry do Floyda-Warshalla przekraczała 1 i~wynosiła od $1{,}0002$ do $1{,}0362$. Przy 500 wierzchołkach i~gęstościach 1\% oraz 100\% było to odpowiednio $1{,}0015$ i~$1{,}0031$. Oba warianty przechowują wynik APSP w~macierzach odległości i~poprzedników. Podane ilorazy dotyczą pamięci mierzonej podczas wykonania algorytmów i~nie obejmują wejściowych reprezentacji grafu.
 
 \reportchapter{Porównanie z~przewidywaniami teoretycznymi}
 % Wymaganie: porównanie wyników eksperymentalnych ze złożonością teoretyczną.
@@ -161,6 +320,7 @@ Zależność zmierzonego czasu od gęstości przedstawiono na rysunku~\ref{fig:r
 \PlaceholderNote
 
 \reportchapter{Wpływ reprezentacji grafu}
+\label{chap:r4-representation}
 % Wymaganie: analiza wpływu reprezentacji grafu.
 \PlaceholderNote
 
@@ -187,36 +347,9 @@ Lista była szybsza od macierzy we wszystkich pokazanych konfiguracjach Dijkstry
 % zgodnie z wcześniejszą decyzją o nierozszerzaniu badań na pamięć grafu).
 \PlaceholderNote
 
-\reportchapter{Porównanie algorytmów w~obrębie typów zadań}
-% Porównanie algorytmów rozwiązujących to samo zadanie, zgodnie z uwagą
-% metodologiczną w Raporcie 1: SPSP (A* z różnymi skalami heurystyki; H000
-% działa jak Dijkstra zatrzymywana na celu), SSSP (Dijkstra wobec
-% Bellmana-Forda), APSP (Floyd-Warshall wobec wielokrotnej Dijkstry, PB2).
-\PlaceholderNote
-
-\section{Pojedyncza para wierzchołków: A*}
-% Wpływ skali heurystyki na rozwinięcia, czas i pamięć; brak spadku szczytowej
-% pamięci mimo mniejszej liczby rozwinięć.
-\PlaceholderNote
-
-Wpływ skali heurystyki na czas i liczbę rozwinięć przedstawiono na rysunku~\ref{fig:r4-astar-heuristic}.
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{../report-3/figures/results-astar-heuristic.pdf}
-  \caption{Czas i liczba rozwiniętych wierzchołków A* w zależności od skali heurystyki przy 500 wierzchołkach z~Raportu~3. Uwzględniono wyłącznie osiągalne cele, po 200 na 200 w obu konfiguracjach.}
-  \label{fig:r4-astar-heuristic}
-\end{figure}
-
-\section{Jedno źródło: Dijkstra i~Bellman-Ford}
-\PlaceholderNote
-
-\section{Wszystkie pary: Floyd-Warshall i~wielokrotna Dijkstra}
-\PlaceholderNote
-
 \reportchapter{Przykład grafu i~najkrótszej ścieżki}
 
-Najłatwiejszym do przedstawienia wynikiem jest wynik algorytmu A*, jako rozwiązującego problem SPSP, czyli znalezienia najkrótszej ścieżki między dwoma konkretnymi wierzchołkami. Najlepiej oddaje on stawiane wymaganie, aby zwizualizować znalezioną ścieżkę na przykładowym grafie eksperymentalnym. Do przedstawienia działania wybrano jedną instancję o~indeksie 182 z~próby 200 grafów o~25 wierzchołkach i~gęstości 5\%. Jest to skierowany graf o~30 łukach z~dodatnimi wagami geometrycznymi. Na rysunkach~\ref{fig:r4-example-graph-h000-h025} i~\ref{fig:r4-example-graph-h050-h100} wykorzystano ten sam graf, źródło $S$ o~numerze 21, cel $T$ o~numerze 4 oraz kopcowy wariant A* na liście sąsiedztwa. Zmienia się wyłącznie skala heurystyki euklidesowej $h_\alpha(v)=\alpha d_E(v,T)$. Warianty H000, H025, H050 i~H100 odpowiadają kolejno $\alpha=0$, $0{,}25$, $0{,}5$ i~$1$. Dla użytych wag wszystkie cztery heurystyki są dopuszczalne i~spójne, zgodnie z~warunkami przedstawionymi w~Raporcie~3.
+Najłatwiejszym do przedstawienia wynikiem jest wynik algorytmu A*, jako rozwiązującego problem SPSP, czyli znalezienia najkrótszej ścieżki między dwoma konkretnymi wierzchołkami. Najlepiej oddaje on stawiane wymaganie, aby zwizualizować znalezioną ścieżkę na przykładowym grafie eksperymentalnym. Do przedstawienia działania wybrano jedną instancję o~indeksie 182 z~próby 200 grafów o~25 wierzchołkach i~gęstości 5\%. Jest to skierowany graf o~30 łukach z~dodatnimi wagami geometrycznymi. Na rysunkach~\ref{fig:r4-example-graph-h000-h025} i~\ref{fig:r4-example-graph-h050-h100} wykorzystano ten sam graf, źródło $S$ o~numerze 21, cel $T$ o~numerze 4 oraz A* z~kopcowym wyborem wierzchołka na liście sąsiedztwa. Zmienia się wyłącznie skala heurystyki euklidesowej $h_\alpha(v)=\alpha d_E(v,T)$. Warianty H000, H025, H050 i~H100 odpowiadają kolejno $\alpha=0$, $0{,}25$, $0{,}5$ i~$1$. Dla użytych wag wszystkie cztery heurystyki są dopuszczalne i~spójne, zgodnie z~warunkami przedstawionymi w~Raporcie~3.
 
 Pomarańczowe łuki wskazują znalezioną ścieżkę, a~niebieskie wierzchołki zostały rozwinięte przez algorytm. Biała liczba wewnątrz niebieskiego wierzchołka oznacza \emph{kolejność jego rozwinięcia}, nie numer wierzchołka. Za rozwinięcie uznano pobranie wierzchołka i~przejrzenie jego łuków wychodzących. Cel $T$ kończy przeszukiwanie po pobraniu z~kopca, dlatego nie jest zaliczany do rozwiniętych wierzchołków. We~wszystkich panelach otrzymano tę samą ścieżkę $21\to24\to23\to15\to6\to11\to9\to4$, złożoną z~siedmiu łuków i~mającą koszt 63.
 
@@ -228,7 +361,7 @@ Pomarańczowe łuki wskazują znalezioną ścieżkę, a~niebieskie wierzchołki 
 \end{figure}
 
 Przy H000 heurystyka nie dostarcza informacji o~położeniu celu, więc pierwszeństwo wynika z~dotychczasowego kosztu dojścia. Algorytm rozwija 13 wierzchołków. H025 rozwija dziewięć: siedem na znalezionej ścieżce oraz dwa poza nią.
-\newpage
+
 Druga para na rysunku~\ref{fig:r4-example-graph-h050-h100} pozwala zobaczyć dalszą zmianę po wzmocnieniu heurystyki.
 \begin{figure}[H]
   \centering
@@ -239,24 +372,14 @@ Druga para na rysunku~\ref{fig:r4-example-graph-h050-h100} pozwala zobaczyć dal
 H050 rozwija siedem wierzchołków na ścieżce i~jeden poza nią. Przy H100 rozwiniętych zostaje tylko siedem wierzchołków leżących na ścieżce przed celem. W~tej instancji kolejne skale zmniejszyły więc liczbę rozwinięć z~13 przez 9 i~8 do~7, nie zmieniając kosztu wyniku. Graf wybrano dla czytelności, a~nie jako reprezentatywną próbkę. Z~tego przykładu nie wynika, że każda instancja zachowa tę samą zależność ani że czas wykonania zawsze maleje wraz z~liczbą rozwinięć. Zbiorcze wyniki czasu i~liczby rozwinięć dla innych konfiguracji, z~500 wierzchołkami, pokazano już w~rozdziale~7 na rysunku~\ref{fig:r4-astar-heuristic}.
 
 \reportchapter{Odpowiedzi na~pytania badawcze}
+\label{chap:r4-research-answers}
 % Wymaganie: odpowiedzi na pytania badawcze z Raportu 1.
 
 \section{PB1: kolejność przetwarzania łuków w~algorytmie Bellmana-Forda}
-Liczbę iteracji i sparowane ilorazy czasu dla ośmiu kolejności łuków oraz wariantu kontrolnego LST na liście sąsiedztwa przedstawiono na rysunku~\ref{fig:r4-rq1-arc-order}. Wariant SRC jest punktem odniesienia, a wiersz LST nie stanowi dziewiątej reguły porządkowania. Mimo jednakowych liczników logicznych LST i SRC różnią się czasem wykonania, więc ich różnicy nie należy przypisywać samej kolejności łuków.
-
-Kolejność BFS zmniejszyła liczbę iteracji względem SRC na 4309 z 6000 sparowanych grafów, dała 1690 remisów i jeden wynik gorszy. Oznacza to, że kolejność łuków wpływa na zbieżność Bellmana-Forda, ale BFS nie poprawia jej na każdej instancji. Przy 500 wierzchołkach mediana sparowanego ilorazu czasu BFS/SRC wynosi od $0{,}72$ do $0{,}86$ w sześciu badanych gęstościach. Są to czasy uruchomienia na gotowych listach łuków. Nie zmierzono kosztu wyznaczenia kolejności BFS i sortowania, dlatego z tych danych nie wynika przewaga czasu całego procesu od przygotowania grafu do otrzymania wyniku.
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/results-rq1-arc-order.pdf}
-  \caption{Mediana liczby iteracji i mediana sparowanych ilorazów czasu wariant/SRC przy 500 wierzchołkach. Osiem wariantów określa kolejność łuków, a LST korzysta z listy sąsiedztwa. Każda komórka obejmuje 200 instancji. Wartość czasu poniżej 1 oznacza przewagę badanego wariantu nad SRC. Przygotowanie kolejności łuków, w tym BFS i sortowanie, nie należy do zmierzonego czasu Bellmana-Forda.}
-  \label{fig:r4-rq1-arc-order}
-\end{figure}
+Kolejność łuków wpływa na zbieżność algorytmu Bellmana-Forda. Kolejność BFS zmniejszyła liczbę iteracji względem SRC na 4309 z~6000 grafów i~tylko na jednym dała wynik gorszy (sekcja~\ref{sec:r4-results-rq1}), ale nie poprawia zbieżności na każdej instancji. Różnicy czasu między LST i~SRC nie należy przypisywać samej kolejności łuków, ponieważ oba warianty mają jednakowe liczniki logiczne. Nie zmierzono kosztu wyznaczenia kolejności BFS i~sortowania, dlatego z~tych danych nie wynika przewaga czasu całego procesu od przygotowania grafu do otrzymania wyniku.
 
 \section{PB2: warunki przewagi wielokrotnej Dijkstry nad Floydem-Warshallem}
-Zależność przewagi od rozmiaru i gęstości pokazuje rysunek~\ref{fig:r4-rq2-time-ratio}. Skalę bezwzględnego czasu w dwóch wybranych rozmiarach przedstawia rysunek~\ref{fig:r4-rq2-selected-times}.
-
-Przy 25 wierzchołkach zmiana znaku przewagi w medianie sparowanego ilorazu występuje między zmierzonymi gęstościami 5\% i 20\%, przy 50 między 60\% i 70\%, a przy 100 między 80\% i 90\%. Nie są to dokładnie wyznaczone progi. Przy 250 i 500 wierzchołkach wielokrotna Dijkstra pozostała szybsza według tego kryterium nawet przy 100\% gęstości. Punkty bliskie remisowi wymagają ostrożności. Tabela~\ref{tab:r4-rq2-near-ties} zestawia mediany, kwartyle ilorazów liczonych dla tych samych instancji oraz liczbę grafów, na których szybsza była Dijkstra.
+Przewaga zależała od rozmiaru i~gęstości grafu (sekcja~\ref{sec:r4-results-rq2}, rysunek~\ref{fig:r4-rq2-time-ratio}). Przy 25 wierzchołkach zmiana znaku przewagi w medianie sparowanego ilorazu występuje między zmierzonymi gęstościami 5\% i 20\%, przy 50 między 60\% i 70\%, a przy 100 między 80\% i 90\%. Nie są to dokładnie wyznaczone progi. Przy 250 i 500 wierzchołkach wielokrotna Dijkstra pozostała szybsza według tego kryterium nawet przy 100\% gęstości. Punkty bliskie remisowi wymagają ostrożności. Tabela~\ref{tab:r4-rq2-near-ties} zestawia mediany, kwartyle ilorazów liczonych dla tych samych instancji oraz liczbę grafów, na których szybsza była Dijkstra.
 
 \begin{table}[htbp]
   \centering
@@ -278,27 +401,16 @@ Przy 25 wierzchołkach zmiana znaku przewagi w medianie sparowanego ilorazu wyst
 
 Przy 50 wierzchołkach i 60\% gęstości iloraz $0{,}994$ oraz 103 wygrane na 200 grafów wskazują na wynik bliski remisowi, a nie wyraźną przewagę. Różnice przy małych grafach trzeba dodatkowo interpretować w kontekście bardzo krótkich czasów wykonania. Wynik przy 500 wierzchołkach i pełnym grafie jest wyraźniejszy w tej próbie, lecz nie stanowi gwarancji przewagi na innym sprzęcie ani dla innych zakresów rozmiarów.
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/results-rq2-time-ratio.pdf}
-  \caption{Mediana sparowanych ilorazów czasu wielokrotnej Dijkstry na liście z kopcem i Floyda-Warshalla na macierzy dla pięciu rozmiarów i jedenastu gęstości. Każdy punkt obejmuje 200 tych samych instancji. Iloraz poniżej 1 oznacza przewagę Dijkstry. Linie łączą tylko zmierzone konfiguracje i nie wyznaczają dokładnego progu zmiany przewagi.}
-  \label{fig:r4-rq2-time-ratio}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/results-rq2-selected-times.pdf}
-  \caption{Mediany bezwzględnego czasu rozwiązania APSP przy 100 i 500 wierzchołkach dla wielokrotnej Dijkstry i Floyda-Warshalla. Oś czasu w milisekundach jest logarytmiczna, a panele mają niezależne skale pionowe. Są to mediany czasów wariantów, nie sparowane ilorazy z rysunku~\ref{fig:r4-rq2-time-ratio}.}
-  \label{fig:r4-rq2-selected-times}
-\end{figure}
-
-We wszystkich 55 konfiguracjach mediana sparowanego ilorazu szczytowej pamięci pomocniczej i~wynikowej wielokrotnej Dijkstry do Floyda-Warshalla przekraczała 1 i~wynosiła od $1{,}0002$ do $1{,}0362$. Przy 500 wierzchołkach i~gęstościach 1\% oraz 100\% było to odpowiednio $1{,}0015$ i~$1{,}0031$. Oba warianty przechowują wynik APSP w~macierzach odległości i~poprzedników. Podane ilorazy dotyczą pamięci mierzonej podczas wykonania algorytmów i~nie obejmują wejściowych reprezentacji grafu.
+Pod względem szczytowej pamięci pomocniczej i~wynikowej oba sposoby są praktycznie równoważne. Wielokrotna Dijkstra zajmowała najwyżej o~$3{,}6\%$ więcej pamięci, ponieważ oba przechowują wynik w~macierzach odległości i~poprzedników.
 
 \reportchapter{Warunki wyboru algorytmu}
 % Wymaganie: wskazanie warunków, w których poszczególne algorytmy są
 % właściwym wyborem. Tabela decyzyjna: typ zadania, znak wag (Dijkstra i A*
 % tylko nieujemne), dostępność heurystyki (współrzędne), gęstość, rozmiar,
 % zalecana reprezentacja.
+% Z usuniętego rozdziału o porównaniu w obrębie typów zadań: SPSP (A* i skale
+% heurystyki, H000 działa jak Dijkstra zatrzymywana na celu), SSSP (Dijkstra
+% wobec Bellmana-Forda), APSP (Floyd-Warshall wobec wielokrotnej Dijkstry).
 \PlaceholderNote
 
 \reportchapter{Ograniczenia eksperymentu}
