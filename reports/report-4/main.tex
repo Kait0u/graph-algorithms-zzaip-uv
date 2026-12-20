@@ -36,26 +36,43 @@ Istotną częścią raportu będzie odpowiedź na dwa pytania badawcze postawion
 % Rozdział o wykonanych eksperymentach rq1 i rq2: konfiguracje, metoda,
 % granice pomiaru i sposób agregacji. Interpretacja wyników i odpowiedzi
 % na PB1 i PB2 są w osobnym rozdziale.
-\PlaceholderNote
+Przeprowadzono dwa zestawy eksperymentów odpowiadające pytaniom z~Raportu~1. W~PB1 zbadano wpływ kolejności przetwarzania łuków na działanie algorytmu Bellmana-Forda. W~PB2 porównano czas wykonania oraz szczytową pamięć pomocniczą i~wynikową wielokrotnej Dijkstry i~algorytmu Floyda-Warshalla przy rozwiązywaniu problemu wszystkich par najkrótszych ścieżek. W~obu zestawach zastosowano dodatnie wagi geometryczne i~po 200 instancji w~każdej konfiguracji.
 
 \section{Kolejność przetwarzania łuków w~algorytmie Bellmana-Forda (PB1)}
 % Osiem kolejności łuków i BF-LST jako odniesienie, na tych samych
 % instancjach i ze wspólnym źródłem. Miary: iteracje, czas oraz liczniki
 % uzupełniające. Przygotowanie kolejności przed pomiarem, a nie w nim.
-\PlaceholderNote
+Zbadano pięć rozmiarów grafu: 25, 50, 100, 250 i~500 wierzchołków. Dla każdego rozmiaru zastosowano gęstości 1\%, 5\%, 20\%, 50\%, 90\% i~100\%, co daje 30 konfiguracji. Warianty danej konfiguracji otrzymywały te same grafy i~to samo źródło.
 
+Porównano osiem kolejności łuków. Punktem odniesienia był wariant \texttt{SRC}, w~którym łuki posortowano rosnąco według numeru wierzchołka początkowego, a~przy remisie według końcowego. Dzięki temu punkt odniesienia nie zależał od kolejności łuków zwracanej przez generator, która różniła się między gęstościami. Pozostałe warianty obejmowały odwrócenie tej kolejności (\texttt{REV}), przetasowanie z~ustalonym ziarnem dla każdej instancji (\texttt{RND}), sortowanie malejące i~rosnące według stopnia wychodzącego początku łuku (\texttt{SRCDEG-DESC}, \texttt{SRCDEG-ASC}), analogiczne sortowanie według stopnia wychodzącego jego końca (\texttt{DSTDEG-DESC}, \texttt{DSTDEG-ASC}) oraz sortowanie według liczby łuków dzielących początek łuku od źródła zadania (\texttt{BFS}). W~wariancie \texttt{BFS} łuki wychodzące z~wierzchołków nieosiągalnych od źródła umieszczono na końcu. W~sortowaniach według stopnia i~\texttt{BFS} przy remisie zachowywano kolejność \texttt{SRC}.
+
+Każdą kolejność zapisano przed pomiarem w~reprezentacji listy łuków. Algorytm Bellmana-Forda przeglądał gotową sekwencję, bez sortowania jej podczas wykonania. Dodatkowo zmierzono wariant \texttt{LST} na liście sąsiedztwa z~Raportu~3, aby porównać jego czas z~wariantami na liście łuków dla tych samych grafów. Głównymi miarami PB1 były liczba przejść po~łukach do~wcześniejszego zakończenia i~czas wykonania. Liczba przejść obejmuje ostatnie przejście, w~którym nie nastąpiła już żadna aktualizacja odległości. Zebrano również liczniki logiczne i~pomiar pamięci. Wyniki czasu nie obejmują przygotowania kolejności łuków, w~tym sortowania ani przejścia BFS.
+
+\newpage
 \section{Wielokrotna Dijkstra wobec Floyda-Warshalla dla APSP (PB2)}
 % Zestaw rq2: |V| wywołań Dijkstry (lista + kopiec) wobec jednego
 % wykonania Floyda-Warshalla. Jedenaście gęstości i pięć rozmiarów.
 % Granica pomiaru: pełny wynik APSP wraz z inicjalizacją, bez
 % przygotowania reprezentacji grafu. Miary główne: czas i pamięć.
-\PlaceholderNote
+PB2 obejmuje te same pięć rozmiarów grafu i~200 instancji na konfigurację. Oprócz gęstości 1\%, 5\%, 20\%, 50\%, 90\% i~100\% zbadano 30\%, 40\%, 60\%, 70\% i~80\%. Łącznie daje to 55 konfiguracji. Dla gęstości wspólnych z~badaniami głównymi zastosowano te same ustawienia generatora i~ziarna.
+
+Pierwszy wariant uruchamia algorytm Dijkstry z~kopcem na liście sąsiedztwa osobno dla każdego wierzchołka źródłowego i~składa otrzymane wyniki w~macierze odległości i~poprzedników. Drugi uruchamia algorytm Floyda-Warshalla na macierzy sąsiedztwa. Oba warianty rozwiązują to samo zadanie APSP. Porównanie dotyczy więc łącznie wyboru algorytmu i~reprezentacji grafu. Wielokrotna Dijkstra sprawdza brak wag ujemnych raz na początku całego wykonania. Koszt tego sprawdzenia, wszystkich uruchomień Dijkstry oraz złożenia wyniku należy do pomiaru. W~przypadku Floyda-Warshalla mierzono pełne wykonanie algorytmu wraz z~inicjalizacją wyniku. Przygotowanie wejściowych reprezentacji grafu pozostawało poza granicą pomiaru. Głównymi miarami PB2 były czas i~pamięć, uzupełnione o~liczniki logiczne.
 
 \section{Pomiar i~agregacja}
 % Trzy rozgrzewki serii, pięć powtórzeń czasu, mediana powtórzeń dla
 % instancji, mediana po instancjach. Ilorazy sparowane na tych samych
 % problemach. Środowisko: podać tylko potwierdzone parametry nowej kampanii.
-\PlaceholderNote
+Dla każdej instancji i~każdego wariantu wykonano trzy niemierzone uruchomienia rozgrzewkowe, a~następnie pięć pomiarów czasu. Najpierw obliczono medianę pięciu powtórzeń danej instancji, a~następnie medianę po 200 instancjach konfiguracji. Liczniki logiczne oraz szczytową pamięć pomocniczą i~wynikową mierzono jednokrotnie dla każdej instancji i~wariantu. Pomiar pamięci obejmuje śledzone alokacje algorytmu wraz z~wynikiem, lecz nie obejmuje wejściowej reprezentacji grafu.
+
+Dla czasu porównywano te same instancje parami. Obliczano ilorazy:
+\[
+  \frac{T_{\text{wariant}}}{T_{\text{SRC}}}\quad\text{w PB1},
+  \qquad
+  \frac{T_{\text{wielokrotna Dijkstra}}}{T_{\text{Floyd-Warshall}}}\quad\text{w PB2}.
+\]
+Iloraz poniżej 1 oznacza krótszy czas wariantu w~liczniku. Dla każdej konfiguracji wyznaczono medianę i~kwartyle 200 ilorazów. Mediana sparowanych ilorazów nie jest na ogół równa ilorazowi osobno podanych median obu wariantów. Dla pamięci sparowano \texttt{SRC} z~\texttt{BFS} w~PB1 oraz wielokrotną Dijkstrę z~Floydem-Warshallem w~PB2. Liczbę iteracji wariantów PB1 zestawiano ze \texttt{SRC} na tych samych instancjach, licząc przypadki poprawy, remisu i~pogorszenia. Kwartyle opisują rozrzut między instancjami, a~nie przedział ufności mediany. Dla PB1 i~PB2 uwzględniono wszystkie zadania bez podziału według osiągalności pojedynczego celu, ponieważ badane algorytmy rozwiązują odpowiednio zadania SSSP i~APSP.
+
+Surowe wyniki kampanii \texttt{rq1} i~\texttt{rq2} znajdują się w~\texttt{project/results/}, a~wyniki agregacji w~\texttt{reports/report-4/data/rq/}. Sprawdzono kompletność zapisanych pomiarów, identyfikatory wariantów, jednostki, flagi powodzenia i~zgodność metadanych problemów między kampaniami. Sześć kampanii zawiera łącznie 532\,000 udanych rekordów. Zgodność metadanych i~ustawień generatora nie stanowi jednak niezależnego porównania pełnych definicji grafów. Ponadto stała kolejność wykonywania wariantów i~brak pełnej izolacji stanowiska ograniczają interpretację niewielkich różnic czasu.
 
 \reportchapter{Końcowe zestawienie wyników}
 % Wymaganie: końcowe zestawienie wyników wszystkich algorytmów.
@@ -274,6 +291,8 @@ Przy 50 wierzchołkach i 60\% gęstości iloraz $0{,}994$ oraz 103 wygrane na 20
   \caption{Mediany bezwzględnego czasu rozwiązania APSP przy 100 i 500 wierzchołkach dla wielokrotnej Dijkstry i Floyda-Warshalla. Oś czasu w milisekundach jest logarytmiczna, a panele mają niezależne skale pionowe. Są to mediany czasów wariantów, nie sparowane ilorazy z rysunku~\ref{fig:r4-rq2-time-ratio}.}
   \label{fig:r4-rq2-selected-times}
 \end{figure}
+
+We wszystkich 55 konfiguracjach mediana sparowanego ilorazu szczytowej pamięci pomocniczej i~wynikowej wielokrotnej Dijkstry do Floyda-Warshalla przekraczała 1 i~wynosiła od $1{,}0002$ do $1{,}0362$. Przy 500 wierzchołkach i~gęstościach 1\% oraz 100\% było to odpowiednio $1{,}0015$ i~$1{,}0031$. Oba warianty przechowują wynik APSP w~macierzach odległości i~poprzedników. Podane ilorazy dotyczą pamięci mierzonej podczas wykonania algorytmów i~nie obejmują wejściowych reprezentacji grafu.
 
 \reportchapter{Warunki wyboru algorytmu}
 % Wymaganie: wskazanie warunków, w których poszczególne algorytmy są
