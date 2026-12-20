@@ -20,7 +20,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.axes import Axes
-from matplotlib.colors import LinearSegmentedColormap, LogNorm, TwoSlopeNorm
+from matplotlib.colors import LinearSegmentedColormap, LogNorm, Normalize, TwoSlopeNorm
 from matplotlib.figure import Figure
 
 REPORT: Final = Path(__file__).resolve().parents[1]
@@ -48,14 +48,14 @@ class LineStyle:
 
 
 ARC_ORDERS: Final = (
-    ("RQ1-BF-LST", "LST"),
-    (REFERENCE_VARIANT, "SRC"),
-    ("RQ1-BF-REV", "REV"),
-    ("RQ1-BF-RND", "RND"),
-    ("RQ1-BF-SRCDEG-DESC", "SRCDEG↓"),
-    ("RQ1-BF-SRCDEG-ASC", "SRCDEG↑"),
-    ("RQ1-BF-DSTDEG-DESC", "DSTDEG↓"),
-    ("RQ1-BF-DSTDEG-ASC", "DSTDEG↑"),
+    ("RQ1-BF-LST", "lista sąsiedztwa"),
+    (REFERENCE_VARIANT, "odniesienia"),
+    ("RQ1-BF-REV", "odwrócona"),
+    ("RQ1-BF-RND", "losowa"),
+    ("RQ1-BF-SRCDEG-DESC", "stopień początku,\nmalejąco"),
+    ("RQ1-BF-SRCDEG-ASC", "stopień początku,\nrosnąco"),
+    ("RQ1-BF-DSTDEG-DESC", "stopień końca,\nmalejąco"),
+    ("RQ1-BF-DSTDEG-ASC", "stopień końca,\nrosnąco"),
     ("RQ1-BF-BFS", "BFS"),
 )
 SIZE_STYLES: Final = (
@@ -317,54 +317,218 @@ def save_figure(figure: Figure, name: str, previews: Path | None) -> None:
     plt.close(figure)
 
 
+@dataclass(frozen=True)
+class ArcOrderFigure:
+    """One PB1 measure drawn as five variant-by-density maps, one per graph size."""
+
+    name: str
+    variants: tuple[tuple[str, str], ...]
+    colors: LinearSegmentedColormap | str
+    normalization: Normalize
+    colorbar_label: str
+    diverging: bool = True
+    colorbar_ticks: tuple[tuple[float, str], ...] = ()
+    scale_ends: tuple[str, str] = ()
+
+
+ARC_ORDER_CANDIDATES: Final = tuple(
+    (variant, label) for variant, label in ARC_ORDERS if variant != REFERENCE_VARIANT
+)
+# LST runs the same relaxations as SRC, so its pass counts always tie with SRC.
+ARC_ORDER_REORDERINGS: Final = tuple(
+    (variant, label) for variant, label in ARC_ORDER_CANDIDATES if variant != "RQ1-BF-LST"
+)
+ARC_ORDER_SEQUENTIAL_DARK_THRESHOLD: Final = 0.6
+ARC_ORDER_FIGURE_WIDTH: Final = 7.4
+ARC_ORDER_FIGURE_HEIGHT: Final = 3.6
+ARC_ORDER_FONT: Final = 5.6
+ARC_ORDER_BALANCE_FONT: Final = 5.0
+ARC_ORDER_DARK_TEXT_THRESHOLD: Final = 0.25
+MISSING_CELL_COLOR: Final = "#D9D9D9"
+UPDATE_RATIO_SATURATION: Final = 2.0  # log2(4)
+
+
+def read_iteration_outcomes() -> dict[tuple[int, float, str], tuple[int, int, int]]:
+    """Index per-instance iteration comparisons with SRC: fewer, equal and more."""
+    result: dict[tuple[int, float, str], tuple[int, int, int]] = {}
+    for row in read_csv(DATA_DIRECTORY / "rq1-iteration-outcomes.csv"):
+        counts = (int(row["fewer_than_source"]), int(row["equal_to_source"]),
+                  int(row["more_than_source"]))
+        if sum(counts) != SAMPLE_SIZE:
+            raise ValueError("An iteration outcome does not cover all 200 instances")
+        result[(int(row["vertex_count"]), float(row["density"]),
+                row["candidate_variant"])] = counts
+    return result
+
+
+def draw_arc_order_figure(
+    spec: ArcOrderFigure,
+    color_values: dict[int, list[list[float]]],
+    labels: dict[int, list[list[str]]],
+    previews: Path | None,
+) -> None:
+    """Draw one PB1 measure for all sizes with a shared color scale and cell labels.
+
+    Cells whose color value is NaN have no defined value and are drawn in grey.
+    """
+    figure, axes = plt.subplots(
+        1, len(VERTEX_COUNTS), figsize=(ARC_ORDER_FIGURE_WIDTH, ARC_ORDER_FIGURE_HEIGHT),
+        sharey=True, layout="constrained",
+    )
+    colormap = plt.get_cmap(spec.colors).copy()
+    colormap.set_bad(MISSING_CELL_COLOR)
+    for axis, vertex_count in zip(axes, VERTEX_COUNTS):
+        values = color_values[vertex_count]
+        axis.imshow(values, cmap=colormap, norm=spec.normalization, aspect="auto")
+        axis.set_title(f"{vertex_count} wierzchołków", fontsize=SUMMARY_TITLE_FONT)
+        axis.set_xticks(range(len(DENSITIES_RQ1)),
+                        [f"{density * 100:g}" for density in DENSITIES_RQ1])
+        axis.set_yticks(range(len(spec.variants)), [label for _, label in spec.variants])
+        axis.tick_params(axis="both", labelsize=6.3)
+        axis.set_xticks([index - 0.5 for index in range(1, len(DENSITIES_RQ1))], minor=True)
+        axis.set_yticks([index - 0.5 for index in range(1, len(spec.variants))], minor=True)
+        axis.grid(which="minor", color="white", linewidth=0.8)
+        axis.tick_params(which="minor", length=0)
+        axis.set_xlabel("Gęstość [%]", fontsize=7)
+        for row_index, row in enumerate(values):
+            for column_index, value in enumerate(row):
+                label = labels[vertex_count][row_index][column_index]
+                position = 0.5 if math.isnan(value) else spec.normalization(value)
+                if spec.diverging:
+                    dark_cell = (position < ARC_ORDER_DARK_TEXT_THRESHOLD
+                                 or position > 1 - ARC_ORDER_DARK_TEXT_THRESHOLD)
+                else:
+                    dark_cell = position > ARC_ORDER_SEQUENTIAL_DARK_THRESHOLD
+                axis.text(column_index, row_index, label, ha="center", va="center",
+                          fontsize=ARC_ORDER_BALANCE_FONT if "\n" in label
+                          else ARC_ORDER_FONT,
+                          linespacing=0.95, color="white" if dark_cell else "#202020")
+    colorbar = figure.colorbar(
+        plt.cm.ScalarMappable(norm=spec.normalization, cmap=colormap),
+        ax=list(axes), orientation="horizontal", shrink=0.55, aspect=45, pad=0.03,
+    )
+    colorbar.ax.tick_params(labelsize=6.5)
+    if spec.colorbar_ticks:
+        colorbar.set_ticks([position for position, _ in spec.colorbar_ticks],
+                           labels=[label for _, label in spec.colorbar_ticks])
+    else:
+        colorbar.ax.xaxis.set_major_formatter(plt.FuncFormatter(decimal_tick))
+    colorbar.set_label(spec.colorbar_label, fontsize=7.5)
+    if spec.scale_ends:
+        left_label, right_label = spec.scale_ends
+        colorbar.ax.text(-0.01, 0.5, left_label, transform=colorbar.ax.transAxes,
+                         ha="right", va="center", fontsize=6.5)
+        colorbar.ax.text(1.01, 0.5, right_label, transform=colorbar.ax.transAxes,
+                         ha="left", va="center", fontsize=6.5)
+    save_figure(figure, spec.name, previews)
+
+
+def ratio_label(value: float) -> str:
+    """Format a ratio with two decimals and a decimal comma."""
+    return f"{value:.2f}".replace(".", ",")
+
+
 def plot_arc_orders(
     aggregates: dict[tuple[str, int, float, str, str], float],
     time_ratios: dict[tuple[str, int, float, str, str], float],
+    outcomes: dict[tuple[int, float, str], tuple[int, int, int]],
     previews: Path | None,
 ) -> None:
-    """Compare all nine arc orders without overlapping lines or hiding ties."""
-    figure, axes = plt.subplots(1, 2, figsize=(7.4, 4.5))
-    iteration_values = [
-        [aggregates[("rq1", 500, density, variant, "iteration_count")]
-         for density in DENSITIES_RQ1]
-        for variant, _ in ARC_ORDERS
-    ]
-    ratio_values = [
-        [time_ratios[("rq1", 500, density, variant, REFERENCE_VARIANT)]
-         if variant != REFERENCE_VARIANT else 1.0
-         for density in DENSITIES_RQ1]
-        for variant, _ in ARC_ORDERS
-    ]
-    for axis, values, title, colors, normalization, format_value in (
-        (axes[0], iteration_values, "a) Iteracje", "YlGnBu", None, lambda value: f"{value:g}"),
-        (axes[1], ratio_values, "b) Czas wariantu / SRC", REPRESENTATION_COLORS,
-         TwoSlopeNorm(vmin=0.5, vcenter=1.0, vmax=1.5),
-         lambda value: f"{value:.2f}".replace(".", ",")),
-    ):
-        axis.imshow(values, cmap=colors, norm=normalization, aspect="auto")
-        axis.set_xticks(range(len(DENSITIES_RQ1)),
-                        [percent_tick(density, 0) for density in DENSITIES_RQ1])
-        axis.set_yticks(range(len(ARC_ORDERS)), [label for _, label in ARC_ORDERS])
-        axis.set_xlabel("Gęstość grafu")
-        axis.set_title(title, loc="left")
-        axis.set_xticks([index - 0.5 for index in range(1, len(DENSITIES_RQ1))], minor=True)
-        axis.set_yticks([index - 0.5 for index in range(1, len(ARC_ORDERS))], minor=True)
-        axis.grid(which="minor", color="white", linewidth=1)
-        axis.tick_params(which="minor", length=0)
-        for row_index, row in enumerate(values):
-            for column_index, value in enumerate(row):
-                axis.text(column_index, row_index, format_value(value),
-                          ha="center", va="center", fontsize=7.5,
-                          color="white" if (axis == axes[0] and value >= 4)
-                          or (axis == axes[1] and (value < 0.65 or value > 1.35))
-                          else "#202020")
-    figure.text(0.5, 0.015,
-                "n = 500. Iloraz czasu: mediana z 200 sparowanych instancji. "
-                "Poniżej 1 wariant szybszy niż SRC.\n"
-                "Czas przygotowania kolejności (w tym BFS i sortowanie) poza pomiarem.",
-                ha="center", fontsize=8)
-    figure.tight_layout(rect=(0, 0.12, 1, 1))
-    save_figure(figure, "results-rq1-arc-order", previews)
+    """Draw the four PB1 figures: passes, pass balance, time and distance updates."""
+    def median(vertex_count: int, density: float, variant: str, metric: str) -> float:
+        return aggregates[("rq1", vertex_count, density, variant, metric)]
+
+    iterations = {
+        vertex_count: [[median(vertex_count, density, variant, "iteration_count")
+                        for density in DENSITIES_RQ1] for variant, _ in ARC_ORDERS]
+        for vertex_count in VERTEX_COUNTS
+    }
+    largest_iteration_count = max(value for grid in iterations.values()
+                                  for row in grid for value in row)
+    draw_arc_order_figure(
+        ArcOrderFigure(
+            "results-rq1-iterations", ARC_ORDERS, "Oranges",
+            Normalize(vmin=1, vmax=largest_iteration_count),
+            "Mediana liczby przejść po łukach", diverging=False,
+        ),
+        iterations,
+        {vertex_count: [[f"{value:g}".replace(".", ",") for value in row] for row in grid]
+         for vertex_count, grid in iterations.items()},
+        previews,
+    )
+
+    balance_values: dict[int, list[list[float]]] = {}
+    balance_labels: dict[int, list[list[str]]] = {}
+    for vertex_count in VERTEX_COUNTS:
+        balance_values[vertex_count] = []
+        balance_labels[vertex_count] = []
+        for variant, _ in ARC_ORDER_REORDERINGS:
+            value_row: list[float] = []
+            label_row: list[str] = []
+            for density in DENSITIES_RQ1:
+                fewer, _, more = outcomes[(vertex_count, density, variant)]
+                value_row.append(fewer - more)
+                label_row.append(f"{fewer}\n{more}")
+            balance_values[vertex_count].append(value_row)
+            balance_labels[vertex_count].append(label_row)
+    draw_arc_order_figure(
+        ArcOrderFigure(
+            "results-rq1-iteration-balance", ARC_ORDER_REORDERINGS,
+            REPRESENTATION_COLORS.reversed(),
+            TwoSlopeNorm(vmin=-SAMPLE_SIZE, vcenter=0, vmax=SAMPLE_SIZE),
+            "Liczba grafów, na których wariant potrzebował mniej przejść niż kolejność "
+            "odniesienia,\n"
+            "pomniejszona o liczbę grafów, na których potrzebował ich więcej (z 200)",
+            scale_ends=("częściej więcej\nprzejść", "częściej mniej\nprzejść"),
+        ),
+        balance_values, balance_labels, previews,
+    )
+
+    time_values = {
+        vertex_count: [[time_ratios[("rq1", vertex_count, density, variant, REFERENCE_VARIANT)]
+                        for density in DENSITIES_RQ1] for variant, _ in ARC_ORDER_CANDIDATES]
+        for vertex_count in VERTEX_COUNTS
+    }
+    draw_arc_order_figure(
+        ArcOrderFigure(
+            "results-rq1-time-ratio", ARC_ORDER_CANDIDATES, REPRESENTATION_COLORS,
+            TwoSlopeNorm(vmin=0.5, vcenter=1.0, vmax=1.5),
+            "Mediana sparowanego ilorazu czasu: wariant / kolejność odniesienia",
+            scale_ends=("wariant\nszybszy", "wariant\nwolniejszy"),
+        ),
+        time_values,
+        {vertex_count: [[ratio_label(value) for value in row] for row in grid]
+         for vertex_count, grid in time_values.items()},
+        previews,
+    )
+
+    update_values: dict[int, list[list[float]]] = {}
+    update_labels: dict[int, list[list[str]]] = {}
+    for vertex_count in VERTEX_COUNTS:
+        update_values[vertex_count] = []
+        update_labels[vertex_count] = []
+        for variant, _ in ARC_ORDER_REORDERINGS:
+            value_row = []
+            label_row = []
+            for density in DENSITIES_RQ1:
+                reference = median(vertex_count, density, REFERENCE_VARIANT, "update_count")
+                if reference == 0:
+                    value_row.append(math.nan)
+                    label_row.append("–")
+                    continue
+                ratio = median(vertex_count, density, variant, "update_count") / reference
+                value_row.append(math.log2(ratio))
+                label_row.append(ratio_label(ratio))
+            update_values[vertex_count].append(value_row)
+            update_labels[vertex_count].append(label_row)
+    update_figure = ArcOrderFigure(
+        "results-rq1-update-ratio", ARC_ORDER_REORDERINGS, REPRESENTATION_COLORS,
+        TwoSlopeNorm(vmin=-UPDATE_RATIO_SATURATION, vcenter=0, vmax=UPDATE_RATIO_SATURATION),
+        "Iloraz median liczby aktualizacji odległości: wariant / kolejność odniesienia",
+        colorbar_ticks=((-2, "0,25"), (-1, "0,5"), (0, "1"), (1, "2"), (2, "4")),
+        scale_ends=("mniej\naktualizacji", "więcej\naktualizacji"),
+    )
+    draw_arc_order_figure(update_figure, update_values, update_labels, previews)
 
 
 def plot_representation_map(
@@ -674,7 +838,7 @@ def main() -> None:
     })
     aggregates = read_aggregates()
     time_ratios = read_time_ratios()
-    plot_arc_orders(aggregates, time_ratios, arguments.previews)
+    plot_arc_orders(aggregates, time_ratios, read_iteration_outcomes(), arguments.previews)
     plot_apsp_ratios(time_ratios, arguments.previews)
     plot_apsp_absolute_times(aggregates, arguments.previews)
     plot_representation_map(read_report_three_times(), arguments.previews)

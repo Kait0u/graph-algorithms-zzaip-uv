@@ -1,6 +1,6 @@
 """Summarize the per-instance spread behind the Report 4 final comparison.
 
-Report 3 and the PB2 aggregates store medians with minima and maxima only.
+Report 3 and the PB1 and PB2 aggregates store medians with minima and maxima only.
 This script reads the raw campaign files again and writes quartiles over the
 200 instances of each configuration. A timing value of one instance is the
 median of its five repetitions, the same reduction as in Report 3 and in
@@ -10,7 +10,7 @@ over all tasks, as in the summary figures.
 
 It also writes the spread of the five timing repetitions of one instance,
 which separates measurement noise from differences between instances, and
-two LaTeX tables included by the final comparison chapter. Raw files are not
+three LaTeX tables included by the final comparison chapter. Raw files are not
 modified.
 """
 
@@ -31,7 +31,15 @@ REPOSITORY: Final = Path(__file__).resolve().parents[3]
 RESULTS: Final = REPOSITORY / "project" / "results"
 REPORT_THREE_VALIDATION: Final = REPOSITORY / "reports" / "report-3" / "data" / "validation.json"
 OUTPUT: Final = Path(__file__).resolve().parents[1] / "data" / "summary"
+PAIRED_COMPARISONS: Final = Path(__file__).resolve().parents[1] / "data" / "rq" / "paired-comparisons.csv"
+PASS_COUNT_METRIC: Final = "iteration_count"
+REFERENCE_ARC_ORDER: Final = "RQ1-BF-SRC"
+BFS_ARC_ORDER: Final = "RQ1-BF-BFS"
+PB1_VERTEX_COUNTS: Final = (25, 50, 100, 250, 500)
+PB1_DENSITIES: Final = (0.01, 0.05, 0.20, 0.50, 0.90, 1.0)
+RATIO_DECIMALS: Final = 2
 REPORT_THREE: Final = "R3"
+RESEARCH_QUESTION_ONE: Final = "rq1"
 RESEARCH_QUESTION_TWO: Final = "rq2"
 TIME_METRIC: Final = "time_ns"
 MEMORY_METRIC: Final = "memory_bytes"
@@ -220,14 +228,14 @@ def report_three_directories() -> dict[str, Path]:
 
 
 def load_summaries() -> tuple[list[Summary], list[dict[str, str | int | float]]]:
-    """Summarize the three Report 3 campaigns and the three PB2 campaigns."""
+    """Summarize the three Report 3 campaigns and the PB1 and PB2 campaigns."""
     sources = [
         (REPORT_THREE, kind, directory)
         for kind, directory in report_three_directories().items()
     ] + [
-        (RESEARCH_QUESTION_TWO, kind, RESULTS / directory)
+        (suite, kind, RESULTS / directory)
         for (suite, kind), directory in CAMPAIGNS.items()
-        if suite == RESEARCH_QUESTION_TWO
+        if suite in (RESEARCH_QUESTION_ONE, RESEARCH_QUESTION_TWO)
     ]
     summaries: list[Summary] = []
     spread: list[dict[str, str | int | float]] = []
@@ -365,6 +373,48 @@ def counter_table(index: dict[tuple[str, int, float, str, str], Summary]) -> str
     return "\n".join(lines)
 
 
+def bfs_pass_ratio_table() -> str:
+    """Build the table of paired pass-count ratios of the BFS order to the reference order."""
+    ratios: dict[tuple[int, float], dict[str, str]] = {}
+    for row in read_csv(PAIRED_COMPARISONS):
+        if (row["metric"] == PASS_COUNT_METRIC and row["numerator_variant"] == BFS_ARC_ORDER
+                and row["denominator_variant"] == REFERENCE_ARC_ORDER):
+            if int(row["instance_count"]) != SAMPLE_SIZE:
+                raise ValueError("A pass-count comparison does not cover all instances")
+            ratios[(int(row["vertex_count"]), float(row["density"]))] = row
+    lines = [
+        "\\begin{table}[H]",
+        "\\centering",
+        "\\caption{Kampania PB1: sparowane ilorazy liczby przejść kolejności BFS do liczby "
+        "przejść kolejności odniesienia. W~każdej komórce podano medianę, a~pod nią kwartyl "
+        "dolny i~górny z~200 grafów. Iloraz $0{,}67$ oznacza na przykład 2 przejścia zamiast 3, "
+        "a~iloraz 1 brak zmiany.}",
+        "\\label{tab:r4-rq1-bfs-pass-ratio}",
+        "\\begingroup\\small",
+        "\\begin{tabular}{@{}r" + "r" * len(PB1_DENSITIES) + "@{}}",
+        "\\toprule",
+        "& \\multicolumn{" + str(len(PB1_DENSITIES)) + "}{c}{Gęstość} \\\\",
+        "\\cmidrule(l){2-" + str(len(PB1_DENSITIES) + 1) + "}",
+        "Wierzchołki & " + " & ".join(f"{density * 100:g}\\%" for density in PB1_DENSITIES)
+        + " \\\\",
+        "\\midrule",
+    ]
+    for vertex_count in PB1_VERTEX_COUNTS:
+        cells = [str(vertex_count)]
+        for density in PB1_DENSITIES:
+            row = ratios[(vertex_count, density)]
+            cells.append(
+                "\\begin{tabular}[c]{@{}r@{}}"
+                f"{polish_number(float(row['median_ratio']), RATIO_DECIMALS)}\\\\"
+                f"{{\\scriptsize {polish_number(float(row['lower_quartile']), RATIO_DECIMALS)}--"
+                f"{polish_number(float(row['upper_quartile']), RATIO_DECIMALS)}}}"
+                "\\end{tabular}"
+            )
+        lines.append(" & ".join(cells) + " \\\\")
+    lines += ["\\bottomrule", "\\end{tabular}", "\\endgroup", "\\end{table}", ""]
+    return "\n".join(lines)
+
+
 def main() -> None:
     """Recompute the spread, check it against Report 3 and write the derived files."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -384,6 +434,9 @@ def main() -> None:
     }
     (arguments.output / "summary-table.tex").write_text(summary_table(index), encoding="utf-8")
     (arguments.output / "counter-table.tex").write_text(counter_table(index), encoding="utf-8")
+    (arguments.output / "rq1-bfs-pass-ratio-table.tex").write_text(
+        bfs_pass_ratio_table(), encoding="utf-8",
+    )
     print(f"Summary files saved in {arguments.output}")
 
 

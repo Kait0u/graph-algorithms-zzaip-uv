@@ -31,7 +31,8 @@ lecz nie obejmuje wejściowej reprezentacji grafu.
 Wyniki trafiają do `reports/report-4/data/rq/`:
 
 - `aggregates.csv`: mediany, minima i maksima po instancjach,
-- `paired-comparisons.csv`: sparowane porównania czasu i pamięci,
+- `paired-comparisons.csv`: sparowane porównania czasu i pamięci oraz, dla
+  PB1, liczby przejść każdej kolejności względem `RQ1-BF-SRC`,
 - `rq1-iteration-outcomes.csv`: zmiany liczby iteracji dla każdej kolejności
   względem `RQ1-BF-SRC`,
 - `validation.json`: wyniki kontroli, opis metody, środowisko Pythona
@@ -43,10 +44,12 @@ ponowne użycie sprawdzonego wejścia przy rysowaniu wykresów, bez ponownego
 łączenia walidacji z kodem graficznym. Skrypt nie wykonuje pomiarów,
 nie buduje raportu ani nie uruchamia testów projektu.
 
-Obecna wersja zapisuje 2170 agregatów i 380 porównań sparowanych.
+Obecna wersja zapisuje 2170 agregatów i 620 porównań sparowanych.
 Dla czasu PB1 porównuje każdą z ośmiu pozostałych kolejności łuków
 z kolejnością `SRC` na tych samych 200 instancjach w każdym scenariuszu.
-Porównanie pamięci `SRC/BFS` pozostaje bez zmian. Czas przygotowania
+Liczbę przejść porównuje tak samo, jako iloraz wariant/`SRC` na tych samych
+instancjach. Liczba przejść wynosi co najmniej 1, więc iloraz jest zawsze
+określony. Porównanie pamięci `SRC/BFS` pozostaje bez zmian. Czas przygotowania
 kolejności, w tym przejścia BFS i sortowania, nie należy do zmierzonego
 czasu Bellmana-Forda.
 
@@ -79,7 +82,7 @@ Analiza PB1/PB2 nie używa Matplotliba.
 
 ## Wykresy wyników
 
-Po wykonaniu analizy odtwórz dwanaście wykresów wektorowych:
+Po wykonaniu analizy odtwórz piętnaście wykresów wektorowych:
 
 ```sh
 uv run --no-project --offline --python /usr/bin/python3 \
@@ -89,9 +92,14 @@ uv run --no-project --offline --python /usr/bin/python3 \
 Wymagany jest Matplotlib dostępny w wybranym interpreterze. Skrypt zapisuje
 pliki PDF w `reports/report-4/figures/`:
 
-- `results-rq1-arc-order.pdf`: liczba iteracji i mediana sparowanych
-  ilorazów czasu dla ośmiu kolejności łuków oraz wariantu kontrolnego LST
-  na liście sąsiedztwa, przy 500 wierzchołkach,
+- `results-rq1-iterations.pdf`, `results-rq1-iteration-balance.pdf`,
+  `results-rq1-time-ratio.pdf` i `results-rq1-update-ratio.pdf`: cztery
+  rysunki PB1 dla wszystkich 30 konfiguracji, z panelem na każdy rozmiar
+  grafu. Pokazują kolejno medianę liczby przejść, liczbę grafów z mniejszą
+  i większą liczbą przejść niż SRC (z `rq1-iteration-outcomes.csv`),
+  medianę sparowanych ilorazów czasu wariant/SRC oraz iloraz median liczby
+  aktualizacji odległości wariant/SRC. LST, który ma te same liczniki co
+  SRC, pominięto na rysunkach bilansu i aktualizacji,
 - `results-rq2-time-ratio.pdf`: mediana sparowanych ilorazów czasu
   wielokrotnej Dijkstry i Floyda-Warshalla dla pięciu rozmiarów
   i jedenastu gęstości,
@@ -138,7 +146,7 @@ tego samego grafu i pary S–T pokazują kolejno H000/H025 oraz H050/H100.
 Dodatek Raportu 3 i `data/rq/aggregates.csv` podają medianę, minimum
 i maksimum. Kwartyle dla rozdziału „Końcowe zestawienie wyników” liczy
 osobny skrypt z surowych wyników kampanii Raportu 3 (katalogi z
-`reports/report-3/data/validation.json`) oraz kampanii PB2:
+`reports/report-3/data/validation.json`) oraz kampanii PB1 i PB2:
 
 ```sh
 uv run --no-project --offline --python /usr/bin/python3 \
@@ -156,4 +164,9 @@ i zapisuje w `reports/report-4/data/summary/`:
   instancji odniesiony do ich mediany, podsumowany po instancjach,
 - `summary-table.tex` i `counter-table.tex`: tabele 500 wierzchołków
   przy gęstości 1% i 90% z kampanii Raportu 3, wstawiane do rozdziału
-  z zestawieniem końcowym. Kwartyle kampanii PB2 są tylko w `quartiles.csv`.
+  z zestawieniem końcowym. Kwartyle kampanii PB1 i PB2 są tylko
+  w `quartiles.csv`,
+- `rq1-bfs-pass-ratio-table.tex`: tabela median i kwartyli sparowanych
+  ilorazów liczby przejść kolejności BFS do `RQ1-BF-SRC` dla wszystkich
+  30 konfiguracji PB1, odczytanych z `data/rq/paired-comparisons.csv`.
+  Dlatego `summarize_results.py` uruchamia się po `analyze_results.py`.
