@@ -79,7 +79,7 @@ Analiza PB1/PB2 nie używa Matplotliba.
 
 ## Wykresy wyników
 
-Po wykonaniu analizy odtwórz cztery wykresy wektorowe:
+Po wykonaniu analizy odtwórz dwanaście wykresów wektorowych:
 
 ```sh
 uv run --no-project --offline --python /usr/bin/python3 \
@@ -99,9 +99,21 @@ pliki PDF w `reports/report-4/figures/`:
   algorytmów przy 100 i 500 wierzchołkach,
 - `results-representation-map.pdf`: mapa pięciu par macierz/lista
   z osobnej kampanii Raportu 3, przy pięciu rozmiarach i sześciu
-  gęstościach.
+  gęstościach,
+- `results-summary-{sssp,spsp,apsp}-{time,memory}.pdf`: sześć map median
+  czasu oraz szczytowej pamięci pomocniczej i wynikowej z kampanii
+  Raportu 3, osobno dla każdej klasy problemu i każdej miary, z własną skalą
+  koloru. Obejmują wszystkie 27 wariantów przy 30 konfiguracjach. Mediany
+  A* obejmują zadania z osiągalnym celem. Warianty o identycznych medianach
+  pamięci, różniące się tylko reprezentacją (a dla liniowego A* także skalą
+  heurystyki), mają wspólny panel. Skrypt sprawdza tę równość i przerywa
+  pracę, jeśli nie zachodzi,
+- `results-rq2-time-map.pdf` i `results-rq2-memory-map.pdf`: mapy median
+  czasu i pamięci wielokrotnej Dijkstry i Floyda-Warshalla z kampanii PB2
+  dla wszystkich 55 konfiguracji (pięć rozmiarów i jedenaście gęstości).
+  Kampanii PB2 nie łączy się na mapach z kampanią Raportu 3.
 
-Mapa przedstawia **iloraz dwóch median** czasu, macierz/lista, dla kohorty
+Mapa reprezentacji przedstawia **iloraz dwóch median** czasu, macierz/lista, dla kohorty
 `all` z `reports/report-3/data/aggregates.csv`. To inna statystyka
 niż **mediana 200 ilorazów sparowanych** użyta dla PB1 i PB2. Kolor
 na mapie ma wspólną skalę logarytmiczną dla pięciu par, nasyconą
@@ -120,3 +132,28 @@ uv run --no-project --offline --python /usr/bin/python3 \
 Pozostałe wykresy czasu, pamięci i wpływu heurystyki z Raportu 3
 znajdują się w `reports/report-3/figures/`. Dwie dwupanelowe ilustracje
 tego samego grafu i pary S–T pokazują kolejno H000/H025 oraz H050/H100.
+
+## Kwartyle i tabele zestawienia końcowego
+
+Dodatek Raportu 3 i `data/rq/aggregates.csv` podają medianę, minimum
+i maksimum. Kwartyle dla rozdziału „Końcowe zestawienie wyników” liczy
+osobny skrypt z surowych wyników kampanii Raportu 3 (katalogi z
+`reports/report-3/data/validation.json`) oraz kampanii PB2:
+
+```sh
+uv run --no-project --offline --python /usr/bin/python3 \
+  reports/report-4/analysis/summarize_results.py
+```
+
+Czas instancji jest medianą pięciu powtórzeń, a pamięć i liczniki mają
+jedną wartość na instancję. A* jest liczony dla zadań z osiągalnym celem.
+Skrypt sprawdza, że ponownie obliczone mediany są równe medianom Raportu 3,
+i zapisuje w `reports/report-4/data/summary/`:
+
+- `quartiles.csv`: mediana, kwartyl dolny i górny każdej miary dla każdej
+  konfiguracji i wariantu,
+- `timing-repetition-spread.csv`: rozstęp pięciu powtórzeń czasu jednej
+  instancji odniesiony do ich mediany, podsumowany po instancjach,
+- `summary-table.tex` i `counter-table.tex`: tabele 500 wierzchołków
+  przy gęstości 1% i 90% z kampanii Raportu 3, wstawiane do rozdziału
+  z zestawieniem końcowym. Kwartyle kampanii PB2 są tylko w `quartiles.csv`.

@@ -1,0 +1,39 @@
+\begin{table}[H]
+\centering
+\caption{Mediany liczników logicznych dla 500 wierzchołków i~gęstości 1\% oraz 90\%. Warianty Dijkstry, Bellmana-Forda i~A* działają na liście sąsiedztwa. Liczniki obejmują jawnie oznaczone czynności algorytmu, nie wszystkie operacje wewnątrz iteratorów i~kopca. Wartości dla pozostałych konfiguracji i~wariantów zawiera dodatek~A Raportu~3.}
+\label{tab:r4-counters}
+\begingroup\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Wariant & Licznik & 1\% & 90\% \\
+\midrule
+Dijkstra, wybór kopcowy & porównania & 7\,606 & 674\,079{,}5 \\
+ & aktualizacje & 647 & 927{,}5 \\
+ & operacje na strukturach & 10\,687{,}5 & 678\,292{,}5 \\
+\addlinespace
+Dijkstra, wybór liniowy & porównania & 532\,471 & 1\,295\,893 \\
+ & aktualizacje & 647 & 928 \\
+ & operacje na strukturach & 383\,489 & 1\,049\,857 \\
+\addlinespace
+Bellman-Ford & przejścia po łukach & 7 & 3 \\
+ & porównania & 42\,716{,}5 & 2\,003\,815 \\
+ & aktualizacje & 1\,266{,}5 & 1\,034{,}5 \\
+ & operacje na strukturach & 50\,318 & 2\,014\,484{,}5 \\
+\addlinespace
+A* H100, wybór kopcowy & rozwinięte wierzchołki & 75 & 9 \\
+ & porównania & 641{,}5 & 7\,635 \\
+ & aktualizacje & 287 & 652 \\
+ & operacje na strukturach & 2\,166 & 14\,287{,}5 \\
+\addlinespace
+A* H000, wybór kopcowy & rozwinięte wierzchołki & 261 & 247{,}5 \\
+ & porównania & 2\,649 & 222\,327 \\
+ & aktualizacje & 576 & 892{,}5 \\
+ & operacje na strukturach & 6\,176{,}5 & 336\,856 \\
+\addlinespace
+Floyd-Warshall & porównania & 206\,418\,520{,}5 & 375\,587\,933 \\
+ & aktualizacje & 1\,259\,264 & 301\,885{,}5 \\
+ & operacje na strukturach & 156\,791\,315 & 251\,796\,352 \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
