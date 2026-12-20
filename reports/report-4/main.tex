@@ -197,22 +197,29 @@ Wpływ skali heurystyki na czas i liczbę rozwinięć przedstawiono na rysunku~\
 \section{Wszystkie pary: Floyd-Warshall i~wielokrotna Dijkstra}
 \PlaceholderNote
 
-\reportchapter{Wizualizacja przykładowego grafu i~najkrótszej ścieżki}
-% Wymaganie: wizualizacja przykładowego grafu i znalezionej ścieżki.
-% Gotowy graf nr 182 z próby 25 wierzchołków i 5% gęstości, ścieżka
-% A* i wierzchołki rozwinięte przy H000 i H100 na tym samym problemie.
-% Eksport przez program demo, rysunek w figures/example-graph.pdf.
-% Zaznaczyć, że to ilustracja dobrana dla czytelności.
-\PlaceholderNote
+\reportchapter{Przykład grafu i~najkrótszej ścieżki}
 
-Na rysunku~\ref{fig:r4-example-graph} pokazano ten sam graf oraz tę samą parę źródła i celu dla dwóch skal heurystyki.
+Najłatwiejszym do przedstawienia wynikiem jest wynik algorytmu A*, jako rozwiązującego problem SPSP, czyli znalezienia najkrótszej ścieżki między dwoma konkretnymi wierzchołkami. Najlepiej oddaje on stawiane wymaganie, aby zwizualizować znalezioną ścieżkę na przykładowym grafie eksperymentalnym. Do przedstawienia działania wybrano jedną instancję o~indeksie 182 z~próby 200 grafów o~25 wierzchołkach i~gęstości 5\%. Jest to skierowany graf o~30 łukach z~dodatnimi wagami geometrycznymi. Na rysunkach~\ref{fig:r4-example-graph-h000-h025} i~\ref{fig:r4-example-graph-h050-h100} wykorzystano ten sam graf, źródło $S$ o~numerze 21, cel $T$ o~numerze 4 oraz kopcowy wariant A* na liście sąsiedztwa. Zmienia się wyłącznie skala heurystyki euklidesowej $h_\alpha(v)=\alpha d_E(v,T)$. Warianty H000, H025, H050 i~H100 odpowiadają kolejno $\alpha=0$, $0{,}25$, $0{,}5$ i~$1$. Dla użytych wag wszystkie cztery heurystyki są dopuszczalne i~spójne, zgodnie z~warunkami przedstawionymi w~Raporcie~3.
 
-\begin{figure}[htbp]
+Pomarańczowe łuki wskazują znalezioną ścieżkę, a~niebieskie wierzchołki zostały rozwinięte przez algorytm. Biała liczba wewnątrz niebieskiego wierzchołka oznacza \emph{kolejność jego rozwinięcia}, nie numer wierzchołka. Za rozwinięcie uznano pobranie wierzchołka i~przejrzenie jego łuków wychodzących. Cel $T$ kończy przeszukiwanie po pobraniu z~kopca, dlatego nie jest zaliczany do rozwiniętych wierzchołków. We~wszystkich panelach otrzymano tę samą ścieżkę $21\to24\to23\to15\to6\to11\to9\to4$, złożoną z~siedmiu łuków i~mającą koszt 63.
+
+\begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/example-graph.pdf}
-  \caption{Jeden graf o 25 wierzchołkach i gęstości 5\%, ta sama para S–T i wyniki A* dla H000 oraz H100. Kolorem zaznaczono znalezioną najkrótszą ścieżkę, a liczby w wierzchołkach oznaczają kolejność rozwijania. Graf wybrano dla czytelności ilustracji, nie jako reprezentatywną próbkę.}
-  \label{fig:r4-example-graph}
+  \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figures/example-graph.pdf}
+  \caption{Ten sam graf i~para S–T przy H000 oraz H025. Obie wersje A* znalazły ścieżkę o~koszcie 63, rozwijając odpowiednio 13 i~9 wierzchołków. Liczby w~niebieskich wierzchołkach oznaczają kolejność rozwinięć.}
+  \label{fig:r4-example-graph-h000-h025}
 \end{figure}
+
+Przy H000 heurystyka nie dostarcza informacji o~położeniu celu, więc pierwszeństwo wynika z~dotychczasowego kosztu dojścia. Algorytm rozwija 13 wierzchołków. H025 rozwija dziewięć: siedem na znalezionej ścieżce oraz dwa poza nią.
+\newpage
+Druga para na rysunku~\ref{fig:r4-example-graph-h050-h100} pozwala zobaczyć dalszą zmianę po wzmocnieniu heurystyki.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figures/example-graph-h050-h100.pdf}
+  \caption{Ta sama instancja i~para S–T przy H050 oraz H100. Wynikowa ścieżka pozostaje niezmieniona, a liczba rozwiniętych wierzchołków maleje z~ośmiu do~siedmiu.}
+  \label{fig:r4-example-graph-h050-h100}
+\end{figure}
+H050 rozwija siedem wierzchołków na ścieżce i~jeden poza nią. Przy H100 rozwiniętych zostaje tylko siedem wierzchołków leżących na ścieżce przed celem. W~tej instancji kolejne skale zmniejszyły więc liczbę rozwinięć z~13 przez 9 i~8 do~7, nie zmieniając kosztu wyniku. Graf wybrano dla czytelności, a~nie jako reprezentatywną próbkę. Z~tego przykładu nie wynika, że każda instancja zachowa tę samą zależność ani że czas wykonania zawsze maleje wraz z~liczbą rozwinięć. Zbiorcze wyniki czasu i~liczby rozwinięć dla innych konfiguracji, z~500 wierzchołkami, pokazano już w~rozdziale~7 na rysunku~\ref{fig:r4-astar-heuristic}.
 
 \reportchapter{Odpowiedzi na~pytania badawcze}
 % Wymaganie: odpowiedzi na pytania badawcze z Raportu 1.

@@ -92,9 +92,10 @@ The reproducible validation, aggregation and plotting script is documented in
 [`reports/report-3/analysis/README.md`](../reports/report-3/analysis/README.md).
 It reads the three completed campaigns without modifying their CSV files.
 
-`cli` is a placeholder. `demo` exports the example graph of Report 4 (graph 182 of the
-25-vertex, 5% density sample, with the A* path and the vertices A* expands with the zero
-and full heuristic) to CSV files:
+`cli` is a placeholder. `demo` exports the example graph of Report 4
+(instance at index 182 of the 200-problem, 25-vertex, 5% density sample)
+with the A* path and the vertices A* expands at 0%, 25%, 50% and 100%
+heuristic strength to CSV files:
 
 ```sh
 cargo run --release -p demo -- ../reports/report-4/data/example-graph
@@ -102,7 +103,9 @@ uv run --no-project --offline --python /usr/bin/python3 \
   ../reports/report-4/analysis/plot_example_graph.py
 ```
 
-The second command draws `reports/report-4/figures/example-graph.pdf` from those files.
+The second command draws two paired figures from those files:
+`reports/report-4/figures/example-graph.pdf` for H000/H025 and
+`reports/report-4/figures/example-graph-h050-h100.pdf` for H050/H100.
 It needs Matplotlib in the selected Python installation.
 
 ## Feasibility pilots

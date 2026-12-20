@@ -81,10 +81,13 @@ Dodatkowe rozdziały i dlaczego:
 - **Sprawdzenie wag ujemnych w APSP przez Dijkstrę:** sprawdzamy raz na początku
   APSP, jako część wykonania algorytmu (sekcja „Ustalenia dla PB2”).
 
-- **Rysunek przykładowego grafu:** graf nr 182 z próby (25 wierzchołków,
-  gęstość 5%, ziarno 42), źródło 21 i cel 4, dwa panele z A*: heurystyka 0% i 100%
-  na tym samym problemie. Ścieżka ma 7 łuków, a A* rozwija 13 wierzchołków
-  przy 0% i 7 przy 100% (wszystkie leżą na ścieżce). Graf wybrano ze względu na
+- **Rysunek przykładowego grafu:** instancja o indeksie 182 z próby
+  (25 wierzchołków, gęstość 5%, ziarno 42), źródło 21 i cel 4,
+  dwie dwupanelowe ilustracje A* na tym samym grafie. Pierwsza pokazuje
+  H000 i H025, a druga H050 i H100. Ścieżka ma 7 łuków, a A* rozwija
+  odpowiednio 13, 9, 8 i 7 wierzchołków. Przy H025 poza ścieżką
+  rozwija wierzchołki 10 i 22, przy H050 tylko 10, a przy H100 wszystkie
+  rozwinięte leżą na ścieżce. Graf wybrano ze względu na
   czytelność, więc to ilustracja, nie przykład reprezentatywny. W raporcie
   napisać to jednym zdaniem. Dane i rysunek: program `demo` oraz
   `reports/report-4/analysis/plot_example_graph.py`.

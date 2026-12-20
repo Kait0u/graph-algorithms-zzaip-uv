@@ -1,8 +1,8 @@
 """Draw the example graph of Report 4 with the A* path and the expanded vertices.
 
 Reads the CSV files written by the `demo` program (`reports/report-4/data/example-graph/`)
-and saves a two-panel figure: A* with the zero heuristic and with the full heuristic,
-both on the same graph and for the same source and target.
+and saves two paired figures: H000 with H025 and H050 with H100.
+All panels use the same graph, source and target.
 """
 
 import argparse
@@ -18,8 +18,10 @@ from matplotlib.patches import FancyArrowPatch
 
 REPORT = Path(__file__).resolve().parents[1]
 DATA = REPORT / "data" / "example-graph"
-FIGURE_NAME = "example-graph"
-HEURISTICS = (("H000", 0), ("H100", 100))
+FIGURES = (
+    ("example-graph", (("H000", 0), ("H025", 25))),
+    ("example-graph-h050-h100", (("H050", 50), ("H100", 100))),
+)
 
 ARC_COLOR = "#B7BDC3"
 PATH_COLOR = "#D55E00"
@@ -137,34 +139,36 @@ def main() -> None:
         "font.family": "DejaVu Sans", "font.size": 9,
         "pdf.fonttype": 42, "savefig.facecolor": "white",
     })
-    figure, axes = plt.subplots(1, len(HEURISTICS), figsize=(7.4, 4.0))
-    for axis, (heuristic, percent) in zip(axes, HEURISTICS):
-        draw_panel(axis, heuristic, percent, positions, arcs, source, target)
-
-    figure.legend(
-        handles=[
-            Line2D([], [], color=ARC_COLOR, linewidth=1.2, label="łuk grafu"),
-            Line2D([], [], color=PATH_COLOR, linewidth=2.3, label="najkrótsza ścieżka"),
-            Line2D([], [], marker="o", linestyle="", markersize=9, markerfacecolor=EXPANDED_COLOR,
-                   markeredgecolor=EXPANDED_COLOR, label="wierzchołek rozwinięty (numer = kolejność)"),
-            Line2D([], [], marker="o", linestyle="", markersize=9, markerfacecolor="white",
-                   markeredgecolor="#7A828A", label="wierzchołek nierozwinięty"),
-            Line2D([], [], marker="o", linestyle="", markersize=9, markerfacecolor="white",
-                   markeredgecolor="black", markeredgewidth=2.0, label="źródło S i cel T"),
-        ],
-        loc="lower center", ncol=3, frameon=False, fontsize=8, bbox_to_anchor=(0.5, -0.04),
-    )
-    figure.tight_layout(rect=(0, 0.07, 1, 1))
-
     (REPORT / "figures").mkdir(exist_ok=True)
-    figure.savefig(
-        REPORT / "figures" / f"{FIGURE_NAME}.pdf", bbox_inches="tight",
-        metadata={"Creator": "Report 4 analysis", "CreationDate": None, "ModDate": None},
-    )
     if arguments.previews is not None:
         arguments.previews.mkdir(parents=True, exist_ok=True)
-        figure.savefig(arguments.previews / f"{FIGURE_NAME}.png", dpi=180, bbox_inches="tight")
-    plt.close(figure)
+    for figure_name, heuristics in FIGURES:
+        figure, axes = plt.subplots(1, 2, figsize=(7.4, 4.0))
+        for axis, (heuristic, percent) in zip(axes, heuristics, strict=True):
+            draw_panel(axis, heuristic, percent, positions, arcs, source, target)
+
+        figure.legend(
+            handles=[
+                Line2D([], [], color=ARC_COLOR, linewidth=1.2, label="łuk grafu"),
+                Line2D([], [], color=PATH_COLOR, linewidth=2.3, label="najkrótsza ścieżka"),
+                Line2D([], [], marker="o", linestyle="", markersize=9, markerfacecolor=EXPANDED_COLOR,
+                       markeredgecolor=EXPANDED_COLOR, label="wierzchołek rozwinięty (numer = kolejność)"),
+                Line2D([], [], marker="o", linestyle="", markersize=9, markerfacecolor="white",
+                       markeredgecolor="#7A828A", label="wierzchołek nierozwinięty"),
+                Line2D([], [], marker="o", linestyle="", markersize=9, markerfacecolor="white",
+                       markeredgecolor="black", markeredgewidth=2.0, label="źródło S i cel T"),
+            ],
+            loc="lower center", ncol=3, frameon=False, fontsize=8, bbox_to_anchor=(0.5, -0.04),
+        )
+        figure.tight_layout(rect=(0, 0.07, 1, 1))
+
+        figure.savefig(
+            REPORT / "figures" / f"{figure_name}.pdf", bbox_inches="tight",
+            metadata={"Creator": "Report 4 analysis", "CreationDate": None, "ModDate": None},
+        )
+        if arguments.previews is not None:
+            figure.savefig(arguments.previews / f"{figure_name}.png", dpi=180, bbox_inches="tight")
+        plt.close(figure)
 
 
 if __name__ == "__main__":

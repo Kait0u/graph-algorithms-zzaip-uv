@@ -1,3 +1,5 @@
 problem_index,source,destination,distance,heuristic
 182,21,4,63,H000
+182,21,4,63,H025
+182,21,4,63,H050
 182,21,4,63,H100
