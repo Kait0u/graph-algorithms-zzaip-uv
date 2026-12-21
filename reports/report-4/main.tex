@@ -499,31 +499,41 @@ Ta sama gęstość oznaczała zatem różne warunki przeszukiwania zależnie od 
 
 \reportchapter{Wpływ reprezentacji grafu}
 \label{chap:r4-representation}
-% Wymaganie: analiza wpływu reprezentacji grafu.
-\PlaceholderNote
+Porównanie czasu dotyczy tych samych algorytmów w~obu reprezentacjach, przy niezmienionym wyborze wierzchołka i~skali heurystyki. Floyda-Warshalla badano tylko w~reprezentacji macierzowej, dlatego pominięto go w~tym porównaniu.
 
-\section{Lista a~macierz sąsiedztwa w~poszczególnych algorytmach}
-% Ilorazy czasu macierz/lista dla Dijkstry, Bellmana-Forda i A*.
-\PlaceholderNote
+\section{Czas wykonania}
+Rysunek~\ref{fig:r4-representation-map} pokazuje iloraz mediany czasu w~reprezentacji macierzowej do mediany czasu w~reprezentacji listowej dla 30 konfiguracji każdego wariantu. Wartość powyżej 1 oznacza krótszy czas w~reprezentacji listowej. Są to ilorazy osobnych median, a~nie mediany ilorazów sparowanych z~kampanii PB1 i~PB2.
 
-\section{Mapa przewagi reprezentacji}
-% Zarezerwowana w Raporcie 3: mapa (rozmiar x gęstość) wskazująca szybszą
-% reprezentację i skalę przewagi dla każdego algorytmu.
-Ilorazy median czasu dla tych samych wariantów algorytmu w obu reprezentacjach przedstawiono na rysunku~\ref{fig:r4-representation-map}.
-Lista była szybsza od macierzy we wszystkich pokazanych konfiguracjach Dijkstry i Bellmana-Forda. Dla A* H100 różnice są zwykle znacznie mniejsze i w części konfiguracji przewagę uzyskała macierz. Wartość wyświetlona jako $1{,}00$ może być wynikiem zaokrąglenia niewielkiej różnicy, a nie dokładnym remisem. Mapa opiera się na ilorazach osobnych median z~Raportu~3, nie na medianach sparowanych ilorazów użytych w PB1 i PB2.
-
-\begin{figure}[htbp]
+\vspace{-8pt}
+\begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figures/results-representation-map.pdf}
-  \caption{Ilorazy median czasu macierz/lista z~osobnej kampanii Raportu~3 dla pięciu rozmiarów i sześciu gęstości. Wartość większa od 1 oznacza przewagę listy. Wspólna logarytmiczna skala koloru nasyca się przy czterokrotnej przewadze, a liczby w komórkach podają rzeczywiste ilorazy zaokrąglone do dwóch miejsc. Nie są to mediany sparowanych ilorazów używane dla PB1 i PB2.}
+  \includegraphics[width=\textwidth,height=0.57\textheight,keepaspectratio]{figures/results-representation-map.pdf}
+  \caption{Iloraz median czasu w~reprezentacji macierzowej i~listowej w~kampanii Raportu~3. Kolor nasyca się przy czterokrotnej przewadze, a~liczby podają iloraz zaokrąglony do dwóch miejsc.}
   \label{fig:r4-representation-map}
 \end{figure}
+\vspace{-8pt}
+
+W~Dijkstrze i~Bellmanie-Fordzie wariant w~reprezentacji listowej był szybszy w~każdej z~30 konfiguracji, niezależnie od wyboru wierzchołka w~Dijkstrze.
+
+Przy 500 wierzchołkach i~gęstości 1\% iloraz czasu wynosił około 16 dla Dijkstry z~kopcem i~40 dla Bellmana-Forda, a~w~grafie pełnym odpowiednio $1{,}11$ i~$1{,}24$. W~reprezentacji listowej przeglądani są tylko istniejący następcy wierzchołka, natomiast w~macierzowej każdy przegląd obejmuje cały wiersz. Różnica ma więc największe znaczenie, gdy łuków jest niewiele. Nie oznacza to, że iloraz maleje z~gęstością w~każdej pojedynczej konfiguracji (sekcja~\ref{sec:r4-theory-density}).
+
+W~A* z~H100 różnice były na ogół mniejsze. Przy 500 wierzchołkach i~gęstości 1\% wariant kopcowy w~reprezentacji macierzowej był $3{,}38$ raza wolniejszy, ale w~małych grafach gęstych ilorazy zbliżały się do 1 i~czasami były niższe od 1. A* może zakończyć pracę po znalezieniu celu, zanim przetworzy dużą część grafu. Mapa obejmuje również zadania z~nieosiągalnym celem, inaczej niż wyniki A* dla celów osiągalnych w~rozdziale~\ref{chap:r4-effects}. Przy gęstości 1\% w~małych grafach ilorazy dotyczą zatem głównie zadań bez ścieżki. Liczba wyświetlona jako $1{,}00$ jest zaokrągleniem, nie musi oznaczać dokładnego remisu. Różnic rzędu kilku procent nie należy uznawać za trwałą przewagę reprezentacji (sekcja~\ref{sec:r4-summary-spread}).
 
 \section{Koszt pamięciowy reprezentacji}
-% Raport 3 mierzył pamięć algorytmu bez przygotowanej reprezentacji.
-% Analityczne oszacowanie pamięci listy i macierzy (bez nowych pomiarów,
-% zgodnie z wcześniejszą decyzją o nierozszerzaniu badań na pamięć grafu).
-\PlaceholderNote
+\label{sec:r4-representation-memory}
+Pomiar szczytowej pamięci pomocniczej i~wynikowej obejmował wyłącznie obiekty tworzone przez algorytm, niezależne od reprezentacji, więc nie wykazuje jej wpływu na pamięć. Koszt przechowania grafu, pominięty w~pomiarze, można natomiast oszacować analitycznie. Poniższe obliczenia dotyczą samych buforów reprezentacji. Pomijają wspólne dla obu wariantów dane wierzchołków oraz narzut alokatora.
+
+W~reprezentacji macierzowej jeden wektor przechowuje $|V|^2$ komórek typu \texttt{Option<i64>}, odpowiadających wszystkim parom wierzchołków. Na używanej platformie 64-bitowej komórka zajmuje 16~B: 8~B na wartość całkowitą oraz 8~B na znacznik wariantu wraz z~wymaganym wyrównaniem. Niezależnie od liczby istniejących łuków bufor zajmuje zatem
+\[
+  M_{\mathrm{macierz}} = 16|V|^2~\mathrm{B}.
+\]
+Dla 500 wierzchołków daje to $16\cdot500^2=4\,000\,000$~B, czyli $4{,}0$~MB, zarówno przy gęstości 1\%, jak i~100\%.
+
+W~reprezentacji listowej każdy z~$|V|$ wierszy jest wektorem łuków. Jego nagłówek zawiera wskaźnik bufora, długość i~pojemność, czyli trzy pola po 8~B, łącznie 24~B na wierzchołek. Każdy łuk typu \texttt{GraphArc} zawiera dwa identyfikatory wierzchołków po 8~B oraz wagę całkowitą o~rozmiarze 8~B, więc zajmuje 24~B. Bufory reprezentacji listowej wymagają zatem co najmniej
+\[
+  M_{\mathrm{lista}} \ge 24|V| + 24|E|~\mathrm{B}.
+\]
+Jest to ograniczenie dolne, ponieważ wektory mogą mieć pojemność większą od liczby przechowywanych łuków. Przy 500 wierzchołkach i~gęstości 1\% graf ma 2495 łuków, co daje $24\cdot500+24\cdot2495=71\,880$~B, czyli około 72~kB. W~grafie pełnym tych samych rozmiarów jest 249\,500 łuków, a~ograniczenie dolne wynosi $24\cdot500+24\cdot249\,500=6\,000\,000$~B, czyli $6{,}0$~MB. Przewyższa ono koszt bufora macierzy. Reprezentacja listowa nie musi zatem zajmować mniej pamięci w~grafie gęstym, mimo że przechowuje tylko istniejące łuki.
 
 \reportchapter{Odpowiedzi na~pytania badawcze}
 \label{chap:r4-research-answers}
