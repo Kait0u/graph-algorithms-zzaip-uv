@@ -11,7 +11,13 @@ uv run --no-project --offline --python /usr/bin/python3 \
 
 Skrypt używa wyłącznie standardowej biblioteki Pythona. Nie instaluje
 pakietów i nie wymaga budowania projektu Rust. Wczytuje sześć ukończonych
-kampanii `rq1` i `rq2` z `project/results/`, zapisanych w commicie `02df6d4`.
+kampanii `rq1` i `rq2` z `project/results/`, wskazanych w `CAMPAIGNS`
+w `experiment_campaigns.py`. Kampanie liczników i pamięci pochodzą z commitu
+`02df6d4`. Kampanie czasu powtórzono w warunkach Raportu 3 (rdzeń 14, tryb
+`performance`, trzy rozgrzewki na serię) skryptem
+`project/scripts/run_pb_timing_campaigns.py` z commitu `15fc708`, a ich
+proweniencję opisuje `project/results/pb_timing_campaign_20261221/manifest.json`.
+Pierwsze kampanie czasu pozostają w `project/results/`, ale nie są analizowane.
 Nie modyfikuje surowych danych.
 
 Przed zapisem wyników sprawdza scenariusze, metadane, kompletność powtórzeń,
@@ -170,23 +176,20 @@ i zapisuje w `reports/report-4/data/summary/`:
   ilorazów liczby przejść kolejności BFS do `RQ1-BF-SRC` dla wszystkich
   30 konfiguracji PB1, odczytanych z `data/rq/paired-comparisons.csv`.
   Dlatego `summarize_results.py` uruchamia się po `analyze_results.py`,
-- `growth-exponents.csv`: wykładnik wzrostu k mediany czasu, szczytowej
-  pamięci pomocniczej i wynikowej oraz liczników (liczba porównań, liczba
-  przejść Bellmana-Forda) względem liczby wierzchołków przy stałej gęstości,
-  w kampanii Raportu 3. Jest to nachylenie prostej dopasowanej metodą
-  najmniejszych kwadratów do punktów (ln |V|, ln mediany), osobno dla
-  rozmiarów 100–500 (używanych w raporcie) i 25–500. Dla czasu i pamięci
-  obok podano przedział k wynikający ze złożoności z Raportu 1 po
-  podstawieniu |E| ≈ ρ|V|². Liczniki nie mają modelu w Raporcie 1, więc nie
-  mają oczekiwanego k,
-- `density-exponents.csv`: wykładnik k mediany czasu i liczby porównań
-  względem liczby łuków, a więc gęstości, przy 500 wierzchołkach i gęstościach 1–100%, dla
-  całego zakresu oraz osobno dla 1–50% i 50–100%, obok oczekiwanego k
-  przy stałym |V|,
+- `growth-exponents.csv`: wykładnik wzrostu k mediany czasu oraz szczytowej
+  pamięci pomocniczej i wynikowej względem liczby wierzchołków przy stałej
+  gęstości, w kampanii Raportu 3. Jest to nachylenie prostej dopasowanej
+  metodą najmniejszych kwadratów do punktów (ln |V|, ln mediany), osobno dla
+  rozmiarów 100–500 (używanych w raporcie) i 25–500. Obok podano przedział
+  k wynikający ze złożoności z Raportu 1 po podstawieniu |E| ≈ ρ|V|²,
+- `density-exponents.csv`: wykładnik k mediany czasu względem liczby łuków,
+  a więc gęstości, przy 500 wierzchołkach i gęstościach 1–100%, dla całego
+  zakresu oraz osobno dla 1–50% i 50–100%, obok oczekiwanego k przy stałym
+  |V|,
 - `growth-model-table.tex`, `growth-memory-model-table.tex`,
   `growth-example-table.tex`, `growth-time-table.tex`,
-  `density-exponent-table.tex`, `growth-counter-table.tex` i
-  `growth-memory-table.tex`: tabele rozdziału „Porównanie z przewidywaniami
-  teoretycznymi”: złożoność czasowa i pamięciowa z oczekiwanym k,
-  obliczenie krok po kroku dla Floyda-Warshalla przy gęstości 100% oraz
-  zmierzone k czasu względem rozmiaru, czasu względem gęstości i pamięci.
+  `density-exponent-table.tex` i `growth-memory-table.tex`: tabele
+  rozdziału „Porównanie z przewidywaniami teoretycznymi”: złożoność czasowa
+  i pamięciowa z oczekiwanym k, obliczenie dla Floyda-Warshalla przy
+  gęstości 100% oraz zmierzone k czasu względem rozmiaru, czasu względem
+  gęstości i pamięci.

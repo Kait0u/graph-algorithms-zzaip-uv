@@ -62,7 +62,7 @@ Pierwszy wariant uruchamia algorytm Dijkstry z~kopcowym wyborem wierzchołka na 
 % Trzy rozgrzewki serii, pięć powtórzeń czasu, mediana powtórzeń dla
 % instancji, mediana po instancjach. Ilorazy sparowane na tych samych
 % problemach. Środowisko: podać tylko potwierdzone parametry nowej kampanii.
-Dla każdej instancji i~każdego wariantu wykonano trzy niemierzone uruchomienia rozgrzewkowe, a~następnie pięć pomiarów czasu. Najpierw obliczono medianę pięciu powtórzeń danej instancji, a~następnie medianę po 200 instancjach konfiguracji. Liczniki logiczne oraz szczytową pamięć pomocniczą i~wynikową mierzono jednokrotnie dla każdej instancji i~wariantu. Pomiar pamięci obejmuje śledzone alokacje algorytmu wraz z~wynikiem, lecz nie obejmuje wejściowej reprezentacji grafu.
+Dla każdej instancji i~każdego wariantu wykonano trzy niemierzone uruchomienia rozgrzewkowe, a~następnie pięć pomiarów czasu. Najpierw obliczono medianę pięciu powtórzeń danej instancji, a~następnie medianę po 200 instancjach konfiguracji. Liczniki logiczne oraz szczytową pamięć pomocniczą i~wynikową mierzono jednokrotnie dla każdej instancji i~wariantu. Pomiar pamięci obejmuje śledzone alokacje algorytmu wraz z~wynikiem, lecz nie obejmuje wejściowej reprezentacji grafu. Czas mierzono w~tych samych warunkach co w~kampanii Raportu~3: program był przypięty do jednego rdzenia procesora, a~regulator częstotliwości ustawiono na tryb wydajności. Pierwsze pomiary czasu, wykonane bez tych ustawień, miały typowy rozstęp pięciu powtórzeń jednej instancji równy 49\% mediany w~PB1 i~20\% w~PB2, dlatego powtórzono je i~w~raporcie użyto tylko powtórzonych pomiarów. Liczniki logiczne i~pamięć pochodzą z~pierwszych kampanii, ponieważ ustawienia procesora nie wpływają na ich wartości.
 
 Dla czasu porównywano te same instancje parami. Obliczano ilorazy:
 \[
@@ -244,7 +244,7 @@ Kolejność BFS była jedyną, która systematycznie zmniejszała liczbę przej�
 W~pozostałych kolejnościach mediana sparowanego ilorazu liczby przejść wynosiła 1 we wszystkich konfiguracjach, a~różnice dotyczyły pojedynczych grafów. Rysunek~\ref{fig:r4-rq1-iteration-balance} dzieli te kolejności na dwie grupy. Kolejność odwrócona i~oba sortowania według stopnia początku łuku były mniej więcej równie często lepsze, jak gorsze od kolejności odniesienia, na przykład kolejność odwrócona na 1510 i~1431 grafach. Kolejność losowa i~oba sortowania według stopnia końca łuku częściej zwiększały liczbę przejść, niż ją zmniejszały, najwyraźniej sortowanie rosnące według stopnia końca łuku, na 1285 wobec 581 grafów. Przy gęstości 100\% wszystkie sortowania według stopnia dały na każdym grafie wynik kolejności odniesienia, ponieważ w~grafie pełnym stopnie są równe, a~przy równym kluczu zostaje kolejność odniesienia. Mediana liczby porównań zmieniała się zgodnie z~medianą liczby przejść we wszystkich 39 przypadkach, w~których mediany przejść wariantu i~kolejności odniesienia się różniły, dlatego nie przedstawiono jej osobno.
 
 \subsection{Czas wykonania}
-Pomiary czasu w~tej kampanii były znacznie mniej stabilne niż w~kampanii benchmarkowej. Rozstęp pięciu powtórzeń jednej instancji wynosił typowo 49\% ich mediany, a~nawet przy 500 wierzchołkach 31\%, wobec $6{,}8\%$ w~kampanii benchmarkowej (sekcja~\ref{sec:r4-summary-spread}). Najkrótsze czasy, przy 25 wierzchołkach i~gęstości 1\%, wynosiły około $0{,}1$~$\mu$s, a~zmierzone wartości przyjmowały w~przybliżeniu wielokrotności 10~ns. Mediana z~pięciu powtórzeń i~mediana ilorazów z~200 grafów ograniczają wpływ tego szumu. Pojedyncze ilorazy różniące się od 1 o~kilka procent mogą jednak z~niego wynikać, a~wiarygodne są tylko różnice powtarzające się w~wielu konfiguracjach.
+Rozstęp pięciu powtórzeń jednej instancji wynosił typowo $7{,}3\%$ ich mediany, a~przy 500 wierzchołkach $7{,}4\%$, podobnie jak $6{,}8\%$ w~kampanii benchmarkowej (sekcja~\ref{sec:r4-summary-spread}). Najkrótsze czasy, przy 25 wierzchołkach i~gęstości 1\%, wynosiły około $0{,}07$~$\mu$s, a~zmierzone wartości przyjmowały wielokrotności 10~ns. Pojedyncze ilorazy różniące się od 1 o~kilka procent mogą wynikać z~tej rozdzielczości i~z~szumu, dlatego wiarygodne są tylko różnice powtarzające się w~wielu konfiguracjach.
 
 \begin{figure}[htbp]
   \centering
@@ -253,7 +253,7 @@ Pomiary czasu w~tej kampanii były znacznie mniej stabilne niż w~kampanii bench
   \label{fig:r4-rq1-time-ratio}
 \end{figure}
 
-Takie powtarzalne różnice wystąpiły w~tych samych grupach co przy liczbie przejść (rysunek~\ref{fig:r4-rq1-time-ratio}). Kolejność BFS była szybsza od kolejności odniesienia w~28 z~30 konfiguracji, zwykle o~15 do 30\%. Wolniejsza była tylko w~dwóch konfiguracjach z~25 wierzchołkami, w~których liczba przejść na większości grafów się nie zmieniła. Kolejność odwrócona i~sortowania według stopnia początku łuku miały ilorazy od $0{,}90$ do $1{,}10$ bez stałego kierunku, czyli w~granicach szumu. Kolejność losowa była przy gęstości co najmniej 20\% wolniejsza o~11 do 57\%, a~sortowania według stopnia końca łuku przy gęstościach od 20 do 90\% o~4 do 30\%. Czasy nie obejmują wyznaczenia kolejności BFS ani sortowania.
+Takie powtarzalne różnice wystąpiły w~tych samych grupach co przy liczbie przejść (rysunek~\ref{fig:r4-rq1-time-ratio}). Kolejność BFS była szybsza od kolejności odniesienia w~27 z~30 konfiguracji, zwykle o~15 do 30\%, a~w~czterech o~ponad 40\%. Przy gęstości 1\% w~grafach o~25 i~50 wierzchołkach czas się nie zmienił, a~wolniejsza była tylko przy 25 wierzchołkach i~gęstości 100\%. W~tych trzech konfiguracjach mediana liczby przejść się nie zmieniła. Kolejność odwrócona i~sortowania według stopnia początku łuku różniły się od kolejności odniesienia najwyżej o~5\%, bez stałego kierunku. Kolejność losowa i~sortowania według stopnia końca łuku były w~każdej konfiguracji najwyżej o~1\% szybsze od kolejności odniesienia. Przy gęstościach od 20 do 90\% wszystkie trzy były wolniejsze o~5 do 84\%, a~przy gęstości 5\% o~5 do 18\% w~grafach do 100 wierzchołków i~o~58 do 72\% przy 250 i~500 wierzchołkach. Przy 500 wierzchołkach były wolniejsze także przy gęstości 1\%, o~33 do 40\%. Przy gęstości 100\% sortowania według stopnia końca łuku miały czas kolejności odniesienia, a~kolejność losowa była wolniejsza o~13 do 89\%. Czasy nie obejmują wyznaczenia kolejności BFS ani sortowania.
 
 \subsection{Aktualizacje odległości}
 Kolejność losowa i~sortowania według stopnia końca łuku były wolniejsze także tam, gdzie liczba przejść się nie zmieniła. Wykonywały za to więcej aktualizacji odległości, a~różnica rosła z~gęstością (rysunek~\ref{fig:r4-rq1-update-ratio}). Przy 500 wierzchołkach i~gęstości 100\% kolejność losowa wykonała $5{,}2$ raza więcej aktualizacji niż kolejność odniesienia. Więcej aktualizacji przy tej samej liczbie przejść oznacza, że odległości pośrednie były poprawiane wielokrotnie, zanim osiągnęły wartość końcową. Pomiar nie pozwala jednak oddzielić udziału tych aktualizacji w~czasie od innych czynników, na przykład kolejności dostępu do pamięci. Kolejność BFS wykonywała zwykle mniej aktualizacji przy gęstości do 50\%, a~przy większych gęstościach tyle samo co kolejność odniesienia.
@@ -266,11 +266,11 @@ Kolejność losowa i~sortowania według stopnia końca łuku były wolniejsze ta
 \end{figure}
 
 \subsection{Lista sąsiedztwa i~pamięć}
-Bellman-Ford na liście sąsiedztwa wykonał na każdym grafie tyle samo przejść co kolejność odniesienia na liście łuków, a~mediany jego pozostałych liczników były równe jej medianom. Mimo to był wolniejszy we wszystkich 30 konfiguracjach, o~8 do 60\%, najbardziej w~grafach rzadkich (rysunek~\ref{fig:r4-rq1-time-ratio}). Tę różnicę trzeba więc przypisać reprezentacji grafu, a~nie kolejności łuków. Szczytowa pamięć pomocnicza i~wynikowa była identyczna we wszystkich dziewięciu wariantach i~wynosiła 32~B na wierzchołek.
+Bellman-Ford na liście sąsiedztwa wykonał na każdym grafie tyle samo przejść co kolejność odniesienia na liście łuków, a~mediany jego pozostałych liczników były równe jej medianom. Mimo to był wolniejszy w~29 z~30 konfiguracji, zwykle o~10 do 50\%, najbardziej w~grafach rzadkich, do 66\% przy 100 wierzchołkach i~gęstości 1\% (rysunek~\ref{fig:r4-rq1-time-ratio}). Jedynym wyjątkiem była gęstość 5\% przy 100 wierzchołkach, z~ilorazem $0{,}97$. Tę różnicę trzeba więc przypisać reprezentacji grafu, a~nie kolejności łuków. Szczytowa pamięć pomocnicza i~wynikowa była identyczna we wszystkich dziewięciu wariantach i~wynosiła 32~B na wierzchołek.
 
 \section{Kampania PB2}
 \label{sec:r4-results-rq2}
-Rysunki~\ref{fig:r4-rq2-time-map} i~\ref{fig:r4-rq2-memory-map} przedstawiają mediany czasu i~pamięci wielokrotnej Dijkstry i~Floyda-Warshalla we wszystkich 55 konfiguracjach PB2. Floyd-Warshall z~tej kampanii ma inne mediany czasu niż w~kampanii Raportu~3. Przy 500 wierzchołkach i~gęstości 5\% jego mediana wynosi $102{,}8$~ms, wobec $114{,}4$~ms w~Raporcie~3 (sekcja~\ref{sec:r4-results-benchmark}). Dlatego wielokrotną Dijkstrę zestawiono wyłącznie z~Floydem-Warshallem z~kampanii PB2.
+Rysunki~\ref{fig:r4-rq2-time-map} i~\ref{fig:r4-rq2-memory-map} przedstawiają mediany czasu i~pamięci wielokrotnej Dijkstry i~Floyda-Warshalla we wszystkich 55 konfiguracjach PB2. Floyd-Warshall z~tej kampanii ma inne mediany czasu niż w~kampanii Raportu~3. Przy 500 wierzchołkach i~gęstości 5\% jego mediana wynosi $105{,}6$~ms, wobec $114{,}4$~ms w~Raporcie~3 (sekcja~\ref{sec:r4-results-benchmark}). Kampanie wykonano w~różnym czasie, przy możliwie nieidentycznym obciążeniu komputera, dlatego wielokrotną Dijkstrę zestawiono wyłącznie z~Floydem-Warshallem z~kampanii PB2.
 
 \begin{figure}[htbp]
   \centering
@@ -286,7 +286,7 @@ Rysunki~\ref{fig:r4-rq2-time-map} i~\ref{fig:r4-rq2-memory-map} przedstawiają m
   \label{fig:r4-rq2-memory-map}
 \end{figure}
 
-Sparowane ilorazy czasu dla wszystkich konfiguracji przedstawia rysunek~\ref{fig:r4-rq2-time-ratio}, a~bezwzględne czasy przy 100 i~500 wierzchołkach rysunek~\ref{fig:r4-rq2-selected-times}. Przy 250 i~500 wierzchołkach mediana sparowanego ilorazu była mniejsza od 1 we wszystkich jedenastu gęstościach. W~mniejszych grafach przekraczała 1 przy większych gęstościach.
+Sparowane ilorazy czasu dla wszystkich konfiguracji przedstawia rysunek~\ref{fig:r4-rq2-time-ratio}, a~bezwzględne czasy przy 100 i~500 wierzchołkach rysunek~\ref{fig:r4-rq2-selected-times}. Przy 250 i~500 wierzchołkach mediana sparowanego ilorazu była mniejsza od 1 we wszystkich jedenastu gęstościach. Przy 25, 50 i~100 wierzchołkach przekraczała 1 od pewnej gęstości, tym większej, im większy graf. Przy 50 wierzchołkach iloraz nie rósł jednak monotonicznie z~gęstością: przy 5\% wynosił $0{,}90$, więcej niż przy 1\% i~20\%. Graf ma wtedy średnio około $2{,}5$ łuku wychodzącego z~wierzchołka, a~czasy obu algorytmów różniły się między grafami bardziej niż przy 1\% i~20\%. Prawdopodobnie wynika to z~różnej liczby osiągalnych par wierzchołków, od której zależy koszt obu algorytmów.
 
 \begin{figure}[htbp]
   \centering
@@ -515,7 +515,7 @@ Lista była szybsza od macierzy we wszystkich pokazanych konfiguracjach Dijkstry
 % Wymaganie: odpowiedzi na pytania badawcze z Raportu 1.
 
 \section{PB1: kolejność przetwarzania łuków w~algorytmie Bellmana-Forda}
-Odpowiedź na PB1 jest twierdząca. Kolejność przetwarzania łuków wpływa na szybkość zbieżności algorytmu Bellmana-Forda, ale tylko jedna z~ośmiu badanych kolejności przyspieszała ją systematycznie. Kolejność BFS zmniejszyła liczbę przejść względem kolejności odniesienia na 4309 z~6000 grafów i~tylko na jednym dała wynik gorszy (sekcja~\ref{sec:r4-results-rq1}). Pozostałe kolejności albo nie różniły się od kolejności odniesienia, albo częściej spowalniały zbieżność.
+Odpowiedź na PB1 jest twierdząca. Kolejność przetwarzania łuków wpływa na szybkość zbieżności algorytmu Bellmana-Forda, ale tylko jedna z~ośmiu badanych kolejności przyspieszała ją systematycznie. Kolejność BFS zmniejszyła liczbę przejść względem kolejności odniesienia na 4309 z~6000 grafów i~tylko na jednym dała wynik gorszy (sekcja~\ref{sec:r4-results-rq1}). Pozostałe kolejności albo nie różniły się od kolejności odniesienia, albo częściej spowalniały zbieżność. Szybsza zbieżność skróciła czas: kolejność BFS była szybsza od kolejności odniesienia w~27 z~30 konfiguracji.
 
 Raport~1 uzasadniał to pytanie tym, że poprawiona odległość jest widoczna jeszcze w~tym samym przejściu i~może wpłynąć na sprawdzenie kolejnych łuków. Kolejność BFS wykorzystuje ten mechanizm wprost. Łuki wychodzące z~wierzchołków położonych bliżej źródła, licząc liczbę łuków, są sprawdzane wcześniej. Gdy przychodzi kolej na łuk wychodzący z~danego wierzchołka, jego odległość została już w~tym samym przejściu poprawiona przez łuki z~poprzedniej warstwy. Dlatego już pierwsze przejście nadaje skończoną odległość każdemu wierzchołkowi osiągalnemu ze źródła. Kolejne przejścia są potrzebne tylko tam, gdzie najkrótsza ścieżka według wag składa się z~większej liczby łuków niż ścieżka o~najmniejszej liczbie łuków. W~pozostałych kolejnościach poprawiona odległość przesuwa się w~jednym przejściu wzdłuż ścieżki tylko tak daleko, jak daleko kolejność łuków przypadkiem zgadza się z~kierunkiem tej ścieżki. Zgodnie z~tym największy zysk wystąpił w~dużych grafach rzadkich, w~których kolejność odniesienia potrzebowała najwięcej przejść.
 
@@ -524,7 +524,7 @@ Pozostałe kolejności dzielą się według tego, czy łuki o~wspólnym początk
 Wynik dotyczy samego przeglądania gotowej listy łuków. Nie zmierzono kosztu wyznaczenia kolejności BFS i~sortowania, dlatego z~tych danych nie wynika przewaga czasu całego procesu od przygotowania grafu do otrzymania wyniku. Różnicy czasu między listą sąsiedztwa a~kolejnością odniesienia na liście łuków nie należy przypisywać kolejności łuków, ponieważ oba warianty mają jednakowe liczniki logiczne.
 
 \section{PB2: warunki przewagi wielokrotnej Dijkstry nad Floydem-Warshallem}
-Przewaga zależała od rozmiaru i~gęstości grafu (sekcja~\ref{sec:r4-results-rq2}, rysunek~\ref{fig:r4-rq2-time-ratio}). Przy 25 wierzchołkach zmiana znaku przewagi w medianie sparowanego ilorazu występuje między zmierzonymi gęstościami 5\% i 20\%, przy 50 między 60\% i 70\%, a przy 100 między 80\% i 90\%. Nie są to dokładnie wyznaczone progi. Przy 250 i 500 wierzchołkach wielokrotna Dijkstra pozostała szybsza według tego kryterium nawet przy 100\% gęstości. Punkty bliskie remisowi wymagają ostrożności. Tabela~\ref{tab:r4-rq2-near-ties} zestawia mediany, kwartyle ilorazów liczonych dla tych samych instancji oraz liczbę grafów, na których szybsza była Dijkstra.
+Wielokrotna Dijkstra była szybsza od Floyda-Warshalla w~grafach rzadkich, a~gęstość, do której zachowywała przewagę, rosła z~rozmiarem grafu (sekcja~\ref{sec:r4-results-rq2}, rysunek~\ref{fig:r4-rq2-time-ratio}). Przy 25 wierzchołkach wielokrotna Dijkstra była szybsza według mediany sparowanego ilorazu tylko przy gęstości 1\%, przy 5\% wynik był bliski remisowi, a~od 20\% szybszy był Floyd-Warshall. Przy 50 wierzchołkach przewaga zmieniała się między gęstościami 50\% i~60\%, a~przy 100 między 80\% i~90\%. Nie są to dokładnie wyznaczone progi. Przy 500 wierzchołkach wielokrotna Dijkstra była szybsza we wszystkich gęstościach, także przy 100\%. Przy 250 wierzchołkach również, ale przy gęstości 100\% wynik był bliski remisowi. Punkty bliskie remisowi wymagają ostrożności. Tabela~\ref{tab:r4-rq2-near-ties} zestawia mediany, kwartyle ilorazów liczonych dla tych samych instancji oraz liczbę grafów, na których szybsza była Dijkstra.
 
 \begin{table}[htbp]
   \centering
@@ -533,18 +533,20 @@ Przewaga zależała od rozmiaru i~gęstości grafu (sekcja~\ref{sec:r4-results-r
     \toprule
     Wierzchołki & Gęstość & Mediana & Kwartyl dolny & Kwartyl górny & Wygrane Dijkstry \\
     \midrule
-    25  & 20\%  & $1{,}033$ & $0{,}903$ & $1{,}173$ & 90/200 \\
-    50  & 60\%  & $0{,}994$ & $0{,}893$ & $1{,}083$ & 103/200 \\
-    100 & 90\%  & $1{,}008$ & $0{,}983$ & $1{,}038$ & 76/200 \\
-    250 & 100\% & $0{,}945$ & $0{,}935$ & $0{,}970$ & 177/200 \\
-    500 & 100\% & $0{,}963$ & $0{,}938$ & $0{,}993$ & 174/200 \\
+    25  & 5\%   & $1{,}014$ & $0{,}943$ & $1{,}099$ & 90/200 \\
+    50  & 60\%  & $1{,}022$ & $0{,}997$ & $1{,}043$ & 55/200 \\
+    100 & 90\%  & $1{,}035$ & $1{,}027$ & $1{,}042$ & 13/200 \\
+    250 & 100\% & $0{,}995$ & $0{,}970$ & $1{,}000$ & 146/200 \\
+    500 & 100\% & $0{,}920$ & $0{,}909$ & $0{,}969$ & 200/200 \\
     \bottomrule
   \end{tabular}
   \caption{Sparowane ilorazy czasu wielokrotna Dijkstra/Floyd-Warshall dla wybranych konfiguracji PB2. Wartości poniżej 1 oznaczają krótszy czas Dijkstry. Kwartyle opisują rozrzut po instancjach, nie przedział ufności mediany.}
   \label{tab:r4-rq2-near-ties}
 \end{table}
 
-Przy 50 wierzchołkach i 60\% gęstości iloraz $0{,}994$ oraz 103 wygrane na 200 grafów wskazują na wynik bliski remisowi, a nie wyraźną przewagę. Różnice przy małych grafach trzeba dodatkowo interpretować w kontekście bardzo krótkich czasów wykonania. Wynik przy 500 wierzchołkach i pełnym grafie jest wyraźniejszy w tej próbie, lecz nie stanowi gwarancji przewagi na innym sprzęcie ani dla innych zakresów rozmiarów.
+Przy 25 wierzchołkach i~gęstości 5\% iloraz $1{,}014$ oraz 90 wygranych Dijkstry na 200 grafów oznaczają remis, a~oba czasy wynoszą tam około 3~$\mu$s. Remisem jest też wynik przy 250 wierzchołkach i~gęstości 100\%, gdzie górny kwartyl wynosi $1{,}000$. Przy 500 wierzchołkach i~pełnym grafie Dijkstra była szybsza na wszystkich 200 grafach, ale wynik dotyczy jednego stanowiska i~badanego zakresu rozmiarów.
+
+Raport~1 uzasadniał PB2 tym, że $|V|$ uruchomień Dijkstry z~kopcem na liście sąsiedztwa kosztuje $O(|V|^2\log|V|)$ w~grafie rzadkim i~$O(|V|^3\log|V|)$ w~pełnym, wobec $O(|V|^3)$ dla Floyda-Warshalla. Przewidywał więc przewagę Dijkstry w~grafach rzadkich i~Floyda-Warshalla w~gęstych. Pierwsza część się potwierdziła, bo przy gęstości 1\% Dijkstra była szybsza przy każdym rozmiarze. Druga potwierdziła się tylko w~grafach do 100 wierzchołków. Przy gęstości 100\% iloraz malał z~rozmiarem, od $1{,}38$ przy 25 do $0{,}92$ przy 500 wierzchołkach, choć czynnik $\log|V|$ przewiduje jego wzrost. Zgadza się to z~rozdziałem~\ref{chap:r4-theory}. W~kampanii Raportu~3 przy gęstości 100\% czas jednego uruchomienia Dijkstry rósł z~wykładnikiem $1{,}95$, poniżej $2{,}19$ z~modelu, a~czas Floyda-Warshalla z~wykładnikiem $3{,}03$. Czas wielokrotnej Dijkstry rósł więc w~przybliżeniu jak $|V|^{2{,}95}$, wolniej niż Floyda-Warshalla, a~czynnik $\log|V|$ nie ujawnił się w~badanym zakresie rozmiarów.
 
 Pod względem szczytowej pamięci pomocniczej i~wynikowej oba sposoby są praktycznie równoważne. Wielokrotna Dijkstra zajmowała najwyżej o~$3{,}6\%$ więcej pamięci, ponieważ oba przechowują wynik w~macierzach odległości i~poprzedników.
 
@@ -572,6 +574,24 @@ Pod względem szczytowej pamięci pomocniczej i~wynikowej oba sposoby są prakty
 % wrażliwy na drobne zmiany czasu. Wykładniki A* przy 1% stoją na kilku
 % zadaniach z osiągalnym celem. Hipotezy o przewidywaniu skoków i o jakości
 % heurystyki przy 1% nie zostały zweryfikowane pomiarem.
+% Rodzaj wag: znak decyduje o stosowalności (Dijkstra i A* tylko nieujemne,
+% BF i FW także ujemne, testy poprawności w R2 i R3), wagi geometryczne
+% były warunkiem heurystyki euklidesowej. Badano tylko jeden rozkład wag.
+% Teoretycznie, wagi zmiennoprzecinkowe: wynik zależny od kolejności dodawania
+% (tolerancja w porównaniach i testach), zmiana liczby aktualizacji i przejść
+% BF przez zaokrąglenia (PB1), zawodne wykrywanie cyklu ujemnego bliskiego 0,
+% utrata gwarancji spójności H100 (dziś zapewnia ją zaokrąglenie w górę),
+% kopiec wymaga total_cmp (brak pełnego porządku f64, NaN), czas i pamięć
+% prawdopodobnie bez większych zmian (f64 i i64 po 8 B), nie zweryfikowano.
+% R1 "izolowane przebiegi" = osobne przebiegi dla czasu, liczników i pamięci,
+% żeby pomiary nie zaburzały się nawzajem. Spełnione (R3), nie jest
+% ograniczeniem.
+% Statystyki z R1 (średnia, mediana, min, max, odchylenie, Q1, Q3, 95% CI
+% dla czasu i pamięci, każda konfiguracja i parametr): zakres uproszczony.
+% Uzasadnienie: eksplozja kombinatoryczna (ok. 220 serii wariant x miara,
+% 30 lub 55 konfiguracji, 9 statystyk, ok. 60 tys. liczb) przerosła
+% założenia planu. Zakres (np. tylko 500 wierzchołków) do decyzji przy
+% pisaniu rozdziału 10. Dodatek odłożony.
 \PlaceholderNote
 
 \reportchapter{Wnioski końcowe}
