@@ -1,0 +1,32 @@
+\begin{table}[H]
+\centering
+\caption{Wykładnik $k$ wzrostu mediany szczytowej pamięci pomocniczej i~wynikowej względem liczby wierzchołków, dopasowany jak w~tabeli~\ref{tab:r4-growth-time}. Jeden wiersz obejmuje listę i~macierz tam, gdzie ich mediany są równe.}
+\label{tab:r4-growth-memory}
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& & \multicolumn{6}{c}{Zmierzone $k$ przy gęstości} \\
+\cmidrule(l){3-8}
+Wariant & Oczekiwane $k$ & 1\% & 5\% & 20\% & 50\% & 90\% & 100\% \\
+\midrule
+Dijkstra, wybór liniowy & 1{,}00 & 1{,}00 & 1{,}00 & 1{,}00 & 1{,}00 & 1{,}00 & 1{,}00 \\
+Dijkstra, wybór kopcowy & 1{,}00--2{,}00 & 1{,}34 & 1{,}25 & 1{,}17 & 1{,}17 & 1{,}17 & 1{,}17 \\
+\addlinespace
+Bellman-Ford & 1{,}00 & 1{,}00 & 1{,}00 & 1{,}00 & 1{,}00 & 1{,}00 & 1{,}00 \\
+\addlinespace
+Floyd-Warshall & 2{,}00 & 1{,}99 & 1{,}99 & 1{,}99 & 1{,}99 & 1{,}99 & 1{,}99 \\
+\addlinespace
+A*, wybór liniowy, H000 & 1{,}00 & 1{,}00 & 0{,}99 & 0{,}99 & 0{,}99 & 0{,}99 & 0{,}99 \\
+A*, wybór liniowy, H025 & 1{,}00 & 1{,}00 & 0{,}99 & 0{,}99 & 0{,}99 & 0{,}99 & 0{,}99 \\
+A*, wybór liniowy, H050 & 1{,}00 & 1{,}00 & 0{,}99 & 0{,}99 & 0{,}99 & 0{,}99 & 0{,}99 \\
+A*, wybór liniowy, H075 & 1{,}00 & 1{,}00 & 0{,}99 & 0{,}99 & 0{,}99 & 0{,}99 & 0{,}99 \\
+A*, wybór liniowy, H100 & 1{,}00 & 1{,}00 & 0{,}99 & 0{,}99 & 0{,}99 & 0{,}99 & 0{,}99 \\
+A*, wybór kopcowy, H000 & 1{,}00--2{,}00 & 1{,}43 & 1{,}42 & 1{,}20 & 1{,}20 & 1{,}20 & 1{,}20 \\
+A*, wybór kopcowy, H025 & 1{,}00--2{,}00 & 1{,}43 & 1{,}42 & 1{,}20 & 1{,}20 & 1{,}20 & 1{,}20 \\
+A*, wybór kopcowy, H050 & 1{,}00--2{,}00 & 1{,}43 & 1{,}40 & 1{,}20 & 1{,}20 & 1{,}20 & 1{,}20 \\
+A*, wybór kopcowy, H075 & 1{,}00--2{,}00 & 1{,}24 & 1{,}40 & 1{,}20 & 1{,}20 & 1{,}20 & 1{,}20 \\
+A*, wybór kopcowy, H100 & 1{,}00--2{,}00 & 1{,}24 & 1{,}14 & 1{,}17 & 1{,}20 & 1{,}20 & 1{,}20 \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}

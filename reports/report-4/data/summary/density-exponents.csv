@@ -1,0 +1,28 @@
+row,variant,expected_lower,expected_upper,exponent_all,exponent_lower,exponent_upper
+"Dijkstra, macierz, wybór liniowy",DIJK-MAT-LIN,0,0,0.1222,0.3424,-1.6494
+"Dijkstra, macierz, wybór kopcowy",DIJK-MAT-HEAP,0,1,0.1956,0.4576,-1.8744
+"Dijkstra, lista, wybór liniowy",DIJK-LST-LIN,0,0,0.2062,0.1464,0.4767
+"Dijkstra, lista, wybór kopcowy",DIJK-LST-HEAP,0,1,0.6603,0.6404,0.7377
+"Bellman-Ford, macierz",BF-MAT,0,0,0.1112,0.3361,-1.7855
+"Bellman-Ford, lista",BF-LST,1,1,0.7764,0.7949,0.6128
+"Floyd-Warshall, macierz",FW-MAT,0,0,0.0532,0.0875,-0.0844
+"A*, macierz, wybór liniowy, H000",AST-MAT-LIN-H000,0,0,0.1092,0.1914,-0.5595
+"A*, macierz, wybór liniowy, H025",AST-MAT-LIN-H025,0,0,0.1241,0.1794,-0.5389
+"A*, macierz, wybór liniowy, H050",AST-MAT-LIN-H050,0,0,0.1627,0.1763,-0.5308
+"A*, macierz, wybór liniowy, H075",AST-MAT-LIN-H075,0,0,0.1427,0.0722,-0.004
+"A*, macierz, wybór liniowy, H100",AST-MAT-LIN-H100,0,0,-0.2054,-0.3513,0.3813
+"A*, macierz, wybór kopcowy, H000",AST-MAT-HEAP-H000,0,1,0.2614,0.4027,-1.1556
+"A*, macierz, wybór kopcowy, H025",AST-MAT-HEAP-H025,0,1,0.2717,0.3723,-1.1613
+"A*, macierz, wybór kopcowy, H050",AST-MAT-HEAP-H050,0,1,0.2835,0.3117,-0.9951
+"A*, macierz, wybór kopcowy, H075",AST-MAT-HEAP-H075,0,1,0.2322,0.1575,-0.1047
+"A*, macierz, wybór kopcowy, H100",AST-MAT-HEAP-H100,0,1,-0.0479,-0.1432,0.1556
+"A*, lista, wybór liniowy, H000",AST-LST-LIN-H000,0,0,0.1249,0.1192,0.183
+"A*, lista, wybór liniowy, H025",AST-LST-LIN-H025,0,0,0.1371,0.1239,0.1013
+"A*, lista, wybór liniowy, H050",AST-LST-LIN-H050,0,0,0.1742,0.1343,0.0744
+"A*, lista, wybór liniowy, H075",AST-LST-LIN-H075,0,0,0.1862,0.1053,0.2165
+"A*, lista, wybór liniowy, H100",AST-LST-LIN-H100,0,0,-0.1717,-0.3242,0.4707
+"A*, lista, wybór kopcowy, H000",AST-LST-HEAP-H000,0,1,0.548,0.4872,0.744
+"A*, lista, wybór kopcowy, H025",AST-LST-HEAP-H025,0,1,0.5306,0.4605,0.6822
+"A*, lista, wybór kopcowy, H050",AST-LST-HEAP-H050,0,1,0.5086,0.4137,0.7221
+"A*, lista, wybór kopcowy, H075",AST-LST-HEAP-H075,0,1,0.4618,0.3576,0.7428
+"A*, lista, wybór kopcowy, H100",AST-LST-HEAP-H100,0,1,0.1977,0.1471,0.2832

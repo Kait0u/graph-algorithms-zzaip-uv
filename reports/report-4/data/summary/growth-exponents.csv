@@ -1,0 +1,247 @@
+table,row,variants,metric,density,expected_lower,expected_upper,exponent_100_500,exponent_25_500
+time,"Dijkstra, macierz, wybór liniowy",DIJK-MAT-LIN,time_ns,0.01,2.0,2.0,3.0686,2.5028
+time,"Dijkstra, macierz, wybór liniowy",DIJK-MAT-LIN,time_ns,0.05,2.0,2.0,2.207,2.2955
+time,"Dijkstra, macierz, wybór liniowy",DIJK-MAT-LIN,time_ns,0.2,2.0,2.0,2.5379,2.2823
+time,"Dijkstra, macierz, wybór liniowy",DIJK-MAT-LIN,time_ns,0.5,2.0,2.0,2.6997,2.407
+time,"Dijkstra, macierz, wybór liniowy",DIJK-MAT-LIN,time_ns,0.9,2.0,2.0,2.2682,2.1272
+time,"Dijkstra, macierz, wybór liniowy",DIJK-MAT-LIN,time_ns,1.0,2.0,2.0,1.9802,1.9766
+time,"Dijkstra, macierz, wybór kopcowy",DIJK-MAT-HEAP,time_ns,0.01,2.0,2.1868,2.7361,2.3076
+time,"Dijkstra, macierz, wybór kopcowy",DIJK-MAT-HEAP,time_ns,0.05,2.0,2.1868,2.2418,2.2261
+time,"Dijkstra, macierz, wybór kopcowy",DIJK-MAT-HEAP,time_ns,0.2,2.0,2.1868,2.5812,2.2358
+time,"Dijkstra, macierz, wybór kopcowy",DIJK-MAT-HEAP,time_ns,0.5,2.0,2.1868,2.7152,2.3779
+time,"Dijkstra, macierz, wybór kopcowy",DIJK-MAT-HEAP,time_ns,0.9,2.0,2.1868,2.2778,1.9557
+time,"Dijkstra, macierz, wybór kopcowy",DIJK-MAT-HEAP,time_ns,1.0,2.0,2.1868,1.8971,1.8827
+time,"Dijkstra, lista, wybór liniowy",DIJK-LST-LIN,time_ns,0.01,2.0,2.0,3.6763,2.5656
+time,"Dijkstra, lista, wybór liniowy",DIJK-LST-LIN,time_ns,0.05,2.0,2.0,2.088,2.1947
+time,"Dijkstra, lista, wybór liniowy",DIJK-LST-LIN,time_ns,0.2,2.0,2.0,2.0742,1.9521
+time,"Dijkstra, lista, wybór liniowy",DIJK-LST-LIN,time_ns,0.5,2.0,2.0,2.0501,1.9925
+time,"Dijkstra, lista, wybór liniowy",DIJK-LST-LIN,time_ns,0.9,2.0,2.0,2.0197,2.0126
+time,"Dijkstra, lista, wybór liniowy",DIJK-LST-LIN,time_ns,1.0,2.0,2.0,2.0156,2.02
+time,"Dijkstra, lista, wybór kopcowy",DIJK-LST-HEAP,time_ns,0.01,1.1868,2.1868,2.3735,1.7508
+time,"Dijkstra, lista, wybór kopcowy",DIJK-LST-HEAP,time_ns,0.05,1.1868,2.1868,1.6118,1.716
+time,"Dijkstra, lista, wybór kopcowy",DIJK-LST-HEAP,time_ns,0.2,1.1868,2.1868,1.8383,1.6485
+time,"Dijkstra, lista, wybór kopcowy",DIJK-LST-HEAP,time_ns,0.5,1.1868,2.1868,1.9235,1.7975
+time,"Dijkstra, lista, wybór kopcowy",DIJK-LST-HEAP,time_ns,0.9,1.1868,2.1868,1.9668,1.766
+time,"Dijkstra, lista, wybór kopcowy",DIJK-LST-HEAP,time_ns,1.0,1.1868,2.1868,1.9474,1.9039
+time,"Bellman-Ford, macierz",BF-MAT,time_ns,0.01,3.0,3.0,2.8467,2.7007
+time,"Bellman-Ford, macierz",BF-MAT,time_ns,0.05,3.0,3.0,2.21,2.189
+time,"Bellman-Ford, macierz",BF-MAT,time_ns,0.2,3.0,3.0,2.5722,2.2589
+time,"Bellman-Ford, macierz",BF-MAT,time_ns,0.5,3.0,3.0,2.9573,2.545
+time,"Bellman-Ford, macierz",BF-MAT,time_ns,0.9,3.0,3.0,2.2319,2.1413
+time,"Bellman-Ford, macierz",BF-MAT,time_ns,1.0,3.0,3.0,1.9566,2.0862
+time,"Bellman-Ford, lista",BF-LST,time_ns,0.01,3.0,3.0,2.492,1.9207
+time,"Bellman-Ford, lista",BF-LST,time_ns,0.05,3.0,3.0,1.9801,1.9608
+time,"Bellman-Ford, lista",BF-LST,time_ns,0.2,3.0,3.0,2.0526,1.9973
+time,"Bellman-Ford, lista",BF-LST,time_ns,0.5,3.0,3.0,2.1025,2.0717
+time,"Bellman-Ford, lista",BF-LST,time_ns,0.9,3.0,3.0,2.0271,2.0475
+time,"Bellman-Ford, lista",BF-LST,time_ns,1.0,3.0,3.0,2.0044,2.1092
+time,"Floyd-Warshall, macierz",FW-MAT,time_ns,0.01,3.0,3.0,4.7176,3.6648
+time,"Floyd-Warshall, macierz",FW-MAT,time_ns,0.05,3.0,3.0,3.1018,3.5429
+time,"Floyd-Warshall, macierz",FW-MAT,time_ns,0.2,3.0,3.0,2.8743,3.0607
+time,"Floyd-Warshall, macierz",FW-MAT,time_ns,0.5,3.0,3.0,2.9089,2.988
+time,"Floyd-Warshall, macierz",FW-MAT,time_ns,0.9,3.0,3.0,2.9482,2.9663
+time,"Floyd-Warshall, macierz",FW-MAT,time_ns,1.0,3.0,3.0,3.0259,3.0004
+time,"A*, macierz, wybór liniowy, H000",AST-MAT-LIN-H000,time_ns,0.01,2.0,2.0,3.5493,2.6154
+time,"A*, macierz, wybór liniowy, H000",AST-MAT-LIN-H000,time_ns,0.05,2.0,2.0,2.2656,2.381
+time,"A*, macierz, wybór liniowy, H000",AST-MAT-LIN-H000,time_ns,0.2,2.0,2.0,2.0958,2.1142
+time,"A*, macierz, wybór liniowy, H000",AST-MAT-LIN-H000,time_ns,0.5,2.0,2.0,2.3063,2.1078
+time,"A*, macierz, wybór liniowy, H000",AST-MAT-LIN-H000,time_ns,0.9,2.0,2.0,2.0145,2.0153
+time,"A*, macierz, wybór liniowy, H000",AST-MAT-LIN-H000,time_ns,1.0,2.0,2.0,2.0057,1.9591
+time,"A*, macierz, wybór liniowy, H025",AST-MAT-LIN-H025,time_ns,0.01,2.0,2.0,3.3863,2.5342
+time,"A*, macierz, wybór liniowy, H025",AST-MAT-LIN-H025,time_ns,0.05,2.0,2.0,2.1693,2.2281
+time,"A*, macierz, wybór liniowy, H025",AST-MAT-LIN-H025,time_ns,0.2,2.0,2.0,2.0384,2.0674
+time,"A*, macierz, wybór liniowy, H025",AST-MAT-LIN-H025,time_ns,0.5,2.0,2.0,2.2981,2.0878
+time,"A*, macierz, wybór liniowy, H025",AST-MAT-LIN-H025,time_ns,0.9,2.0,2.0,1.9728,1.9802
+time,"A*, macierz, wybór liniowy, H025",AST-MAT-LIN-H025,time_ns,1.0,2.0,2.0,1.9912,1.9343
+time,"A*, macierz, wybór liniowy, H050",AST-MAT-LIN-H050,time_ns,0.01,2.0,2.0,3.1183,2.3995
+time,"A*, macierz, wybór liniowy, H050",AST-MAT-LIN-H050,time_ns,0.05,2.0,2.0,1.933,1.9966
+time,"A*, macierz, wybór liniowy, H050",AST-MAT-LIN-H050,time_ns,0.2,2.0,2.0,1.9064,1.9086
+time,"A*, macierz, wybór liniowy, H050",AST-MAT-LIN-H050,time_ns,0.5,2.0,2.0,2.3589,2.0539
+time,"A*, macierz, wybór liniowy, H050",AST-MAT-LIN-H050,time_ns,0.9,2.0,2.0,1.9338,1.9362
+time,"A*, macierz, wybór liniowy, H050",AST-MAT-LIN-H050,time_ns,1.0,2.0,2.0,1.935,1.8967
+time,"A*, macierz, wybór liniowy, H075",AST-MAT-LIN-H075,time_ns,0.01,2.0,2.0,2.883,2.3044
+time,"A*, macierz, wybór liniowy, H075",AST-MAT-LIN-H075,time_ns,0.05,2.0,2.0,1.6132,1.7171
+time,"A*, macierz, wybór liniowy, H075",AST-MAT-LIN-H075,time_ns,0.2,2.0,2.0,1.8679,1.7533
+time,"A*, macierz, wybór liniowy, H075",AST-MAT-LIN-H075,time_ns,0.5,2.0,2.0,2.2373,1.9156
+time,"A*, macierz, wybór liniowy, H075",AST-MAT-LIN-H075,time_ns,0.9,2.0,2.0,1.8768,1.8565
+time,"A*, macierz, wybór liniowy, H075",AST-MAT-LIN-H075,time_ns,1.0,2.0,2.0,1.952,1.8544
+time,"A*, macierz, wybór liniowy, H100",AST-MAT-LIN-H100,time_ns,0.01,2.0,2.0,2.7375,2.1519
+time,"A*, macierz, wybór liniowy, H100",AST-MAT-LIN-H100,time_ns,0.05,2.0,2.0,1.2359,1.3994
+time,"A*, macierz, wybór liniowy, H100",AST-MAT-LIN-H100,time_ns,0.2,2.0,2.0,1.4261,1.3027
+time,"A*, macierz, wybór liniowy, H100",AST-MAT-LIN-H100,time_ns,0.5,2.0,2.0,1.5875,1.3693
+time,"A*, macierz, wybór liniowy, H100",AST-MAT-LIN-H100,time_ns,0.9,2.0,2.0,1.6164,1.5053
+time,"A*, macierz, wybór liniowy, H100",AST-MAT-LIN-H100,time_ns,1.0,2.0,2.0,1.64,1.5209
+time,"A*, macierz, wybór kopcowy, H000",AST-MAT-HEAP-H000,time_ns,0.01,2.0,2.1868,2.8612,2.0761
+time,"A*, macierz, wybór kopcowy, H000",AST-MAT-HEAP-H000,time_ns,0.05,2.0,2.1868,1.8886,1.8281
+time,"A*, macierz, wybór kopcowy, H000",AST-MAT-HEAP-H000,time_ns,0.2,2.0,2.1868,2.0689,1.7696
+time,"A*, macierz, wybór kopcowy, H000",AST-MAT-HEAP-H000,time_ns,0.5,2.0,2.1868,2.5168,1.9986
+time,"A*, macierz, wybór kopcowy, H000",AST-MAT-HEAP-H000,time_ns,0.9,2.0,2.1868,1.9867,1.7273
+time,"A*, macierz, wybór kopcowy, H000",AST-MAT-HEAP-H000,time_ns,1.0,2.0,2.1868,1.8529,1.7178
+time,"A*, macierz, wybór kopcowy, H025",AST-MAT-HEAP-H025,time_ns,0.01,2.0,2.1868,2.6142,1.9457
+time,"A*, macierz, wybór kopcowy, H025",AST-MAT-HEAP-H025,time_ns,0.05,2.0,2.1868,1.6836,1.6458
+time,"A*, macierz, wybór kopcowy, H025",AST-MAT-HEAP-H025,time_ns,0.2,2.0,2.1868,1.8282,1.5813
+time,"A*, macierz, wybór kopcowy, H025",AST-MAT-HEAP-H025,time_ns,0.5,2.0,2.1868,2.4558,1.8914
+time,"A*, macierz, wybór kopcowy, H025",AST-MAT-HEAP-H025,time_ns,0.9,2.0,2.1868,1.8953,1.6324
+time,"A*, macierz, wybór kopcowy, H025",AST-MAT-HEAP-H025,time_ns,1.0,2.0,2.1868,1.821,1.6444
+time,"A*, macierz, wybór kopcowy, H050",AST-MAT-HEAP-H050,time_ns,0.01,2.0,2.1868,2.414,1.8396
+time,"A*, macierz, wybór kopcowy, H050",AST-MAT-HEAP-H050,time_ns,0.05,2.0,2.1868,1.3923,1.3992
+time,"A*, macierz, wybór kopcowy, H050",AST-MAT-HEAP-H050,time_ns,0.2,2.0,2.1868,1.5168,1.3634
+time,"A*, macierz, wybór kopcowy, H050",AST-MAT-HEAP-H050,time_ns,0.5,2.0,2.1868,2.3715,1.7623
+time,"A*, macierz, wybór kopcowy, H050",AST-MAT-HEAP-H050,time_ns,0.9,2.0,2.1868,1.7913,1.5366
+time,"A*, macierz, wybór kopcowy, H050",AST-MAT-HEAP-H050,time_ns,1.0,2.0,2.1868,1.7571,1.5703
+time,"A*, macierz, wybór kopcowy, H075",AST-MAT-HEAP-H075,time_ns,0.01,2.0,2.1868,2.1904,1.7486
+time,"A*, macierz, wybór kopcowy, H075",AST-MAT-HEAP-H075,time_ns,0.05,2.0,2.1868,1.1677,1.218
+time,"A*, macierz, wybór kopcowy, H075",AST-MAT-HEAP-H075,time_ns,0.2,2.0,2.1868,1.3526,1.1974
+time,"A*, macierz, wybór kopcowy, H075",AST-MAT-HEAP-H075,time_ns,0.5,2.0,2.1868,1.9349,1.4878
+time,"A*, macierz, wybór kopcowy, H075",AST-MAT-HEAP-H075,time_ns,0.9,2.0,2.1868,1.6563,1.4018
+time,"A*, macierz, wybór kopcowy, H075",AST-MAT-HEAP-H075,time_ns,1.0,2.0,2.1868,1.6689,1.4687
+time,"A*, macierz, wybór kopcowy, H100",AST-MAT-HEAP-H100,time_ns,0.01,2.0,2.1868,2.0798,1.6694
+time,"A*, macierz, wybór kopcowy, H100",AST-MAT-HEAP-H100,time_ns,0.05,2.0,2.1868,0.9192,1.0282
+time,"A*, macierz, wybór kopcowy, H100",AST-MAT-HEAP-H100,time_ns,0.2,2.0,2.1868,1.1052,0.9653
+time,"A*, macierz, wybór kopcowy, H100",AST-MAT-HEAP-H100,time_ns,0.5,2.0,2.1868,1.2052,1.0625
+time,"A*, macierz, wybór kopcowy, H100",AST-MAT-HEAP-H100,time_ns,0.9,2.0,2.1868,1.1832,1.0228
+time,"A*, macierz, wybór kopcowy, H100",AST-MAT-HEAP-H100,time_ns,1.0,2.0,2.1868,1.1438,1.0427
+time,"A*, lista, wybór liniowy, H000",AST-LST-LIN-H000,time_ns,0.01,2.0,2.0,3.6247,2.5406
+time,"A*, lista, wybór liniowy, H000",AST-LST-LIN-H000,time_ns,0.05,2.0,2.0,2.2195,2.3452
+time,"A*, lista, wybór liniowy, H000",AST-LST-LIN-H000,time_ns,0.2,2.0,2.0,1.9647,2.0459
+time,"A*, lista, wybór liniowy, H000",AST-LST-LIN-H000,time_ns,0.5,2.0,2.0,2.0527,1.9665
+time,"A*, lista, wybór liniowy, H000",AST-LST-LIN-H000,time_ns,0.9,2.0,2.0,1.9615,1.9692
+time,"A*, lista, wybór liniowy, H000",AST-LST-LIN-H000,time_ns,1.0,2.0,2.0,2.0231,1.9533
+time,"A*, lista, wybór liniowy, H025",AST-LST-LIN-H025,time_ns,0.01,2.0,2.0,3.4177,2.4617
+time,"A*, lista, wybór liniowy, H025",AST-LST-LIN-H025,time_ns,0.05,2.0,2.0,2.1663,2.22
+time,"A*, lista, wybór liniowy, H025",AST-LST-LIN-H025,time_ns,0.2,2.0,2.0,1.9587,2.015
+time,"A*, lista, wybór liniowy, H025",AST-LST-LIN-H025,time_ns,0.5,2.0,2.0,2.0739,1.9665
+time,"A*, lista, wybór liniowy, H025",AST-LST-LIN-H025,time_ns,0.9,2.0,2.0,1.9319,1.9472
+time,"A*, lista, wybór liniowy, H025",AST-LST-LIN-H025,time_ns,1.0,2.0,2.0,1.9738,1.9127
+time,"A*, lista, wybór liniowy, H050",AST-LST-LIN-H050,time_ns,0.01,2.0,2.0,3.1727,2.3308
+time,"A*, lista, wybór liniowy, H050",AST-LST-LIN-H050,time_ns,0.05,2.0,2.0,1.9562,1.9702
+time,"A*, lista, wybór liniowy, H050",AST-LST-LIN-H050,time_ns,0.2,2.0,2.0,1.9062,1.9076
+time,"A*, lista, wybór liniowy, H050",AST-LST-LIN-H050,time_ns,0.5,2.0,2.0,2.165,1.957
+time,"A*, lista, wybór liniowy, H050",AST-LST-LIN-H050,time_ns,0.9,2.0,2.0,1.8909,1.9184
+time,"A*, lista, wybór liniowy, H050",AST-LST-LIN-H050,time_ns,1.0,2.0,2.0,1.9284,1.8859
+time,"A*, lista, wybór liniowy, H075",AST-LST-LIN-H075,time_ns,0.01,2.0,2.0,2.9231,2.1981
+time,"A*, lista, wybór liniowy, H075",AST-LST-LIN-H075,time_ns,0.05,2.0,2.0,1.6404,1.6882
+time,"A*, lista, wybór liniowy, H075",AST-LST-LIN-H075,time_ns,0.2,2.0,2.0,1.9002,1.746
+time,"A*, lista, wybór liniowy, H075",AST-LST-LIN-H075,time_ns,0.5,2.0,2.0,2.1886,1.8846
+time,"A*, lista, wybór liniowy, H075",AST-LST-LIN-H075,time_ns,0.9,2.0,2.0,1.8834,1.8472
+time,"A*, lista, wybór liniowy, H075",AST-LST-LIN-H075,time_ns,1.0,2.0,2.0,1.9318,1.8463
+time,"A*, lista, wybór liniowy, H100",AST-LST-LIN-H100,time_ns,0.01,2.0,2.0,2.7245,2.0743
+time,"A*, lista, wybór liniowy, H100",AST-LST-LIN-H100,time_ns,0.05,2.0,2.0,1.2516,1.3695
+time,"A*, lista, wybór liniowy, H100",AST-LST-LIN-H100,time_ns,0.2,2.0,2.0,1.4386,1.2924
+time,"A*, lista, wybór liniowy, H100",AST-LST-LIN-H100,time_ns,0.5,2.0,2.0,1.5525,1.3427
+time,"A*, lista, wybór liniowy, H100",AST-LST-LIN-H100,time_ns,0.9,2.0,2.0,1.6116,1.4886
+time,"A*, lista, wybór liniowy, H100",AST-LST-LIN-H100,time_ns,1.0,2.0,2.0,1.6093,1.4895
+time,"A*, lista, wybór kopcowy, H000",AST-LST-HEAP-H000,time_ns,0.01,1.1868,2.1868,2.0353,1.4942
+time,"A*, lista, wybór kopcowy, H000",AST-LST-HEAP-H000,time_ns,0.05,1.1868,2.1868,1.4491,1.4326
+time,"A*, lista, wybór kopcowy, H000",AST-LST-HEAP-H000,time_ns,0.2,1.1868,2.1868,1.5452,1.4478
+time,"A*, lista, wybór kopcowy, H000",AST-LST-HEAP-H000,time_ns,0.5,1.1868,2.1868,1.8145,1.6058
+time,"A*, lista, wybór kopcowy, H000",AST-LST-HEAP-H000,time_ns,0.9,1.1868,2.1868,1.8716,1.6508
+time,"A*, lista, wybór kopcowy, H000",AST-LST-HEAP-H000,time_ns,1.0,1.1868,2.1868,1.8862,1.7086
+time,"A*, lista, wybór kopcowy, H025",AST-LST-HEAP-H025,time_ns,0.01,1.1868,2.1868,1.8719,1.4138
+time,"A*, lista, wybór kopcowy, H025",AST-LST-HEAP-H025,time_ns,0.05,1.1868,2.1868,1.3174,1.3092
+time,"A*, lista, wybór kopcowy, H025",AST-LST-HEAP-H025,time_ns,0.2,1.1868,2.1868,1.4728,1.3417
+time,"A*, lista, wybór kopcowy, H025",AST-LST-HEAP-H025,time_ns,0.5,1.1868,2.1868,1.7772,1.536
+time,"A*, lista, wybór kopcowy, H025",AST-LST-HEAP-H025,time_ns,0.9,1.1868,2.1868,1.7841,1.5731
+time,"A*, lista, wybór kopcowy, H025",AST-LST-HEAP-H025,time_ns,1.0,1.1868,2.1868,1.8443,1.6467
+time,"A*, lista, wybór kopcowy, H050",AST-LST-HEAP-H050,time_ns,0.01,1.1868,2.1868,1.7366,1.3457
+time,"A*, lista, wybór kopcowy, H050",AST-LST-HEAP-H050,time_ns,0.05,1.1868,2.1868,1.1814,1.159
+time,"A*, lista, wybór kopcowy, H050",AST-LST-HEAP-H050,time_ns,0.2,1.1868,2.1868,1.3546,1.2273
+time,"A*, lista, wybór kopcowy, H050",AST-LST-HEAP-H050,time_ns,0.5,1.1868,2.1868,1.7396,1.442
+time,"A*, lista, wybór kopcowy, H050",AST-LST-HEAP-H050,time_ns,0.9,1.1868,2.1868,1.7202,1.4872
+time,"A*, lista, wybór kopcowy, H050",AST-LST-HEAP-H050,time_ns,1.0,1.1868,2.1868,1.781,1.5649
+time,"A*, lista, wybór kopcowy, H075",AST-LST-HEAP-H075,time_ns,0.01,1.1868,2.1868,1.5692,1.2766
+time,"A*, lista, wybór kopcowy, H075",AST-LST-HEAP-H075,time_ns,0.05,1.1868,2.1868,1.0265,1.0319
+time,"A*, lista, wybór kopcowy, H075",AST-LST-HEAP-H075,time_ns,0.2,1.1868,2.1868,1.2657,1.1092
+time,"A*, lista, wybór kopcowy, H075",AST-LST-HEAP-H075,time_ns,0.5,1.1868,2.1868,1.6036,1.3176
+time,"A*, lista, wybór kopcowy, H075",AST-LST-HEAP-H075,time_ns,0.9,1.1868,2.1868,1.6213,1.3634
+time,"A*, lista, wybór kopcowy, H075",AST-LST-HEAP-H075,time_ns,1.0,1.1868,2.1868,1.6789,1.4458
+time,"A*, lista, wybór kopcowy, H100",AST-LST-HEAP-H100,time_ns,0.01,1.1868,2.1868,1.4923,1.2107
+time,"A*, lista, wybór kopcowy, H100",AST-LST-HEAP-H100,time_ns,0.05,1.1868,2.1868,0.8043,0.8816
+time,"A*, lista, wybór kopcowy, H100",AST-LST-HEAP-H100,time_ns,0.2,1.1868,2.1868,1.0451,0.916
+time,"A*, lista, wybór kopcowy, H100",AST-LST-HEAP-H100,time_ns,0.5,1.1868,2.1868,1.1442,1.0221
+time,"A*, lista, wybór kopcowy, H100",AST-LST-HEAP-H100,time_ns,0.9,1.1868,2.1868,1.1664,0.995
+time,"A*, lista, wybór kopcowy, H100",AST-LST-HEAP-H100,time_ns,1.0,1.1868,2.1868,1.1599,1.0344
+memory,"Dijkstra, wybór liniowy",DIJK-MAT-LIN DIJK-LST-LIN,memory_bytes,0.01,1.0,1.0,1.0,1.0
+memory,"Dijkstra, wybór liniowy",DIJK-MAT-LIN DIJK-LST-LIN,memory_bytes,0.05,1.0,1.0,1.0,1.0
+memory,"Dijkstra, wybór liniowy",DIJK-MAT-LIN DIJK-LST-LIN,memory_bytes,0.2,1.0,1.0,1.0,1.0
+memory,"Dijkstra, wybór liniowy",DIJK-MAT-LIN DIJK-LST-LIN,memory_bytes,0.5,1.0,1.0,1.0,1.0
+memory,"Dijkstra, wybór liniowy",DIJK-MAT-LIN DIJK-LST-LIN,memory_bytes,0.9,1.0,1.0,1.0,1.0
+memory,"Dijkstra, wybór liniowy",DIJK-MAT-LIN DIJK-LST-LIN,memory_bytes,1.0,1.0,1.0,1.0,1.0
+memory,"Dijkstra, wybór kopcowy",DIJK-MAT-HEAP DIJK-LST-HEAP,memory_bytes,0.01,1.0,2.0,1.3413,1.1707
+memory,"Dijkstra, wybór kopcowy",DIJK-MAT-HEAP DIJK-LST-HEAP,memory_bytes,0.05,1.0,2.0,1.2508,1.3201
+memory,"Dijkstra, wybór kopcowy",DIJK-MAT-HEAP DIJK-LST-HEAP,memory_bytes,0.2,1.0,2.0,1.1664,1.176
+memory,"Dijkstra, wybór kopcowy",DIJK-MAT-HEAP DIJK-LST-HEAP,memory_bytes,0.5,1.0,2.0,1.1664,1.1044
+memory,"Dijkstra, wybór kopcowy",DIJK-MAT-HEAP DIJK-LST-HEAP,memory_bytes,0.9,1.0,2.0,1.1664,1.1044
+memory,"Dijkstra, wybór kopcowy",DIJK-MAT-HEAP DIJK-LST-HEAP,memory_bytes,1.0,1.0,2.0,1.1664,1.1044
+memory,Bellman-Ford,BF-MAT BF-LST,memory_bytes,0.01,1.0,1.0,1.0,1.0
+memory,Bellman-Ford,BF-MAT BF-LST,memory_bytes,0.05,1.0,1.0,1.0,1.0
+memory,Bellman-Ford,BF-MAT BF-LST,memory_bytes,0.2,1.0,1.0,1.0,1.0
+memory,Bellman-Ford,BF-MAT BF-LST,memory_bytes,0.5,1.0,1.0,1.0,1.0
+memory,Bellman-Ford,BF-MAT BF-LST,memory_bytes,0.9,1.0,1.0,1.0,1.0
+memory,Bellman-Ford,BF-MAT BF-LST,memory_bytes,1.0,1.0,1.0,1.0,1.0
+memory,Floyd-Warshall,FW-MAT,memory_bytes,0.01,2.0,2.0,1.9925,1.9826
+memory,Floyd-Warshall,FW-MAT,memory_bytes,0.05,2.0,2.0,1.9925,1.9826
+memory,Floyd-Warshall,FW-MAT,memory_bytes,0.2,2.0,2.0,1.9925,1.9826
+memory,Floyd-Warshall,FW-MAT,memory_bytes,0.5,2.0,2.0,1.9925,1.9826
+memory,Floyd-Warshall,FW-MAT,memory_bytes,0.9,2.0,2.0,1.9925,1.9826
+memory,Floyd-Warshall,FW-MAT,memory_bytes,1.0,2.0,2.0,1.9925,1.9826
+memory,"A*, wybór liniowy, H000",AST-MAT-LIN-H000 AST-LST-LIN-H000,memory_bytes,0.01,1.0,1.0,0.9963,0.9877
+memory,"A*, wybór liniowy, H000",AST-MAT-LIN-H000 AST-LST-LIN-H000,memory_bytes,0.05,1.0,1.0,0.9939,0.9814
+memory,"A*, wybór liniowy, H000",AST-MAT-LIN-H000 AST-LST-LIN-H000,memory_bytes,0.2,1.0,1.0,0.9939,0.9858
+memory,"A*, wybór liniowy, H000",AST-MAT-LIN-H000 AST-LST-LIN-H000,memory_bytes,0.5,1.0,1.0,0.9939,0.9858
+memory,"A*, wybór liniowy, H000",AST-MAT-LIN-H000 AST-LST-LIN-H000,memory_bytes,0.9,1.0,1.0,0.9939,0.9858
+memory,"A*, wybór liniowy, H000",AST-MAT-LIN-H000 AST-LST-LIN-H000,memory_bytes,1.0,1.0,1.0,0.9939,0.9858
+memory,"A*, wybór liniowy, H025",AST-MAT-LIN-H025 AST-LST-LIN-H025,memory_bytes,0.01,1.0,1.0,0.9963,0.9877
+memory,"A*, wybór liniowy, H025",AST-MAT-LIN-H025 AST-LST-LIN-H025,memory_bytes,0.05,1.0,1.0,0.9939,0.9814
+memory,"A*, wybór liniowy, H025",AST-MAT-LIN-H025 AST-LST-LIN-H025,memory_bytes,0.2,1.0,1.0,0.9939,0.9858
+memory,"A*, wybór liniowy, H025",AST-MAT-LIN-H025 AST-LST-LIN-H025,memory_bytes,0.5,1.0,1.0,0.9939,0.9858
+memory,"A*, wybór liniowy, H025",AST-MAT-LIN-H025 AST-LST-LIN-H025,memory_bytes,0.9,1.0,1.0,0.9939,0.9858
+memory,"A*, wybór liniowy, H025",AST-MAT-LIN-H025 AST-LST-LIN-H025,memory_bytes,1.0,1.0,1.0,0.9939,0.9858
+memory,"A*, wybór liniowy, H050",AST-MAT-LIN-H050 AST-LST-LIN-H050,memory_bytes,0.01,1.0,1.0,0.9963,0.9877
+memory,"A*, wybór liniowy, H050",AST-MAT-LIN-H050 AST-LST-LIN-H050,memory_bytes,0.05,1.0,1.0,0.9939,0.9814
+memory,"A*, wybór liniowy, H050",AST-MAT-LIN-H050 AST-LST-LIN-H050,memory_bytes,0.2,1.0,1.0,0.9939,0.9858
+memory,"A*, wybór liniowy, H050",AST-MAT-LIN-H050 AST-LST-LIN-H050,memory_bytes,0.5,1.0,1.0,0.9939,0.9858
+memory,"A*, wybór liniowy, H050",AST-MAT-LIN-H050 AST-LST-LIN-H050,memory_bytes,0.9,1.0,1.0,0.9939,0.9858
+memory,"A*, wybór liniowy, H050",AST-MAT-LIN-H050 AST-LST-LIN-H050,memory_bytes,1.0,1.0,1.0,0.9939,0.9858
+memory,"A*, wybór liniowy, H075",AST-MAT-LIN-H075 AST-LST-LIN-H075,memory_bytes,0.01,1.0,1.0,0.9963,0.9877
+memory,"A*, wybór liniowy, H075",AST-MAT-LIN-H075 AST-LST-LIN-H075,memory_bytes,0.05,1.0,1.0,0.9939,0.9814
+memory,"A*, wybór liniowy, H075",AST-MAT-LIN-H075 AST-LST-LIN-H075,memory_bytes,0.2,1.0,1.0,0.9939,0.9858
+memory,"A*, wybór liniowy, H075",AST-MAT-LIN-H075 AST-LST-LIN-H075,memory_bytes,0.5,1.0,1.0,0.9939,0.9858
+memory,"A*, wybór liniowy, H075",AST-MAT-LIN-H075 AST-LST-LIN-H075,memory_bytes,0.9,1.0,1.0,0.9939,0.9858
+memory,"A*, wybór liniowy, H075",AST-MAT-LIN-H075 AST-LST-LIN-H075,memory_bytes,1.0,1.0,1.0,0.9939,0.9858
+memory,"A*, wybór liniowy, H100",AST-MAT-LIN-H100 AST-LST-LIN-H100,memory_bytes,0.01,1.0,1.0,0.9963,0.9877
+memory,"A*, wybór liniowy, H100",AST-MAT-LIN-H100 AST-LST-LIN-H100,memory_bytes,0.05,1.0,1.0,0.9939,0.9814
+memory,"A*, wybór liniowy, H100",AST-MAT-LIN-H100 AST-LST-LIN-H100,memory_bytes,0.2,1.0,1.0,0.9939,0.9858
+memory,"A*, wybór liniowy, H100",AST-MAT-LIN-H100 AST-LST-LIN-H100,memory_bytes,0.5,1.0,1.0,0.9939,0.9858
+memory,"A*, wybór liniowy, H100",AST-MAT-LIN-H100 AST-LST-LIN-H100,memory_bytes,0.9,1.0,1.0,0.9939,0.9858
+memory,"A*, wybór liniowy, H100",AST-MAT-LIN-H100 AST-LST-LIN-H100,memory_bytes,1.0,1.0,1.0,0.9939,0.9858
+memory,"A*, wybór kopcowy, H000",AST-MAT-HEAP-H000 AST-LST-HEAP-H000,memory_bytes,0.01,1.0,2.0,1.4281,1.1854
+memory,"A*, wybór kopcowy, H000",AST-MAT-HEAP-H000 AST-LST-HEAP-H000,memory_bytes,0.05,1.0,2.0,1.4217,1.3944
+memory,"A*, wybór kopcowy, H000",AST-MAT-HEAP-H000 AST-LST-HEAP-H000,memory_bytes,0.2,1.0,2.0,1.1958,1.2119
+memory,"A*, wybór kopcowy, H000",AST-MAT-HEAP-H000 AST-LST-HEAP-H000,memory_bytes,0.5,1.0,2.0,1.1958,1.1228
+memory,"A*, wybór kopcowy, H000",AST-MAT-HEAP-H000 AST-LST-HEAP-H000,memory_bytes,0.9,1.0,2.0,1.1958,1.1228
+memory,"A*, wybór kopcowy, H000",AST-MAT-HEAP-H000 AST-LST-HEAP-H000,memory_bytes,1.0,1.0,2.0,1.1958,1.1228
+memory,"A*, wybór kopcowy, H025",AST-MAT-HEAP-H025 AST-LST-HEAP-H025,memory_bytes,0.01,1.0,2.0,1.4281,1.1854
+memory,"A*, wybór kopcowy, H025",AST-MAT-HEAP-H025 AST-LST-HEAP-H025,memory_bytes,0.05,1.0,2.0,1.4217,1.3944
+memory,"A*, wybór kopcowy, H025",AST-MAT-HEAP-H025 AST-LST-HEAP-H025,memory_bytes,0.2,1.0,2.0,1.1958,1.2119
+memory,"A*, wybór kopcowy, H025",AST-MAT-HEAP-H025 AST-LST-HEAP-H025,memory_bytes,0.5,1.0,2.0,1.1958,1.1228
+memory,"A*, wybór kopcowy, H025",AST-MAT-HEAP-H025 AST-LST-HEAP-H025,memory_bytes,0.9,1.0,2.0,1.1958,1.1228
+memory,"A*, wybór kopcowy, H025",AST-MAT-HEAP-H025 AST-LST-HEAP-H025,memory_bytes,1.0,1.0,2.0,1.1958,1.1228
+memory,"A*, wybór kopcowy, H050",AST-MAT-HEAP-H050 AST-LST-HEAP-H050,memory_bytes,0.01,1.0,2.0,1.4281,1.1854
+memory,"A*, wybór kopcowy, H050",AST-MAT-HEAP-H050 AST-LST-HEAP-H050,memory_bytes,0.05,1.0,2.0,1.3972,1.3332
+memory,"A*, wybór kopcowy, H050",AST-MAT-HEAP-H050 AST-LST-HEAP-H050,memory_bytes,0.2,1.0,2.0,1.1958,1.2119
+memory,"A*, wybór kopcowy, H050",AST-MAT-HEAP-H050 AST-LST-HEAP-H050,memory_bytes,0.5,1.0,2.0,1.1958,1.1228
+memory,"A*, wybór kopcowy, H050",AST-MAT-HEAP-H050 AST-LST-HEAP-H050,memory_bytes,0.9,1.0,2.0,1.1958,1.1228
+memory,"A*, wybór kopcowy, H050",AST-MAT-HEAP-H050 AST-LST-HEAP-H050,memory_bytes,1.0,1.0,2.0,1.1958,1.1228
+memory,"A*, wybór kopcowy, H075",AST-MAT-HEAP-H075 AST-LST-HEAP-H075,memory_bytes,0.01,1.0,2.0,1.2447,1.1036
+memory,"A*, wybór kopcowy, H075",AST-MAT-HEAP-H075 AST-LST-HEAP-H075,memory_bytes,0.05,1.0,2.0,1.3972,1.3332
+memory,"A*, wybór kopcowy, H075",AST-MAT-HEAP-H075 AST-LST-HEAP-H075,memory_bytes,0.2,1.0,2.0,1.1958,1.2119
+memory,"A*, wybór kopcowy, H075",AST-MAT-HEAP-H075 AST-LST-HEAP-H075,memory_bytes,0.5,1.0,2.0,1.1958,1.1228
+memory,"A*, wybór kopcowy, H075",AST-MAT-HEAP-H075 AST-LST-HEAP-H075,memory_bytes,0.9,1.0,2.0,1.1958,1.1228
+memory,"A*, wybór kopcowy, H075",AST-MAT-HEAP-H075 AST-LST-HEAP-H075,memory_bytes,1.0,1.0,2.0,1.1958,1.1228
+memory,"A*, wybór kopcowy, H100",AST-MAT-HEAP-H100 AST-LST-HEAP-H100,memory_bytes,0.01,1.0,2.0,1.2447,1.1036
+memory,"A*, wybór kopcowy, H100",AST-MAT-HEAP-H100 AST-LST-HEAP-H100,memory_bytes,0.05,1.0,2.0,1.1447,1.2207
+memory,"A*, wybór kopcowy, H100",AST-MAT-HEAP-H100 AST-LST-HEAP-H100,memory_bytes,0.2,1.0,2.0,1.1713,1.1979
+memory,"A*, wybór kopcowy, H100",AST-MAT-HEAP-H100 AST-LST-HEAP-H100,memory_bytes,0.5,1.0,2.0,1.1958,1.1228
+memory,"A*, wybór kopcowy, H100",AST-MAT-HEAP-H100 AST-LST-HEAP-H100,memory_bytes,0.9,1.0,2.0,1.1958,1.1228
+memory,"A*, wybór kopcowy, H100",AST-MAT-HEAP-H100 AST-LST-HEAP-H100,memory_bytes,1.0,1.0,2.0,1.1958,1.1228

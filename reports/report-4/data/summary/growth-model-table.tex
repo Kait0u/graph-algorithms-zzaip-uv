@@ -1,0 +1,21 @@
+\begin{table}[H]
+\centering
+\caption{Złożoność czasowa z~Raportu~1, jej postać po podstawieniu $|E| \approx \rho|V|^2$ i~oczekiwany wykładnik $k$ dla rozmiarów od~100 do~500 wierzchołków.}
+\label{tab:r4-growth-models}
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.7cm}ccr@{}}
+\toprule
+Algorytm & Struktury & Złożoność & Po podstawieniu & Oczekiwane $k$ \\
+\midrule
+Dijkstra i~A* & wybór liniowy, lista lub macierz & $O(|V|^2)$ & $|V|^2$ & 2{,}00 \\
+ & macierz, wybór kopcowy & $O(|V|^2 + |E|\log|V|)$ & $|V|^2 + \rho|V|^2\log|V|$ & 2{,}00--2{,}19 \\
+ & lista, wybór kopcowy & $O((|V| + |E|)\log|V|)$ & $|V|\log|V| + \rho|V|^2\log|V|$ & 1{,}19--2{,}19 \\
+\addlinespace
+Bellman-Ford & lista sąsiedztwa & $O(|V||E|)$ & $\rho|V|^3$ & 3{,}00 \\
+ & macierz sąsiedztwa & $O(|V|^3)$ & $|V|^3$ & 3{,}00 \\
+\addlinespace
+Floyd-Warshall & macierz sąsiedztwa & $O(|V|^3)$ & $|V|^3$ & 3{,}00 \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
