@@ -426,61 +426,72 @@ Warianty kopcowe miały wykładnik od~$1{,}14$ do~$1{,}43$, w~przedziale od~1 do
 
 \reportchapter{Wpływ rozmiaru i~gęstości grafu}
 \label{chap:r4-effects}
-% Wymaganie: analiza wpływu rozmiaru i gęstości grafu.
-% Tylko opis efektu, bez porównania z teorią: wartości bezwzględne czasu
-% i pamięci, zmiana kolejności algorytmów, nietypowe zależności i osiągalność.
-% Wykładników wzrostu nie powtarzać, odsyłać do rozdziału o teorii.
-\PlaceholderNote
+Niniejszy rozdział opisuje, jak rozmiar i~gęstość grafu zmieniały czas oraz szczytową pamięć pomocniczą i~wynikową w~kampanii Raportu~3. Omawia różnice między wariantami, wartości bezwzględne i~zależności, których złożoność teoretyczna nie opisuje wprost.
 
-\section{Rozmiar grafu}
+\section{Rozmiar grafu a czas wykonania}
 \label{sec:r4-effects-size}
-% Z rozdziału 5 (wartości bezwzględne pamięci przy 500 wierzchołkach):
-% wybór liniowy i Bellman-Ford 16 000-16 596 B (32-33 B na wierzchołek),
-% Floyd-Warshall 8 024 000 B (około 32 B na parę wierzchołków), kopcowa
-% Dijkstra 40 576 B przy każdej gęstości od 5% (28 288 B przy 1%).
-\PlaceholderNote
-
-Zależność czasu od liczby wierzchołków pokazano na rysunku~\ref{fig:r4-time-vertices}, a pamięci pomocniczej na rysunku~\ref{fig:r4-memory-vertices}.
-
-\begin{figure}[htbp]
+\paragraph{Zadanie SSSP.} Wraz z~rozmiarem grafu czas wszystkich wariantów rósł, ale w~różnym tempie, więc rosły też różnice między nimi. Rysunek~\ref{fig:r4-effects-size-sssp} pokazuje je dla Dijkstry i~Bellmana-Forda. Czas każdego wariantu odniesiono do Dijkstry z~kopcowym wyborem wierzchołka na liście sąsiedztwa, która od 100 wierzchołków była najszybsza w~każdej konfiguracji (sekcja~\ref{sec:r4-results-benchmark}).
+\begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{../report-3/figures/results-time-vs-vertices.pdf}
-  \caption{Mediany czasu względem liczby wierzchołków przy gęstości 1\% i 90\% z~Raportu~3. Osie rozmiaru i czasu są logarytmiczne, a panele mają niezależne skale pionowe. Dla A* pokazano H100.}
-  \label{fig:r4-time-vertices}
+  \includegraphics[width=\textwidth,height=0.35\textheight,keepaspectratio]{figures/results-effects-size-sssp.pdf}
+  \caption{Zadanie SSSP: iloraz mediany czasu wariantu do mediany czasu Dijkstry z~kopcowym wyborem wierzchołka na liście sąsiedztwa, dla wszystkich gęstości kampanii Raportu~3. Wartość powyżej 1 oznacza wariant wolniejszy. Obie osie są logarytmiczne.}
+  \label{fig:r4-effects-size-sssp}
+\end{figure}
+\noindent Przy 25 wierzchołkach wszystkie warianty Dijkstry i~Bellmana-Forda potrzebowały od $0{,}1$ do 2~$\mu$s, a~najwolniejszy był najwyżej sześć razy wolniejszy od najszybszego. Przy 500 wierzchołkach ta różnica wynosiła od 3 razy w~grafie pełnym do 58 razy przy gęstości 1\%. Najszybciej rosła w~grafach rzadkich, na przykład przy gęstości 5\% Bellman-Ford na macierzy był $6{,}5$ raza wolniejszy przy 25 wierzchołkach i~25 razy przy 500. Rosnące różnice odpowiadają różnym wykładnikom wzrostu z~sekcji~\ref{sec:r4-theory-size}.
+
+W~najmniejszych grafach kolejność wariantów była inna, a~Bellman-Ford na liście i~Dijkstra z~wyborem liniowym bywały szybsze od wariantu odniesienia. Czasy wynoszą tam ułamki mikrosekundy i~dużą ich część stanowi stały koszt wywołania, co prawdopodobnie tłumaczy tę różnicę. Przy gęstości 1\% w~grafach do 100 wierzchołków algorytmy prawie nic nie przetwarzały, więc ilorazy porównują tam głównie ten koszt (sekcja~\ref{sec:r4-effects-reachability}).
+
+\paragraph{Zadanie SPSP.} Rysunek~\ref{fig:r4-effects-size-spsp} przedstawia to samo porównanie dla A*. Odniesieniem jest A* z~H100 i~kopcowym wyborem wierzchołka na liście sąsiedztwa, najszybszy od 100 wierzchołków w~każdej konfiguracji (sekcja~\ref{sec:r4-summary-spsp}). Wraz z~rozmiarem odwracała się przewaga między wyborem liniowym a~kopcowym. Przy gęstości 90\% wybór liniowy na liście sąsiedztwa był przy 25 wierzchołkach prawie dwa razy szybszy od kopcowego, przy 100 wierzchołkach oba miały podobny czas, a~przy 500 wybór liniowy był $2{,}2$ raza wolniejszy. Rosła też przewaga pełnej heurystyki. Kopcowy wariant na liście z~H000 był przy gęstości 90\% dwa razy wolniejszy od tego samego wariantu z~H100 przy 25 wierzchołkach i~14 razy wolniejszy przy 500.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.35\textheight,keepaspectratio]{figures/results-effects-size-spsp.pdf}
+  \caption{Zadanie SPSP: iloraz mediany czasu wariantu A* do mediany czasu A* z~H100 i~kopcowym wyborem wierzchołka na liście sąsiedztwa, dla wszystkich gęstości kampanii Raportu~3. Mediany obejmują zadania z~osiągalnym celem. Wartość powyżej 1 oznacza wariant wolniejszy. Obie osie są logarytmiczne.}
+  \label{fig:r4-effects-size-spsp}
 \end{figure}
 
-\begin{figure}[htbp]
+\paragraph{Zadanie APSP.} W~kampanii Raportu~3 takiego porównania nie ma, ponieważ zadanie APSP rozwiązywał tam tylko Floyd-Warshall. Wielokrotną Dijkstrę zmierzono osobno w~kampanii PB2 (rysunek~\ref{fig:r4-rq2-time-ratio}), a~jej przewaga nad Floydem-Warshallem była przy każdej gęstości największa przy 500 wierzchołkach.
+
+\section{Rozmiar grafu a pamięć}
+\label{sec:r4-effects-size-memory}
+Szczytowa pamięć pomocnicza i~wynikowa zmieniała się z~rozmiarem prościej niż czas, a~jej przebieg wyznaczało przede wszystkim to, czy algorytm korzysta z~kopca (rysunek~\ref{fig:r4-effects-memory}). Bellman-Ford zajmował 32~B na wierzchołek przy każdym rozmiarze i~każdej gęstości, co odpowiada tablicom odległości i~poprzedników po 16~B na element. Wybór liniowy dodawał 1~B na wierzchołek w~Dijkstrze i~do 3~B w~A*. Floyd-Warshall zajmował od $33{,}9$~B na parę wierzchołków przy 25 wierzchołkach do $32{,}1$~B przy 500, czyli dwie macierze $|V|\times|V|$ o~16-bajtowych elementach. Przy 500 wierzchołkach dawało to $7{,}7$~MiB wobec około 16~KiB w~Dijkstrze z~wyborem liniowym.
+
+\begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{../report-3/figures/results-memory-vs-vertices.pdf}
-  \caption{Szczytowa pamięć pomocnicza i wynikowa względem rozmiaru przy gęstości 1\% i 90\% z~Raportu~3. Pomiar nie obejmuje reprezentacji grafu wejściowego. Dla A* pokazano H100.}
-  \label{fig:r4-memory-vertices}
+  \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{figures/results-effects-memory.pdf}
+  \caption{Mediana szczytowej pamięci pomocniczej i~wynikowej na wierzchołek (a--d) oraz na parę wierzchołków (e) dla wszystkich gęstości kampanii Raportu~3. W~panelach a~i~e linie wszystkich gęstości prawie się pokrywają. Warianty na liście i~na macierzy sąsiedztwa mają tę samą pamięć, a~A* z~wyborem liniowym także przy każdej skali heurystyki.}
+  \label{fig:r4-effects-memory}
 \end{figure}
+
+W~wariantach z~kopcem pamięć na wierzchołek rosła skokowo. Przy gęstości 90\% Dijkstra zajmowała $62{,}7$~B na wierzchołek przy 25, 50 i~100 wierzchołkach i~$81{,}2$~B przy 250 i~500, a~A* odpowiednio $78{,}1$ i~$105{,}7$~B. Skoki wynikają ze sposobu przechowywania wpisów kopca. Przechowuje je wektor, który po wyczerpaniu pojemności przenosi je do dwa razy większego bufora, a~w~chwili przenoszenia istnieją oba bufory. Zmierzone wartości odpowiadają dokładnie temu mechanizmowi. Przy 500 wierzchołkach i~gęstości od 5\% pamięć Dijkstry ponad 32~B na wierzchołek wynosiła $24\,576$~B, czyli 512 i~1024 wpisy po 16~B w~starym i~nowym buforze. Dlatego pamięć kopca nie zmieniała się między gęstościami 5\% i~100\%, choć liczba wpisów mogła się zmieniać w~granicach jednej pojemności (sekcja~\ref{sec:r4-theory-memory}). Mniejsza była dopiero przy gęstości 1\%, gdy do kopca trafiało mniej wierzchołków osiągalnych ze źródła.
 
 \section{Gęstość grafu}
 \label{sec:r4-effects-density}
-% W tym niemonotoniczna zależność od gęstości wariantów macierzowych
-% i słaba zależność Floyda-Warshalla od gęstości powyżej 5%.
-% Z rozdziału 5 (500 wierzchołków): Dijkstra z macierzą i wyborem liniowym
-% 416, 1558 i 456 us przy 1%, 50% i 100%; Bellman-Ford na macierzy 837,
-% 3122 i 876 us. Floyd-Warshall 79 ms przy 1% wobec 114 ms przy 5%.
-% A* H100 na liście z wyborem liniowym 61 us przy 1% wobec 22 us przy 5%.
-\PlaceholderNote
+Przy stałej liczbie wierzchołków gęstość wyznacza liczbę łuków, a~jej wpływ na czas zależał przede wszystkim od reprezentacji grafu. Rysunek~\ref{fig:r4-effects-density} odnosi czas przy 250 i~500 wierzchołkach do czasu tego samego wariantu w~grafie pełnym. Mniejszych grafów nie pokazano, ponieważ zmiana gęstości zmienia w~nich także osiągalną część grafu (sekcja~\ref{sec:r4-effects-reachability}). Przebiegi przy 250 i~500 wierzchołkach były podobne, a~liczby podane dalej dotyczą 500 wierzchołków.
 
-Zależność zmierzonego czasu od gęstości przedstawiono na rysunku~\ref{fig:r4-time-density}.
+Na liście sąsiedztwa czas rósł z~gęstością we wszystkich wariantach, ale w~różnym stopniu. Kopcowa Dijkstra była w~grafie pełnym 20 razy wolniejsza niż przy gęstości 1\%, a~Bellman-Ford 33 razy, mimo że liczba jego przejść spadła z~7 do 3. Dijkstra z~wyborem liniowym zwolniła tylko $2{,}5$ raza, bo większość czasu zajmuje w~niej wybór wierzchołka, niezależny od liczby łuków. Z~tego powodu przewaga kopca malała z~gęstością (sekcja~\ref{sec:r4-results-benchmark}). A* z~H100 był w~grafie pełnym $2{,}5$ raza wolniejszy niż przy gęstości 5\%, a~przy 1\% wolniejszy niż przy 5\% (sekcja~\ref{sec:r4-theory-density}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{../report-3/figures/results-time-vs-density.pdf}
-  \caption{Mediany czasu względem gęstości przy 500 wierzchołkach z~Raportu~3. Dla Dijkstry, Bellmana-Forda i A* oś czasu w~$\mu$s jest logarytmiczna, a dla Floyda-Warshalla oś w~ms jest liniowa. Dla A* pokazano H100.}
-  \label{fig:r4-time-density}
+  \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figures/results-effects-density.pdf}
+  \caption{Iloraz mediany czasu przy danej gęstości do mediany czasu tego samego wariantu przy gęstości 100\%, dla 250 i~500 wierzchołków w~kampanii Raportu~3. Oś pionowa jest logarytmiczna.}
+  \label{fig:r4-effects-density}
 \end{figure}
 
-\section{Osiągalność celu w~grafach rzadkich}
+Na macierzy sąsiedztwa przebieg był inny. Czas Dijkstry i~Bellmana-Forda był największy przy gęstości 50\%, od $3{,}4$ do $4{,}1$ raza większy niż w~grafie pełnym. Przy gęstościach 1\%, 5\% i~100\% różnił się od czasu w~grafie pełnym najwyżej o~30\%. W~A* z~H000 i~wyborem liniowym czas przy 50\% był większy tylko o~48\%. Ten przebieg odbiega od złożoności, a~jego możliwe wyjaśnienie podaje sekcja~\ref{sec:r4-theory-density}. Floyd-Warshall miał przy gęstościach od 5\% do 100\% czas stały z~dokładnością do 8\%, a~przy 1\% o~25\% krótszy. W~grafie pełnym Dijkstra i~Bellman-Ford na macierzy były tylko o~11 do 24\% wolniejsze od tych samych wariantów na liście (rozdział~\ref{chap:r4-representation}).
+
+\subsection{Osiągalność celu w~grafach rzadkich}
 \label{sec:r4-effects-reachability}
-% Przy 1% cel osiągalny w 4, 2, 5, 161 i 200 przypadkach na 200: wpływ na
-% interpretację wyników dla małych i rzadkich grafów (kohorty osiągalne
-% i nieosiągalne są w agregatach z Raportu 3).
-\PlaceholderNote
+Gęstość decyduje także o~tym, jaka część grafu jest osiągalna ze źródła. Osiągalność celu każdego zadania ustalono przeszukiwaniem BFS przy generowaniu zadań, niezależnie od badanych algorytmów. Rysunek~\ref{fig:r4-effects-reachability} zestawia udział zadań z~osiągalnym celem ze średnią liczbą łuków wychodzących z~wierzchołka. Przy średnio najwyżej $1{,}2$ łuku cel był osiągalny w~co najwyżej $23{,}5\%$ zadań, przy około $2{,}5$ łuku w~80--83\%, a~od około 5 łuków w~co najmniej 99\%. Konfiguracje o~podobnej liczbie łuków na wierzchołek dawały podobny udział niezależnie od rozmiaru, na przykład 50 wierzchołków przy gęstości 5\% i~250 wierzchołków przy 1\%. Ta sama gęstość 1\% oznaczała więc graf prawie bez osiągalnych wierzchołków przy 25--100 wierzchołkach i~graf prawie w~całości osiągalny przy 500.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.35\textheight,keepaspectratio]{figures/results-effects-reachability.pdf}
+  \caption{Udział zadań, w~których cel był osiągalny ze źródła, w~zależności od średniej liczby łuków wychodzących z~wierzchołka, równej $\lceil\rho|V|(|V|-1)\rceil/|V|$. Każdy punkt to jedna konfiguracja kampanii Raportu~3 z~200 zadaniami. Przy średnio ponad 5 łukach cel był osiągalny we wszystkich zadaniach.}
+  \label{fig:r4-effects-reachability}
+\end{figure}
+
+Ma to trzy skutki dla interpretacji wyników. Po pierwsze, przy gęstości 1\% i~25--100 wierzchołkach algorytmy SSSP prawie nic nie przetwarzały. Mediana liczby aktualizacji odległości w~Dijkstrze wynosiła tam 0 lub 1, a~czasy wariantów na liście sąsiedztwa, od $0{,}1$ do $0{,}5$~$\mu$s, mierzą głównie stały koszt wywołania. Po drugie, w~małych grafach wpływ gęstości łączy się ze wzrostem osiągalności. Czas Floyda-Warshalla przy 100 wierzchołkach wzrósł między gęstościami 1\% i~5\% prawie 19 razy, a~przy 500 wierzchołkach o~44\%. Dlatego wpływ gęstości omówiono na przykładzie 250 i~500 wierzchołków. Po trzecie, mediany A* w~tych konfiguracjach opierają się na kilku zadaniach i~są tylko orientacyjne (sekcja~\ref{sec:r4-results-benchmark}).
 
 \reportchapter{Wpływ reprezentacji grafu}
 \label{chap:r4-representation}
