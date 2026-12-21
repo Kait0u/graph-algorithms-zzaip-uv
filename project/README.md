@@ -26,6 +26,17 @@ cargo run --release -p logic-experiments -- general
 cargo run --release -p memory-experiments -- general
 ```
 
+The PB1 and PB2 timing campaigns are repeated under the Report 3 conditions
+(process pinned to CPU 14, `performance` governor, log written to a file,
+frozen binary and recorded system state) with:
+
+```sh
+python3 project/scripts/run_pb_timing_campaigns.py
+```
+
+Run it from the repository root. It measures time only, for `rq1` and then
+`rq2`, and writes its provenance to `results/pb_timing_campaign_20261221/`.
+
 The suite name after `--` is required; the programs refuse to start without it.
 `general` is the experiment set of Reports 2 and 3. `rq1` runs Bellman–Ford over
 an arc list in eight orders (`RQ1-BF-SRC`, `-REV`, `-RND`, `-SRCDEG-DESC`,
