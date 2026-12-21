@@ -125,7 +125,17 @@ pliki PDF w `reports/report-4/figures/`:
 - `results-rq2-time-map.pdf` i `results-rq2-memory-map.pdf`: mapy median
   czasu i pamięci wielokrotnej Dijkstry i Floyda-Warshalla z kampanii PB2
   dla wszystkich 55 konfiguracji (pięć rozmiarów i jedenaście gęstości).
-  Kampanii PB2 nie łączy się na mapach z kampanią Raportu 3.
+  Kampanii PB2 nie łączy się na mapach z kampanią Raportu 3,
+- `results-effects-size-sssp.pdf`, `results-effects-size-spsp.pdf`,
+  `results-effects-memory.pdf`, `results-effects-density.pdf`
+  i `results-effects-reachability.pdf`: wykresy rozdziału „Wpływ rozmiaru
+  i gęstości grafu” z median kampanii Raportu 3. Pokazują kolejno iloraz
+  czasu do wariantu z listą sąsiedztwa i kopcowym wyborem wierzchołka
+  w zależności od rozmiaru (osobno SSSP i SPSP, wszystkie gęstości), pamięć
+  na wierzchołek (dla Floyda-Warshalla na parę wierzchołków) przy wszystkich
+  gęstościach, czas przy 250 i 500 wierzchołkach względem grafu pełnego oraz
+  udział zadań z osiągalnym celem w zależności od średniej liczby łuków
+  wychodzących z wierzchołka.
 
 Mapa reprezentacji przedstawia **iloraz dwóch median** czasu, macierz/lista, dla kohorty
 `all` z `reports/report-3/data/aggregates.csv`. To inna statystyka
