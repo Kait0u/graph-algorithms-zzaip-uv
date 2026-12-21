@@ -502,22 +502,22 @@ Ta sama gęstość oznaczała zatem różne warunki przeszukiwania zależnie od 
 Porównanie czasu dotyczy tych samych algorytmów w~obu reprezentacjach, przy niezmienionym wyborze wierzchołka i~skali heurystyki. Floyda-Warshalla badano tylko w~reprezentacji macierzowej, dlatego pominięto go w~tym porównaniu.
 
 \section{Czas wykonania}
-Rysunek~\ref{fig:r4-representation-map} pokazuje iloraz mediany czasu w~reprezentacji macierzowej do mediany czasu w~reprezentacji listowej dla 30 konfiguracji każdego wariantu. Wartość powyżej 1 oznacza krótszy czas w~reprezentacji listowej. Są to ilorazy osobnych median, a~nie mediany ilorazów sparowanych z~kampanii PB1 i~PB2.
+W~reprezentacji listowej algorytm przegląda tylko istniejące łuki, a~w~macierzowej cały wiersz, także puste komórki. Koszt przeglądu zależy więc odpowiednio od liczby następców i~od liczby wszystkich wierzchołków. Rysunek~\ref{fig:r4-representation-map} pokazuje wpływ tej różnicy jako iloraz median czasu w~reprezentacji macierzowej i~listowej. Wartość powyżej 1 oznacza przewagę listy. Są to ilorazy osobnych median, a~nie mediany ilorazów sparowanych z~kampanii PB1 i~PB2.
 
 \vspace{-8pt}
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth,height=0.57\textheight,keepaspectratio]{figures/results-representation-map.pdf}
+  \includegraphics[width=\textwidth,height=0.52\textheight,keepaspectratio]{figures/results-representation-map.pdf}
   \caption{Iloraz median czasu w~reprezentacji macierzowej i~listowej w~kampanii Raportu~3. Kolor nasyca się przy czterokrotnej przewadze, a~liczby podają iloraz zaokrąglony do dwóch miejsc.}
   \label{fig:r4-representation-map}
 \end{figure}
 \vspace{-8pt}
 
-W~Dijkstrze i~Bellmanie-Fordzie wariant w~reprezentacji listowej był szybszy w~każdej z~30 konfiguracji, niezależnie od wyboru wierzchołka w~Dijkstrze.
+W~Dijkstrze i~Bellmanie-Fordzie wpływ reprezentacji miał stały kierunek: wariant listowy był szybszy we wszystkich 30 konfiguracjach, niezależnie od wyboru wierzchołka w~Dijkstrze.
 
-Przy 500 wierzchołkach i~gęstości 1\% iloraz czasu wynosił około 16 dla Dijkstry z~kopcem i~40 dla Bellmana-Forda, a~w~grafie pełnym odpowiednio $1{,}11$ i~$1{,}24$. W~reprezentacji listowej przeglądani są tylko istniejący następcy wierzchołka, natomiast w~macierzowej każdy przegląd obejmuje cały wiersz. Różnica ma więc największe znaczenie, gdy łuków jest niewiele. Nie oznacza to, że iloraz maleje z~gęstością w~każdej pojedynczej konfiguracji (sekcja~\ref{sec:r4-theory-density}).
+Przy 500 wierzchołkach i~gęstości 1\% iloraz czasu wynosił około 16 dla Dijkstry z~kopcem i~40 dla Bellmana-Forda, a~w~grafie pełnym odpowiednio $1{,}11$ i~$1{,}24$. Wzrost liczby łuków ogranicza znaczenie tej przewagi, ponieważ coraz większa część przeglądanego wiersza macierzy odpowiada rzeczywistej pracy. Nie oznacza to jednak monotonicznego spadku ilorazu w~każdej konfiguracji (sekcja~\ref{sec:r4-theory-density}).
 
-W~A* z~H100 różnice były na ogół mniejsze. Przy 500 wierzchołkach i~gęstości 1\% wariant kopcowy w~reprezentacji macierzowej był $3{,}38$ raza wolniejszy, ale w~małych grafach gęstych ilorazy zbliżały się do 1 i~czasami były niższe od 1. A* może zakończyć pracę po znalezieniu celu, zanim przetworzy dużą część grafu. Mapa obejmuje również zadania z~nieosiągalnym celem, inaczej niż wyniki A* dla celów osiągalnych w~rozdziale~\ref{chap:r4-effects}. Przy gęstości 1\% w~małych grafach ilorazy dotyczą zatem głównie zadań bez ścieżki. Liczba wyświetlona jako $1{,}00$ jest zaokrągleniem, nie musi oznaczać dokładnego remisu. Różnic rzędu kilku procent nie należy uznawać za trwałą przewagę reprezentacji (sekcja~\ref{sec:r4-summary-spread}).
+W~A* z~H100 wpływ reprezentacji był zwykle mniejszy. Algorytm może zakończyć pracę po znalezieniu celu, zanim przejrzy dużą część grafu, więc skanowanie wierszy może ograniczyć się do mniejszego obszaru. Przy 500 wierzchołkach i~gęstości 1\% wariant kopcowy w~reprezentacji macierzowej był jednak $3{,}38$ raza wolniejszy, a~w~małych grafach gęstych ilorazy zbliżały się do 1 i~czasami były niższe od 1. Mapa obejmuje również zadania z~nieosiągalnym celem, inaczej niż wyniki A* dla celów osiągalnych w~rozdziale~\ref{chap:r4-effects}. Przy gęstości 1\% w~małych grafach ilorazy dotyczą zatem głównie zadań bez ścieżki. Liczba wyświetlona jako $1{,}00$ jest zaokrągleniem, nie musi oznaczać dokładnego remisu. Różnic rzędu kilku procent nie należy uznawać za trwałą przewagę reprezentacji (sekcja~\ref{sec:r4-summary-spread}).
 
 \section{Koszt pamięciowy reprezentacji}
 \label{sec:r4-representation-memory}
