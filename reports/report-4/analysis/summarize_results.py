@@ -53,8 +53,6 @@ EXPONENT_DECIMALS: Final = 2
 # terms add up to the rounded sums quoted in the report text.
 LOGARITHM_DECIMALS: Final = 4
 # Descriptive columns of the model tables wrap so that the formulas fit the page.
-WRAPPED_COLUMN: Final = ">{{\\raggedright\\arraybackslash}}p{{{width}}}"
-STRUCTURE_COLUMN_WIDTH: Final = "2.7cm"
 # The density fit keeps the size fixed. At 500 vertices the target was reachable
 # in every task even at 1%, so unlike the size fit it keeps all densities.
 DENSITY_GROWTH_VERTEX_COUNT: Final = 500
@@ -465,7 +463,8 @@ class GrowthModel:
     instead of fixing it.
     """
 
-    label: str
+    representation: str
+    selection: str
     time_complexity: str
     time_substituted: str
     time_terms: tuple[tuple[int, int], ...]
@@ -526,32 +525,32 @@ def range_text(bounds: tuple[float, float]) -> str:
 
 
 LINEAR_SELECTION: Final = GrowthModel(
-    "wybór liniowy, lista lub macierz",
+    "lista lub macierz", "liniowy",
     "$O(|V|^2)$", "$|V|^2$", ((2, 0),), (0,),
     "$O(|V|)$", "$|V|$", ((1, 0),),
 )
 MATRIX_HEAP: Final = GrowthModel(
-    "macierz, wybór kopcowy",
+    "macierz", "kopcowy",
     "$O(|V|^2 + |E|\\log|V|)$", "$|V|^2 + \\rho|V|^2\\log|V|$", ((2, 0), (2, 1)), (0, 1),
     "$O(|V| + |E|)$", "$|V| + \\rho|V|^2$", ((1, 0), (2, 0)),
 )
 LIST_HEAP: Final = GrowthModel(
-    "lista, wybór kopcowy",
+    "lista", "kopcowy",
     "$O((|V| + |E|)\\log|V|)$", "$|V|\\log|V| + \\rho|V|^2\\log|V|$", ((1, 1), (2, 1)), (0, 1),
     "$O(|V| + |E|)$", "$|V| + \\rho|V|^2$", ((1, 0), (2, 0)),
 )
 BELLMAN_FORD_LIST: Final = GrowthModel(
-    "lista sąsiedztwa",
+    "lista", "--",
     "$O(|V||E|)$", "$\\rho|V|^3$", ((3, 0),), (1,),
     "$O(|V|)$", "$|V|$", ((1, 0),),
 )
 BELLMAN_FORD_MATRIX: Final = GrowthModel(
-    "macierz sąsiedztwa",
+    "macierz", "--",
     "$O(|V|^3)$", "$|V|^3$", ((3, 0),), (0,),
     "$O(|V|)$", "$|V|$", ((1, 0),),
 )
 FLOYD_WARSHALL: Final = GrowthModel(
-    "macierz sąsiedztwa",
+    "macierz", "--",
     "$O(|V|^3)$", "$|V|^3$", ((3, 0),), (0,),
     "$O(|V|^2)$", "$|V|^2$", ((2, 0),),
 )
@@ -800,22 +799,25 @@ def complexity_table(kind: str, caption: str, label: str) -> str:
         "\\centering",
         f"\\caption{{{caption}}}",
         f"\\label{{{label}}}",
-        "\\begingroup\\small\\setlength{\\tabcolsep}{4pt}",
-        "\\begin{tabular}{@{}l" + WRAPPED_COLUMN.format(width=STRUCTURE_COLUMN_WIDTH)
-        + "ccr@{}}",
+        "\\begingroup\\small\\setlength{\\tabcolsep}{2.5pt}",
+        "\\begin{tabular}{@{}llccr@{}}",
         "\\toprule",
-        "Algorytm & Struktury & Złożoność & Po podstawieniu & Oczekiwane $k$ \\\\",
+        "Reprezentacja & Wybór wierzchołka & Złożoność & Po podstawieniu "
+        "& Oczekiwane $k$ \\\\",
         "\\midrule",
     ]
+    # The algorithm name heads its group of rows instead of taking a column.
     for algorithm, model in GROWTH_MODELS:
-        if algorithm and lines[-1] != "\\midrule":
-            lines.append("\\addlinespace")
+        if algorithm:
+            if lines[-1] != "\\midrule":
+                lines.append("\\addlinespace")
+            lines.append(f"\\multicolumn{{5}}{{@{{}}l}}{{\\textit{{{algorithm}}}}} \\\\")
         if kind == "time":
             cells = [model.time_complexity, model.time_substituted, model.time_terms]
         else:
             cells = [model.memory_complexity, model.memory_substituted, model.memory_terms]
         lines.append(" & ".join([
-            algorithm, model.label, str(cells[0]), str(cells[1]),
+            model.representation, model.selection, str(cells[0]), str(cells[1]),
             range_text(expected_range(cells[2])),
         ]) + " \\\\")
     lines += ["\\bottomrule", "\\end{tabular}", "\\endgroup", "\\end{table}", ""]

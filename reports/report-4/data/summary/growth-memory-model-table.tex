@@ -2,19 +2,22 @@
 \centering
 \caption{Złożoność pamięciowa z~Raportu~1, jej postać po podstawieniu $|E| \approx \rho|V|^2$ i~oczekiwany wykładnik $k$.}
 \label{tab:r4-memory-models}
-\begingroup\small\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.7cm}ccr@{}}
+\begingroup\small\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llccr@{}}
 \toprule
-Algorytm & Struktury & Złożoność & Po podstawieniu & Oczekiwane $k$ \\
+Reprezentacja & Wybór wierzchołka & Złożoność & Po podstawieniu & Oczekiwane $k$ \\
 \midrule
-Dijkstra i~A* & wybór liniowy, lista lub macierz & $O(|V|)$ & $|V|$ & 1{,}00 \\
- & macierz, wybór kopcowy & $O(|V| + |E|)$ & $|V| + \rho|V|^2$ & 1{,}00--2{,}00 \\
- & lista, wybór kopcowy & $O(|V| + |E|)$ & $|V| + \rho|V|^2$ & 1{,}00--2{,}00 \\
+\multicolumn{5}{@{}l}{\textit{Dijkstra i~A*}} \\
+lista lub macierz & liniowy & $O(|V|)$ & $|V|$ & 1{,}00 \\
+macierz & kopcowy & $O(|V| + |E|)$ & $|V| + \rho|V|^2$ & 1{,}00--2{,}00 \\
+lista & kopcowy & $O(|V| + |E|)$ & $|V| + \rho|V|^2$ & 1{,}00--2{,}00 \\
 \addlinespace
-Bellman-Ford & lista sąsiedztwa & $O(|V|)$ & $|V|$ & 1{,}00 \\
- & macierz sąsiedztwa & $O(|V|)$ & $|V|$ & 1{,}00 \\
+\multicolumn{5}{@{}l}{\textit{Bellman-Ford}} \\
+lista & -- & $O(|V|)$ & $|V|$ & 1{,}00 \\
+macierz & -- & $O(|V|)$ & $|V|$ & 1{,}00 \\
 \addlinespace
-Floyd-Warshall & macierz sąsiedztwa & $O(|V|^2)$ & $|V|^2$ & 2{,}00 \\
+\multicolumn{5}{@{}l}{\textit{Floyd-Warshall}} \\
+macierz & -- & $O(|V|^2)$ & $|V|^2$ & 2{,}00 \\
 \bottomrule
 \end{tabular}
 \endgroup
