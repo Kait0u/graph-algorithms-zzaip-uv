@@ -74,6 +74,30 @@ Iloraz poniżej 1 oznacza krótszy czas wariantu w~liczniku. Dla każdej konfigu
 
 Surowe wyniki kampanii \texttt{rq1} i~\texttt{rq2} znajdują się w~\texttt{project/results/}, a~wyniki agregacji w~\texttt{reports/report-4/data/rq/}. Sprawdzono kompletność zapisanych pomiarów, identyfikatory wariantów, jednostki, flagi powodzenia i~zgodność metadanych problemów między kampaniami. Sześć kampanii zawiera łącznie 532\,000 udanych rekordów. Zgodność metadanych i~ustawień generatora nie stanowi jednak niezależnego porównania pełnych definicji grafów. Ponadto stała kolejność wykonywania wariantów i~brak pełnej izolacji stanowiska ograniczają interpretację niewielkich różnic czasu.
 
+\reportchapter{Przykład grafu i~najkrótszej ścieżki}
+
+Najłatwiejszym do przedstawienia wynikiem jest wynik algorytmu A*, jako rozwiązującego problem SPSP, czyli znalezienia najkrótszej ścieżki między dwoma konkretnymi wierzchołkami. Najlepiej oddaje on stawiane wymaganie, aby zwizualizować znalezioną ścieżkę na przykładowym grafie eksperymentalnym. Do przedstawienia działania wybrano jedną instancję o~indeksie 182 z~próby 200 grafów o~25 wierzchołkach i~gęstości 5\%. Jest to skierowany graf o~30 łukach z~dodatnimi wagami geometrycznymi. Na rysunkach~\ref{fig:r4-example-graph-h000-h025} i~\ref{fig:r4-example-graph-h050-h100} wykorzystano ten sam graf, źródło $S$ o~numerze 21, cel $T$ o~numerze 4 oraz A* z~kopcowym wyborem wierzchołka na liście sąsiedztwa. Zmienia się wyłącznie skala heurystyki euklidesowej $h_\alpha(v)=\alpha d_E(v,T)$. Warianty H000, H025, H050 i~H100 odpowiadają kolejno $\alpha=0$, $0{,}25$, $0{,}5$ i~$1$. Dla użytych wag wszystkie cztery heurystyki są dopuszczalne i~spójne, zgodnie z~warunkami przedstawionymi w~Raporcie~3.
+
+Pomarańczowe łuki wskazują znalezioną ścieżkę, a~niebieskie wierzchołki zostały rozwinięte przez algorytm. Biała liczba wewnątrz niebieskiego wierzchołka oznacza \emph{kolejność jego rozwinięcia}, nie numer wierzchołka. Za rozwinięcie uznano pobranie wierzchołka i~przejrzenie jego łuków wychodzących. Cel $T$ kończy przeszukiwanie po pobraniu z~kopca, dlatego nie jest zaliczany do rozwiniętych wierzchołków. We~wszystkich panelach otrzymano tę samą ścieżkę $21\to24\to23\to15\to6\to11\to9\to4$, złożoną z~siedmiu łuków i~mającą koszt 63.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figures/example-graph.pdf}
+  \caption{Ten sam graf i~para S–T przy H000 oraz H025. Obie wersje A* znalazły ścieżkę o~koszcie 63, rozwijając odpowiednio 13 i~9 wierzchołków. Liczby w~niebieskich wierzchołkach oznaczają kolejność rozwinięć.}
+  \label{fig:r4-example-graph-h000-h025}
+\end{figure}
+
+Przy H000 heurystyka nie dostarcza informacji o~położeniu celu, więc pierwszeństwo wynika z~dotychczasowego kosztu dojścia. Algorytm rozwija 13 wierzchołków. H025 rozwija dziewięć: siedem na znalezionej ścieżce oraz dwa poza nią.
+
+Druga para na rysunku~\ref{fig:r4-example-graph-h050-h100} pozwala zobaczyć dalszą zmianę po wzmocnieniu heurystyki.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figures/example-graph-h050-h100.pdf}
+  \caption{Ta sama instancja i~para S–T przy H050 oraz H100. Wynikowa ścieżka pozostaje niezmieniona, a liczba rozwiniętych wierzchołków maleje z~ośmiu do~siedmiu.}
+  \label{fig:r4-example-graph-h050-h100}
+\end{figure}
+H050 rozwija siedem wierzchołków na ścieżce i~jeden poza nią. Przy H100 rozwiniętych zostaje tylko siedem wierzchołków leżących na ścieżce przed celem. W~tej instancji kolejne skale zmniejszyły więc liczbę rozwinięć z~13 przez 9 i~8 do~7, nie zmieniając kosztu wyniku. Graf wybrano dla czytelności, a~nie jako reprezentatywną próbkę. Z~tego przykładu nie wynika, że każda instancja zachowa tę samą zależność ani że czas wykonania zawsze maleje wraz z~liczbą rozwinięć. Zbiorcze wyniki czasu i~liczby rozwinięć dla innych konfiguracji, z~500 wierzchołkami, przedstawiono w~sekcji~\ref{sec:r4-summary-spsp} na rysunku~\ref{fig:r4-astar-heuristic}.
+
 \reportchapter{Końcowe zestawienie wyników}
 \label{chap:r4-final-summary}
 % Wymaganie: końcowe zestawienie wyników wszystkich algorytmów.
@@ -281,42 +305,134 @@ Sparowane ilorazy czasu dla wszystkich konfiguracji przedstawia rysunek~\ref{fig
 We wszystkich 55 konfiguracjach mediana sparowanego ilorazu szczytowej pamięci pomocniczej i~wynikowej wielokrotnej Dijkstry do Floyda-Warshalla przekraczała 1 i~wynosiła od $1{,}0002$ do $1{,}0362$. Przy 500 wierzchołkach i~gęstościach 1\% oraz 100\% było to odpowiednio $1{,}0015$ i~$1{,}0031$. Oba warianty przechowują wynik APSP w~macierzach odległości i~poprzedników. Podane ilorazy dotyczą pamięci mierzonej podczas wykonania algorytmów i~nie obejmują wejściowych reprezentacji grafu.
 
 \reportchapter{Porównanie z~przewidywaniami teoretycznymi}
-% Wymaganie: porównanie wyników eksperymentalnych ze złożonością teoretyczną.
-\PlaceholderNote
+\label{chap:r4-theory}
+
+Złożoność obliczeniowa podana w~Raporcie~1 określa, jak szybko rośnie koszt algorytmu wraz z~rozmiarem danych. Jego wartości nie określa, bo pomija stałe zależne od~implementacji i~sprzętu. Porównanie z~teorią dotyczy więc tempa wzrostu, czyli tego, ile razy wydłuża się czas i~ile razy rośnie zajęta pamięć, gdy graf ma więcej wierzchołków albo więcej łuków. Rozdział korzysta z~kampanii Raportu~3, jedynej obejmującej wszystkie algorytmy, warianty, rozmiary i~gęstości. Wartością konfiguracji jest, jak w~rozdziale~\ref{chap:r4-final-summary}, mediana z~200 instancji.
 
 \section{Oczekiwania wynikające z~Raportu~1}
-% Krótkie przywołanie złożoności czasowych i pamięciowych wszystkich
-% wariantów (tabele z Raportu 1), bez ponownego wyprowadzania.
-\PlaceholderNote
+\label{sec:r4-theory-expectations}
+
+Porównanie dotyczy wykładnika wzrostu $k$. Jeśli koszt rośnie jak $|V|^k$, to graf większy $s$ razy wymaga $s^k$ razy więcej pracy. Złożoności z~Raportu~1 zależą od~$|V|$ i~$|E|$, a~w~eksperymencie przy stałej gęstości $\rho$ generator tworzy $\lceil \rho|V|(|V|-1) \rceil$ łuków. Dla $|V| \ge 100$ czynnik $(|V|-1)/|V|$ wynosi co najmniej $0{,}99$, więc $|E| \approx \rho|V|^2$. Po tym podstawieniu każda złożoność zależy tylko od~$|V|$, a~gęstość staje się stałym mnożnikiem. Na przykład $O(|V||E|)$ dla Bellmana-Forda staje się porównywalnym do~$O(\rho|V|^3)$, czyli $k = 3$ przy każdej gęstości.
+
+Warianty kopcowe zawierają czynnik $\log|V|$. Asymptotycznie nie zmienia on wykładnika, ale między 100 a~500 wierzchołkami rośnie $1{,}35$ raza, co odpowiada dodatkowi około $0{,}19$. Gdy złożoność ma dwa składniki o~różnych wykładnikach, jak $|V|^2 + \rho|V|^2\log|V|$ dla macierzy z~wyborem kopcowym, wynik zależy od~nieznanych stałych przy składnikach. Oczekiwany wykładnik podano wtedy jako przedział między wykładnikami obu składników (tabela~\ref{tab:r4-growth-models}).
+
+\input{data/summary/growth-model-table.tex}
+
+Złożoność pamięciową z~Raportu~1 porównano z~pomiarem pamięci w~sekcji~\ref{sec:r4-theory-memory}.
+
+Dla A* i~Bellmana-Forda oczekiwany wykładnik jest ograniczeniem górnym. Heurystyka A* może tylko zmniejszyć liczbę rozwinięć, a~Bellman-Ford kończy pracę po~pierwszym przejściu bez aktualizacji, więc może wykonać mniej niż $|V|-1$ przejść.
 
 \section{Zależność od~rozmiaru grafu}
-% Wykładniki wzrostu czasu względem liczby wierzchołków, wyznaczone
-% w skali log-log przy stałej gęstości, wobec wykładników teoretycznych.
-% Przykład z Raportu 3: Floyd-Warshall przy grafie pełnym, 20 razy więcej
-% wierzchołków, czas ok. 7800 razy dłuższy, wobec 20^3 = 8000.
-\PlaceholderNote
+\label{sec:r4-theory-size}
 
-\section{Zależność od~liczby łuków}
-% Przy stałym rozmiarze: czas i liczniki względem liczby łuków; wariant
-% listowy wobec macierzowego (koszt O(|V|^2) przeglądu macierzy).
-\PlaceholderNote
+Wykładnik wyznaczono z~median Raportu~3. Jeśli czas rośnie jak $t \approx c\,|V|^k$, to $\ln t = \ln c + k \ln|V|$. Punkty $(\ln|V|, \ln t)$ leżą więc na~prostej o~nachyleniu $k$, które wyznaczono metodą najmniejszych kwadratów:
+\[
+  k = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n} (x_i - \bar{x})^2},
+\]
+gdzie $n$ to liczba punktów, $x_i$ i~$y_i$ to współrzędne $i$-tego punktu, a~$\bar{x}$ i~$\bar{y}$ to ich średnie. Punktami są rozmiary 100, 250 i~500 wierzchołków, więc
+\[
+  k = \frac{\sum_{i=1}^{3} (\ln|V_i| - \bar{x})(\ln t_i - \bar{y})}{\sum_{i=1}^{3} (\ln|V_i| - \bar{x})^2},
+\]
+gdzie $t_i$ to mediana czasu wariantu przy rozmiarze $|V_i|$ i~danej gęstości, z~200 instancji, a~czas każdej instancji jest medianą pięciu pomiarów. Średnia $\bar{x}$ i~mianownik zależą tylko od~rozmiarów, więc są wspólne dla wszystkich wariantów i~gęstości (tabela~\ref{tab:r4-size-constants}). Dla pamięci w~miejsce czasu podstawia się medianę szczytowej pamięci pomocniczej i~wynikowej. Mediany podaje dodatek~A Raportu~3, a~dla A*, liczonego tylko z~zadań z~osiągalnym celem, plik \texttt{data/summary/quartiles.csv}. Tabela~\ref{tab:r4-growth-example} pokazuje obliczenie dla jednego przypadku.
 
-\section{Liczniki logiczne a~model teoretyczny}
-% Liczniki są deterministyczne, więc lepiej niż czas nadają się do porównania
-% z modelem: np. iteracje Bellmana-Forda (3-7 wobec górnego ograniczenia
-% |V|-1), porównania Floyda-Warshalla (stałe od 20% gęstości, rząd |V|^3),
-% rozwinięcia A* wobec skali heurystyki.
-\PlaceholderNote
+\begin{table}[H]
+\centering
+\caption{Stałe wzoru na~wykładnik względem liczby wierzchołków.}
+\label{tab:r4-size-constants}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Stała & Wartość & Obliczenie \\
+\midrule
+$n$ & 3 & liczba rozmiarów \\
+$x_1$ & $4{,}6052$ & $\ln 100$ \\
+$x_2$ & $5{,}5215$ & $\ln 250$ \\
+$x_3$ & $6{,}2146$ & $\ln 500$ \\
+$\bar{x}$ & $5{,}4471$ & $(x_1 + x_2 + x_3)/3$ \\
+$\sum_i (x_i - \bar{x})^2$ & $1{,}3034$ & $(x_1 - \bar{x})^2 + (x_2 - \bar{x})^2 + (x_3 - \bar{x})^2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\section{Rozbieżności między czasem a~liczbą operacji}
-% Gdzie czas nie podąża za liczbą operacji: maksimum czasu przy gęstości 50%
-% w wariantach macierzowych (notatki: przewidywanie skoków), różnica czasu
-% kopcowej Dijkstry dla listy i macierzy przy niemal identycznych licznikach.
-% Liczniki sprzętowe pozostają poza podstawowym planem R4 (notes.md).
-\PlaceholderNote
+Rozmiary 25 i~50 pominięto, bo przy nich czas zależy od~czynników spoza modelu: stałego narzutu wywołania oraz, w~grafach rzadkich, małej osiągalności. Wykładniki z~pięciu rozmiarów zapisano w~pliku \texttt{data/summary/growth-exponents.csv}.
+
+\input{data/summary/growth-example-table.tex}
+
+\input{data/summary/growth-time-table.tex}
+
+Od~gęstości 20\% Floyd-Warshall miał wykładnik od~$2{,}87$ do~$3{,}03$, zgodnie z~$O(|V|^3)$. Dijkstra z~listą i~wyborem liniowym od~5\% miała od~$2{,}02$ do~$2{,}09$ przy oczekiwanym $2$, a~z~wyborem kopcowym od~20\% od~$1{,}84$ do~$1{,}97$, w~oczekiwanym przedziale.
+
+Bellman-Ford na liście miał od~5\% wykładnik od~$1{,}98$ do~$2{,}10$ zamiast $3$. Złożoność $O(|V||E|)$ zakłada $|V|-1$ przejść po~łukach, a~algorytm kończy pracę po~pierwszym przejściu bez aktualizacji, co Raport~1 dopuszcza. Przy 500 wierzchołkach wykonywał 3--7 przejść zamiast 499 (tabela~\ref{tab:r4-counters}), więc czas rósł jak liczba łuków.
+
+Warianty macierzowe Dijkstry i~Bellmana-Forda miały przy gęstości 20\% i~50\% wykładnik od~$2{,}54$ do~$2{,}96$, przy 90\% od~$2{,}23$ do~$2{,}28$, a~przy 100\% od~$1{,}90$ do~$1{,}98$. Dla wyboru liniowego model przewiduje $2$ niezależnie od~gęstości. Tę rozbieżność omawia sekcja~\ref{sec:r4-theory-density}.
+
+A* przy H000 miał wykładniki bliskie Dijkstrze z~tymi samymi strukturami. Silniejsza heurystyka je zmniejszała. Na liście z~wyborem kopcowym od~20\% gęstości wynosiły od~$1{,}55$ do~$1{,}89$ przy H000 i~od~$1{,}05$ do~$1{,}17$ przy H100.
+
+Przy gęstości 1\% wykładniki przekraczały model, na przykład $3{,}68$ dla Dijkstry z~listą i~wyborem liniowym oraz $4{,}72$ dla Floyda-Warshalla. Graf o~100 wierzchołkach ma wtedy średnio jeden łuk wychodzący na wierzchołek, a~o~500 wierzchołkach pięć, więc z~rozmiarem rośnie część grafu osiągalna ze źródła. Dijkstra przetwarza tylko wierzchołki osiągalne, a~Floyd-Warshall pomija pętlę wewnętrzną, gdy nie zna drogi do~wierzchołka pośredniego. Wykładniki przy 1\% łączą więc złożoność ze zmianą osiągalności. Przy 5\% ten efekt był słaby.
+
+\section{Zależność od~gęstości grafu}
+\label{sec:r4-theory-density}
+
+Złożoności z~Raportu~1 zależą od~gęstości przez liczbę łuków $|E|$, dlatego wykładnik wyznaczono względem $|E|$, tym samym wzorem co w~sekcji~\ref{sec:r4-theory-size}, z~logarytmem liczby łuków w~miejsce logarytmu rozmiaru. Przy stałym rozmiarze liczba łuków jest proporcjonalna do~gęstości, więc wykładnik względem $|E|$ jest zarazem wykładnikiem względem gęstości. Rozmiar wynosi stale 500 wierzchołków, a~punktami są gęstości 1\%, 5\%, 20\%, 50\%, 90\% i~100\%. Jedna prosta przez wszystkie punkty ukryłaby czas, który najpierw rośnie, a~potem maleje, dlatego wykładnik wyznaczono też osobno dla gęstości od~1\% do~50\% i~od~50\% do~100\%. Wzór przyjmuje postać
+\[
+  k = \frac{\sum_{i=1}^{n} (\ln|E_i| - \bar{x})(\ln t_i - \bar{y})}{\sum_{i=1}^{n} (\ln|E_i| - \bar{x})^2},
+\]
+gdzie $n$ to liczba gęstości w~zakresie, $|E_i|$ to liczba łuków przy $i$-tej gęstości, a~$t_i$ to mediana czasu wariantu przy tej gęstości, z~200 instancji o~500 wierzchołkach. Średnia $\bar{x}$ i~mianownik zależą tylko od~zakresu, więc są wspólne dla wszystkich wariantów (tabela~\ref{tab:r4-arc-constants}). W~górnym zakresie liczba łuków rośnie tylko dwukrotnie, a~mianownik jest prawie 60 razy mniejszy niż w~pełnym, więc jego wykładnik silniej reaguje na~niewielkie zmiany czasu.
+
+\begin{table}[H]
+\centering
+\caption{Stałe wzoru na~wykładnik względem gęstości przy 500 wierzchołkach. Pod logarytmem stoi liczba łuków $\lceil 500 \cdot 499 \cdot \rho \rceil$ tworzona przez generator przy gęstości $\rho$.}
+\label{tab:r4-arc-constants}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+& \multicolumn{3}{c}{Wartość dla zakresu gęstości} & \\
+\cmidrule(lr){2-4}
+Stała & 1--100\% & 1--50\% & 50--100\% & Obliczenie \\
+\midrule
+$n$ & 6 & 4 & 3 & liczba gęstości w~zakresie \\
+$x_1$ & $7{,}8220$ & $7{,}8220$ & -- & $\ln 2\,495$, gęstość 1\% \\
+$x_2$ & $9{,}4315$ & $9{,}4315$ & -- & $\ln 12\,475$, gęstość 5\% \\
+$x_3$ & $10{,}8178$ & $10{,}8178$ & -- & $\ln 49\,900$, gęstość 20\% \\
+$x_4$ & $11{,}7341$ & $11{,}7341$ & $11{,}7341$ & $\ln 124\,750$, gęstość 50\% \\
+$x_5$ & $12{,}3219$ & -- & $12{,}3219$ & $\ln 224\,550$, gęstość 90\% \\
+$x_6$ & $12{,}4272$ & -- & $12{,}4272$ & $\ln 249\,500$, gęstość 100\% \\
+$\bar{x}$ & $10{,}7591$ & $9{,}9513$ & $12{,}1610$ & średnia $x_i$ w~zakresie \\
+$\sum_i (x_i - \bar{x})^2$ & $16{,}5677$ & $8{,}7330$ & $0{,}2790$ & suma po~gęstościach w~zakresie \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Gęstość 1\%, pominiętą w~sekcji~\ref{sec:r4-theory-size}, tu uwzględniono. Tam zawyżała wykładnik, bo przy mniejszych grafach cel często był nieosiągalny ze źródła. Przy 500 wierzchołkach i~gęstości 1\% cel był osiągalny we wszystkich 200 zadaniach A*. Mediany dla A* liczono, jak w~sekcji~\ref{sec:r4-theory-size}, z~zadań z~osiągalnym celem.
+
+Oczekiwany wykładnik wynika z~tego, czy i~jak w~złożoności z~Raportu~1 występuje $|E|$. Przy stałym $|V|$ każdy czynnik zależny tylko od~$|V|$ jest stałą. Złożoność proporcjonalna do~$|E|$ oznacza więc $t \approx c\,|E|$, czyli $k = 1$, a~złożoność bez $|E|$ oznacza czas niezależny od~liczby łuków, czyli $k = 0$.
+
+Wykładnik 0 przewiduje się dla trzech grup wariantów. Dijkstra i~A* z~wyborem liniowym, o~złożoności $O(|V|^2)$, $|V|$ razy przeglądają wszystkie wierzchołki w~poszukiwaniu najmniejszej odległości, a~relaksacja najwyżej $|E| \le |V|^2$ łuków nie zmienia rzędu tej pracy. Bellman-Ford na macierzy, o~złożoności $O(|V|^3)$, w~każdym przejściu sprawdza wszystkie $|V|^2$ komórek macierzy, niezależnie od~tego, ile z~nich zawiera łuk. Floyd-Warshall, również $O(|V|^3)$, wykonuje trzy zagnieżdżone pętle po~wierzchołkach. Bellman-Ford na liście, o~złożoności $O(|V||E|)$, w~każdym przejściu sprawdza tylko istniejące łuki, więc przewiduje się dla niego $k = 1$. Wzory wariantów kopcowych, $O(|V|^2 + |E|\log|V|)$ dla macierzy i~$O((|V| + |E|)\log|V|)$ dla listy, mają składnik bez $|E|$ i~składnik proporcjonalny do~$|E|$. Gdy przeważa pierwszy, wykładnik jest bliski 0, a~gdy drugi, bliski 1, więc wzór wyznacza przedział od~0 do~1 (tabela~\ref{tab:r4-density-exponents}).
+
+Floyd-Warshall miał wykładnik $0{,}05$, bliski oczekiwanemu 0. Tylko przy 1\% był wyraźnie szybszy, 79~ms wobec 114~ms przy 5\%, bo pomija pętlę wewnętrzną, gdy nie zna jeszcze drogi do~wierzchołka pośredniego, a~w~rzadkim grafie zdarza się to częściej. Kopcowa Dijkstra na liście miała $0{,}66$, w~oczekiwanym przedziale. Bellman-Ford na liście miał $0{,}78$ zamiast 1, bo wraz z~gęstością malała liczba przejść, z~7 przy 1\% do~3 przy 100\% (mediany z~200 instancji). Dijkstra z~listą i~wyborem liniowym miała $0{,}21$ zamiast 0, bo przy stałym $|V|$ widać koszt relaksacji, który nie zmienia rzędu złożoności, ale rośnie z~liczbą łuków.
+
+\input{data/summary/density-exponent-table.tex}
+
+Najwyraźniej modelowi przeczyły warianty macierzowe Dijkstry i~Bellmana-Forda. Ich czas rósł do~gęstości 50\% z~wykładnikiem od~$0{,}34$ do~$0{,}46$, a~potem malał z~wykładnikiem od~$-1{,}87$ do~$-1{,}65$. Dijkstra z~macierzą i~wyborem liniowym potrzebowała przy 50\% 1558~$\mu$s, a~przy 1\% i~100\% odpowiednio 416 i~456~$\mu$s. Bellman-Ford na macierzy potrzebował 3122~$\mu$s wobec 837 i~876~$\mu$s. Żaden wzór z~Raportu~1 nie przewiduje spadku czasu przy rosnącej liczbie łuków. Te same warianty miały w~sekcji~\ref{sec:r4-theory-size} nadwyżkę wykładnika względem rozmiaru przy gęstościach od~20\% do~90\%. Słabszy wzorzec tego rodzaju wystąpił w~macierzowych wariantach A*. A* z~heurystyką H100 miał wykładnik ujemny we wszystkich czterech wariantach, bo przy 1\% działał dłużej niż przy 5\%, na~liście z~wyborem liniowym 61~$\mu$s wobec 22~$\mu$s. Raport~1 wiąże efektywność A* z~jakością heurystyki. Odległość euklidesowa jest najbliższa długości najkrótszej ścieżki, gdy ścieżka biegnie prawie prosto do~celu. W~grafie o~gęstości 1\% ścieżki częściej omijają brakujące łuki, więc heurystyka gorzej szacuje pozostały koszt.
+
+Możliwym wyjaśnieniem jest sposób przeglądania macierzy. Iterator łuków sprawdza każdą komórkę wiersza i~wykonuje skok warunkowy zależny od~tego, czy łuk istnieje. Przy wypełnieniu około 50\% wynik tego sprawdzenia jest losowy, więc procesor często źle przewiduje skok i~traci cykle na odrzuceniu rozpoczętych instrukcji. Przy 1\%, 5\% i~100\% wynik jest prawie zawsze ten sam. Lista sąsiedztwa przechowuje tylko istniejące łuki i~tego sprawdzenia nie wykonuje. W~eksperymencie nie mierzono zdarzeń procesora, dlatego jest to hipoteza. Nie wyjaśnia ona też, dlaczego nadwyżka czasu rosła z~rozmiarem grafu.
+
+\section{Pamięć a~złożoność pamięciowa}
+\label{sec:r4-theory-memory}
+
+Pomiar pamięci jest deterministyczny i~obejmuje szczytową pamięć pomocniczą i~wynikową bez wejściowej reprezentacji grafu. Odpowiada więc złożoności pamięciowej z~Raportu~1, która dotyczy tablic odległości i~poprzedników oraz struktury wyboru wierzchołka. Tabela~\ref{tab:r4-memory-models} podaje oczekiwane wykładniki, a~tabela~\ref{tab:r4-growth-memory} wykładniki zmierzone tą samą metodą co w~sekcji~\ref{sec:r4-theory-size}.
+
+\input{data/summary/growth-memory-model-table.tex}
+
+\input{data/summary/growth-memory-table.tex}
+
+Warianty z~wyborem liniowym i~Bellman-Ford miały przy każdej gęstości wykładnik od~$0{,}99$ do~$1{,}00$, a~Floyd-Warshall $1{,}99$, zgodnie z~$O(|V|)$ i~$O(|V|^2)$. Przy 500 wierzchołkach zajmowały od~16\,000 do~16\,500~B, a~Floyd-Warshall 8\,024\,000~B, czyli około 32~B na wierzchołek albo na parę wierzchołków. Ich pamięć nie zależała od~gęstości.
+
+Warianty kopcowe miały wykładnik od~$1{,}14$ do~$1{,}43$, w~przedziale od~1 do~2. Górny koniec przedziału wynika z~leniwego kopca, który może przechowywać do~$|E|$ wpisów. Ta granica nie była osiągana. Przy 500 wierzchołkach kopcowa Dijkstra zajmowała 40\,576~B przy każdej gęstości od~5\% do~100\%, choć liczba łuków rosła w~tym zakresie z~12\,475 do~249\,500. Lista i~macierz miały w~każdej konfiguracji równe mediany pamięci, bo pomiar nie obejmuje reprezentacji grafu.
 
 \reportchapter{Wpływ rozmiaru i~gęstości grafu}
 % Wymaganie: analiza wpływu rozmiaru i gęstości grafu.
+% Tylko opis efektu, bez porównania z teorią: wartości bezwzględne czasu
+% i pamięci, zmiana kolejności algorytmów, nietypowe zależności i osiągalność.
+% Wykładników wzrostu nie powtarzać, odsyłać do rozdziału o teorii.
 \PlaceholderNote
 
 \section{Rozmiar grafu}
@@ -385,30 +501,6 @@ Lista była szybsza od macierzy we wszystkich pokazanych konfiguracjach Dijkstry
 % Analityczne oszacowanie pamięci listy i macierzy (bez nowych pomiarów,
 % zgodnie z wcześniejszą decyzją o nierozszerzaniu badań na pamięć grafu).
 \PlaceholderNote
-
-\reportchapter{Przykład grafu i~najkrótszej ścieżki}
-
-Najłatwiejszym do przedstawienia wynikiem jest wynik algorytmu A*, jako rozwiązującego problem SPSP, czyli znalezienia najkrótszej ścieżki między dwoma konkretnymi wierzchołkami. Najlepiej oddaje on stawiane wymaganie, aby zwizualizować znalezioną ścieżkę na przykładowym grafie eksperymentalnym. Do przedstawienia działania wybrano jedną instancję o~indeksie 182 z~próby 200 grafów o~25 wierzchołkach i~gęstości 5\%. Jest to skierowany graf o~30 łukach z~dodatnimi wagami geometrycznymi. Na rysunkach~\ref{fig:r4-example-graph-h000-h025} i~\ref{fig:r4-example-graph-h050-h100} wykorzystano ten sam graf, źródło $S$ o~numerze 21, cel $T$ o~numerze 4 oraz A* z~kopcowym wyborem wierzchołka na liście sąsiedztwa. Zmienia się wyłącznie skala heurystyki euklidesowej $h_\alpha(v)=\alpha d_E(v,T)$. Warianty H000, H025, H050 i~H100 odpowiadają kolejno $\alpha=0$, $0{,}25$, $0{,}5$ i~$1$. Dla użytych wag wszystkie cztery heurystyki są dopuszczalne i~spójne, zgodnie z~warunkami przedstawionymi w~Raporcie~3.
-
-Pomarańczowe łuki wskazują znalezioną ścieżkę, a~niebieskie wierzchołki zostały rozwinięte przez algorytm. Biała liczba wewnątrz niebieskiego wierzchołka oznacza \emph{kolejność jego rozwinięcia}, nie numer wierzchołka. Za rozwinięcie uznano pobranie wierzchołka i~przejrzenie jego łuków wychodzących. Cel $T$ kończy przeszukiwanie po pobraniu z~kopca, dlatego nie jest zaliczany do rozwiniętych wierzchołków. We~wszystkich panelach otrzymano tę samą ścieżkę $21\to24\to23\to15\to6\to11\to9\to4$, złożoną z~siedmiu łuków i~mającą koszt 63.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figures/example-graph.pdf}
-  \caption{Ten sam graf i~para S–T przy H000 oraz H025. Obie wersje A* znalazły ścieżkę o~koszcie 63, rozwijając odpowiednio 13 i~9 wierzchołków. Liczby w~niebieskich wierzchołkach oznaczają kolejność rozwinięć.}
-  \label{fig:r4-example-graph-h000-h025}
-\end{figure}
-
-Przy H000 heurystyka nie dostarcza informacji o~położeniu celu, więc pierwszeństwo wynika z~dotychczasowego kosztu dojścia. Algorytm rozwija 13 wierzchołków. H025 rozwija dziewięć: siedem na znalezionej ścieżce oraz dwa poza nią.
-
-Druga para na rysunku~\ref{fig:r4-example-graph-h050-h100} pozwala zobaczyć dalszą zmianę po wzmocnieniu heurystyki.
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figures/example-graph-h050-h100.pdf}
-  \caption{Ta sama instancja i~para S–T przy H050 oraz H100. Wynikowa ścieżka pozostaje niezmieniona, a liczba rozwiniętych wierzchołków maleje z~ośmiu do~siedmiu.}
-  \label{fig:r4-example-graph-h050-h100}
-\end{figure}
-H050 rozwija siedem wierzchołków na ścieżce i~jeden poza nią. Przy H100 rozwiniętych zostaje tylko siedem wierzchołków leżących na ścieżce przed celem. W~tej instancji kolejne skale zmniejszyły więc liczbę rozwinięć z~13 przez 9 i~8 do~7, nie zmieniając kosztu wyniku. Graf wybrano dla czytelności, a~nie jako reprezentatywną próbkę. Z~tego przykładu nie wynika, że każda instancja zachowa tę samą zależność ani że czas wykonania zawsze maleje wraz z~liczbą rozwinięć. Zbiorcze wyniki czasu i~liczby rozwinięć dla innych konfiguracji, z~500 wierzchołkami, pokazano już w~rozdziale~7 na rysunku~\ref{fig:r4-astar-heuristic}.
 
 \reportchapter{Odpowiedzi na~pytania badawcze}
 \label{chap:r4-research-answers}

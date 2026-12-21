@@ -1,0 +1,18 @@
+\begin{table}[H]
+\centering
+\caption{Obliczenie wykładnika $k$ dla algorytmu Floyda-Warshalla przy gęstości 100\%. Czas to mediana z~200 instancji w~kampanii Raportu~3. Wykładnik jest ilorazem sum z~dwóch ostatnich kolumn.}
+\label{tab:r4-growth-example}
+\begingroup\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$|V|$ & Czas [$\mu$s] & $x = \ln|V|$ & $y = \ln t$ & $(x-\bar{x})(y-\bar{y})$ & $(x-\bar{x})^2$ \\
+\midrule
+100 & 811{,}8 & 4{,}6052 & 13{,}6070 & 2{,}1514 & 0{,}7088 \\
+250 & 13\,333{,}7 & 5{,}5215 & 16{,}4058 & 0{,}0181 & 0{,}0055 \\
+500 & 105\,524{,}3 & 6{,}2146 & 18{,}4745 & 1{,}7745 & 0{,}5891 \\
+\midrule
+\multicolumn{4}{@{}l}{Suma, $k = 3{,}9441 / 1{,}3034 = 3{,}03$} & 3{,}9441 & 1{,}3034 \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}

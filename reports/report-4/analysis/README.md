@@ -169,4 +169,24 @@ i zapisuje w `reports/report-4/data/summary/`:
 - `rq1-bfs-pass-ratio-table.tex`: tabela median i kwartyli sparowanych
   ilorazów liczby przejść kolejności BFS do `RQ1-BF-SRC` dla wszystkich
   30 konfiguracji PB1, odczytanych z `data/rq/paired-comparisons.csv`.
-  Dlatego `summarize_results.py` uruchamia się po `analyze_results.py`.
+  Dlatego `summarize_results.py` uruchamia się po `analyze_results.py`,
+- `growth-exponents.csv`: wykładnik wzrostu k mediany czasu, szczytowej
+  pamięci pomocniczej i wynikowej oraz liczników (liczba porównań, liczba
+  przejść Bellmana-Forda) względem liczby wierzchołków przy stałej gęstości,
+  w kampanii Raportu 3. Jest to nachylenie prostej dopasowanej metodą
+  najmniejszych kwadratów do punktów (ln |V|, ln mediany), osobno dla
+  rozmiarów 100–500 (używanych w raporcie) i 25–500. Dla czasu i pamięci
+  obok podano przedział k wynikający ze złożoności z Raportu 1 po
+  podstawieniu |E| ≈ ρ|V|². Liczniki nie mają modelu w Raporcie 1, więc nie
+  mają oczekiwanego k,
+- `density-exponents.csv`: wykładnik k mediany czasu i liczby porównań
+  względem liczby łuków, a więc gęstości, przy 500 wierzchołkach i gęstościach 1–100%, dla
+  całego zakresu oraz osobno dla 1–50% i 50–100%, obok oczekiwanego k
+  przy stałym |V|,
+- `growth-model-table.tex`, `growth-memory-model-table.tex`,
+  `growth-example-table.tex`, `growth-time-table.tex`,
+  `density-exponent-table.tex`, `growth-counter-table.tex` i
+  `growth-memory-table.tex`: tabele rozdziału „Porównanie z przewidywaniami
+  teoretycznymi”: złożoność czasowa i pamięciowa z oczekiwanym k,
+  obliczenie krok po kroku dla Floyda-Warshalla przy gęstości 100% oraz
+  zmierzone k czasu względem rozmiaru, czasu względem gęstości i pamięci.
