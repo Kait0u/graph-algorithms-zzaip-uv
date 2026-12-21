@@ -47,10 +47,13 @@ COUNTERS: Final = (
 CAMPAIGNS: Final = {
     ("rq1", "logic"): "rq1_logic_plan_20261217_231133",
     ("rq1", "memory"): "rq1_memory_plan_20261217_231228",
-    ("rq1", "performance"): "rq1_performance_plan_20261217_231328",
+    # Timing was repeated under the Report 3 conditions (one pinned core, the
+    # performance governor, three warm-ups per series), see the PB timing
+    # campaign manifest. The first timing campaigns are kept but not analysed.
+    ("rq1", "performance"): "rq1_performance_plan_20261221_010117",
     ("rq2", "logic"): "rq2_logic_plan_20261217_231550",
     ("rq2", "memory"): "rq2_memory_plan_20261217_232516",
-    ("rq2", "performance"): "rq2_performance_plan_20261217_233244",
+    ("rq2", "performance"): "rq2_performance_plan_20261221_010236",
 }
 REFERENCE_ARC_ORDER: Final = "RQ1-BF-SRC"
 BFS_ARC_ORDER: Final = "RQ1-BF-BFS"
