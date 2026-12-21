@@ -824,6 +824,263 @@ def plot_summary(
     save_figure(figure, figure_spec.name, previews)
 
 
+EFFECT_COLORS: Final = (
+    "#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9", "#000000",
+)
+EFFECT_MARKERS: Final = ("o", "s", "^", "D", "v", "P", "X")
+SIZE_RATIO_COLUMNS: Final = 3
+SSSP_REFERENCE: Final = "DIJK-LST-HEAP"
+SSSP_COMPARED: Final = (
+    ("DIJK-LST-LIN", "Dijkstra, lista, wybór liniowy"),
+    ("DIJK-MAT-LIN", "Dijkstra, macierz, wybór liniowy"),
+    ("DIJK-MAT-HEAP", "Dijkstra, macierz, wybór kopcowy"),
+    ("BF-LST", "Bellman-Ford, lista"),
+    ("BF-MAT", "Bellman-Ford, macierz"),
+)
+SPSP_REFERENCE: Final = "AST-LST-HEAP-H100"
+SPSP_COMPARED: Final = (
+    ("AST-LST-LIN-H100", "A* H100, lista, wybór liniowy"),
+    ("AST-MAT-LIN-H100", "A* H100, macierz, wybór liniowy"),
+    ("AST-MAT-HEAP-H100", "A* H100, macierz, wybór kopcowy"),
+    ("AST-LST-HEAP-H000", "A* H000, lista, wybór kopcowy"),
+)
+SIZE_RATIO_FIGURES: Final = (
+    ("results-effects-size-sssp", SSSP_REFERENCE, SSSP_COMPARED,
+     "Czas / czas Dijkstry\n(lista, wybór kopcowy)"),
+    ("results-effects-size-spsp", SPSP_REFERENCE, SPSP_COMPARED,
+     "Czas / czas A* H100\n(lista, wybór kopcowy)"),
+)
+DENSITY_COLOR_MAP: Final = "viridis"
+DENSITY_COLOR_SPAN: Final = 0.9
+MEMORY_PER_VERTEX_LIMIT: Final = 115.0
+MEMORY_DENSITY_INDEPENDENT: Final = (
+    ("DIJK-LST-LIN", "Dijkstra, wybór liniowy"),
+    ("AST-LST-LIN-H100", "A*, wybór liniowy, każda skala"),
+    ("BF-LST", "Bellman-Ford"),
+)
+MEMORY_HEAP_PANELS: Final = (
+    ("b) Dijkstra, wybór kopcowy", "DIJK-LST-HEAP"),
+    ("c) A*, wybór kopcowy, H000", "AST-LST-HEAP-H000"),
+    ("d) A*, wybór kopcowy, H100", "AST-LST-HEAP-H100"),
+)
+DENSITY_PROFILE_SIZES: Final = (250, 500)
+DENSITY_PROFILE_PANELS: Final = (
+    ("lista sąsiedztwa", (
+        ("DIJK-LST-LIN", "Dijkstra, wybór liniowy"),
+        ("DIJK-LST-HEAP", "Dijkstra, wybór kopcowy"),
+        ("BF-LST", "Bellman-Ford"),
+        ("AST-LST-HEAP-H100", "A* H100, wybór kopcowy"),
+    )),
+    ("macierz sąsiedztwa", (
+        ("DIJK-MAT-LIN", "Dijkstra, wybór liniowy"),
+        ("DIJK-MAT-HEAP", "Dijkstra, wybór kopcowy"),
+        ("BF-MAT", "Bellman-Ford"),
+        ("AST-MAT-LIN-H000", "A* H000, wybór liniowy"),
+        ("FW-MAT", "Floyd-Warshall"),
+    )),
+)
+REACHABILITY_VARIANT_PREFIX: Final = "AST-"
+REACHABILITY_DEGREE_LIMITS: Final = (0.2, 60.0)
+PERCENT: Final = 100.0
+
+
+def effect_style(index: int, label: str, linestyle: str = "-") -> LineStyle:
+    """Give the n-th variant of an effect figure a color-blind-safe style."""
+    return LineStyle(label, EFFECT_COLORS[index], EFFECT_MARKERS[index], linestyle)
+
+
+def format_size_axis(axis: Axes) -> None:
+    """Use a logarithmic size axis labelled with the measured sizes only."""
+    axis.set_xscale("log")
+    axis.set_xticks(VERTEX_COUNTS, [str(count) for count in VERTEX_COUNTS])
+    axis.minorticks_off()
+    axis.set_xlabel("Liczba wierzchołków, skala log.")
+    axis.grid(color="#D9D9D9", linewidth=0.6)
+    axis.set_axisbelow(True)
+
+
+def plot_size_ratio_figure(
+    name: str,
+    reference: str,
+    compared: tuple[tuple[str, str], ...],
+    ylabel: str,
+    report_three: dict[tuple[str, int, float, str], float],
+    previews: Path | None,
+) -> None:
+    """Show, for every density, how far each variant is from one reference variant.
+
+    One figure covers one problem class, so variants solving different tasks are
+    never compared. Each panel is one of the six densities of the campaign.
+    """
+    row_count = math.ceil(len(DENSITIES_RQ1) / SIZE_RATIO_COLUMNS)
+    figure, axes = plt.subplots(row_count, SIZE_RATIO_COLUMNS, figsize=(7.4, 5.6),
+                                sharey=True, layout="constrained")
+    for panel_index, (axis, density) in enumerate(zip(axes.flat, DENSITIES_RQ1, strict=True)):
+        for index, (variant, label) in enumerate(compared):
+            ratios = [
+                report_three[("performance", count, density, variant)]
+                / report_three[("performance", count, density, reference)]
+                for count in VERTEX_COUNTS
+            ]
+            draw_line(axis, list(VERTEX_COUNTS), ratios, effect_style(index, label))
+        axis.axhline(1.0, color="#555555", linestyle=":", linewidth=1.0)
+        axis.set_yscale("log", base=2)
+        axis.yaxis.set_major_formatter(plt.FuncFormatter(decimal_tick))
+        format_size_axis(axis)
+        axis.set_title(f"gęstość {percent_tick(density, 0)}", fontsize=9)
+        if panel_index % SIZE_RATIO_COLUMNS == 0:
+            axis.set_ylabel(ylabel)
+    handles, labels = axes.flat[0].get_legend_handles_labels()
+    figure.legend(handles, labels, fontsize=7.5, loc="outside lower center",
+                  ncol=SIZE_RATIO_COLUMNS, frameon=False)
+    save_figure(figure, name, previews)
+
+
+def density_colors() -> list[tuple[float, float, float, float]]:
+    """Return one sequential color per campaign density, light colors excluded."""
+    color_map = plt.get_cmap(DENSITY_COLOR_MAP)
+    last = len(DENSITIES_RQ1) - 1
+    return [color_map(DENSITY_COLOR_SPAN * index / last) for index in range(last + 1)]
+
+
+def plot_memory_per_vertex(
+    report_three: dict[tuple[str, int, float, str], float],
+    previews: Path | None,
+) -> None:
+    """Divide peak auxiliary and result memory by the number of vertices or pairs.
+
+    Every density of the campaign is drawn. Variants whose memory does not
+    depend on density share one panel, where their density lines coincide.
+    """
+    figure, axes = plt.subplots(2, 3, figsize=(7.4, 5.6), layout="constrained")
+    flat_axis = axes[0][0]
+    for index, (variant, label) in enumerate(MEMORY_DENSITY_INDEPENDENT):
+        for density in DENSITIES_RQ1:
+            per_vertex = [report_three[("memory", count, density, variant)] / count
+                          for count in VERTEX_COUNTS]
+            style = effect_style(index, label if density == DENSITIES_RQ1[0] else "_nolegend_")
+            draw_line(flat_axis, list(VERTEX_COUNTS), per_vertex, style)
+    flat_axis.set_title("a) bez kopca", fontsize=9, loc="left")
+    flat_axis.legend(fontsize=6.5, loc="upper left", frameon=True, framealpha=0.9)
+    heap_axes = (axes[0][1], axes[0][2], axes[1][0])
+    for axis, (title, variant) in zip(heap_axes, MEMORY_HEAP_PANELS, strict=True):
+        for density, color in zip(DENSITIES_RQ1, density_colors(), strict=True):
+            per_vertex = [report_three[("memory", count, density, variant)] / count
+                          for count in VERTEX_COUNTS]
+            axis.plot(VERTEX_COUNTS, per_vertex, color=color, marker="o", markersize=3.5,
+                      linewidth=1.4, label=f"gęstość {percent_tick(density, 0)}")
+        axis.set_title(title, fontsize=9, loc="left")
+    for axis in (flat_axis, *heap_axes):
+        format_size_axis(axis)
+        axis.set_ylim(0, MEMORY_PER_VERTEX_LIMIT)
+        axis.set_ylabel("Pamięć na wierzchołek [B]")
+    floyd_axis = axes[1][1]
+    for density in DENSITIES_RQ1:
+        per_pair = [report_three[("memory", count, density, "FW-MAT")] / count**2
+                    for count in VERTEX_COUNTS]
+        draw_line(floyd_axis, list(VERTEX_COUNTS), per_pair, effect_style(0, "_nolegend_"))
+    format_size_axis(floyd_axis)
+    floyd_axis.set_ylim(0, None)
+    floyd_axis.set_title("e) Floyd-Warshall", fontsize=9, loc="left")
+    floyd_axis.set_ylabel("Pamięć na parę wierzchołków [B]")
+    legend_axis = axes[1][2]
+    legend_axis.set_axis_off()
+    handles, labels = heap_axes[0].get_legend_handles_labels()
+    legend_axis.legend(handles, labels, title="Panele b, c i d", fontsize=8,
+                       title_fontsize=8, loc="center", frameon=False)
+    save_figure(figure, "results-effects-memory", previews)
+
+
+def plot_density_profile(
+    report_three: dict[tuple[str, int, float, str], float],
+    previews: Path | None,
+) -> None:
+    """Show time at each density relative to the complete graph of the same size.
+
+    Only the two largest sizes are drawn, because in smaller graphs the density
+    effect is mixed with the share of vertices reachable from the source.
+    """
+    figure, axes = plt.subplots(len(DENSITY_PROFILE_SIZES), len(DENSITY_PROFILE_PANELS),
+                                figsize=(7.4, 6.4), sharey=True, layout="constrained")
+    complete = DENSITIES_RQ1[-1]
+    panel_letters = iter("abcd")
+    for row_index, vertex_count in enumerate(DENSITY_PROFILE_SIZES):
+        for column_index, (title, variants) in enumerate(DENSITY_PROFILE_PANELS):
+            axis = axes[row_index][column_index]
+            for index, (variant, label) in enumerate(variants):
+                reference = report_three[("performance", vertex_count, complete, variant)]
+                relative = [
+                    report_three[("performance", vertex_count, density, variant)] / reference
+                    for density in DENSITIES_RQ1
+                ]
+                draw_line(axis, [density * PERCENT for density in DENSITIES_RQ1], relative,
+                          effect_style(index, label))
+            axis.axhline(1.0, color="#555555", linestyle=":", linewidth=1.0)
+            axis.set_yscale("log", base=2)
+            axis.set_yticks([0.03125, 0.125, 0.5, 1.0, 2.0, 4.0])
+            axis.yaxis.set_major_formatter(plt.FuncFormatter(decimal_tick))
+            axis.set_xlim(-2, 102)
+            axis.set_xticks([density * PERCENT for density in DENSITIES_RQ1])
+            axis.set_xlabel("Gęstość grafu [%]")
+            axis.set_title(f"{next(panel_letters)}) {title}, {vertex_count} wierzchołków",
+                           fontsize=9, loc="left")
+            axis.grid(color="#D9D9D9", linewidth=0.6)
+            axis.set_axisbelow(True)
+            if column_index == 0:
+                axis.set_ylabel("Czas / czas przy gęstości 100%")
+            if row_index == len(DENSITY_PROFILE_SIZES) - 1:
+                axis.legend(fontsize=6.5, loc="lower right", frameon=True, framealpha=0.9)
+    save_figure(figure, "results-effects-density", previews)
+
+
+def read_reachable_task_counts() -> dict[tuple[int, float], int]:
+    """Count tasks with a reachable target per configuration, checked across A* variants."""
+    result: dict[tuple[int, float], int] = {}
+    for row in read_csv(REPORT_THREE_AGGREGATES):
+        if (row["campaign"] != "performance" or row["metric"] != "value"
+                or row["cohort"] != "reachable"
+                or not row["algorithm_id"].startswith(REACHABILITY_VARIANT_PREFIX)):
+            continue
+        key = (int(row["vertex_count"]), float(row["density"]))
+        count = int(row["count"])
+        if result.setdefault(key, count) != count:
+            raise ValueError(f"A* variants disagree on reachable tasks at {key}")
+    for vertex_count in VERTEX_COUNTS:
+        for density in DENSITIES_RQ1:
+            result.setdefault((vertex_count, density), 0)
+    return result
+
+
+def average_out_degree(vertex_count: int, density: float) -> float:
+    """Return arcs per vertex for the generator's arc count ceil(density n (n - 1))."""
+    return math.ceil(density * vertex_count * (vertex_count - 1)) / vertex_count
+
+
+def plot_reachability(previews: Path | None) -> None:
+    """Relate the share of reachable targets to the average number of outgoing arcs."""
+    counts = read_reachable_task_counts()
+    figure, axis = plt.subplots(figsize=(7.4, 3.4))
+    for vertex_count, style in zip(VERTEX_COUNTS, SIZE_STYLES, strict=True):
+        degrees = [average_out_degree(vertex_count, density) for density in DENSITIES_RQ1]
+        shares = [counts[(vertex_count, density)] / SAMPLE_SIZE * PERCENT
+                  for density in DENSITIES_RQ1]
+        draw_line(axis, degrees, shares, style)
+    axis.set_xscale("log")
+    axis.set_xlim(REACHABILITY_DEGREE_LIMITS)
+    axis.set_xticks([0.25, 0.5, 1, 2.5, 5, 10, 25, 50])
+    axis.xaxis.set_major_formatter(plt.FuncFormatter(decimal_tick))
+    axis.minorticks_off()
+    axis.set_xlabel("Średnia liczba łuków wychodzących z wierzchołka, skala log.")
+    axis.set_ylabel("Zadania z osiągalnym celem [%]")
+    axis.set_ylim(-3, 103)
+    axis.grid(color="#D9D9D9", linewidth=0.6)
+    axis.set_axisbelow(True)
+    axis.legend(title="Liczba wierzchołków", fontsize=8, title_fontsize=8,
+                loc="lower right", frameon=True, framealpha=0.9)
+    figure.tight_layout()
+    save_figure(figure, "results-effects-reachability", previews)
+
+
 def main() -> None:
     """Read validated derived data and render the independent result figures."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -845,6 +1102,12 @@ def main() -> None:
     report_three = read_report_three_summary()
     for figure_spec in SUMMARY_FIGURES:
         plot_summary(figure_spec, report_three, aggregates, arguments.previews)
+    for name, reference, compared, ylabel in SIZE_RATIO_FIGURES:
+        plot_size_ratio_figure(name, reference, compared, ylabel, report_three,
+                               arguments.previews)
+    plot_memory_per_vertex(report_three, arguments.previews)
+    plot_density_profile(report_three, arguments.previews)
+    plot_reachability(arguments.previews)
     print(f"Figures saved in {FIGURE_DIRECTORY}")
 
 
