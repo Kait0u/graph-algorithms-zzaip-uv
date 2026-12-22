@@ -739,7 +739,7 @@ def plot_apsp_advantage_map(previews: Path | None) -> None:
     colorbar.set_label(
         "Mediana sparowanego ilorazu czasu Dijkstra / Floyd-Warshall\n"
         "< 1: szybsza Dijkstra, > 1: szybszy Floyd-Warshall; "
-        "obwódka: kwartyle obejmują 1"
+        "obwódka: bliski remis (51–149/200)"
     )
     save_figure(figure, "results-rq2-advantage-map", previews)
 
