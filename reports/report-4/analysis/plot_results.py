@@ -73,13 +73,18 @@ REPRESENTATION_PAIRS: Final = (
     ("Dijkstra\nliniowy wybór wierzchołka", "DIJK-MAT-LIN", "DIJK-LST-LIN"),
     ("Dijkstra\nkopcowy wybór wierzchołka", "DIJK-MAT-HEAP", "DIJK-LST-HEAP"),
     ("Bellman-Ford", "BF-MAT", "BF-LST"),
+    ("A* H000\nliniowy wybór wierzchołka", "AST-MAT-LIN-H000", "AST-LST-LIN-H000"),
+    ("A* H050\nliniowy wybór wierzchołka", "AST-MAT-LIN-H050", "AST-LST-LIN-H050"),
     ("A* H100\nliniowy wybór wierzchołka", "AST-MAT-LIN-H100", "AST-LST-LIN-H100"),
+    ("A* H000\nkopcowy wybór wierzchołka", "AST-MAT-HEAP-H000", "AST-LST-HEAP-H000"),
+    ("A* H050\nkopcowy wybór wierzchołka", "AST-MAT-HEAP-H050", "AST-LST-HEAP-H050"),
     ("A* H100\nkopcowy wybór wierzchołka", "AST-MAT-HEAP-H100", "AST-LST-HEAP-H100"),
 )
 REPORT_THREE_AGGREGATES: Final = REPORT.parent / "report-3" / "data" / "aggregates.csv"
 SAMPLE_SIZE: Final = 200
 NANOSECONDS_PER_MICROSECOND: Final = 1_000.0
 BYTES_PER_KIBIBYTE: Final = 1_024.0
+BYTES_PER_MEGABYTE: Final = 1_000_000.0
 REPORT_THREE: Final = "R3"
 RESEARCH_QUESTION_TWO: Final = "rq2"
 
@@ -536,7 +541,7 @@ def plot_representation_map(
     previews: Path | None,
 ) -> None:
     """Show matrix/list ratios of Report 3 medians on one saturated log color scale."""
-    figure, axes = plt.subplots(2, 3, figsize=(7.4, 6.7))
+    figure, axes = plt.subplots(3, 3, figsize=(7.4, 8.25))
     normalization = TwoSlopeNorm(
         vmin=-REPRESENTATION_COLOR_SATURATION,
         vcenter=0,
@@ -576,7 +581,6 @@ def plot_representation_map(
                     color="white" if abs(log_ratios[row_index][column_index]) > 1.15
                     else "#202020",
                 )
-    axes.flat[-1].axis("off")
     colorbar_axis = figure.add_axes((0.20, 0.14, 0.60, 0.025))
     colorbar = figure.colorbar(
         image, cax=colorbar_axis, orientation="horizontal", extend="both",
@@ -585,13 +589,79 @@ def plot_representation_map(
     colorbar.set_label("Iloraz median czasu: macierz / lista (R3)")
     figure.text(
         0.5, 0.02,
-        "Powyżej 1 szybsza lista, poniżej 1 macierz. Kolor nasyca się przy przewadze 4 razy.\n"
-        "Liczby w komórkach to rzeczywiste ilorazy median, nie mediany sparowanych ilorazów.",
+        "Powyżej 1 szybsza lista, poniżej 1 macierz. Kolor nasyca się przy 4-krotnej przewadze.",
         ha="center", fontsize=8,
     )
-    figure.subplots_adjust(left=0.11, right=0.99, top=0.95, bottom=0.30,
-                           hspace=0.48, wspace=0.3)
+    figure.subplots_adjust(left=0.11, right=0.99, top=0.95, bottom=0.25,
+                           hspace=0.68, wspace=0.3)
     save_figure(figure, "results-representation-map", previews)
+
+
+def plot_representation_memory_map(previews: Path | None) -> None:
+    """Compare analytic input-representation buffers in every campaign configuration."""
+    cells: list[list[tuple[int, float, float, float]]] = []
+    for vertex_count in VERTEX_COUNTS:
+        row: list[tuple[int, float, float, float]] = []
+        matrix_mb = 16 * vertex_count**2 / BYTES_PER_MEGABYTE
+        for density in DENSITIES_RQ1:
+            arc_count = math.ceil(density * vertex_count * (vertex_count - 1))
+            list_mb = (24 * vertex_count + 24 * arc_count) / BYTES_PER_MEGABYTE
+            row.append((arc_count, matrix_mb, list_mb, list_mb / matrix_mb))
+        cells.append(row)
+
+    normalization = TwoSlopeNorm(vmin=-6.0, vcenter=0.0, vmax=6.0)
+    figure, axis = plt.subplots(figsize=(7.4, 5.6))
+    log_ratios = [[math.log2(cell[3]) for cell in row] for row in cells]
+    image = axis.imshow(
+        log_ratios, cmap=REPRESENTATION_COLORS, norm=normalization, aspect="auto",
+    )
+    axis.set_xticks(
+        range(len(DENSITIES_RQ1)),
+        [percent_tick(density, 0) for density in DENSITIES_RQ1],
+    )
+    axis.set_yticks(range(len(VERTEX_COUNTS)), [str(count) for count in VERTEX_COUNTS])
+    axis.set_xticks(
+        [index - 0.5 for index in range(1, len(DENSITIES_RQ1))], minor=True,
+    )
+    axis.set_yticks(
+        [index - 0.5 for index in range(1, len(VERTEX_COUNTS))], minor=True,
+    )
+    axis.grid(which="minor", color="white", linewidth=1)
+    axis.tick_params(which="minor", length=0)
+    axis.set_xlabel("Gęstość [%]")
+    axis.set_ylabel("Liczba wierzchołków")
+
+    def format_mb(value: float) -> str:
+        """Format decimal megabytes without hiding small sparse-graph buffers."""
+        decimals = 3 if value < 0.1 else 2
+        return f"{value:.{decimals}f}".replace(".", ",")
+
+    for row_index, row in enumerate(cells):
+        for column_index, (arc_count, matrix_mb, list_mb, ratio) in enumerate(row):
+            arcs_label = f"{arc_count:,}".replace(",", " ")
+            text = (
+                f"Łuki: {arcs_label}\n"
+                f"Macierz: {format_mb(matrix_mb)} MB\n"
+                f"Lista ≥ {format_mb(list_mb)} MB"
+            )
+            axis.text(
+                column_index, row_index, text,
+                ha="center", va="center", fontsize=6.8, linespacing=1.55,
+                color="white" if ratio < 0.125 else "#202020",
+            )
+
+    colorbar = figure.colorbar(image, ax=axis, orientation="horizontal", pad=0.13, aspect=40)
+    colorbar_ticks = [2.0**index for index in range(-6, 7, 2)]
+    colorbar.set_ticks(
+        [math.log2(value) for value in colorbar_ticks],
+        labels=[decimal_tick(value, 0) for value in colorbar_ticks],
+    )
+    colorbar.set_label(
+        "Dolne oszacowanie pamięci listy / pamięć macierzy\n"
+        "< 1: niższe minimum listy, 1: minimum równe macierzy, > 1: macierz mniejsza"
+    )
+    figure.tight_layout()
+    save_figure(figure, "results-representation-memory-map", previews)
 
 
 def plot_apsp_ratios(
@@ -1099,6 +1169,7 @@ def main() -> None:
     plot_apsp_ratios(time_ratios, arguments.previews)
     plot_apsp_absolute_times(aggregates, arguments.previews)
     plot_representation_map(read_report_three_times(), arguments.previews)
+    plot_representation_memory_map(arguments.previews)
     report_three = read_report_three_summary()
     for figure_spec in SUMMARY_FIGURES:
         plot_summary(figure_spec, report_three, aggregates, arguments.previews)
