@@ -680,41 +680,18 @@ W~eksperymencie H000 oznaczała heurystykę zerową, a~H100 pełną odległość
 
 \medskip
 \noindent\textbf{Algorytm Floyda-Warshalla}\par\nopagebreak
-Floyd-Warshall obsługuje APSP przy ujemnych wagach. Jeśli wykryje cykl ujemny na przekątnej macierzy odległości, zwraca błąd. Przy wagach nieujemnych warto go rozważyć w~małych, gęstych grafach. W~kampanii PB2 wygrywał w~części konfiguracji o~25, 50 lub~100 wierzchołkach; im większy graf, tym większej gęstości wymagała ta przewaga. Przy 25 wierzchołkach oszczędność wynosiła najwyżej kilka mikrosekund. W~przypadkach bliskich remisu czas daje słabą podstawę do wyboru (rysunek~\ref{fig:r4-rq2-advantage-map}).
+Floyd-Warshall obsługuje APSP przy ujemnych wagach. Jeśli wykryje cykl ujemny na przekątnej macierzy odległości, zwraca błąd. Przy wagach nieujemnych warto go rozważyć w~małych, gęstych grafach. W~kampanii PB2 wygrywał w~części konfiguracji o~25, 50 lub~100 wierzchołkach. Im większy graf, tym większej gęstości wymagała ta przewaga. Przy 25 wierzchołkach oszczędność wynosiła najwyżej kilka mikrosekund. W~przypadkach bliskich remisu czas daje słabą podstawę do wyboru (rysunek~\ref{fig:r4-rq2-advantage-map}).
 
 \reportchapter{Ograniczenia eksperymentu}
-% Wymaganie: ograniczenia eksperymentu. Z ustaleń Raportów 2 i 3:
-% tylko dodatnie wagi geometryczne (jeden współczynnik wag), jedno stanowisko,
-% brak izolacji procesora, stała kolejność wariantów, arbitralna liczba
-% rozgrzewek, liczniki nieobejmujące wnętrza iteratorów i kopca, pomiar pamięci
-% bez reprezentacji grafu i narzutu alokatora, niska osiągalność celu
-% w małych i rzadkich grafach, mediana bez przedziałów ufności.
-% Z rozdziału 5: wykładnik względem rozmiaru dopasowano do trzech punktów
-% (100, 250, 500), bez miary niepewności i bez sprawdzenia liniowości
-% w skali log-log (np. 100->250 wobec 250->500). Wykładnik względem gęstości
-% w zakresie 50-100% opiera się na dwukrotnym wzroście liczby łuków i jest
-% wrażliwy na drobne zmiany czasu. Wykładniki A* przy 1% stoją na kilku
-% zadaniach z osiągalnym celem. Hipotezy o przewidywaniu skoków i o jakości
-% heurystyki przy 1% nie zostały zweryfikowane pomiarem.
-% Rodzaj wag: znak decyduje o stosowalności (Dijkstra i A* tylko nieujemne,
-% BF i FW także ujemne, testy poprawności w R2 i R3), wagi geometryczne
-% były warunkiem heurystyki euklidesowej. Badano tylko jeden rozkład wag.
-% Teoretycznie, wagi zmiennoprzecinkowe: wynik zależny od kolejności dodawania
-% (tolerancja w porównaniach i testach), zmiana liczby aktualizacji i przejść
-% BF przez zaokrąglenia (PB1), zawodne wykrywanie cyklu ujemnego bliskiego 0,
-% utrata gwarancji spójności H100 (dziś zapewnia ją zaokrąglenie w górę),
-% kopiec wymaga total_cmp (brak pełnego porządku f64, NaN), czas i pamięć
-% prawdopodobnie bez większych zmian (f64 i i64 po 8 B), nie zweryfikowano.
-% R1 "izolowane przebiegi" = osobne przebiegi dla czasu, liczników i pamięci,
-% żeby pomiary nie zaburzały się nawzajem. Spełnione (R3), nie jest
-% ograniczeniem.
-% Statystyki z R1 (średnia, mediana, min, max, odchylenie, Q1, Q3, 95% CI
-% dla czasu i pamięci, każda konfiguracja i parametr): zakres uproszczony.
-% Uzasadnienie: eksplozja kombinatoryczna (ok. 220 serii wariant x miara,
-% 30 lub 55 konfiguracji, 9 statystyk, ok. 60 tys. liczb) przerosła
-% założenia planu. Zakres (np. tylko 500 wierzchołków) do decyzji przy
-% pisaniu rozdziału 10. Dodatek odłożony.
-Generator zapewniał dodatnie wagi łuków we wszystkich grafach użytych do pomiarów. A* nie sprawdzał znaku wag, a~pomiar czasu Dijkstry obejmował koszt sprawdzenia wszystkich łuków. Porównanie czasów dotyczy więc przebadanych wersji; kosztu takiego sprawdzenia w~A* nie zmierzono.
+\textbf{Grafy i~wagi.} Po pilotażu zakres planu z~Raportu~1 ograniczono do 200 instancji na konfigurację i~pięciu rozmiarów od 25 do 500 wierzchołków (Raport~2). Pomiary wykonano na grafach syntetycznych z~dodatnimi wagami całkowitymi wyznaczanymi z~odległości euklidesowej. Generator zapewniał spójność badanej heurystyki. Nie zmieniano sposobu nadawania wag ani nie mierzono wydajności dla wag zerowych lub ujemnych. Testy z~ujemnymi wagami w~Raportach~2 i~3 dotyczyły poprawności Bellmana-Forda i~Floyda-Warshalla. Granice przewagi z~PB2 odnoszą się do badanych rozmiarów i~gęstości.
+
+\textbf{Osiągalność celu.} Mediany czasu A* w~zestawieniu SPSP obliczono dla zadań z~osiągalnym celem. Przy gęstości 1\% i~rozmiarach od 25 do 100 wierzchołków było ich od 2 do 5 na 200 w~każdej konfiguracji (sekcja~\ref{sec:r4-effects-reachability}). Wyniki dla tych konfiguracji są orientacyjne i~nie opisują kosztu stwierdzenia, że ścieżka nie istnieje.
+
+\textbf{Porównywalność czasów.} Pomiary wykonano na jednym stanowisku, jednak bez pełnej izolacji od obciążenia systemu i~w~stałej kolejności wariantów. Trzy uruchomienia rozgrzewkowe nie gwarantowały stabilizacji czasu. Rozrzut powtórzeń utrudnia interpretację różnic rzędu kilku procent (sekcja~\ref{sec:r4-summary-spread}). W~porównaniu z~A* czas Dijkstry obejmuje wyznaczenie odległości do wszystkich osiągalnych wierzchołków i~sprawdzenie znaku wag. A* kończy po wybraniu celu i~nie sprawdza wag, choć również wymaga ich nieujemności. Generator zapewniał ten warunek. Kosztu takiego sprawdzenia w~A* nie zmierzono.
+
+\textbf{Granice pomiaru.} Czas nie obejmował przygotowania reprezentacji grafu, a~w~PB1 także wyznaczenia kolejności łuków. Krótszy czas Bellmana-Forda z~gotową kolejnością BFS nie przesądza więc o~oszczędności po doliczeniu jej przygotowania. W~PB2 porównano wielokrotną Dijkstrę w~reprezentacji listowej z~Floydem-Warshallem w~reprezentacji macierzowej, więc wynik łączy wpływ algorytmu i~reprezentacji. Pomiar szczytowej pamięci pomocniczej i~wynikowej obejmował śledzone alokacje na stercie, bez grafu wejściowego. Koszt przechowania grafu oszacowano osobno w~sekcji~\ref{sec:r4-representation-memory}.
+
+\textbf{Zakres zestawień i~niepewność oszacowań.} Pełne zestawienie statystyk z~planu Raportu~1 dla wszystkich kombinacji wariantu, miary i~konfiguracji liczyłoby dziesiątki tysięcy wartości. Dlatego w~zestawieniach ostatecznie skupiono się na medianach, a~kwartyle podano w~wybranych porównaniach. Nie wyznaczono zapowiedzianych w~Raporcie~1 przedziałów ufności dla średniej. Wykładniki względem rozmiaru dopasowano do trzech punktów (100, 250 i~500 wierzchołków), więc opisują tempo wzrostu w~badanym zakresie. Nie stanowią podstawy do przewidywania czasu dla znacznie większych grafów. Liczniki logiczne nie obejmują operacji wewnątrz iteratorów ani kopca. Nie mierzono też zdarzeń procesora, więc wyjaśnienie zmian czasu wariantów macierzowych przez błędne przewidywanie skoków pozostaje hipotezą.
 
 \reportchapter{Wnioski końcowe}
 \PlaceholderNote
