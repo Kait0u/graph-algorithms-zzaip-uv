@@ -550,7 +550,7 @@ W~grafie pełnym $|E|=|V|(|V|-1)$, więc ograniczenie dolne dla listy wynosi $24
 \label{chap:r4-research-answers}
 % Wymaganie: odpowiedzi na pytania badawcze z Raportu 1.
 
-\section{PB1: Bellmana-Ford i kolejność przetwarzania łuków}
+\section{PB1: Bellman-Ford i kolejność przetwarzania łuków}
 Odpowiedź na PB1 jest twierdząca. Kolejność przetwarzania łuków wpływa na szybkość zbieżności algorytmu Bellmana-Forda, ale tylko jedna z~ośmiu badanych kolejności przyspieszała ją systematycznie. Kolejność BFS zmniejszyła liczbę przejść względem kolejności odniesienia w~4309 z~6000 uruchomień (po 200 grafów w~każdej z~30 konfiguracji) i~tylko w~jednym dała wynik gorszy (sekcja~\ref{sec:r4-results-rq1}). Pozostałe kolejności albo nie różniły się od kolejności odniesienia, albo częściej spowalniały zbieżność. Szybsza zbieżność skróciła czas: kolejność BFS była szybsza od kolejności odniesienia w~27 z~30 konfiguracji.
 
 Raport~1 uzasadniał to pytanie tym, że poprawiona odległość jest widoczna jeszcze w~tym samym przejściu i~może wpłynąć na sprawdzenie kolejnych łuków. Kolejność BFS wykorzystuje ten mechanizm wprost. Łuki wychodzące z~wierzchołków położonych bliżej źródła, licząc liczbę łuków, są sprawdzane wcześniej. Gdy przychodzi kolej na łuk wychodzący z~danego wierzchołka, jego odległość została już w~tym samym przejściu poprawiona przez łuki z~poprzedniej warstwy. Dlatego już pierwsze przejście nadaje skończoną odległość każdemu wierzchołkowi osiągalnemu ze źródła. Kolejne przejścia są potrzebne tylko tam, gdzie najkrótsza ścieżka według wag składa się z~większej liczby łuków niż ścieżka o~najmniejszej liczbie łuków. W~pozostałych kolejnościach poprawiona odległość przesuwa się w~jednym przejściu wzdłuż ścieżki tylko tak daleko, jak daleko kolejność łuków przypadkiem zgadza się z~kierunkiem tej ścieżki. Zgodnie z~tym największy zysk wystąpił w~dużych grafach rzadkich, w~których kolejność odniesienia potrzebowała najwięcej przejść.
@@ -582,32 +582,16 @@ Pozostałe kolejności nie przyspieszały zbieżności (tabela~\ref{tab:r4-rq1-o
 \end{table}
 
 \section{PB2: warunki przewagi wielokrotnej Dijkstry nad Floydem-Warshallem}
-Wielokrotna Dijkstra była szybsza od Floyda-Warshalla w~grafach rzadkich, a~gęstość, do której zachowywała przewagę, rosła z~rozmiarem grafu (sekcja~\ref{sec:r4-results-rq2}, rysunek~\ref{fig:r4-rq2-time-ratio}). Przy 25 wierzchołkach wielokrotna Dijkstra była szybsza według mediany sparowanego ilorazu tylko przy gęstości 1\%, przy 5\% wynik był bliski remisowi, a~od 20\% szybszy był Floyd-Warshall. Przy 50 wierzchołkach przewaga zmieniała się między gęstościami 50\% i~60\%, a~przy 100 między 80\% i~90\%. Nie są to dokładnie wyznaczone progi. Przy 500 wierzchołkach wielokrotna Dijkstra była szybsza we wszystkich gęstościach, także przy 100\%. Przy 250 wierzchołkach również, ale przy gęstości 100\% wynik był bliski remisowi. Tabela~\ref{tab:r4-rq2-near-ties} pokazuje konfiguracje po obu stronach zmiany przewagi oraz wyniki bliskie remisowi.
+Wielokrotna Dijkstra była szybsza od Floyda-Warshalla w~grafach rzadkich, a~gęstość, do której zachowywała przewagę, rosła z~rozmiarem grafu (rysunek~\ref{fig:r4-rq2-advantage-map}). Przy 25 wierzchołkach przewagę miała tylko przy gęstości 1\%, przy 50 do 50\%, a~przy 100 do 80\%. Przy 250 i~500 wierzchołkach była szybsza we wszystkich gęstościach. Granice leżą między badanymi gęstościami, więc nie są dokładnie wyznaczonymi progami.
 
-\begin{table}[htbp]
+\begin{figure}[htbp]
   \centering
-  \small
-  \begin{tabular}{@{}rrcccl@{}}
-    \toprule
-    Wierzchołki & Gęstość & Mediana $R$ & Kwartyle $R$ & Dijkstra : FW & Wynik \\
-    \midrule
-    25  & 5\%   & $1{,}0145$ & $0{,}9428$--$1{,}0986$ & 90 : 110 & bliski remisowi \\
-    \midrule
-    50  & 50\%  & $0{,}9354$ & $0{,}9116$--$0{,}9569$ & 194 : 6 & przewaga Dijkstry \\
-    50  & 60\%  & $1{,}0219$ & $0{,}9966$--$1{,}0429$ & 55 : 145 & przewaga FW \\
-    \midrule
-    100 & 80\%  & $0{,}9745$ & $0{,}9672$--$0{,}9832$ & 191 : 9 & przewaga Dijkstry \\
-    100 & 90\%  & $1{,}0355$ & $1{,}0270$--$1{,}0423$ & 13 : 187 & przewaga FW \\
-    \midrule
-    250 & 100\% & $0{,}9953$ & $0{,}9698$--$1{,}0004$ & 146 : 54 & bliski remisowi \\
-    500 & 100\% & $0{,}9198$ & $0{,}9091$--$0{,}9692$ & 200 : 0 & przewaga Dijkstry \\
-    \bottomrule
-  \end{tabular}
-  \caption{Kampania PB2: sparowany iloraz czasu $R=T_{\mathrm{Dijkstra}}/T_{\mathrm{FW}}$ dla 200 grafów w~każdej konfiguracji. $R<1$ oznacza krótszy czas wielokrotnej Dijkstry. Kwartyle opisują rozrzut między grafami, a~kolumna „Dijkstra : FW” podaje, na ilu grafach szybszy był każdy z~algorytmów.}
-  \label{tab:r4-rq2-near-ties}
-\end{table}
+  \includegraphics[width=\textwidth]{figures/results-rq2-advantage-map.pdf}
+  \caption{Kampania PB2: mediana sparowanego ilorazu czasu wielokrotnej Dijkstry do czasu Floyda-Warshalla oraz liczba grafów, na których szybsza była Dijkstra, z~200 w~każdej konfiguracji.}
+  \label{fig:r4-rq2-advantage-map}
+\end{figure}
 
-Przy 25 wierzchołkach i~gęstości 5\% oba algorytmy wygrywały na zbliżonej liczbie grafów, a~ich czasy wynosiły około 3~$\mu$s. Przy 250 wierzchołkach i~gęstości 100\% Dijkstra była szybsza na 146 z~200 grafów, ale górny kwartyl przekracza 1, więc ten wynik również jest bliski remisowi. Przy 500 wierzchołkach i~pełnym grafie Dijkstra była szybsza na wszystkich 200 grafach, ale wynik dotyczy jednego stanowiska i~badanego zakresu rozmiarów.
+Obwódką oznaczono trzy konfiguracje, w~których kwartyle ilorazu obejmują 1. Przy 25 wierzchołkach i~gęstości 5\% oba algorytmy wygrywały na zbliżonej liczbie grafów, a~ich czasy wynosiły około 3~$\mu$s. Przy 250 wierzchołkach i~gęstości 100\% Dijkstra była szybsza na 146 z~200 grafów, ale górny kwartyl przekracza 1. Przy 500 wierzchołkach i~pełnym grafie Dijkstra była szybsza na wszystkich 200 grafach, ale wynik dotyczy jednego stanowiska i~badanego zakresu rozmiarów.
 
 Raport~1 uzasadniał PB2 tym, że $|V|$ uruchomień Dijkstry z~kopcem w~reprezentacji listowej kosztuje $O(|V|^2\log|V|)$ w~grafie rzadkim i~$O(|V|^3\log|V|)$ w~pełnym, wobec $O(|V|^3)$ dla Floyda-Warshalla. Przewidywał więc przewagę Dijkstry w~grafach rzadkich i~Floyda-Warshalla w~gęstych. Pierwsza część się potwierdziła, bo przy gęstości 1\% Dijkstra była szybsza przy każdym rozmiarze. Druga potwierdziła się tylko w~grafach do 100 wierzchołków. Przy gęstości 100\% iloraz malał z~rozmiarem, od $1{,}38$ przy 25 do $0{,}92$ przy 500 wierzchołkach, choć czynnik $\log|V|$ przewiduje jego wzrost. Zgadza się to z~rozdziałem~\ref{chap:r4-theory}. W~kampanii Raportu~3 przy gęstości 100\% czas jednego uruchomienia Dijkstry rósł z~wykładnikiem $1{,}95$, poniżej $2{,}19$ z~modelu, a~czas Floyda-Warshalla z~wykładnikiem $3{,}03$. Czas wielokrotnej Dijkstry rósł więc w~przybliżeniu jak $|V|^{2{,}95}$, wolniej niż Floyda-Warshalla, a~czynnik $\log|V|$ nie ujawnił się w~badanym zakresie rozmiarów.
 

@@ -109,6 +109,10 @@ pliki PDF w `reports/report-4/figures/`:
 - `results-rq2-time-ratio.pdf`: mediana sparowanych ilorazów czasu
   wielokrotnej Dijkstry i Floyda-Warshalla dla pięciu rozmiarów
   i jedenastu gęstości,
+- `results-rq2-advantage-map.pdf`: mapa 55 konfiguracji PB2 z medianą
+  sparowanego ilorazu czasu Dijkstra/Floyd-Warshall i liczbą grafów,
+  na których szybsza była Dijkstra. Obwódka oznacza konfiguracje,
+  w których kwartyle ilorazu obejmują 1,
 - `results-rq2-selected-times.pdf`: mediany bezwzględnych czasów obu
   algorytmów przy 100 i 500 wierzchołkach,
 - `results-representation-map.pdf`: mapa pięciu par macierz/lista
