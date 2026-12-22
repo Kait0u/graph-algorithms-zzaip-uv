@@ -602,87 +602,85 @@ Pod względem szczytowej pamięci pomocniczej i~wynikowej oba sposoby są prakty
 \label{chap:r4-selection}
 % Wymaganie: wskazanie warunków, w których poszczególne algorytmy są
 % właściwym wyborem.
-Wymagania projektu pytają o~warunki, w~których każdy z~czterech algorytmów jest właściwym wyborem. Wynikają one z~typu zadania, znaku wag, dostępności heurystyki, rozmiaru i~gęstości grafu oraz jego reprezentacji. Rysunek~\ref{fig:r4-selection-tree} łączy je w~schemat decyzyjny. Progi rozmiaru i~gęstości zmierzono na grafach o~dodatnich wagach i~od 25 do 500 wierzchołków.
+Wybór algorytmu najkrótszych ścieżek zależy od tego, jaki rozwiązywany jest problem i~jakie własności ma graf. Schemat na~rysunku~\ref{fig:r4-selection-tree} prowadzi od typu zadania do wyboru algorytmu. Zalecenia dotyczące czasu opierają się na pomiarach grafów o~dodatnich wagach i~od 25 do 500 wierzchołków - a więc tych, które stanowiły podstawę do~jednolitych eksperymentów wydajnościowych.
 
 \begin{figure}[htbp]
   \centering
   \begin{tikzpicture}[
-      question/.style={diagram box,fill=black!6,font=\small,text width=#1},
-      question/.default=35mm,
-      choice/.style={diagram box,line width=0.9pt,font=\small,text width=#1},
-      choice/.default=35mm,
-      note/.style={font=\footnotesize,align=center,text width=35mm},
-      taskclass/.style={diagram box,line width=1.2pt,fill=black!15,font=\bfseries,text width=35mm,minimum height=11mm},
+      x=1mm,y=1mm,
+      question/.style={diagram box,inner ysep=3pt,fill=black!6,font=\small,text width=28mm},
+      choice/.style={diagram box,inner ysep=3pt,line width=0.9pt,font=\small,text width=30mm},
+      taskclass/.style={diagram box,line width=1.2pt,fill=black!15,font=\bfseries,text width=30mm,minimum height=11mm},
       branch/.style={font=\footnotesize,fill=white,inner sep=1.5pt},
       flow/.style={diagram arrow,rounded corners=2pt},
+      down flow/.style={flow,line width=0.9pt},
     ]
-    \def\ColumnShift{52mm}
-    \def\SideGap{2.5mm}
-    \node[question=24mm] (task) at (0,0) {Typ zadania};
-    \coordinate (split) at ([yshift=-5mm]task.south);
-
-    \node[taskclass,anchor=north] (sssp) at (-\ColumnShift,-11mm) {SSSP\\{\normalfont\footnotesize jedno źródło\par}};
-    \node[taskclass,anchor=north] (spsp) at (0,-11mm) {SPSP\\{\normalfont\footnotesize para wierzchołków\par}};
-    \node[taskclass,anchor=north] (apsp) at (\ColumnShift,-11mm) {APSP\\{\normalfont\footnotesize wszystkie pary\par}};
-    \draw[flow] (task.south) -- (split) -| (sssp.north);
-    \draw[flow] (split) -- (spsp.north);
-    \draw[flow] (split) -| (apsp.north);
-
-    \node[question,below=5mm of sssp] (ssspnegative) {Czy graf ma łuki o~ujemnej wadze?};
-    \node[question,below=5mm of spsp] (spspnegative) {Czy graf ma łuki o~ujemnej wadze?};
-    \node[question,below=5mm of apsp] (apspnegative) {Czy graf ma łuki o~ujemnej wadze?};
-    \draw[flow] (sssp) -- (ssspnegative);
-    \draw[flow] (spsp) -- (spspnegative);
-    \draw[flow] (apsp) -- (apspnegative);
+    \node[question,text width=22mm] (task) at (0,-10) {Typ zadania};
+    \node[taskclass] (sssp) at (-36,0) {SSSP\\{\normalfont\footnotesize jedno źródło\par}};
+    \node[taskclass] (apsp) at (36,0) {APSP\\{\normalfont\footnotesize wszystkie pary\par}};
+    \node[taskclass] (spsp) at (0,-27) {SPSP\\{\normalfont\footnotesize para wierzchołków\par}};
+    \draw[flow] (task.west) -- (sssp.east);
+    \draw[flow] (task.east) -- (apsp.west);
+    \draw[down flow] (task.south) -- (spsp.north);
 
     % SSSP
-    \node[choice,below=6mm of ssspnegative] (dijkstra) {\textbf{Dijkstra}\\kopiec, lista};
-    \node[choice,below=4mm of dijkstra] (ssspbellman) {\textbf{Bellman-Ford}\\lista, kolejność BFS};
-    \draw[flow] (ssspnegative) -- node[branch,right] {nie} (dijkstra);
-    \draw[flow] (ssspnegative.west) -- ++(-\SideGap,0) |- node[branch,pos=0.25] {tak} (ssspbellman.west);
-    \node[diagram box,dashed,note,anchor=north] at ([yshift=-8mm]ssspbellman.south) {Macierz zamiast listy tylko przy gęstości powyżej około $2/3$, gdy pamięć grafu jest ważniejsza niż czas};
-
-    % SPSP
-    \node[question,below=6mm of spspnegative] (heuristic) {Czy jest spójna heurystyka, która ogranicza przeszukiwanie?};
-    \node[choice,below=6mm of heuristic] (astar) {\textbf{A*}\\kopiec, lista};
-    \node[choice,below=4mm of astar] (noheuristic) {\textbf{Dijkstra}\\kopiec, lista};
-    \node[choice,below=4mm of noheuristic] (spspbellman) {\textbf{Bellman-Ford}\\lista, kolejność BFS};
-    \draw[flow] (spspnegative) -- node[branch,right] {nie} (heuristic);
-    \draw[flow] (heuristic) -- node[branch,right] {tak} (astar);
-    \draw[flow] (heuristic.east) -- ++(\SideGap,0) |- node[branch,pos=0.25] {nie} (noheuristic.east);
-    \draw[flow] (spspnegative.west) -- ++(-\SideGap,0) |- node[branch,pos=0.25] {tak} (spspbellman.west);
+    \node[question] (ssspnegative) at (-36,18) {Czy graf ma łuki o~ujemnej wadze?};
+    \node[choice] (dijkstra) at (-57,42) {\textbf{Dijkstra}\\kopiec, lista};
+    \node[choice] (ssspbellman) at (-21,42) {\textbf{Bellman-Ford}\\lista};
+    \draw[flow] (sssp) -- (ssspnegative);
+    \draw[flow] ([xshift=-5mm]ssspnegative.north) -- node[branch,left] {nie} (dijkstra.south);
+    \draw[flow] ([xshift=5mm]ssspnegative.north) -- node[branch,right] {tak} (ssspbellman.south);
 
     % APSP
-    \node[question,below=6mm of apspnegative] (threshold) {Czy $|V| \ge 250$ albo gęstość nie przekracza progu?};
-    \node[choice,below=6mm of threshold] (multidijkstra) {\textbf{Wielokrotna Dijkstra}\\kopiec, lista};
-    \node[choice,below=4mm of multidijkstra] (floyd) {\textbf{Floyd-Warshall}\\macierz};
-    \draw[flow] (apspnegative) -- node[branch,right] {nie} (threshold);
-    \draw[flow] (threshold) -- node[branch,right] {tak} (multidijkstra);
-    \draw[flow] (threshold.east) -- ++(\SideGap,0) |- node[branch,pos=0.25] {nie} ([yshift=-1.5mm]floyd.east);
-    \draw[flow] (apspnegative.west) -- ++(-\SideGap,0) |- node[branch,pos=0.25] {tak} (floyd.west);
-    \node[note,anchor=north] at ([yshift=-2mm]floyd.south) {Próg gęstości: 1\% przy 25, 50\% przy 50 i~80\% przy 100 wierzchołkach};
+    \node[question] (apspnegative) at (31,16) {Czy graf ma łuki o~ujemnej wadze?};
+    \node[question] (dense) at (56,34) {Czy graf jest mały i~gęsty?};
+    \node[choice] (floyd) at (17,56) {\textbf{Floyd-Warshall}\\macierz};
+    \node[choice,text width=34mm] (multidijkstra) at (56,56) {\textbf{Wielokrotna Dijkstra}\\kopiec, lista};
+    \draw[flow] (apsp) -- (apspnegative);
+    \draw[flow] (apspnegative.north west) -- node[branch,left] {tak} (floyd.south);
+    \draw[flow] (apspnegative.north) -- node[branch,below] {nie} (dense.west);
+    \draw[flow] (dense.north west) -- node[branch,above left] {tak} ([xshift=8mm]floyd.south);
+    \draw[flow] ([xshift=4mm]dense.north) -- node[branch,right] {nie} ([xshift=10mm]multidijkstra.south);
+
+    % SPSP
+    \node[question] (spspnegative) at (0,-46) {Czy graf ma łuki o~ujemnej wadze?};
+    \node[question,text width=34mm] (heuristic) at (0,-67) {Czy jest spójna heurystyka, która ogranicza przeszukiwanie?};
+    \node[choice] (spspbellman) at (56,-43) {\textbf{Bellman-Ford}\\lista};
+    \node[choice] (astar) at (-56,-76) {\textbf{A*}\\kopiec, lista};
+    \node[choice] (noheuristic) at (56,-76) {\textbf{Dijkstra}\\kopiec, lista};
+    \draw[down flow] (spsp.south) -- (spspnegative.north);
+    \draw[flow] (spspnegative.east) -- node[branch,above] {tak} (spspbellman.west);
+    \draw[down flow] (spspnegative.south) -- node[branch,right=2mm,fill=none] {nie} (heuristic.north);
+    \draw[flow] (heuristic.west) -- node[branch,above] {tak} (astar.east);
+    \draw[flow] (heuristic.east) -- node[branch,above] {nie} (noheuristic.west);
   \end{tikzpicture}
   \caption{Schemat wyboru algorytmu.}
   \label{fig:r4-selection-tree}
 \end{figure}
 
-Przy ujemnych wagach zadanie SPSP można rozwiązać algorytmem Bellmana-Forda. Uruchamia się go dla wskazanego źródła, a~z~tablicy poprzedników odtwarza ścieżkę do celu, jeśli jest osiągalny i~algorytm nie zgłosił cyklu ujemnego. Wykorzystuje to fakt, że rozwiązanie problemu SSSP składa się w~istocie z~$|V|$ rozwiązań mniejszego problemu SPSP.
+Przy ujemnych wagach zadanie SPSP można rozwiązać algorytmem Bellmana-Forda. Uruchamia się go dla wskazanego źródła, a~z~tablicy poprzedników odtwarza ścieżkę do żądanego celu, jeśli jest osiągalny i~algorytm nie zgłosił cyklu ujemnego. Należy jednak mieć na uwadze fakt, że wynik jest wówczas nadmiarowy\footnote{Przy nieujemnych wagach SPSP można też rozwiązać algorytmem Dijkstry, kończąc wyszukiwanie po ustaleniu odległości do celu. W~eksperymencie mierzono pełną wersję SSSP.}.
 
-\section{Dijkstra}
-Dijkstra z~kopcem w~reprezentacji listowej jest właściwym wyborem dla zadania SSSP, gdy wszystkie wagi są nieujemne. Warunek ten jest konieczny, bo przy ujemnej wadze implementacja zwraca błąd \texttt{NegativeWeight}. Rozmiar i~gęstość grafu nie zmieniają tego wyboru: od 100 wierzchołków Dijkstra była najszybsza w~każdej konfiguracji, a~w~mniejszych grafach inne warianty wygrywały o~ułamki mikrosekundy.
+\medskip
+\noindent\textbf{Algorytm Dijkstry}\par\nopagebreak
+Dijkstra z~kopcem w~reprezentacji listowej to domyślny wybór dla SSSP przy nieujemnych wagach. W~badanych grafach o~co najmniej 100 wierzchołkach była najszybsza przy każdej gęstości. Wybór liniowy zamiast kopca zmniejsza zapotrzebowanie na pamięć pomocniczą, a~w~niektórych małych grafach był także szybszy.
 
-Uruchomiona dla każdego wierzchołka jest też właściwym wyborem dla zadania APSP w~grafach o~co najmniej 250 wierzchołkach oraz w~mniejszych grafach o~gęstości nie większej niż próg z~rysunku~\ref{fig:r4-selection-tree} (rozdział~\ref{chap:r4-research-answers}). Lista była szybsza od macierzy także w~grafach pełnych, ale mniej pamięci zajmuje tylko poniżej gęstości około $2/3$ (sekcja~\ref{sec:r4-representation-memory}). Macierz ma więc sens tylko w~grafach gęstszych, gdy pamięć grafu jest ważniejsza niż czas. Wybór liniowy zamiast kopca uzasadnia tylko ograniczenie pamięci pomocniczej.
+Przy nieujemnych wagach wielokrotną Dijkstrę warto wybrać do APSP w~grafach rzadkich lub dużych. W~PB2 duże grafy miały 250 lub 500 wierzchołków. Przy obu rozmiarach mediana sparowanych ilorazów czasu wskazywała na przewagę Dijkstry przy każdej badanej gęstości, choć przy 250 wierzchołkach w~grafie pełnym wynik był bliski remisu (rysunek~\ref{fig:r4-rq2-advantage-map}).
 
-\section{Bellman-Ford}
-Bellman-Ford jest właściwym wyborem dla zadań SSSP i~SPSP tylko wtedy, gdy graf ma ujemne wagi. Przy wagach nieujemnych od 100 wierzchołków był wolniejszy od Dijkstry w~każdej konfiguracji. Wykrywa osiągalny ze źródła cykl ujemny i~zwraca wtedy stosowny błąd (w~implementacji projektowej: \texttt{NegativeCycle}). Najkorzystniejszą wydajnościowo reprezentacją jest lista sąsiedztwa. W~macierzy każde przejście sprawdza wszystkie $|V|^2$ komórek, więc w~dużych grafach rzadkich była ona wielokrotnie wolniejsza. Jeśli to możliwe, łuki warto przetwarzać w~kolejności BFS, która w~kampanii PB1 skracała czas prawie we wszystkich konfiguracjach. Zmierzono to tylko przy wagach dodatnich i~bez kosztu wyznaczenia kolejności.
+W~badanych wariantach Dijkstry reprezentacja listowa była szybsza od macierzowej nawet w~grafach pełnych. Gdy w~gęstym grafie ważniejsza jest pamięć zajmowana przez wejście, warto porównać obie reprezentacje. Powyżej gęstości około $2/3$ macierz zajmuje mniej niż dolne oszacowanie pamięci listy w~tej implementacji (sekcja~\ref{sec:r4-representation-memory}).
 
-\section{A*}
+\medskip
+\noindent\textbf{Algorytm Bellmana-Forda}\par\nopagebreak
+Bellman-Ford obsługuje ujemne wagi w~SSSP i~SPSP. Wykrywa osiągalny ze źródła cykl ujemny i~zwraca wtedy stosowny błąd (w~implementacji projektowej: \texttt{NegativeCycle}). Reprezentacja listowa jest szczególnie korzystna w~grafach rzadkich: w~każdym przejściu algorytm sprawdza istniejące łuki zamiast wszystkich komórek macierzy. W~kampanii PB1 kolejność BFS skracała obliczenia w~większości konfiguracji. Pomiary wykonano na dodatnich wagach i~bez kosztu wyznaczenia kolejności.
+
+\medskip
+\noindent\textbf{Algorytm A*}\par\nopagebreak
 A* warto wybrać do zadania SPSP przy nieujemnych wagach i~spójnej heurystyce, która ogranicza liczbę rozwinięć. Dla heurystyki euklidesowej potrzebne są współrzędne, a~jej spójność zapewnia warunek $w(u,v) \ge d_E(u,v)$ dla każdego łuku. Implementacja nie sprawdza spójności. Jeśli obliczanie heurystyki w~trakcie wyszukiwania kosztuje więcej, niż oszczędza się dzięki mniejszej liczbie rozwinięć, heurystyka wydłuża czas działania. Bez użytecznej, spójnej heurystyki można zastosować Dijkstrę.
 
-W~eksperymencie H000 oznaczała heurystykę zerową, a~H100 pełną odległość euklidesową. Te skale pozwoliły ocenić, jak informacja o~celu zmienia liczbę rozwinięć i~czas tego samego algorytmu (rysunek~\ref{fig:r4-astar-heuristic}). W~reprezentacji listowej z~kopcem A* przy H100 rozwijał mniej wierzchołków niż przy H000, a~jego przewaga czasowa nad Dijkstrą rosła z~gęstością\footnote{A* kończy po wybraniu celu, a~heurystyka ogranicza liczbę rozwinięć. Oba mechanizmy zmniejszają zakres pracy względem pełnej Dijkstry. Nierówna walidacja może zawyżać zmierzoną przewagę: oba algorytmy wymagają nieujemnych wag, lecz tylko czas Dijkstry obejmuje ich sprawdzenie. Generator zapewniał dodatnie wagi, więc brak tej kontroli w~A* nie wpływał na poprawność wyników eksperymentu.}.
+W~eksperymencie H000 oznaczała heurystykę zerową, a~H100 pełną odległość euklidesową. Przy 500 wierzchołkach A* z~H100 rozwijał mniej wierzchołków niż z~H000 (rysunek~\ref{fig:r4-astar-heuristic}). Przy tym rozmiarze przewaga czasowa A* z~H100 nad pełną Dijkstrą rosła z~gęstością, gdy oba algorytmy używały kopca i~reprezentacji listowej\footnote{Obie implementacje powinny sprawdzać, czy wagi są nieujemne. Robiła to tylko Dijkstra, więc tylko jej zmierzony czas obejmował koszt tej kontroli. Brak sprawdzania wag w~A* zauważono podczas analizy wyników. Generator zapewniał dodatnie wagi, więc różnica dotyczy porównania czasów. Przy takiej samej kontroli wag A* nadal może być szybszy od pełnej Dijkstry, jeśli wcześniejsze zakończenie i~mniejsza liczba rozwinięć oszczędzają więcej czasu, niż kosztuje obliczanie heurystyki.}.
 
-\section{Floyd-Warshall}
-Floyd-Warshall jest właściwym wyborem dla zadania APSP w~dwóch przypadkach. Pierwszy to graf z~ujemnymi wagami. Wielokrotna Dijkstra wtedy nie działa, a~Floyd-Warshall wykrywa każdy cykl ujemny po ujemnej wartości na przekątnej macierzy odległości. Drugi to graf o~mniej niż 250 wierzchołkach i~gęstości powyżej progu z~rysunku~\ref{fig:r4-selection-tree}. Przy 25 wierzchołkach jego przewaga wynosiła jednak najwyżej kilka mikrosekund. W~projekcie działa na macierzy sąsiedztwa, która przy gęstości powyżej około $2/3$ zajmuje mniej pamięci niż lista.
+\medskip
+\noindent\textbf{Algorytm Floyda-Warshalla}\par\nopagebreak
+Floyd-Warshall obsługuje APSP przy ujemnych wagach. Jeśli wykryje cykl ujemny na przekątnej macierzy odległości, zwraca błąd. Przy wagach nieujemnych warto go rozważyć w~małych, gęstych grafach. W~kampanii PB2 wygrywał w~części konfiguracji o~25, 50 lub~100 wierzchołkach; im większy graf, tym większej gęstości wymagała ta przewaga. Przy 25 wierzchołkach oszczędność wynosiła najwyżej kilka mikrosekund. W~przypadkach bliskich remisu czas daje słabą podstawę do wyboru (rysunek~\ref{fig:r4-rq2-advantage-map}).
 
 \reportchapter{Ograniczenia eksperymentu}
 % Wymaganie: ograniczenia eksperymentu. Z ustaleń Raportów 2 i 3:
