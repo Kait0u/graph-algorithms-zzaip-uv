@@ -693,7 +693,22 @@ Floyd-Warshall obsługuje APSP przy ujemnych wagach. Jeśli wykryje cykl ujemny 
 
 \textbf{Zakres zestawień i~niepewność oszacowań.} Pełne zestawienie statystyk z~planu Raportu~1 dla wszystkich kombinacji wariantu, miary i~konfiguracji liczyłoby dziesiątki tysięcy wartości. Dlatego w~zestawieniach ostatecznie skupiono się na medianach, a~kwartyle podano w~wybranych porównaniach. Nie wyznaczono zapowiedzianych w~Raporcie~1 przedziałów ufności dla średniej. Wykładniki względem rozmiaru dopasowano do trzech punktów (100, 250 i~500 wierzchołków), więc opisują tempo wzrostu w~badanym zakresie. Nie stanowią podstawy do przewidywania czasu dla znacznie większych grafów. Liczniki logiczne nie obejmują operacji wewnątrz iteratorów ani kopca. Po zaobserwowaniu, że Dijkstra i~Bellman-Ford w~reprezentacji macierzowej działały dłużej przy gęstości 50\% niż w~grafie pełnym, rozważono błędne przewidywanie skoków jako możliwą przyczynę (sekcja~\ref{sec:r4-theory-density}). Jednakże hipotezy tej nie zweryfikowano.
 
-\reportchapter{Wnioski końcowe}
-\PlaceholderNote
+\reportchapter{Wnioski końcowe} % podsumowanie
+W~pracy porównano czas działania i~zapotrzebowanie na pamięć czterech algorytmów najkrótszych ścieżek. Wybór algorytmu zależy od zakresu zadania, znaku wag i~dostępności użytecznej heurystyki. Rozmiar i~gęstość grafu wpływają na opłacalność poszczególnych wariantów. Na przykład w~grafach rzadkich lista sąsiedztwa pozwala przeglądać tylko istniejące łuki, a~w~grafach gęstych macierz może zajmować mniej pamięci niż lista.
+
+Oprócz głównych pomiarów wydajności przeprowadzono dwa dodatkowe eksperymenty, aby odpowiedzieć na pytania badawcze postawione przez autora. PB1 pokazało, że dobór kolejności łuków może przyspieszyć algorytm Bellmana-Forda. Przy kolejności BFS algorytm zwykle potrzebował mniej przejść po łukach, co skracało obliczenia. Pomiar nie obejmował przygotowania kolejności. PB2 pokazało, że zadanie APSP można niekiedy rozwiązać szybciej, uruchamiając algorytm dla SSSP osobno z~każdego źródła. W~badanych grafach rzadkich wielokrotna Dijkstra była szybsza od Floyda-Warshalla, a~w~małych grafach gęstych przewagę mógł mieć Floyd-Warshall.
+
+\section{Kierunki dalszego rozwoju}
+\begin{itemize}
+  \item \textbf{Walidacja wag.} Dodać sprawdzanie nieujemności wag w~A* i~porównać jego czas z~Dijkstrą dla tej samej pary wierzchołków, przy takim samym zakresie kontroli wag.
+  \item \textbf{Liczniki procesora.} Liczniki pozwoliłyby zbadać, czy przy pośredniej gęstości grafu procesor częściej błędnie przewiduje skoki i~czy ma to związek z~dłuższym czasem wariantów macierzowych.
+  \item \textbf{Wielowątkowa Dijkstra dla APSP.} Uruchamiać Dijkstrę równolegle dla różnych źródeł. Wywołania są niezależne, bo każde wyznacza osobny wiersz wyniku.
+  \item \textbf{Wizualizacja przebiegu.} Pokazać działanie algorytmu krok po kroku, zaznaczając na grafie kolejność rozwijania wierzchołków i~zmiany odległości.
+\end{itemize}
+
+\section{Czego nauczył się autor}
+Samodzielna implementacja pomogła autorowi lepiej zrozumieć, jak algorytmy najkrótszych ścieżek dochodzą do wyniku i~skąd biorą się różnice w~ich działaniu. Porównując warianty, autor miał możliwość zaobserwować, jak te same odległości można wyznaczyć różnym nakładem pracy. Zrozumiał również, że sposób przechowywania grafu wpływa na koszt przeglądania sąsiadów, a~w~algorytmie Bellmana-Forda sama kolejność łuków może zmienić liczbę potrzebnych przejść. Miał okazję także utwierdzić się w~przekonaniu, że często właściwym podejściem do~rozwiązania złożonego problemu jest rozbicie go na szereg mniejszych (np. zastąpienie jednego zadania APSP serią zadań SSSP, po jednym dla każdego źródła).
+
+Autor miał ponadto okazję do zdobycia doświaczenia w~programowaniu w~języku Rust, realizując większy projekt. Język ten podoba się autorowi, a także zyskuje znaczenie na rynku pracy. Z~powyższych powodów, autor planuje dalszą jego naukę.
 
 \end{document}
