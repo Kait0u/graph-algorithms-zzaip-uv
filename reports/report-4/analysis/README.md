@@ -140,10 +140,15 @@ pliki PDF w `reports/report-4/figures/`:
 Mapa reprezentacji przedstawia **iloraz dwóch median** czasu, macierz/lista, dla kohorty
 `all` z `reports/report-3/data/aggregates.csv`. To inna statystyka
 niż **mediana 200 ilorazów sparowanych** użyta dla PB1 i PB2. Kolor
-na mapie ma wspólną skalę logarytmiczną dla pięciu par, nasyconą
+na mapie ma wspólną skalę logarytmiczną dla dziewięciu par, nasyconą
 przy czterokrotnej przewadze. Tekst w komórce podaje rzeczywisty iloraz
 zaokrąglony tylko do prezentacji. Wykresy nie łączą w ranking algorytmów
 rozwiązujących różne zadania SPSP, SSSP i APSP.
+
+Macierz pamięci reprezentacji obejmuje wszystkie 30 konfiguracji. Komórki podają
+liczbę łuków, koszt bufora macierzy `16|V|^2` B i dolne oszacowanie kosztu
+buforów listy `24|V| + 24|E|` B w MB. Kolor odpowiada ilorazowi dolnego
+oszacowania listy do kosztu macierzy. Są to obliczenia analityczne, nie pomiary.
 
 Opcjonalny podgląd PNG można zapisać poza repozytorium:
 
