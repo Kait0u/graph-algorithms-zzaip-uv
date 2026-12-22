@@ -237,6 +237,7 @@ SUMMARY_TITLE_FONT: Final = 7.2
 SUMMARY_SMALL_FONT: Final = 5.7
 SUMMARY_LONG_LABEL_LENGTH: Final = 6
 REPRESENTATION_COLOR_SATURATION: Final = 2.0  # log2(4)
+APSP_COLOR_SATURATION: Final = 1.0  # log2(2)
 REPRESENTATION_COLORS: Final = LinearSegmentedColormap.from_list(
     "representation", ("#28649A", "#FFFFFF", "#B65018"),
 )
@@ -662,6 +663,85 @@ def plot_representation_memory_map(previews: Path | None) -> None:
     )
     figure.tight_layout()
     save_figure(figure, "results-representation-memory-map", previews)
+
+
+@dataclass(frozen=True)
+class PairedTiming:
+    """Paired PB2 timing ratio Dijkstra/Floyd-Warshall for one configuration."""
+
+    median: float
+    lower_quartile: float
+    upper_quartile: float
+    dijkstra_wins: int
+
+
+def read_apsp_paired_timings() -> dict[tuple[int, float], PairedTiming]:
+    """Index the PB2 paired timing summaries by graph size and density."""
+    result: dict[tuple[int, float], PairedTiming] = {}
+    for row in read_csv(DATA_DIRECTORY / "paired-comparisons.csv"):
+        if row["suite"] != "rq2" or row["metric"] != "time_ns":
+            continue
+        if row["numerator_variant"] != DIJKSTRA or row["denominator_variant"] != FLOYD_WARSHALL:
+            continue
+        if int(row["instance_count"]) != SAMPLE_SIZE:
+            raise ValueError("A PB2 comparison does not cover all 200 instances")
+        result[(int(row["vertex_count"]), float(row["density"]))] = PairedTiming(
+            float(row["median_ratio"]), float(row["lower_quartile"]),
+            float(row["upper_quartile"]), int(row["numerator_wins"]),
+        )
+    return result
+
+
+def plot_apsp_advantage_map(previews: Path | None) -> None:
+    """Map where repeated Dijkstra or Floyd-Warshall was faster in all PB2 configurations."""
+    timings = read_apsp_paired_timings()
+    normalization = TwoSlopeNorm(
+        vmin=-APSP_COLOR_SATURATION, vcenter=0.0, vmax=APSP_COLOR_SATURATION,
+    )
+    log_ratios = [
+        [math.log2(timings[(vertex_count, density)].median) for density in DENSITIES_RQ2]
+        for vertex_count in VERTEX_COUNTS
+    ]
+    figure, axis = plt.subplots(figsize=(7.4, 3.2))
+    image = axis.imshow(
+        log_ratios, cmap=REPRESENTATION_COLORS, norm=normalization, aspect="auto",
+    )
+    axis.set_xticks(
+        range(len(DENSITIES_RQ2)), [percent_tick(density, 0) for density in DENSITIES_RQ2],
+    )
+    axis.set_yticks(range(len(VERTEX_COUNTS)), [str(count) for count in VERTEX_COUNTS])
+    axis.set_xticks([index - 0.5 for index in range(1, len(DENSITIES_RQ2))], minor=True)
+    axis.set_yticks([index - 0.5 for index in range(1, len(VERTEX_COUNTS))], minor=True)
+    axis.grid(which="minor", color="white", linewidth=1)
+    axis.tick_params(which="minor", length=0)
+    axis.set_xlabel("Gęstość [%]")
+    axis.set_ylabel("Liczba wierzchołków")
+    for row_index, vertex_count in enumerate(VERTEX_COUNTS):
+        for column_index, density in enumerate(DENSITIES_RQ2):
+            timing = timings[(vertex_count, density)]
+            axis.text(
+                column_index, row_index,
+                f"{timing.median:.2f}".replace(".", ",")
+                + f"\n{timing.dijkstra_wins}/{SAMPLE_SIZE}",
+                ha="center", va="center", fontsize=6.4, linespacing=1.4,
+                color="white" if abs(log_ratios[row_index][column_index]) > 0.7
+                else "#202020",
+            )
+            if timing.lower_quartile < 1.0 < timing.upper_quartile:
+                axis.add_patch(plt.Rectangle(
+                    (column_index - 0.46, row_index - 0.44), 0.92, 0.88,
+                    fill=False, edgecolor="#202020", linewidth=1.3,
+                ))
+    colorbar = figure.colorbar(
+        image, ax=axis, orientation="horizontal", extend="both", pad=0.2, aspect=40,
+    )
+    colorbar.set_ticks([-1.0, 0.0, 1.0], labels=["0,5", "1", "2"])
+    colorbar.set_label(
+        "Mediana sparowanego ilorazu czasu Dijkstra / Floyd-Warshall\n"
+        "< 1: szybsza Dijkstra, > 1: szybszy Floyd-Warshall; "
+        "obwódka: kwartyle obejmują 1"
+    )
+    save_figure(figure, "results-rq2-advantage-map", previews)
 
 
 def plot_apsp_ratios(
@@ -1167,6 +1247,7 @@ def main() -> None:
     time_ratios = read_time_ratios()
     plot_arc_orders(aggregates, time_ratios, read_iteration_outcomes(), arguments.previews)
     plot_apsp_ratios(time_ratios, arguments.previews)
+    plot_apsp_advantage_map(arguments.previews)
     plot_apsp_absolute_times(aggregates, arguments.previews)
     plot_representation_map(read_report_three_times(), arguments.previews)
     plot_representation_memory_map(arguments.previews)
