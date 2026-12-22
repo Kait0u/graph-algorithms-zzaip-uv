@@ -230,7 +230,7 @@ W~kolejności odniesienia mediana liczby przejść wynosiła od 1 do 8 i~była n
   \label{fig:r4-rq1-iterations}
 \end{figure}
 
-Kolejność BFS była jedyną, która systematycznie zmniejszała liczbę przejść. Na 6000 grafów potrzebowała mniej przejść niż kolejność odniesienia na 4309, tyle samo na 1690 i~więcej tylko na jednym (rysunek~\ref{fig:r4-rq1-iteration-balance}). Tabela~\ref{tab:r4-rq1-bfs-pass-ratio} pokazuje, o~ile mniej. Mediana sparowanego ilorazu liczby przejść wynosiła zwykle od $0{,}60$ do $0{,}80$, czyli kolejność BFS potrzebowała od 20 do 40\% przejść mniej. Najmniejszy iloraz, $0{,}50$, wystąpił przy 50 wierzchołkach i~gęstości 5\% oraz przy 250 wierzchołkach i~gęstości 1\%. Mediana równa 1 wystąpiła tylko przy gęstości 1\% w~grafach do 100 wierzchołków, gdzie kolejność odniesienia kończyła po jednym lub dwóch przejściach, oraz przy 25 wierzchołkach i~gęstości 100\%.
+Kolejność BFS była jedyną, która systematycznie zmniejszała liczbę przejść. Spośród 6000 uruchomień potrzebowała mniej przejść niż kolejność odniesienia w~4309, tyle samo w~1690 i~więcej tylko w~jednym (rysunek~\ref{fig:r4-rq1-iteration-balance}). Tabela~\ref{tab:r4-rq1-bfs-pass-ratio} pokazuje, o~ile mniej. Mediana sparowanego ilorazu liczby przejść wynosiła zwykle od $0{,}60$ do $0{,}80$, czyli kolejność BFS potrzebowała od 20 do 40\% przejść mniej. Najmniejszy iloraz, $0{,}50$, wystąpił przy 50 wierzchołkach i~gęstości 5\% oraz przy 250 wierzchołkach i~gęstości 1\%. Mediana równa 1 wystąpiła tylko przy gęstości 1\% w~grafach do 100 wierzchołków, gdzie kolejność odniesienia kończyła po jednym lub dwóch przejściach, oraz przy 25 wierzchołkach i~gęstości 100\%.
 
 \begin{figure}[htbp]
   \centering
@@ -551,7 +551,7 @@ W~grafie pełnym $|E|=|V|(|V|-1)$, więc ograniczenie dolne dla listy wynosi $24
 % Wymaganie: odpowiedzi na pytania badawcze z Raportu 1.
 
 \section{PB1: Bellman-Ford i kolejność przetwarzania łuków}
-Odpowiedź na PB1 jest twierdząca. Kolejność przetwarzania łuków wpływa na szybkość zbieżności algorytmu Bellmana-Forda, ale tylko jedna z~ośmiu badanych kolejności przyspieszała ją systematycznie. Kolejność BFS zmniejszyła liczbę przejść względem kolejności odniesienia w~4309 z~6000 uruchomień (po 200 grafów w~każdej z~30 konfiguracji) i~tylko w~jednym dała wynik gorszy (sekcja~\ref{sec:r4-results-rq1}). Pozostałe kolejności albo nie różniły się od kolejności odniesienia, albo częściej spowalniały zbieżność. Szybsza zbieżność skróciła czas: kolejność BFS była szybsza od kolejności odniesienia w~27 z~30 konfiguracji.
+Odpowiedź na PB1 jest twierdząca. Kolejność przetwarzania łuków wpływa na szybkość zbieżności algorytmu Bellmana-Forda, ale tylko jedna z~ośmiu badanych kolejności przyspieszała ją systematycznie. Kolejność BFS zmniejszyła liczbę przejść względem kolejności odniesienia w~4309 z~6000 uruchomień (po 200 grafów w~każdej z~30 konfiguracji) i~tylko w~jednym dała wynik gorszy (sekcja~\ref{sec:r4-results-rq1}). Szybsza zbieżność skróciła czas: kolejność BFS była szybsza od kolejności odniesienia w~27 z~30 konfiguracji.
 
 Raport~1 uzasadniał to pytanie tym, że poprawiona odległość jest widoczna jeszcze w~tym samym przejściu i~może wpłynąć na sprawdzenie kolejnych łuków. Kolejność BFS wykorzystuje ten mechanizm wprost. Łuki wychodzące z~wierzchołków położonych bliżej źródła, licząc liczbę łuków, są sprawdzane wcześniej. Gdy przychodzi kolej na łuk wychodzący z~danego wierzchołka, jego odległość została już w~tym samym przejściu poprawiona przez łuki z~poprzedniej warstwy. Dlatego już pierwsze przejście nadaje skończoną odległość każdemu wierzchołkowi osiągalnemu ze źródła. Kolejne przejścia są potrzebne tylko tam, gdzie najkrótsza ścieżka według wag składa się z~większej liczby łuków niż ścieżka o~najmniejszej liczbie łuków. W~pozostałych kolejnościach poprawiona odległość przesuwa się w~jednym przejściu wzdłuż ścieżki tylko tak daleko, jak daleko kolejność łuków przypadkiem zgadza się z~kierunkiem tej ścieżki. Zgodnie z~tym największy zysk wystąpił w~dużych grafach rzadkich, w~których kolejność odniesienia potrzebowała najwięcej przejść.
 
@@ -562,7 +562,7 @@ Pozostałe kolejności nie przyspieszały zbieżności (tabela~\ref{tab:r4-rq1-o
   \footnotesize
   \begin{tabular}{@{}lrrrcc@{}}
     \toprule
-    & \multicolumn{3}{c}{Przejścia, liczba grafów} & Aktualizacje & Czas \\
+    & \multicolumn{3}{c}{Przejścia, liczba uruchomień} & Aktualizacje & Czas \\
     \cmidrule(lr){2-4}
     Kolejność & mniej & tyle samo & więcej & iloraz median & mediana ilorazu \\
     \midrule
