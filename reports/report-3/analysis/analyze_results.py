@@ -3,11 +3,9 @@
 import argparse
 import csv
 import hashlib
-import io
 import json
 import platform
 import statistics
-import tarfile
 from collections import defaultdict
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -404,11 +402,6 @@ def plot_heuristics(
     save_figure(figure, "results-astar-heuristic", preview_directory)
 
 
-def polish_number(value: float, decimals: int) -> str:
-    """Format a fixed-point value with a Polish decimal separator."""
-    return f"{value:.{decimals}f}".replace(".", "{,}")
-
-
 def compact_number(value: float, decimals: int) -> str:
     """Keep display precision and separate thousands without unnecessary trailing zeroes."""
     formatted = f"{value:.{decimals}f}"
@@ -605,156 +598,6 @@ def write_excerpt_tables(
     )
 
 
-def write_repetition_diagnostics(
-    current_manifest: Path,
-    reference_manifest: Path | None,
-    preview_directory: Path,
-) -> None:
-    """Retain every configuration's repetition medians and illustrate sparse list runs."""
-    records: list[dict[str, str | int | float]] = []
-    selected = ("DIJK-LST-HEAP", "BF-LST", "AST-LST-HEAP-H100")
-    figure, axes = plt.subplots(1, len(selected), figsize=(6.1, 2.9), layout="constrained")
-    titles = ("Dijkstra, lista/kopiec", "BF, lista", "A*, lista/kopiec H100")
-    manifests = [("current", current_manifest)]
-    if reference_manifest is not None:
-        manifests.append(("reference", reference_manifest))
-    for cohort, manifest_path in manifests:
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        warmups = int(manifest.get("warmups_per_series", 0))
-        directory = Path(manifest["programs"]["performance"]["directory"])
-        if not directory.exists():
-            directory = REPOSITORY / "project" / "results" / directory.name
-        for metadata_path in sorted(directory.glob("scenario_*/*/metadata.csv")):
-            metadata = csv_rows(metadata_path)[0]
-            n = int(metadata["vertex_count"])
-            density = float(metadata["density"])
-            repetitions = int(metadata["repetition_count"])
-            grouped: dict[tuple[str, int], list[int]] = defaultdict(list)
-            for row in csv_rows(metadata_path.parent / "measurements.csv"):
-                grouped[(row["algorithm_id"], int(row["repetition"]))].append(int(row["value"]))
-            for variant in VARIANTS:
-                values: list[float] = []
-                for repetition in range(1, repetitions + 1):
-                    times = grouped[(variant, repetition)]
-                    assert len(times) == SAMPLE_SIZE
-                    median = float(statistics.median(times))
-                    values.append(median / 1_000)
-                    records.append({
-                        "campaign": cohort, "vertex_count": n, "density": density,
-                        "algorithm_id": variant, "repetition": repetition,
-                        "warmups_per_series": warmups, "count": len(times),
-                        "median_ns": median,
-                    })
-                if n == 500 and density == 0.01 and variant in selected:
-                    axis = axes[selected.index(variant)]
-                    axis.plot(
-                        range(1, repetitions + 1), values,
-                        color=COLORS[0 if cohort == "current" else 1],
-                        marker="o", markersize=4, linewidth=1.5,
-                        label=f"{warmups} rozgrz.",
-                    )
-    for axis, title in zip(axes, titles, strict=True):
-        axis.set_title(title, fontsize=9)
-        axis.set_xlabel("Numer pomiaru")
-        axis.set_xticks(range(1, 6))
-        axis.set_ylabel("Mediana czasu [µs]")
-        axis.set_ylim(bottom=0)
-        axis.grid(color="#D5DADF", linewidth=0.5)
-        axis.spines[["top", "right"]].set_visible(False)
-        axis.legend(fontsize=7.5)
-    with (REPORT / "data" / "timing-repetitions.csv").open("w", newline="", encoding="utf-8") as output:
-        writer = csv.DictWriter(output, fieldnames=list(records[0]))
-        writer.writeheader()
-        writer.writerows(records)
-    save_figure(figure, "results-timing-repetitions", preview_directory)
-
-
-def write_hardware_diagnostics(archive_path: Path | None) -> None:
-    """Reaggregate both frozen hardware research runs without mixing them into campaigns."""
-    events = ("elapsed_ns", "cycles", "instructions", "branches", "branch_misses")
-    output: dict[str, object] = {"performed": archive_path is not None}
-    lines: list[str] = []
-    if archive_path is not None:
-        summaries: list[dict[str, str | int | float]] = []
-        with tarfile.open(archive_path, "r:gz") as archive:
-            for name in ("hardware.csv", "hardware-repeat.csv"):
-                grouped: dict[tuple[float, str, str], list[dict[str, str]]] = defaultdict(list)
-                source = archive.extractfile(f"results/anomalies/{name}")
-                assert source is not None
-                with io.TextIOWrapper(source, encoding="utf-8", newline="") as text:
-                    for row in csv.DictReader(text):
-                        assert int(row["running_ns"]) > 0
-                        assert int(row["running_ns"]) / int(row["enabled_ns"]) > 0.999
-                        grouped[(float(row["density"]), row["kernel"], row["stage"])].append(row)
-                assert len(grouped) == len(DENSITIES) * 8 * 7
-                for (density, kernel, stage), rows in sorted(grouped.items()):
-                    assert len(rows) == 20
-                    assert {int(row["problem_id"]) for row in rows} == set(range(20))
-                    summary: dict[str, str | int | float] = {
-                        "run": name, "vertex_count": 500, "density": density,
-                        "kernel": kernel, "stage": stage, "problem_count": len(rows),
-                    }
-                    for event in events:
-                        summary[event] = float(statistics.median(
-                            int(row[event]) / int(row["invocations"]) for row in rows
-                        ))
-                    summaries.append(summary)
-        output.update({
-            "archive": str(archive_path),
-            "archive_sha256": file_hash(archive_path),
-            "counter_scope": "Calling thread, user space only; >99.9% running/enabled.",
-            "statistics": "Median over 20 problems of per-invocation values within each problem.",
-            "summaries": summaries,
-        })
-        primary = {
-            (row["density"], row["kernel"], row["stage"]): row
-            for row in summaries if row["run"] == "hardware.csv"
-        }
-        for label, caption, heading, selections in (
-            (
-                "density-peak",
-                "Diagnostyka sprzętowa dla 500 wierzchołków: mediany z~20 grafów, po~10 wykonań w~partii.",
-                r"Wariant & Gęstość & Czas [$\mu$s] & Instrukcje & Błędne predykcje \\",
-                [
-                    (density, kernel, "batch", f"{density * 100:g}" + r"\%")
-                    for kernel in ("DIJK-MAT-HEAP", "BF-MAT", "SCAN-MAT")
-                    for density in (0.5, 1.0)
-                ],
-            ),
-            (
-                "early-runs",
-                "Diagnostyka kolejnych pomiarów po~jednej rozgrzewce: 500 wierzchołków, gęstość 1\\%, 20 grafów.",
-                r"Wariant & Pomiar & Czas [$\mu$s] & Instrukcje & Błędne predykcje \\",
-                [
-                    (0.01, kernel, f"rep_{repetition}", str(repetition))
-                    for kernel in ("DIJK-LST-HEAP", "BF-LST") for repetition in (1, 5)
-                ],
-            ),
-        ):
-            lines.extend((
-                r"\begin{table}[H]\centering",
-                r"\caption{" + caption + r"}\label{tab:diagnostics-" + label + "}",
-                r"\begingroup\footnotesize\setlength{\tabcolsep}{4pt}",
-                r"\begin{tabular}{lrrrr}\toprule", heading, r"\midrule",
-            ))
-            for density, kernel, stage, condition in selections:
-                row = primary[(density, kernel, stage)]
-                values = [
-                    condition,
-                    polish_number(float(row["elapsed_ns"]) / 1_000, 2),
-                    polish_number(float(row["instructions"]), 0),
-                    polish_number(float(row["branch_misses"]), 1),
-                ]
-                lines.append(r"\texttt{" + kernel + "} & " + " & ".join(values) + r" \\")
-            lines.extend((r"\bottomrule\end{tabular}\endgroup", r"\end{table}", ""))
-    (REPORT / "data" / "hardware-diagnostics.json").write_text(
-        json.dumps(output, indent=2) + "\n", encoding="utf-8"
-    )
-    (REPORT / "data" / "hardware-diagnostics-tables.tex").write_text(
-        "\n".join(lines) + "\n", encoding="utf-8"
-    )
-
-
 def write_observations(
     index: dict[tuple[str, int, float, str, str, str], Aggregate],
 ) -> None:
@@ -853,9 +696,7 @@ def write_artifact_checksums() -> None:
         REPORT / "main.tex",
         *(REPORT / "data" / name for name in (
             "aggregates.csv", "validation.json", "analysis-environment.json",
-            "observations.json", "procedure-comparison.json",
-            "full-results-tables.tex", "table-coverage.json", "timing-repetitions.csv",
-            "hardware-diagnostics.json", "hardware-diagnostics-tables.tex",
+            "observations.json", "full-results-tables.tex", "table-coverage.json",
             "summary-time-table.tex", "floyd-time-table.tex", "selected-counters-table.tex",
         )),
         *sorted((REPORT / "figures").glob("results-*.pdf")),
@@ -869,117 +710,11 @@ def write_artifact_checksums() -> None:
     )
 
 
-def timing_stability(manifest_path: Path) -> dict[tuple[int, float, str], dict[str, float | int | None]]:
-    """Summarize within-instance timing spread without removing any measurement."""
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    directory = Path(manifest["programs"]["performance"]["directory"])
-    if not directory.exists():
-        directory = REPOSITORY / "project" / "results" / directory.name
-    result: dict[tuple[int, float, str], dict[str, float | int | None]] = {}
-    for metadata_file in sorted(directory.glob("scenario_*/*/metadata.csv")):
-        metadata = csv_rows(metadata_file)[0]
-        n = int(metadata["vertex_count"])
-        density = float(metadata["density"])
-        grouped: dict[tuple[str, int], dict[int, int]] = defaultdict(dict)
-        for row in csv_rows(metadata_file.parent / "measurements.csv"):
-            grouped[(row["algorithm_id"], int(row["problem_id"]))][int(row["repetition"])] = int(row["value"])
-        for variant in VARIANTS:
-            first_last: list[float] = []
-            spreads: list[float] = []
-            zero_count = 0
-            for problem_id in range(SAMPLE_SIZE):
-                times = grouped[(variant, problem_id)]
-                if min(times.values()) <= 0:
-                    zero_count += 1
-                    continue
-                first_last.append(times[min(times)] / times[max(times)])
-                spreads.append(max(times.values()) / min(times.values()))
-            result[(n, density, variant)] = {
-                "repetitions": int(metadata["repetition_count"]),
-                "median_first_over_last": float(statistics.median(first_last)) if first_last else None,
-                "median_max_over_min": float(statistics.median(spreads)) if spreads else None,
-                "zero_duration_instances": zero_count,
-            }
-    return result
-
-
-def compare_reference(
-    index: dict[tuple[str, int, float, str, str, str], Aggregate],
-    current_manifest: Path,
-    reference_manifest: Path | None,
-) -> None:
-    """Compare procedure versions while retaining all original campaign files."""
-    if reference_manifest is None:
-        output: dict[str, object] = {"comparison_performed": False}
-    else:
-        reference_aggregates, reference_validation = read_campaigns(reference_manifest)
-        reference_index = aggregate_index(reference_aggregates)
-        differences: list[dict[str, object]] = []
-        compared = 0
-        for key, row in index.items():
-            if row.campaign not in ("logic", "memory"):
-                continue
-            previous = reference_index[key]
-            compared += 1
-            if (
-                row.median, row.minimum, row.maximum, row.count
-            ) != (
-                previous.median, previous.minimum, previous.maximum, previous.count
-            ):
-                differences.append({"previous": asdict(previous), "current": asdict(row)})
-        previous_stability = timing_stability(reference_manifest)
-        current_stability = timing_stability(current_manifest)
-        timing_comparison = [
-            {
-                "vertex_count": n,
-                "density": density,
-                "algorithm_id": variant,
-                "previous": previous_stability[(n, density, variant)],
-                "current": values,
-            }
-            for (n, density, variant), values in current_stability.items()
-        ]
-        output = {
-            "comparison_performed": True,
-            "reference_manifest": str(reference_manifest),
-            "reference_manifest_sha256": file_hash(reference_manifest),
-            "reference_source_commit": reference_validation["source_commit"],
-            "logic_memory_aggregates_compared": compared,
-            "logic_memory_aggregate_differences": differences,
-            "expected_floyd_operation_differences": sum(
-                item["current"]["campaign"] == "logic"
-                and item["current"]["algorithm_id"] == "FW-MAT"
-                and item["current"]["metric"] in ("comparison_count", "datastructure_op_count")
-                for item in differences
-            ),
-            "other_logic_memory_differences": [
-                item for item in differences
-                if not (
-                    item["current"]["campaign"] == "logic"
-                    and item["current"]["algorithm_id"] == "FW-MAT"
-                    and item["current"]["metric"] in ("comparison_count", "datastructure_op_count")
-                )
-            ],
-            "timing_stability": timing_comparison,
-            "interpretation": (
-                "First/last and max/min ratios are per-instance ratios summarized "
-                "by a median over 200 instances. Timing campaigns may differ in warm-up, "
-                "repetition count and execution time; differences are not attributed "
-                "exclusively to warm-up."
-            ),
-        }
-    (REPORT / "data" / "procedure-comparison.json").write_text(
-        json.dumps(output, indent=2) + "\n", encoding="utf-8"
-    )
-
-
 def main() -> None:
     """Create validated data products and figures without building the report PDF."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--previews", type=Path, required=True)
-    parser.add_argument("--reference-manifest", type=Path)
-    parser.add_argument("--diagnostics-archive", type=Path)
     arguments = parser.parse_args()
     (REPORT / "data").mkdir(exist_ok=True)
     arguments.previews.mkdir(parents=True, exist_ok=True)
@@ -999,26 +734,10 @@ def main() -> None:
         "campaign_manifest_sha256": file_hash(arguments.manifest),
         "source_commit": validation["source_commit"],
         "source_patch_sha256": validation["source_patch_sha256"],
-        "reference_manifest_sha256": (
-            file_hash(arguments.reference_manifest)
-            if arguments.reference_manifest is not None else None
-        ),
-        "diagnostics_archive_sha256": (
-            file_hash(arguments.diagnostics_archive)
-            if arguments.diagnostics_archive is not None else None
-        ),
         "command": (
             "uv run --no-project --offline --python /usr/bin/python3 "
             "reports/report-3/analysis/analyze_results.py "
             f"--manifest {arguments.manifest} --previews {arguments.previews}"
-            + (
-                f" --reference-manifest {arguments.reference_manifest}"
-                if arguments.reference_manifest is not None else ""
-            )
-            + (
-                f" --diagnostics-archive {arguments.diagnostics_archive}"
-                if arguments.diagnostics_archive is not None else ""
-            )
         ),
     }
     (REPORT / "data" / "analysis-environment.json").write_text(
@@ -1037,15 +756,10 @@ def main() -> None:
     plot_size(index, "memory", arguments.previews)
     write_full_tables(index)
     write_excerpt_tables(index)
-    write_repetition_diagnostics(
-        arguments.manifest, arguments.reference_manifest, arguments.previews,
-    )
-    write_hardware_diagnostics(arguments.diagnostics_archive)
     write_observations(index)
-    compare_reference(index, arguments.manifest, arguments.reference_manifest)
     write_artifact_checksums()
     print(json.dumps(validation, indent=2))
-    print(f"Saved {len(aggregates)} aggregate records, complete tables and five vector figures.")
+    print(f"Saved {len(aggregates)} aggregate records, complete tables and four vector figures.")
 
 
 if __name__ == "__main__":
