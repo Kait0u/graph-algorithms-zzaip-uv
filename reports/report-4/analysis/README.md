@@ -108,14 +108,13 @@ pliki PDF w `reports/report-4/figures/`:
   SRC, pominięto na rysunkach bilansu i aktualizacji,
 - `results-rq2-time-ratio.pdf`: mediana sparowanych ilorazów czasu
   wielokrotnej Dijkstry i Floyda-Warshalla dla pięciu rozmiarów
-  i jedenastu gęstości,
+  i jedenastu gęstości oraz mediany bezwzględnych czasów obu
+  algorytmów przy 500 wierzchołkach,
 - `results-rq2-advantage-map.pdf`: mapa 55 konfiguracji PB2 z medianą
   sparowanego ilorazu czasu Dijkstra/Floyd-Warshall i liczbą grafów,
   na których szybsza była Dijkstra. Obwódka oznacza konfiguracje,
   w których Dijkstra była szybsza na 51–149 z 200 grafów, co jest
   równoważne temu, że kwartyle ilorazu obejmują 1,
-- `results-rq2-selected-times.pdf`: mediany bezwzględnych czasów obu
-  algorytmów przy 100 i 500 wierzchołkach,
 - `results-representation-map.pdf`: mapa pięciu par macierz/lista
   z osobnej kampanii Raportu 3, przy pięciu rozmiarach i sześciu
   gęstościach,
