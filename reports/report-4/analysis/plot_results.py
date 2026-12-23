@@ -66,9 +66,11 @@ SIZE_STYLES: Final = (
     LineStyle("500", "#000000", "X", "-"),
 )
 ALGORITHM_STYLES: Final = {
-    DIJKSTRA: LineStyle("wielokrotna Dijkstra, lista sąsiedztwa, wybór kopcowy", "#0072B2", "o", "-"),
-    FLOYD_WARSHALL: LineStyle("Floyd-Warshall, macierz sąsiedztwa", "#D55E00", "s", "--"),
+    DIJKSTRA: LineStyle("wielokrotna Dijkstra", "#0072B2", "o", "-"),
+    FLOYD_WARSHALL: LineStyle("Floyd-Warshall", "#D55E00", "s", "--"),
 }
+APSP_RATIO_LIMITS: Final = (0.15, 1.6)
+APSP_TIME_PANEL_SIZE: Final = 500
 REPRESENTATION_PAIRS: Final = (
     ("Dijkstra\nliniowy wybór wierzchołka", "DIJK-MAT-LIN", "DIJK-LST-LIN"),
     ("Dijkstra\nkopcowy wybór wierzchołka", "DIJK-MAT-HEAP", "DIJK-LST-HEAP"),
@@ -739,12 +741,22 @@ def plot_apsp_advantage_map(previews: Path | None) -> None:
     save_figure(figure, "results-rq2-advantage-map", previews)
 
 
-def plot_apsp_ratios(
-    time_ratios: dict[tuple[str, int, float, str, str], float],
-    previews: Path | None,
+def format_density_axes(axis: Axes) -> None:
+    """Share the density scale, tick format and grid between both PB2 panels."""
+    axis.yaxis.set_major_formatter(plt.FuncFormatter(decimal_tick))
+    axis.yaxis.set_minor_formatter(plt.NullFormatter())
+    axis.set_xlim(-2, 102)
+    axis.set_xticks(range(0, 101, 20))
+    axis.set_xlabel("Gęstość grafu [%]")
+    axis.grid(axis="y", color="#D9D9D9", linewidth=0.6)
+    axis.set_axisbelow(True)
+
+
+def draw_apsp_ratio_panel(
+    axis: Axes, time_ratios: dict[tuple[str, int, float, str, str], float],
 ) -> None:
     """Show how the PB2 timing relationship depends on both size and density."""
-    figure, axis = plt.subplots(figsize=(7.4, 4.2))
+    lower_limit, upper_limit = APSP_RATIO_LIMITS
     for vertex_count, style in zip(VERTEX_COUNTS, SIZE_STYLES, strict=True):
         ratios = [
             time_ratios[("rq2", vertex_count, density, DIJKSTRA, FLOYD_WARSHALL)]
@@ -752,66 +764,64 @@ def plot_apsp_ratios(
         ]
         draw_line(axis, [density * 100 for density in DENSITIES_RQ2], ratios, style)
     axis.axhline(1.0, color="#555555", linestyle=":", linewidth=1.0)
-    axis.axhspan(0.15, 1.0, color="#0072B2", alpha=0.035)
-    axis.axhspan(1.0, 1.5, color="#D55E00", alpha=0.035)
-    axis.set_ylim(0.15, 1.5)
+    axis.axhspan(lower_limit, 1.0, color="#0072B2", alpha=0.035)
+    axis.axhspan(1.0, upper_limit, color="#D55E00", alpha=0.035)
     axis.set_yscale("log", base=2)
-    axis.set_yticks([0.2, 0.25, 0.5, 1.0, 1.25, 1.5])
-    axis.yaxis.set_major_formatter(plt.FuncFormatter(decimal_tick))
-    axis.set_xlim(-2, 102)
-    axis.set_xticks(range(0, 101, 20))
-    axis.set_xlabel("Gęstość grafu [%]")
+    axis.set_ylim(lower_limit, upper_limit)
+    axis.set_yticks([0.2, 0.25, 0.5, 1.0, 1.5])
+    format_density_axes(axis)
+    axis.set_title("a) iloraz czasów, pięć rozmiarów", loc="left", fontsize=9)
     axis.set_ylabel("Mediana ilorazu czasu\nDijkstra / Floyd-Warshall")
-    axis.grid(axis="y", color="#D9D9D9", linewidth=0.6)
-    axis.set_axisbelow(True)
     axis.text(
-        0.02, 0.04, "poniżej 1: Dijkstra szybsza",
-        transform=axis.transAxes, fontsize=8, color="#005A8D",
+        0.97, 0.04, "poniżej 1: Dijkstra szybsza",
+        transform=axis.transAxes, fontsize=7.5, color="#005A8D", ha="right",
     )
     axis.text(
-        0.02, 0.96, "powyżej 1: Floyd-Warshall szybszy",
-        transform=axis.transAxes, fontsize=8, color="#9B4300", va="top",
+        0.03, 0.965, "powyżej 1: Floyd-Warshall szybszy",
+        transform=axis.transAxes, fontsize=7.5, color="#9B4300", va="top",
     )
-    figure.legend(
-        title="Liczba wierzchołków", loc="lower center", ncol=5,
-        frameon=False, fontsize=8, title_fontsize=8, bbox_to_anchor=(0.5, -0.035),
-    )
-    figure.tight_layout(rect=(0, 0.09, 1, 1))
-    save_figure(figure, "results-rq2-time-ratio", previews)
 
 
-def plot_apsp_absolute_times(
+def draw_apsp_time_panel(
+    axis: Axes, aggregates: dict[tuple[str, int, float, str, str], float],
+) -> None:
+    """Show the absolute PB2 times that explain why the ratio grows with density."""
+    for variant, style in ALGORITHM_STYLES.items():
+        milliseconds = [
+            aggregates[("rq2", APSP_TIME_PANEL_SIZE, density, variant, "time_ns")]
+            / NANOSECONDS_PER_MILLISECOND
+            for density in DENSITIES_RQ2
+        ]
+        draw_line(axis, [density * 100 for density in DENSITIES_RQ2], milliseconds, style)
+    axis.set_yscale("log")
+    axis.set_yticks([10, 30, 100])
+    format_density_axes(axis)
+    axis.set_title(f"b) {APSP_TIME_PANEL_SIZE} wierzchołków", loc="left", fontsize=9)
+    axis.set_ylabel("Mediana czasu [ms], skala log.")
+
+
+def plot_apsp_ratios_and_times(
     aggregates: dict[tuple[str, int, float, str, str], float],
+    time_ratios: dict[tuple[str, int, float, str, str], float],
     previews: Path | None,
 ) -> None:
-    """Retain the absolute scale of PB2 in two representative size panels."""
-    figure, axes = plt.subplots(1, 2, figsize=(7.4, 3.7))
-    for axis, vertex_count, panel in zip(axes, (100, 500), ("a", "b"), strict=True):
-        for variant in (DIJKSTRA, FLOYD_WARSHALL):
-            milliseconds = [
-                aggregates[("rq2", vertex_count, density, variant, "time_ns")]
-                / NANOSECONDS_PER_MILLISECOND
-                for density in DENSITIES_RQ2
-            ]
-            draw_line(
-                axis, [density * 100 for density in DENSITIES_RQ2],
-                milliseconds, ALGORITHM_STYLES[variant],
-            )
-        axis.set_title(f"{panel}) {vertex_count} wierzchołków", loc="left")
-        axis.set_xlabel("Gęstość grafu [%]")
-        axis.set_ylabel("Mediana czasu [ms]")
-        axis.set_xlim(-2, 102)
-        axis.set_xticks(range(0, 101, 20))
-        axis.set_yscale("log")
-        axis.set_yticks([0.01, 0.1, 1.0] if vertex_count == 100 else [10, 30, 100])
-        axis.yaxis.set_major_formatter(plt.FuncFormatter(decimal_tick))
-        axis.grid(axis="y", color="#D9D9D9", linewidth=0.6)
-        axis.set_axisbelow(True)
-    handles, labels = axes[0].get_legend_handles_labels()
-    figure.legend(handles, labels, loc="lower center", ncol=2,
-                  frameon=False, fontsize=8, bbox_to_anchor=(0.5, -0.02))
-    figure.tight_layout(rect=(0, 0.08, 1, 1))
-    save_figure(figure, "results-rq2-selected-times", previews)
+    """Place the PB2 timing ratios next to the absolute times of the largest graphs."""
+    figure, (ratio_axis, time_axis) = plt.subplots(
+        1, 2, figsize=(7.4, 3.9), gridspec_kw={"width_ratios": (1.45, 1.0)},
+    )
+    draw_apsp_ratio_panel(ratio_axis, time_ratios)
+    draw_apsp_time_panel(time_axis, aggregates)
+    figure.tight_layout(rect=(0, 0.13, 1, 1), w_pad=0.8)
+    for axis, title in ((ratio_axis, "Liczba wierzchołków"), (time_axis, "Algorytm")):
+        handles, labels = axis.get_legend_handles_labels()
+        position = axis.get_position()
+        figure.legend(
+            handles, labels, title=title, loc="upper center", ncol=len(labels),
+            frameon=False, fontsize=8, title_fontsize=8,
+            columnspacing=1.0, handlelength=1.9, handletextpad=0.4,
+            bbox_to_anchor=((position.x0 + position.x1) / 2, 0.135),
+        )
+    save_figure(figure, "results-rq2-time-ratio", previews)
 
 
 def read_report_three_summary() -> dict[tuple[str, int, float, str], float]:
@@ -1241,9 +1251,8 @@ def main() -> None:
     aggregates = read_aggregates()
     time_ratios = read_time_ratios()
     plot_arc_orders(aggregates, time_ratios, read_iteration_outcomes(), arguments.previews)
-    plot_apsp_ratios(time_ratios, arguments.previews)
+    plot_apsp_ratios_and_times(aggregates, time_ratios, arguments.previews)
     plot_apsp_advantage_map(arguments.previews)
-    plot_apsp_absolute_times(aggregates, arguments.previews)
     plot_representation_map(read_report_three_times(), arguments.previews)
     plot_representation_memory_map(arguments.previews)
     report_three = read_report_three_summary()
