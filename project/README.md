@@ -103,7 +103,7 @@ The reproducible validation, aggregation and plotting script is documented in
 [`reports/report-3/analysis/README.md`](../reports/report-3/analysis/README.md).
 It reads the three completed campaigns without modifying their CSV files.
 
-`cli` is a placeholder. `demo` exports the example graph of Report 4
+`demo` exports the example graph of Report 4
 (instance at index 182 of the 200-problem, 25-vertex, 5% density sample)
 with the A* path and the vertices A* expands at 0%, 25%, 50% and 100%
 heuristic strength to CSV files:
