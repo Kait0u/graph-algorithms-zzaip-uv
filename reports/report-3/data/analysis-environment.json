@@ -2,11 +2,9 @@
   "python": "3.14.10",
   "matplotlib": "3.11.2",
   "numpy": "2.5.5",
-  "script_sha256": "8ab8cb6989a857a1dd3a07f42c6a17deaa3512926e9f08e82dfe707b1a958301",
-  "campaign_manifest_sha256": "0f9e3ef3bb8dd476a47875d0b0b4a7b86ab79128ac70aff81ea32930774eb357",
+  "script_sha256": "7c7ab2e8cde698fa5e475e009fcea627bf9e7965b57a2e6d069fa72fca456ead",
+  "campaign_manifest_sha256": "1e0625d8afd912848c7f0e6f0a1488a37ee448611262efd1785eb2081992a114",
   "source_commit": "cff2e410abe2a6b4dd627be5d4670d6489268c5c",
   "source_patch_sha256": "f630ed451c31fd90a69865a70a228f1f72407d3d7b72b356dffd68a5eeeb2b4d",
-  "reference_manifest_sha256": "8d9a1f6febe8f3361898c9f49929b245652082955fa34e581f67663495f1b966",
-  "diagnostics_archive_sha256": "571d46c16e781afed5fe96735e867d90e652872848ed23a38f8c32d14aa57776",
-  "command": "uv run --no-project --offline --python /usr/bin/python3 reports/report-3/analysis/analyze_results.py --manifest project/results/report3_campaign_warmup3_20261208/manifest.json --previews /tmp/claude-1000/-home-kaito-code-vizja-graph-algorithms-zzaip-uv/2827ef9d-de06-4919-905c-f809c1564539/scratchpad/previews --reference-manifest project/results/report3_campaign_series_20261208/manifest.json --diagnostics-archive project/results/dijkstra-bf-anomaly-research-20261208.tar.gz"
+  "command": "uv run --no-project --offline --python /usr/bin/python3 reports/report-3/analysis/analyze_results.py --manifest project/results/report3_campaign_warmup3_20261208/manifest.json --previews /tmp/report3-previews"
 }
