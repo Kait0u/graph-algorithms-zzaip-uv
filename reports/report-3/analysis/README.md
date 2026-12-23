@@ -1,6 +1,6 @@
 # Report 3 result analysis
 
-Run from the repository root after all three campaigns have completed:
+Run from the repository root:
 
 ```sh
 uv run --no-project --offline --python /usr/bin/python3 \
@@ -9,56 +9,60 @@ uv run --no-project --offline --python /usr/bin/python3 \
   --previews /tmp/report3-previews
 ```
 
-Requires Matplotlib and its NumPy dependency in the selected Python installation.
-The analysis uses the existing system installation; it installs no packages.
+The selected Python installation needs Matplotlib and NumPy. The command
+installs no packages. The script does not run measurements or tests and does
+not build the report PDF.
 
-The campaign manifest identifies the measured Git commit and frozen binaries.
-Each raw campaign has a SHA-256 inventory. The raw CSV files are read-only and
-tracked in Git together with the manifest and the checksum inventories in
-`project/results/report3_campaign_warmup3_20261208/`. The source archive, logs,
-binary copies and backup archives of the campaign are not in the repository.
+The recorded results were produced with Python 3.14.10, Matplotlib 3.11.2 and
+NumPy 2.5.5. Use the same versions to reproduce the figures.
 
-The script verifies source CSV hashes, all 30 configurations, repetition counts
-and matching problem metadata. The timing campaign has five repetitions and
-810,000 rows. It uses three warm-ups before the whole five-run series. Three is
-a fixed pragmatic choice, not a guarantee of steady-state timing.
-The logical and memory campaigns have one execution and 162,000 rows each.
-Repeated logical counts are checked only for campaigns with multiple repetitions.
-It exports:
+## Input
 
-- `../data/aggregates.csv`: median of the recorded repetitions for each instance,
-  then median and minimum/maximum of instance medians;
-- `../data/validation.json`: validation results and reachable-task counts;
-- `../data/analysis-environment.json`: Python/library versions, script and
-  campaign-manifest hashes, and the command used;
-- `../data/full-results-tables.tex`: seven full-text-width tables, one per
-  metric, with explicit variant identifiers, vertex counts and six density
-  columns. Each caption spells out its metric and unit. No numbered variant
-  references or merged data cells are used. All 30 configurations, 27 variants
-  and applicable metrics remain covered;
-- `../data/summary-time-table.tex`, `floyd-time-table.tex` and
-  `selected-counters-table.tex`: excerpts used in chapter 6 (timing of all
-  variants at 500 vertices, Floyd–Warshall timing for every size, and selected
-  logical counters at 500 vertices); the complete tables form appendix A;
-- `../data/table-coverage.json`: automatic verification that every available
-  all-instance aggregate metric appears in the complete tables, including the
-  explicit variant identifiers and raw values of each row;
-- `../data/observations.json`: unrounded medians and ratios used in the report;
-- `../data/artifacts-sha256.json`: hashes of the analysis source, report text,
-  derived data and vector figures;
-- four vector figures in `../figures/results-*.pdf`.
+`project/results/report3_campaign_warmup3_20261208/` contains the campaign
+manifest and the SHA-256 inventories of the raw CSV files. The manifest
+identifies the measured Git commit and the binaries. The CSV files are tracked
+in Git and the script does not change them. The source archive, logs, binaries
+and backup archives of the campaign are not in the repository.
 
-Primary timing and memory figures include all 200 tasks. The A* heuristic
-figure includes only reachable destinations and labels the cohort size.
-Empty logical-counter fields remain absent rather than being replaced by zero.
-Each metric table includes only the variants that collect it, rather than
-printing placeholder rows for other algorithms. Time in the complete
-tables uses microseconds, memory uses KiB (1024 bytes), and counters retain
-their count units. Fixed display precision does not alter CSV aggregates;
-unnecessary trailing zeroes are omitted, not additional significant digits.
-Large values use thin spaces between groups of three digits.
-No tests, measurements or report PDF build are performed by this script.
-The analysis also works when the repository has moved to another directory.
+| Campaign | Repetitions | Rows |
+| --- | --- | --- |
+| Time | 5 | 810,000 |
+| Logical counters | 1 | 162,000 |
+| Memory | 1 | 162,000 |
 
-The recorded analysis environment is Python 3.14.10, Matplotlib 3.11.2 and
-NumPy 2.5.5. Use the same versions when reproducing figure rendering.
+Each timing series starts with three warm-ups. This number is a fixed choice
+and does not guarantee stable timing.
+
+The script checks the CSV hashes, all 30 configurations, the repetition counts
+and that the problem metadata match between campaigns. It compares repeated
+logical counts only if a campaign has more than one repetition.
+
+## Output
+
+Files in `../data/`:
+
+| File | Contents |
+| --- | --- |
+| `aggregates.csv` | Median of the repetitions for each instance, then the median, minimum and maximum of the instance medians |
+| `validation.json` | Validation results and counts of tasks with a reachable destination |
+| `observations.json` | Unrounded medians and ratios used in the report |
+| `full-results-tables.tex` | Appendix A: seven tables, one per metric, for all 30 configurations and 27 variants |
+| `summary-time-table.tex` | Chapter 6: time of all variants at 500 vertices |
+| `floyd-time-table.tex` | Chapter 6: Floyd–Warshall time for every size |
+| `selected-counters-table.tex` | Chapter 6: selected logical counters at 500 vertices |
+| `table-coverage.json` | Check that the full tables contain every aggregate computed over all instances, with the raw values of each row |
+| `analysis-environment.json` | Python and library versions, script and manifest hashes, and the command used |
+| `artifacts-sha256.json` | Hashes of the analysis script, this README, the report text, the derived data and the figures |
+
+The script also writes four figures to `../figures/results-*.pdf`.
+
+## Reading the tables and figures
+
+- The main time and memory figures include all 200 tasks. The A* heuristic
+  figure includes only tasks with a reachable destination and gives their
+  number.
+- A table lists only the variants that collect its metric. Empty counter
+  fields stay empty and are not replaced by zero.
+- The full tables give time in microseconds, memory in KiB (1024 bytes) and
+  counters as counts. Values are rounded only in the tables, not in
+  `aggregates.csv`.

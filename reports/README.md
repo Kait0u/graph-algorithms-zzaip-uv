@@ -1,15 +1,14 @@
-# Raporty — Projekt 1
+# Raporty do Projektu 1
 
 ## Personalizacja
 
-Edytuj wyłącznie `shared/report-resources.tex`, aby ustawić:
+Dane na stronach tytułowych wszystkich czterech raportów ustawia się w pliku
+`shared/report-resources.tex`:
 
-- imię i nazwisko,
-- numer studenta,
-- uczelnię i wydział/kierunek,
-- miejsce oraz datę.
-
-Zmiany będą użyte we wszystkich czterech raportach.
+- imię i nazwisko, numer albumu i grupa,
+- uczelnia i kierunek,
+- przedmiot i prowadząca,
+- miejsce i data (domyślnie dzień kompilacji).
 
 ## Kompilacja
 
@@ -25,17 +24,14 @@ Wymagane są standardowe pakiety TeX Live, w szczególności `babel-polish`,
 
 ## Zasady stylu
 
-- A4, margines lewy 30 mm, pozostałe marginesy 25 mm.
-- Dokumenty są po polsku i używają `report` jako klasy dokumentu.
-- Wspólna typografia, nagłówki, stopki, podpisy, listingi i pseudokod są w
-  `shared/report-style.sty`.
-- Wspólne dane i teksty są w `shared/report-resources.tex`.
-- Wspólna baza BibTeX jest w `shared/references.bib`. Dodawaj `\cite{klucz}`
-  tylko w raporcie, w którym rzeczywiście używasz danego źródła; bibliografia
-  każdego raportu zostanie wtedy utworzona osobno.
-- Cytowania używają stylu numerycznego IEEE (`IEEEtran`).
-- Diagramy można rysować bezpośrednio w LaTeX-u przy użyciu TikZ. Wspólne style
-  `graph vertex`, `graph edge`, `graph arrow`, `diagram box` i `diagram arrow`
-  są zdefiniowane w `shared/report-style.sty`. Przykład znajduje się w
-  `report-1/figures/graph-types.tex`.
-- Nie należy kopiować preambuły do poszczególnych raportów.
+- Raporty są po polsku i używają klasy `report`.
+- Format to A4 z lewym marginesem 30 mm i pozostałymi po 25 mm.
+- Typografia, nagłówki, stopki, podpisy, listingi i pseudokod są
+  zdefiniowane w `shared/report-style.sty`. Nie kopiuj preambuły do
+  poszczególnych raportów.
+- Wspólna baza BibTeX jest w `shared/references.bib`. Do bibliografii raportu
+  trafiają tylko źródła, które cytuje przez `\cite{klucz}`.
+- Cytowania mają styl numeryczny IEEE (`IEEEtran`).
+- Diagramy można rysować w TikZ. Style `graph vertex`, `graph edge`,
+  `graph arrow`, `diagram box` i `diagram arrow` są w
+  `shared/report-style.sty`, a przykład w `report-1/figures/graph-types.tex`.

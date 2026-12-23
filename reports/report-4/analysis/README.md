@@ -1,213 +1,137 @@
 # Analiza eksperymentów Raportu 4
 
-## Walidacja i agregacja PB1/PB2
-
-Z katalogu głównego repozytorium uruchom:
+Polecenia uruchamiaj z katalogu głównego repozytorium, w podanej kolejności.
+Skrypty czytają surowe wyniki i ich nie zmieniają. Nie wykonują pomiarów
+i nie wymagają budowania projektu Rust.
 
 ```sh
 uv run --no-project --offline --python /usr/bin/python3 \
   reports/report-4/analysis/analyze_results.py
-```
-
-Skrypt używa wyłącznie standardowej biblioteki Pythona. Nie instaluje
-pakietów i nie wymaga budowania projektu Rust. Wczytuje sześć ukończonych
-kampanii `rq1` i `rq2` z `project/results/`, wskazanych w `CAMPAIGNS`
-w `experiment_campaigns.py`. Kampanie liczników i pamięci pochodzą z commitu
-`02df6d4`. Kampanie czasu powtórzono w warunkach Raportu 3 (rdzeń 14, tryb
-`performance`, trzy rozgrzewki na serię) skryptem
-`project/scripts/run_pb_timing_campaigns.py` z commitu `15fc708`, a ich
-proweniencję opisuje `project/results/pb_timing_campaign_20261221/manifest.json`.
-Skrypt nie modyfikuje surowych danych.
-
-Przed zapisem wyników sprawdza scenariusze, metadane, kompletność powtórzeń,
-jednostki, identyfikatory wariantów i flagi powodzenia. Porównuje też listy
-problemów między pomiarami oraz z 30 wspólnymi scenariuszami Raportu 3.
-To kontrola metadanych zadań, nie niezależne porównanie definicji grafów.
-Poprawność obliczanych odległości sprawdzają testy `graph-core`.
-
-Dla czasu oblicza medianę pięciu powtórzeń tej samej instancji, a następnie
-medianę 200 takich wyników. Dla liczników i pamięci używa jednego pomiaru
-na instancję. Ilorazy wariantów oblicza dla sparowanych instancji. Raportuje
-ich medianę, kwartyle i liczbę wygranych, remisów oraz przegranych.
-Kolumny `numerator_wins`, `ties` i `denominator_wins` odnoszą się do mniejszej
-wartości licznika. Pamięć obejmuje śledzoną alokację pomocniczą wraz z wynikiem,
-lecz nie obejmuje wejściowej reprezentacji grafu.
-
-Wyniki trafiają do `reports/report-4/data/rq/`:
-
-- `aggregates.csv`: mediany, minima i maksima po instancjach,
-- `paired-comparisons.csv`: sparowane porównania czasu i pamięci oraz, dla
-  PB1, liczby przejść każdej kolejności względem `RQ1-BF-SRC`,
-- `rq1-iteration-outcomes.csv`: zmiany liczby iteracji dla każdej kolejności
-  względem `RQ1-BF-SRC`,
-- `validation.json`: wyniki kontroli, opis metody, środowisko Pythona
-  i sumy SHA-256 surowych CSV oraz źródeł analizy.
-
-Plik `experiment_campaigns.py` czyta i sprawdza dane. `analyze_results.py`
-wykonuje agregację, porównania i eksport. To rozdzielenie ma ułatwić
-ponowne użycie sprawdzonego wejścia przy rysowaniu wykresów, bez ponownego
-łączenia walidacji z kodem graficznym. Skrypt nie wykonuje pomiarów,
-nie buduje raportu ani nie uruchamia testów projektu.
-
-Obecna wersja zapisuje 2170 agregatów i 620 porównań sparowanych.
-Dla czasu PB1 porównuje każdą z ośmiu pozostałych kolejności łuków
-z kolejnością `SRC` na tych samych 200 instancjach w każdym scenariuszu.
-Liczbę przejść porównuje tak samo, jako iloraz wariant/`SRC` na tych samych
-instancjach. Liczba przejść wynosi co najmniej 1, więc iloraz jest zawsze
-określony. Porównanie pamięci `SRC/BFS` pozostaje bez zmian. Czas przygotowania
-kolejności, w tym przejścia BFS i sortowania, nie należy do zmierzonego
-czasu Bellmana-Forda.
-
-Można wskazać inne położenie repozytorium lub katalogu wyników:
-
-```sh
 uv run --no-project --offline --python /usr/bin/python3 \
-  reports/report-4/analysis/analyze_results.py \
-  --repository /ścieżka/do/repozytorium \
-  --output /ścieżka/do/wyników-pochodnych
-```
-
-## Rysunek przykładowego grafu
-
-Istniejący `plot_example_graph.py` rysuje wcześniej wyeksportowany graf
-z `data/example-graph/`. Eksport powstaje z programu `demo` dla tej samej
-instancji i czterech skal heurystyki H000, H025, H050 oraz H100. Do rysunków
-potrzebny jest istniejący Matplotlib w wybranym interpreterze Pythona:
-
-```sh
+  reports/report-4/analysis/summarize_results.py
+uv run --no-project --offline --python /usr/bin/python3 \
+  reports/report-4/analysis/plot_results.py
 uv run --no-project --offline --python /usr/bin/python3 \
   reports/report-4/analysis/plot_example_graph.py
 ```
 
-Wyniki to `reports/report-4/figures/example-graph.pdf` dla H000/H025
-oraz `reports/report-4/figures/example-graph-h050-h100.pdf` dla H050/H100.
-Obie ilustracje pokazują tę samą instancję wybraną dla czytelności,
-a nie reprezentatywną próbkę.
-Analiza PB1/PB2 nie używa Matplotliba.
+Dwa ostatnie skrypty wymagają Matplotliba w wybranym interpreterze Pythona.
+Pozostałym wystarcza biblioteka standardowa.
 
-## Wykresy wyników
+## Dane wejściowe
 
-Po wykonaniu analizy odtwórz piętnaście wykresów wektorowych:
+Katalogi sześciu kampanii PB1 i PB2 są wymienione w stałej `CAMPAIGNS` w pliku
+`experiment_campaigns.py`, który czyta i sprawdza dane:
 
-```sh
-uv run --no-project --offline --python /usr/bin/python3 \
-  reports/report-4/analysis/plot_results.py
-```
+- wyniki liczników i pamięci dodano do repozytorium w commicie `743390b`,
+- czas zmierzono ponownie w warunkach Raportu 3 (rdzeń 14, tryb `performance`,
+  trzy rozgrzewki na serię) skryptem
+  `project/scripts/run_pb_timing_campaigns.py` z commitu `84d84e6`. Przebieg
+  opisuje `project/results/pb_timing_campaign_20261221/manifest.json`, w którym
+  ten commit ma skrót `15fc708` sprzed scalenia gałęzi.
 
-Wymagany jest Matplotlib dostępny w wybranym interpreterze. Skrypt zapisuje
-pliki PDF w `reports/report-4/figures/`:
+Zestawienia i część wykresów korzystają też z kampanii Raportu 3.
 
-- `results-rq1-iterations.pdf`, `results-rq1-iteration-balance.pdf`,
-  `results-rq1-time-ratio.pdf` i `results-rq1-update-ratio.pdf`: cztery
-  rysunki PB1 dla wszystkich 30 konfiguracji, z panelem na każdy rozmiar
-  grafu. Pokazują kolejno medianę liczby przejść, liczbę grafów z mniejszą
-  i większą liczbą przejść niż SRC (z `rq1-iteration-outcomes.csv`),
-  medianę sparowanych ilorazów czasu wariant/SRC oraz iloraz median liczby
-  aktualizacji odległości wariant/SRC. LST, który ma te same liczniki co
-  SRC, pominięto na rysunkach bilansu i aktualizacji,
-- `results-rq2-time-ratio.pdf`: mediana sparowanych ilorazów czasu
-  wielokrotnej Dijkstry i Floyda-Warshalla dla pięciu rozmiarów
-  i jedenastu gęstości oraz mediany bezwzględnych czasów obu
-  algorytmów przy 500 wierzchołkach,
-- `results-rq2-advantage-map.pdf`: mapa 55 konfiguracji PB2 z medianą
-  sparowanego ilorazu czasu Dijkstra/Floyd-Warshall i liczbą grafów,
-  na których szybsza była Dijkstra. Obwódka oznacza konfiguracje,
-  w których Dijkstra była szybsza na 51–149 z 200 grafów, co jest
-  równoważne temu, że kwartyle ilorazu obejmują 1,
-- `results-representation-map.pdf`: mapa pięciu par macierz/lista
-  z osobnej kampanii Raportu 3, przy pięciu rozmiarach i sześciu
-  gęstościach,
-- `results-summary-{sssp,spsp,apsp}-{time,memory}.pdf`: sześć map median
-  czasu oraz szczytowej pamięci pomocniczej i wynikowej z kampanii
-  Raportu 3, osobno dla każdej klasy problemu i każdej miary, z własną skalą
-  koloru. Obejmują wszystkie 27 wariantów przy 30 konfiguracjach. Mediany
-  A* obejmują zadania z osiągalnym celem. Warianty o identycznych medianach
-  pamięci, różniące się tylko reprezentacją (a dla liniowego A* także skalą
-  heurystyki), mają wspólny panel. Skrypt sprawdza tę równość i przerywa
-  pracę, jeśli nie zachodzi,
-- `results-rq2-time-map.pdf` i `results-rq2-memory-map.pdf`: mapy median
-  czasu i pamięci wielokrotnej Dijkstry i Floyda-Warshalla z kampanii PB2
-  dla wszystkich 55 konfiguracji (pięć rozmiarów i jedenaście gęstości).
-  Kampanii PB2 nie łączy się na mapach z kampanią Raportu 3,
-- `results-effects-size-sssp.pdf`, `results-effects-size-spsp.pdf`,
-  `results-effects-memory.pdf`, `results-effects-density.pdf`
-  i `results-effects-reachability.pdf`: wykresy rozdziału „Wpływ rozmiaru
-  i gęstości grafu” z median kampanii Raportu 3. Pokazują kolejno iloraz
-  czasu do wariantu z listą sąsiedztwa i kopcowym wyborem wierzchołka
-  w zależności od rozmiaru (osobno SSSP i SPSP, wszystkie gęstości), pamięć
-  na wierzchołek (dla Floyda-Warshalla na parę wierzchołków) przy wszystkich
-  gęstościach, czas przy 250 i 500 wierzchołkach względem grafu pełnego oraz
-  udział zadań z osiągalnym celem w zależności od średniej liczby łuków
-  wychodzących z wierzchołka.
+## Agregacja PB1 i PB2: `analyze_results.py`
 
-Mapa reprezentacji przedstawia **iloraz dwóch median** czasu, macierz/lista, dla kohorty
-`all` z `reports/report-3/data/aggregates.csv`. To inna statystyka
-niż **mediana 200 ilorazów sparowanych** użyta dla PB1 i PB2. Kolor
-na mapie ma wspólną skalę logarytmiczną dla dziewięciu par, nasyconą
-przy czterokrotnej przewadze. Tekst w komórce podaje rzeczywisty iloraz
-zaokrąglony tylko do prezentacji. Wykresy nie łączą w ranking algorytmów
-rozwiązujących różne zadania SPSP, SSSP i APSP.
+Skrypt najpierw sprawdza konfiguracje, metadane, kompletność powtórzeń,
+jednostki, identyfikatory wariantów i flagi powodzenia. Porównuje też listy
+problemów między pomiarami oraz z 30 wspólnymi konfiguracjami Raportu 3. Jest
+to kontrola metadanych, a nie samych grafów. Poprawność odległości sprawdzają
+testy `graph-core`.
 
-Macierz pamięci reprezentacji obejmuje wszystkie 30 konfiguracji. Komórki podają
-liczbę łuków, koszt bufora macierzy `16|V|^2` B i dolne oszacowanie kosztu
-buforów listy `24|V| + 24|E|` B w MB. Kolor odpowiada ilorazowi dolnego
-oszacowania listy do kosztu macierzy. Są to obliczenia analityczne, nie pomiary.
+Czas instancji to mediana pięciu powtórzeń. Liczniki i pamięć mają jeden pomiar
+na instancję. Ilorazy wariantów są liczone osobno dla każdej z 200 instancji,
+a potem podsumowane medianą i kwartylami.
 
-Opcjonalny podgląd PNG można zapisać poza repozytorium:
+Wyniki trafiają do `reports/report-4/data/rq/`:
 
-```sh
-uv run --no-project --offline --python /usr/bin/python3 \
-  reports/report-4/analysis/plot_results.py \
-  --previews /tmp/report4-figures
-```
+| Plik | Zawartość |
+| --- | --- |
+| `aggregates.csv` | 2170 agregatów: mediana, minimum i maksimum po instancjach |
+| `paired-comparisons.csv` | 620 porównań: czas i liczba przejść ośmiu wariantów PB1 względem `RQ1-BF-SRC`, pamięć SRC względem BFS oraz czas i pamięć obu algorytmów PB2 |
+| `rq1-iteration-outcomes.csv` | liczba grafów, na których liczba przejść zmalała, wzrosła lub się nie zmieniła względem `RQ1-BF-SRC` |
+| `validation.json` | wyniki kontroli, opis metody, wersja Pythona i sumy SHA-256 danych oraz skryptów |
 
-Pozostałe wykresy czasu, pamięci i wpływu heurystyki z Raportu 3
-znajdują się w `reports/report-3/figures/`. Dwie dwupanelowe ilustracje
-tego samego grafu i pary S–T pokazują kolejno H000/H025 oraz H050/H100.
+Kolumny `numerator_wins`, `ties` i `denominator_wins` podają, na ilu instancjach
+mniejszą wartość miał pierwszy wariant, był remis albo mniejszą wartość miał
+drugi. Pamięć obejmuje alokacje pomocnicze i wynik, bez wejściowej
+reprezentacji grafu. Czas PB1 nie obejmuje przygotowania kolejności łuków, czyli
+przejścia BFS i sortowania.
 
-## Kwartyle i tabele zestawienia końcowego
+Opcje `--repository` i `--output` zmieniają położenie repozytorium i katalogu
+wyników.
 
-Dodatek Raportu 3 i `data/rq/aggregates.csv` podają medianę, minimum
-i maksimum. Kwartyle dla rozdziału „Końcowe zestawienie wyników” liczy
-osobny skrypt z surowych wyników kampanii Raportu 3 (katalogi z
-`reports/report-3/data/validation.json`) oraz kampanii PB1 i PB2:
+## Kwartyle i tabele: `summarize_results.py`
 
-```sh
-uv run --no-project --offline --python /usr/bin/python3 \
-  reports/report-4/analysis/summarize_results.py
-```
+Skrypt liczy kwartyle z surowych wyników kampanii Raportu 3, PB1 i PB2, bo pliki
+`aggregates.csv` mają tylko medianę, minimum i maksimum. Sprawdza przy tym, czy
+jego mediany zgadzają się z medianami Raportu 3. A* jest liczony tylko dla zadań
+z osiągalnym celem. Dane do tabeli z ilorazami liczby przejść pochodzą
+z `paired-comparisons.csv`, dlatego najpierw trzeba uruchomić
+`analyze_results.py`.
 
-Czas instancji jest medianą pięciu powtórzeń, a pamięć i liczniki mają
-jedną wartość na instancję. A* jest liczony dla zadań z osiągalnym celem.
-Skrypt sprawdza, że ponownie obliczone mediany są równe medianom Raportu 3,
-i zapisuje w `reports/report-4/data/summary/`:
+Wyniki trafiają do `reports/report-4/data/summary/`:
 
-- `quartiles.csv`: mediana, kwartyl dolny i górny każdej miary dla każdej
-  konfiguracji i wariantu,
-- `timing-repetition-spread.csv`: rozstęp pięciu powtórzeń czasu jednej
-  instancji odniesiony do ich mediany, podsumowany po instancjach,
-- `summary-table.tex` i `counter-table.tex`: tabele 500 wierzchołków
-  przy gęstości 1% i 90% z kampanii Raportu 3, wstawiane do rozdziału
-  z zestawieniem końcowym. Kwartyle kampanii PB1 i PB2 są tylko
-  w `quartiles.csv`,
-- `rq1-bfs-pass-ratio-table.tex`: tabela median i kwartyli sparowanych
-  ilorazów liczby przejść kolejności BFS do `RQ1-BF-SRC` dla wszystkich
-  30 konfiguracji PB1, odczytanych z `data/rq/paired-comparisons.csv`.
-  Dlatego `summarize_results.py` uruchamia się po `analyze_results.py`,
-- `growth-exponents.csv`: wykładnik wzrostu k mediany czasu oraz szczytowej
-  pamięci pomocniczej i wynikowej względem liczby wierzchołków przy stałej
-  gęstości, w kampanii Raportu 3. Jest to nachylenie prostej dopasowanej
-  metodą najmniejszych kwadratów do punktów (ln |V|, ln mediany), osobno dla
-  rozmiarów 100–500 (używanych w raporcie) i 25–500. Obok podano przedział
-  k wynikający ze złożoności z Raportu 1 po podstawieniu |E| ≈ ρ|V|²,
-- `density-exponents.csv`: wykładnik k mediany czasu względem liczby łuków,
-  a więc gęstości, przy 500 wierzchołkach i gęstościach 1–100%, dla całego
-  zakresu oraz osobno dla 1–50% i 50–100%, obok oczekiwanego k przy stałym
-  |V|,
-- `growth-model-table.tex`, `growth-memory-model-table.tex`,
-  `growth-example-table.tex`, `growth-time-table.tex`,
-  `density-exponent-table.tex` i `growth-memory-table.tex`: tabele
-  rozdziału „Porównanie z przewidywaniami teoretycznymi”: złożoność czasowa
-  i pamięciowa z oczekiwanym k, obliczenie dla Floyda-Warshalla przy
-  gęstości 100% oraz zmierzone k czasu względem rozmiaru, czasu względem
-  gęstości i pamięci.
+| Plik | Zawartość |
+| --- | --- |
+| `quartiles.csv` | mediana i kwartyle każdej miary dla każdej konfiguracji i wariantu |
+| `timing-repetition-spread.csv` | rozstęp pięciu powtórzeń czasu podzielony przez ich medianę |
+| `growth-exponents.csv` | wykładnik wzrostu czasu i pamięci względem liczby wierzchołków przy stałej gęstości |
+| `density-exponents.csv` | wykładnik wzrostu czasu względem liczby łuków przy 500 wierzchołkach, dla gęstości 1–100%, 1–50% i 50–100% |
+| `summary-table.tex`, `counter-table.tex` | wyniki Raportu 3 dla 500 wierzchołków i gęstości 1% oraz 90% |
+| `rq1-bfs-pass-ratio-table.tex` | iloraz liczby przejść BFS do SRC w 30 konfiguracjach PB1 |
+| `growth-*.tex`, `density-exponent-table.tex` | tabele rozdziału „Porównanie z przewidywaniami teoretycznymi” |
+
+Wykładnik to nachylenie prostej dopasowanej metodą najmniejszych kwadratów do
+logarytmów rozmiaru i mediany. Raport używa dopasowania dla 100–500
+wierzchołków, a plik CSV zawiera też dopasowanie dla 25–500. Obok podano
+wartości oczekiwane na podstawie złożoności z Raportu 1.
+
+## Wykresy wyników: `plot_results.py`
+
+Skrypt zapisuje 21 plików PDF w `reports/report-4/figures/`. Opcja
+`--previews /tmp/report4-figures` dodatkowo zapisuje podglądy PNG we wskazanym
+katalogu.
+
+| Plik | Zawartość |
+| --- | --- |
+| `results-rq1-iterations.pdf` | PB1: mediana liczby przejść |
+| `results-rq1-iteration-balance.pdf` | PB1: liczba grafów z mniejszą i większą liczbą przejść niż SRC |
+| `results-rq1-time-ratio.pdf` | PB1: mediana ilorazów czasu wariant/SRC |
+| `results-rq1-update-ratio.pdf` | PB1: iloraz median liczby aktualizacji wariant/SRC |
+| `results-rq2-time-ratio.pdf` | PB2: mediana ilorazów czasu Dijkstra/Floyd-Warshall oraz czasy przy 500 wierzchołkach |
+| `results-rq2-advantage-map.pdf` | PB2: ten sam iloraz i liczba grafów, na których szybsza była Dijkstra |
+| `results-rq2-{time,memory}-map.pdf` | PB2: mediany czasu i pamięci |
+| `results-representation-map.pdf` | Raport 3: iloraz czasu macierz/lista dla dziewięciu par wariantów |
+| `results-representation-memory-map.pdf` | obliczony rozmiar buforów macierzy i listy sąsiedztwa |
+| `results-summary-{sssp,spsp,apsp}-{time,memory}.pdf` | Raport 3: mediany czasu i pamięci 27 wariantów |
+| `results-effects-size-{sssp,spsp}.pdf` | Raport 3: czas względem wariantu z listą i kopcem, zależnie od rozmiaru |
+| `results-effects-memory.pdf` | Raport 3: pamięć na wierzchołek, a dla Floyda-Warshalla na parę wierzchołków |
+| `results-effects-density.pdf` | Raport 3: czas względem grafu pełnego przy 250 i 500 wierzchołkach |
+| `results-effects-reachability.pdf` | Raport 3: udział zadań z osiągalnym celem |
+
+Przy odczytywaniu wykresów trzeba pamiętać, że:
+
+- `results-representation-map.pdf` i `results-rq1-update-ratio.pdf` pokazują
+  iloraz dwóch median, a wykresy czasu PB1 i PB2 medianę 200 ilorazów. To różne
+  statystyki,
+- na mapie reprezentacji kolor nie zmienia się już powyżej czterokrotnej
+  przewagi. Dokładny iloraz podaje liczba w komórce,
+- obwódka na mapie przewagi PB2 oznacza, że Dijkstra była szybsza na 51–149
+  z 200 grafów, czyli kwartyle ilorazu obejmują 1,
+- LST ma te same liczniki co SRC, więc nie ma go na wykresach bilansu przejść
+  i aktualizacji,
+- na mapach zbiorczych mediany A* obejmują tylko zadania z osiągalnym celem,
+  a warianty o identycznych medianach pamięci mają wspólny panel. Skrypt
+  przerywa pracę, jeśli te mediany się różnią,
+- rozmiary buforów to obliczenia, a nie pomiary: `16|V|^2` B dla macierzy i co
+  najmniej `24|V| + 24|E|` B dla listy.
+
+## Przykładowy graf: `plot_example_graph.py`
+
+Skrypt rysuje graf z `reports/report-4/data/example-graph/`, wyeksportowany
+programem `demo`. Zapisuje `example-graph.pdf` dla H000 i H025 oraz
+`example-graph-h050-h100.pdf` dla H050 i H100. Obie ilustracje pokazują ten sam
+graf, wybrany dla czytelności, a nie jako reprezentatywny przykład. Eksport
+opisuje [README projektu](../../../project/README.md).
