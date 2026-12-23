@@ -26,10 +26,10 @@ import time
 from pathlib import Path
 from typing import Final
 
-REPOSITORY: Final = Path("/home/kaito/code/vizja/graph-algorithms-zzaip-uv")
+REPOSITORY: Final = Path(__file__).resolve().parents[2]
 PROJECT: Final = REPOSITORY / "project"
 # Secondary archive copies outside the repository; durable copies stay in PROVENANCE.
-SESSION: Final = Path("/tmp/opencode/pb-timing-campaign-20261221")
+SESSION: Final = Path("/tmp/pb-timing-campaign-20261221")
 PROVENANCE: Final = PROJECT / "results" / "pb_timing_campaign_20261221"
 CPU: Final = 14
 REQUIRED_GOVERNOR: Final = "performance"

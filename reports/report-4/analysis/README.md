@@ -159,7 +159,7 @@ Opcjonalny podgląd PNG można zapisać poza repozytorium:
 ```sh
 uv run --no-project --offline --python /usr/bin/python3 \
   reports/report-4/analysis/plot_results.py \
-  --previews /tmp/opencode/report4-figures
+  --previews /tmp/report4-figures
 ```
 
 Pozostałe wykresy czasu, pamięci i wpływu heurystyki z Raportu 3

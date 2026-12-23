@@ -15,4 +15,3 @@ reports/**/*.synctex.gz
 reports/**/*.synctex(busy)
 reports/**/*.toc
 __pycache__/
-/AGENTS.MD
