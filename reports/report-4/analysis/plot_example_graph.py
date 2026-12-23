@@ -109,7 +109,7 @@ def draw_panel(
         )
 
     axis.set_title(
-        f"Heurystyka {percent} %\nrozwinięto {len(expanded)} wierzchołków",
+        f"H{int(percent):03d}\nrozwinięto {len(expanded)} wierzchołków",
         fontsize=10, fontweight="bold", pad=8,
     )
     xs = [x for x, _ in positions.values()]
