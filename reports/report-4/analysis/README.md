@@ -17,8 +17,7 @@ w `experiment_campaigns.py`. Kampanie liczników i pamięci pochodzą z commitu
 `performance`, trzy rozgrzewki na serię) skryptem
 `project/scripts/run_pb_timing_campaigns.py` z commitu `15fc708`, a ich
 proweniencję opisuje `project/results/pb_timing_campaign_20261221/manifest.json`.
-Pierwsze kampanie czasu pozostają w `project/results/`, ale nie są analizowane.
-Nie modyfikuje surowych danych.
+Skrypt nie modyfikuje surowych danych.
 
 Przed zapisem wyników sprawdza scenariusze, metadane, kompletność powtórzeń,
 jednostki, identyfikatory wariantów i flagi powodzenia. Porównuje też listy

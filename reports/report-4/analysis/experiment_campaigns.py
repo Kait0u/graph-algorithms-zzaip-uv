@@ -49,7 +49,7 @@ CAMPAIGNS: Final = {
     ("rq1", "memory"): "rq1_memory_plan_20261217_231228",
     # Timing was repeated under the Report 3 conditions (one pinned core, the
     # performance governor, three warm-ups per series), see the PB timing
-    # campaign manifest. The first timing campaigns are kept but not analysed.
+    # campaign manifest.
     ("rq1", "performance"): "rq1_performance_plan_20261221_010117",
     ("rq2", "logic"): "rq2_logic_plan_20261217_231550",
     ("rq2", "memory"): "rq2_memory_plan_20261217_232516",
