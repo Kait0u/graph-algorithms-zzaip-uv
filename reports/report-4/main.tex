@@ -194,15 +194,15 @@ Drugi badany sposób rozwiązania zadania APSP, wielokrotną Dijkstrę, porówna
 \label{sec:r4-summary-spread}
 Tabela~\ref{tab:r4-summary} zbiera czas i~pamięć głównych wariantów przy największym badanym rozmiarze, 500 wierzchołkach, dla grafu rzadkiego o~gęstości 1\% i~gęstego o~gęstości 90\%. Oprócz mediany podaje kwartyle, które pokazują, jak bardzo wyniki różniły się między instancjami tej samej konfiguracji. Tabela~\ref{tab:r4-counters} uzupełnia ją o~liczniki logiczne. Dodatek Raportu~3 podaje tylko mediany, dlatego kwartyle wyznaczono z~surowych wyników kampanii.
 
+{\renewcommand{\arraystretch}{0.95}\input{data/summary/summary-table.tex}}
+
 Rozrzut czasu między instancjami opisano rozstępem międzykwartylowym odniesionym do mediany. Jego mediana po wszystkich konfiguracjach i~wariantach wynosiła $5{,}1\%$ dla Dijkstry i~$3{,}7\%$ dla Floyda-Warshalla. Algorytmy te przeglądają cały osiągalny graf, więc instancje o~tym samym rozmiarze i~gęstości wymagały podobnej pracy. W~Bellmanie-Fordzie mediana tej miary wynosiła 20\%, ponieważ liczba przejść po łukach zależy od budowy grafu i~położenia źródła. Największy rozrzut miał A*, z~medianą 90\%, a~przy 500 wierzchołkach z~wartościami od 61\% do 306\%. Liczba rozwinięć zależy tam od położenia źródła i~celu. Na przykład liniowy A* z~H100 przy 500 wierzchołkach i~gęstości 1\% miał medianę $60{,}6$~$\mu$s przy kwartylach $19{,}1$ i~159~$\mu$s.
 
 Na tle tych różnic trzeba ocenić zmienność samego pomiaru. Dla każdej instancji obliczono rozstęp jej pięciu pomiarów czasu odniesiony do ich mediany. Mediana tego rozstępu po wszystkich wariantach i~konfiguracjach wynosiła $6{,}8\%$, a~przy 25 wierzchołkach, gdzie czasy zwykle nie przekraczają mikrosekundy, 11\%. W~Dijkstrze i~Floydzie-Warshallu różnice między instancjami są więc tego samego rzędu co zmienność pomiaru, a~większość omawianych w~tym rozdziale różnic między wariantami jest od niej wielokrotnie większa. Różnic rzędu kilku procent, takich jak część ilorazów reprezentacji w~A*, nie należy interpretować jako przewagi jednego wariantu. Mediana jest odporna na pojedyncze odstające pomiary, dlatego przyjęto ją jako miarę główną.
 
 Pamięć Bellmana-Forda, liniowej Dijkstry i~Floyda-Warshalla była jednakowa we wszystkich instancjach danej konfiguracji. Rozrzut pamięci wystąpił tylko w~wariantach kopcowych i~w~A*. Przy 500 wierzchołkach był największy w~kopcowym A* z~H100 przy gęstości 1\%, z~kwartylami $20{,}1$ i~$33{,}6$~KiB.
 
-\input{data/summary/summary-table.tex}
-
-\input{data/summary/counter-table.tex}
+{\renewcommand{\arraystretch}{0.95}\input{data/summary/counter-table.tex}}
 
 \subsection{Reprezentacja grafu i~wybór wierzchołka}
 Lista sąsiedztwa była szybsza od macierzy w~obu wariantach Dijkstry i~w~Bellmanie-Fordzie we wszystkich 30 konfiguracjach. W~A* z~H100 przewaga listy była mniejsza i~nie występowała wszędzie: wariant kopcowy był w~reprezentacji listowej szybszy w~22 z~30 konfiguracji, a~liniowy w~25. Największa różnica wystąpiła przy 500 wierzchołkach i~gęstości 1\%, gdzie Bellman-Ford w~reprezentacji macierzowej był około 40 razy wolniejszy, a~Dijkstra z~kopcowym wyborem wierzchołka około 16 razy.
