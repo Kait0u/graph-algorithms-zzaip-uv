@@ -591,7 +591,7 @@ Pod względem szczytowej pamięci pomocniczej i~wynikowej oba sposoby są prakty
 
 \reportchapter{Warunki wyboru algorytmu}
 \label{chap:r4-selection}
-Wybór algorytmu najkrótszych ścieżek zależy od zadania i~od własności grafu. Schemat na~rysunku~\ref{fig:r4-selection-tree} prowadzi od typu zadania do wyboru algorytmu. Zalecenia dotyczące czasu opierają się na pomiarach dla grafów o~dodatnich wagach, liczących od 25 do 500 wierzchołków.
+Wybór algorytmu najkrótszych ścieżek zależy przede wszystkim od~zadania i~znaku wag. Rozmiar i~gęstość grafu rozstrzygają tylko w~APSP przy nieujemnych wagach. Schemat na~rysunku~\ref{fig:r4-selection-tree} prowadzi od typu zadania do wyboru algorytmu. Zalecenia dotyczące czasu opierają się na pomiarach dla grafów o~dodatnich wagach, liczących od 25 do 500 wierzchołków.
 
 Znak wag decyduje o~tym, które algorytmy można zastosować. Przy wagach ujemnych Dijkstra i~A* mogą dać błędny wynik. Bellman-Ford i~Floyd-Warshall dopuszczają takie wagi, ale nie cykle ujemne, bo najkrótsza ścieżka może wtedy nie istnieć.
 
@@ -651,27 +651,27 @@ Znak wag decyduje o~tym, które algorytmy można zastosować. Przy wagach ujemny
 
 Przy ujemnych wagach zadanie SPSP można rozwiązać algorytmem Bellmana-Forda. Uruchamia się go dla wskazanego źródła, a~z~tablicy poprzedników odtwarza ścieżkę do żądanego celu, jeśli jest osiągalny i~algorytm nie zgłosił cyklu ujemnego. Wynik jest wtedy nadmiarowy\footnote{Przy nieujemnych wagach SPSP można też rozwiązać algorytmem Dijkstry, kończąc wyszukiwanie po ustaleniu odległości do celu. W~eksperymencie mierzono pełną wersję SSSP.}.
 
+Kopiec i~lista powtarzają się w~schemacie, bo~sprawdzały się przy każdym rozmiarze i~gęstości grafu. W~Dijkstrze, Bellmanie-Fordzie i~A* z~pełną heurystyką inny wariant był szybszy tylko w~grafach o~25 i~50 wierzchołkach, i~to o~mniej niż 1 $\mu$s. Od~tego połączenia warto odstąpić tylko z~powodu pamięci, choć wybór liniowy oszczędzał najwyżej około 35~KiB, a~macierz zajmuje mniej niż lista dopiero powyżej gęstości około $2/3$ (sekcje~\ref{sec:r4-effects-size-memory} i~\ref{sec:r4-representation-memory}).
+
 \medskip
 \noindent\textbf{Algorytm Dijkstry}\par\nopagebreak
-Dijkstra z~kopcem w~reprezentacji listowej to domyślny wybór dla SSSP przy nieujemnych wagach. W~badanych grafach o~co najmniej 100 wierzchołkach była najszybsza przy każdej gęstości. Wybór liniowy zamiast kopca zmniejsza zapotrzebowanie na pamięć pomocniczą, a~w~niektórych małych grafach był także szybszy.
+Dijkstra z~kopcem w~reprezentacji listowej to domyślny wybór dla SSSP przy nieujemnych wagach. Od~100 wierzchołków była najszybsza przy każdej badanej gęstości.
 
-Przy nieujemnych wagach wielokrotną Dijkstrę warto wybrać do APSP w~grafach rzadkich lub dużych. W~PB2 duże grafy miały 250 lub 500 wierzchołków. Przy obu rozmiarach mediana sparowanych ilorazów czasu wskazywała na przewagę Dijkstry przy każdej badanej gęstości, choć przy 250 wierzchołkach w~grafie pełnym wynik był bliski remisu (rysunek~\ref{fig:r4-rq2-advantage-map}).
-
-W~badanych wariantach Dijkstry reprezentacja listowa była szybsza od macierzowej nawet w~grafach pełnych. Gdy w~gęstym grafie ważniejsza jest pamięć zajmowana przez wejście, warto porównać obie reprezentacje. Powyżej gęstości około $2/3$ macierz zajmuje mniej niż dolne oszacowanie pamięci listy w~tej implementacji (sekcja~\ref{sec:r4-representation-memory}).
+Przy nieujemnych wagach wielokrotną Dijkstrę warto wybrać do APSP w~grafach rzadkich lub dużych (w~PB2 od~250 wierzchołków). Jest to też bezpieczniejszy wybór, gdy nie wiadomo z~góry, jaki będzie graf. Tam, gdzie wygrywała z~Floydem-Warshallem, była nawet 5 razy szybsza, a~tam, gdzie przegrywała, działała najwyżej $1{,}4$ raza dłużej (rysunek~\ref{fig:r4-rq2-advantage-map}).
 
 \medskip
 \noindent\textbf{Algorytm Bellmana-Forda}\par\nopagebreak
-Bellman-Ford obsługuje ujemne wagi w~SSSP i~SPSP. Wykrywa osiągalny ze źródła cykl ujemny i~zwraca wtedy stosowny błąd (w~implementacji projektowej: \texttt{NegativeCycle}). Reprezentacja listowa jest szczególnie korzystna w~grafach rzadkich: w~każdym przejściu algorytm sprawdza istniejące łuki zamiast wszystkich komórek macierzy. W~kampanii PB1 kolejność BFS skracała obliczenia w~większości konfiguracji. Pomiary wykonano na dodatnich wagach i~bez kosztu wyznaczenia kolejności.
+Bellman-Ford obsługuje ujemne wagi w~SSSP i~SPSP. Wykrywa osiągalny ze źródła cykl ujemny i~zwraca wtedy stosowny błąd (w~implementacji projektowej: \texttt{NegativeCycle}). Gdy ujemnych wag nie ma, lepsza jest Dijkstra, przy 500 wierzchołkach od~$1{,}5$ do~$2{,}7$ raza szybsza. W~kampanii PB1 kolejność BFS skracała obliczenia w~większości konfiguracji. Pomiary wykonano na~dodatnich wagach i~bez kosztu wyznaczenia kolejności. Zależy ona jednak tylko od~źródła i~układu łuków, więc po~zmianie samych wag nie trzeba wyznaczać jej ponownie.
 
 \medskip
 \noindent\textbf{Algorytm A*}\par\nopagebreak
 A* warto wybrać do zadania SPSP przy nieujemnych wagach i~spójnej heurystyce, która ogranicza liczbę rozwinięć. Dla heurystyki euklidesowej potrzebne są współrzędne, a~jej spójność zapewnia warunek $w(u,v) \ge d_E(u,v)$ dla każdego łuku. Implementacja nie sprawdza spójności. Jeśli obliczanie heurystyki w~trakcie wyszukiwania kosztuje więcej, niż oszczędza się dzięki mniejszej liczbie rozwinięć, heurystyka wydłuża czas działania. Bez użytecznej, spójnej heurystyki można zastosować Dijkstrę.
 
-W~eksperymencie H000 oznaczała heurystykę zerową, a~H100 pełną odległość euklidesową. Przy 500 wierzchołkach A* z~H100 rozwijał mniej wierzchołków niż z~H000 (rysunek~\ref{fig:r4-astar-heuristic}). Przy tym rozmiarze przewaga czasowa A* z~H100 nad pełną Dijkstrą rosła z~gęstością, gdy oba algorytmy używały kopca i~reprezentacji listowej\footnote{Czas Dijkstry obejmuje sprawdzenie, czy wagi są nieujemne. A* tego nie robił, choć powinien, co autor niestety przeoczył przed rozpoczęciem kampanii benchmarkowej Raportu~3. W~badanych grafach nie wpłynęło to na poprawność algorytmu, ponieważ generator tworzył wyłącznie dodatnie wagi, dopuszczalne dla wszystkich rozważanych algorytmów. Mogło jednak powiększyć przewagę czasową A*, i~to tym bardziej, im gęstszy był graf, bo sprawdzenie obejmuje wszystkie łuki (sekcja~\ref{sec:r4-limitations}).}.
+O~zysku decyduje jakość heurystyki. Przy 500 wierzchołkach (kopiec, lista) ćwierć odległości euklidesowej (H025) skracała czas najwyżej $1{,}6$ raza względem heurystyki zerowej (H000), która odpowiada Dijkstrze zakończonej po~osiągnięciu celu. Pełna odległość (H100) skracała go nawet 14 razy, bo~A* rozwijał mniej wierzchołków (rysunek~\ref{fig:r4-astar-heuristic}). Względem pełnej Dijkstry, która nie kończy na~celu, zysk był jeszcze większy i~rósł z~gęstością\footnote{Czas Dijkstry obejmuje sprawdzenie, czy wagi są nieujemne. A* tego nie robił, choć powinien, co autor niestety przeoczył przed rozpoczęciem kampanii benchmarkowej Raportu~3. W~badanych grafach nie wpłynęło to na poprawność algorytmu, ponieważ generator tworzył wyłącznie dodatnie wagi, dopuszczalne dla wszystkich rozważanych algorytmów. Mogło jednak powiększyć przewagę czasową A*, i~to tym bardziej, im gęstszy był graf, bo sprawdzenie obejmuje wszystkie łuki (sekcja~\ref{sec:r4-limitations}).}.
 
 \medskip
 \noindent\textbf{Algorytm Floyda-Warshalla}\par\nopagebreak
-Floyd-Warshall obsługuje APSP przy ujemnych wagach. Jeśli wykryje cykl ujemny na przekątnej macierzy odległości, zwraca błąd. Przy wagach nieujemnych warto go rozważyć w~małych, gęstych grafach. W~kampanii PB2 wygrywał w~części konfiguracji o~25, 50 lub~100 wierzchołkach. Im większy graf, tym większej gęstości wymagała ta przewaga. Przy 25 wierzchołkach oszczędność wynosiła najwyżej kilka mikrosekund. W~przypadkach bliskich remisu czas daje słabą podstawę do wyboru (rysunek~\ref{fig:r4-rq2-advantage-map}).
+Floyd-Warshall obsługuje APSP przy ujemnych wagach. Jeśli wykryje cykl ujemny na przekątnej macierzy odległości, zwraca błąd. Przy wagach nieujemnych warto go rozważyć w~małych, gęstych grafach. W~PB2 były to grafy do~100 wierzchołków, a~gęstość potrzebna do~wyraźnej przewagi rosła z~rozmiarem, od~20\% przy 25 do~90\% przy 100 wierzchołkach. Zysk wynosił jednak najwyżej około 36 $\mu$s, więc liczy się głównie przy wielokrotnym powtarzaniu zadania. Przy zbliżonych czasach może decydować pamięć zajmowana przez graf (sekcja~\ref{sec:r4-representation-memory}).
 
 \reportchapter{Podsumowanie i~wnioski}
 \label{chap:r4-conclusions}
