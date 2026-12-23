@@ -214,7 +214,7 @@ Pamięć Bellmana-Forda, liniowej Dijkstry i~Floyda-Warshalla była jednakowa we
 \subsection{Reprezentacja grafu i~wybór wierzchołka}
 Lista sąsiedztwa dawała krótszy czas od macierzy sąsiedztwa dla obu wariantów Dijkstry i~dla Bellmana-Forda we wszystkich 30 konfiguracjach. W~A* przewaga listy była mniejsza i~nie występowała wszędzie: wariant kopcowy był w~reprezentacji listowej szybszy w~20 z~30 konfiguracji, a~liniowy w~25. Największa różnica wystąpiła przy 500 wierzchołkach i~gęstości 1\%, gdzie Bellman-Ford w~reprezentacji macierzowej był około 40 razy wolniejszy, a~Dijkstra z~kopcowym wyborem wierzchołka około 16 razy. Reprezentacja nie zmieniała zmierzonej pamięci żadnego z~pokazanych algorytmów, ponieważ pomiar nie obejmuje wejściowej reprezentacji grafu.
 
-Wpływ wyboru wierzchołka również był największy w~grafach rzadkich. Przy 500 wierzchołkach i~gęstości 1\% kopiec skracał czas w~reprezentacji listowej około 11 razy w~Dijkstrze i~około 12 razy w~A*. Przy gęstości 90\% skrócenie wynosiło odpowiednio około $1{,}4$ i~$2{,}2$ raza. Wpływ reprezentacji omówiono szczegółowo w~rozdziale~\ref{chap:r4-representation}, a~ilorazy dla wszystkich konfiguracji przedstawiono na rysunku~\ref{fig:r4-representation-map}.
+Wpływ wyboru wierzchołka również był największy w~grafach rzadkich. Przy 500 wierzchołkach i~gęstości 1\% kopiec skracał czas w~reprezentacji listowej około 11 razy w~Dijkstrze i~około 12 razy w~A*. Przy gęstości 90\% skrócenie wynosiło odpowiednio około $1{,}4$ i~$2{,}2$ raza. Wpływ reprezentacji omówiono szczegółowo w~sekcji~\ref{sec:r4-representation}, a~ilorazy dla wszystkich konfiguracji przedstawiono na rysunku~\ref{fig:r4-representation-map}.
 
 \section{Kampania PB1}
 \label{sec:r4-results-rq1}
@@ -307,7 +307,7 @@ We wszystkich 55 konfiguracjach mediana sparowanego ilorazu szczytowej pamięci 
 \reportchapter{Porównanie z~przewidywaniami teoretycznymi}
 \label{chap:r4-theory}
 
-Złożoność z~Raportu~1 mówi, jak szybko rośnie koszt algorytmu, ale nie podaje jego wartości, bo pomija stałe zależne od~implementacji i~sprzętu. Z~teorią porównano więc tempo wzrostu czasu i~pamięci, a~to, jak rozmiar i~gęstość zmieniały pomiary i~działanie algorytmów, analizuje rozdział~\ref{chap:r4-effects}. Dane pochodzą z~kampanii Raportu~3, jedynej obejmującej wszystkie algorytmy, warianty, rozmiary i~gęstości. Wartością konfiguracji jest mediana z~200 instancji, dla A* liczona tylko z~zadań, w~których cel był osiągalny ze źródła.
+Złożoność z~Raportu~1 mówi, jak szybko rośnie koszt algorytmu, ale nie podaje jego wartości, bo pomija stałe zależne od~implementacji i~sprzętu. Z~teorią porównano więc tempo wzrostu czasu i~pamięci, a~to, jak rozmiar i~gęstość zmieniały pomiary i~działanie algorytmów, analizuje sekcja~\ref{sec:r4-effects}. Dane pochodzą z~kampanii Raportu~3, jedynej obejmującej wszystkie algorytmy, warianty, rozmiary i~gęstości. Wartością konfiguracji jest mediana z~200 instancji, dla A* liczona tylko z~zadań, w~których cel był osiągalny ze źródła.
 
 \section{Oczekiwania wynikające z~Raportu~1}
 \label{sec:r4-theory-expectations}
@@ -424,11 +424,12 @@ Warianty z~wyborem liniowym i~Bellman-Ford miały przy każdej gęstości wykła
 
 Warianty kopcowe miały wykładnik od~$1{,}14$ do~$1{,}43$, w~przedziale od~1 do~2. Pamięć ponad tablice o~rozmiarze $|V|$ zajmują w~nich wpisy kopca. Leniwy kopiec może przechowywać do~$|E|$ wpisów, stąd górny koniec przedziału. Wykładnik powyżej 1 oznacza, że liczba wpisów rosła szybciej niż $|V|$, ale do~$|E|$ było jej daleko.
 
-\reportchapter{Wpływ rozmiaru i~gęstości grafu}
-\label{chap:r4-effects}
+\reportchapter{Wpływ właściwości i~reprezentacji grafu}
+\section{Wpływ rozmiaru i~gęstości grafu}
+\label{sec:r4-effects}
 Rozdział~\ref{chap:r4-theory} sprawdzał, czy tempo wzrostu czasu i~pamięci zgadza się z~teorią z~Raportu~1. Niniejszy rozdział analizuje, jak rozmiar i~gęstość grafu wpływały w~kampanii Raportu~3 na czas, szczytową pamięć pomocniczą i~wynikową oraz działanie algorytmów, czyli na różnice i~kolejność wariantów, zachowanie struktur danych oraz osiągalną część grafu.
 
-\section{Rozmiar grafu a czas wykonania}
+\subsection{Rozmiar grafu a czas wykonania}
 \label{sec:r4-effects-size}
 \paragraph{Zadanie SSSP.} Wraz z~rozmiarem grafu czas wszystkich wariantów rósł, ale w~różnym tempie, więc rosły też różnice między nimi. Rysunek~\ref{fig:r4-effects-size-sssp} pokazuje je dla Dijkstry i~Bellmana-Forda. Czas każdego wariantu odniesiono do Dijkstry z~kopcowym wyborem wierzchołka w~reprezentacji listowej, która od 100 wierzchołków była najszybsza w~każdej konfiguracji (sekcja~\ref{sec:r4-results-benchmark}).
 \begin{figure}[H]
@@ -454,7 +455,7 @@ W~najmniejszych grafach kolejność wariantów była inna, a~Bellman-Ford w~repr
 
 \paragraph{Zadanie APSP.} W~grafach o~gęstości co najmniej 20\% czas Floyda-Warshalla rósł z~rozmiarem najsilniej spośród badanych wariantów. Dla każdego wierzchołka pośredniego algorytm rozpatruje pary wierzchołków, pomijając część obliczeń przy nieznanych odległościach. Zwiększenie rozmiaru z~25 do 500 wierzchołków wydłużało w~tym zakresie gęstości czas około 7000--9500 razy, z~kilkunastu mikrosekund do około $0{,}1$~s. Porównanie z~sześcienną złożonością zawiera sekcja~\ref{sec:r4-theory-size} (tabela~\ref{tab:r4-growth-time}). Porównanie z~wielokrotną Dijkstrą przedstawia kampania PB2 (rysunek~\ref{fig:r4-rq2-time-ratio}).
 
-\section{Rozmiar grafu a pamięć}
+\subsection{Rozmiar grafu a pamięć}
 \label{sec:r4-effects-size-memory}
 Szczytowa pamięć pomocnicza i~wynikowa zależała od struktur danych algorytmu (rysunek~\ref{fig:r4-effects-memory}). Bellman-Ford oraz Dijkstra i~A* z~wyborem liniowym zajmowały niemal stałą pamięć na wierzchołek, głównie na tablice odległości i~poprzedników. Floyd-Warshall przechowuje odległość i~poprzednika dla każdej pary wierzchołków, więc jego pamięć rosła z~kwadratem liczby wierzchołków. Przy 500 wierzchołkach zajmował $7{,}7$~MiB, około 500 razy więcej niż Dijkstra z~wyborem liniowym. Pamięci A* z~kopcem przy skalach H025--H075 nie pokazano, bo we wszystkich konfiguracjach leżała między H000 a~H100.
 
@@ -467,7 +468,7 @@ Szczytowa pamięć pomocnicza i~wynikowa zależała od struktur danych algorytmu
 
 Pamięć bufora kopca zmieniała się skokowo. Po wyczerpaniu pojemności wektor podwaja bufor, a~użyty mechanizm pomiaru uwzględnia chwilowe współistnienie starego i~nowego bufora. Przy 500 wierzchołkach i~gęstości od 5\% część pamięci Dijkstry przypadająca na kopiec wynosiła $24\,576$~B, czyli 512 i~1024 wpisy po 16~B. Tablice odległości i~poprzedników rosły niezależnie od tego, proporcjonalnie do liczby wierzchołków. Pamięć w~przeliczeniu na wierzchołek mogła zatem także maleć, jeżeli bufor wystarczał dla większego grafu. W~A* z~kopcem i~H100 przy gęstości 20\% zmalała z~$78{,}1$~B przy 100 wierzchołkach do $68{,}9$~B przy 250.
 
-\section{Gęstość grafu}
+\subsection{Gęstość grafu}
 \label{sec:r4-effects-density}
 Przy stałej liczbie wierzchołków gęstość wyznacza liczbę łuków. Wpływała zarówno na czas, jak i~na pamięć, której największe zmiany występowały w~wariantach z~kopcem. Rysunek~\ref{fig:r4-effects-density} odnosi czas przy 250 i~500 wierzchołkach do czasu tego samego wariantu w~grafie pełnym. Mniejsze grafy pominięto ze względu na silny wpływ osiągalności (sekcja~\ref{sec:r4-effects-reachability}). Przy 250 wierzchołkach efekt ten pozostaje widoczny przy gęstości 1\%, gdy cel był osiągalny w~około 80\% zadań. Z~A* wybrano H100 z~kopcem jako przykład słabszego wzrostu czasu oraz H000 z~wyborem liniowym jako przykład niemonotoniczności. Pozostałe warianty reagowały różnie, a~tempo zmian czasu każdego z~nich względem liczby łuków zestawia tabela~\ref{tab:r4-density-exponents}.
 
@@ -484,7 +485,7 @@ Przy wyszukiwaniu sąsiadów w~macierzy gęstość nie zmienia liczby komórek s
 
 Gęstość nie zmieniała pamięci Bellmana-Forda, Dijkstry z~wyborem liniowym ani Floyda-Warshalla. W~liniowym A* występowały niewielkie różnice związane z~buforem odtwarzanej ścieżki. W~wariantach z~kopcem zapotrzebowanie zależy od liczby jednocześnie przechowywanych wpisów i~pojemności bufora (sekcja~\ref{sec:r4-effects-size-memory}). Pamięć kopcowej Dijkstry przy 500 wierzchołkach była jednakowa od gęstości 5\% do 100\%, mimo dwudziestokrotnego wzrostu liczby łuków. Przy 1\% wystarczał mniejszy bufor. W~A* z~kopcem i~H100 przy tym samym rozmiarze pamięć na wierzchołek wzrosła z~$68{,}9$~B przy 5\% do $105{,}7$~B przy 20\% (rysunek~\ref{fig:r4-effects-memory}). Zależność od gęstości nie była więc jednakowa dla wszystkich algorytmów.
 
-\subsection{Osiągalność celu w~grafach rzadkich}
+\subsubsection{Osiągalność celu w~grafach rzadkich}
 \label{sec:r4-effects-reachability}
 Gęstość wpływa także na osiągalność celu. Ustalono ją przeszukiwaniem BFS przy generowaniu zadań, niezależnie od badanych algorytmów. Średnią liczbę łuków wychodzących z~wierzchołka na rysunku~\ref{fig:r4-effects-reachability} wyznaczono jako $\lceil\rho|V|(|V|-1)\rceil/|V|$. Przy średnio około jednym łuku cel był osiągalny w~mniejszości zadań, a~od około pięciu łuków prawie zawsze. Przy gęstości 1\% i~25--100 wierzchołkach było to tylko kilka zadań z~200, a~przy 500 wierzchołkach wszystkie.
 
@@ -497,11 +498,11 @@ Gęstość wpływa także na osiągalność celu. Ustalono ją przeszukiwaniem B
 
 Ta sama gęstość oznaczała zatem różne warunki przeszukiwania zależnie od rozmiaru. Mediany A* dla małych grafów przy 1\% opierają się na niewielu zadaniach i~są tylko orientacyjne (sekcja~\ref{sec:r4-results-benchmark}).
 
-\reportchapter{Wpływ reprezentacji grafu}
-\label{chap:r4-representation}
+\section{Wpływ reprezentacji grafu}
+\label{sec:r4-representation}
 Porównanie czasu dotyczy tych samych algorytmów w~obu reprezentacjach, przy niezmienionym wyborze wierzchołka i~skali heurystyki. Floyda-Warshalla badano tylko w~reprezentacji macierzowej, dlatego pominięto go w~tym porównaniu.
 
-\section{Czas wykonania}
+\subsection{Czas wykonania}
 W~reprezentacji listowej algorytm przegląda tylko istniejące łuki, a~w~macierzowej cały wiersz, także puste komórki. Koszt przeglądu zależy więc odpowiednio od liczby następców i~od liczby wszystkich wierzchołków. Rysunek~\ref{fig:r4-representation-map} pokazuje wpływ tej różnicy jako iloraz median czasu w~reprezentacji macierzowej i~listowej. Wartość powyżej 1 oznacza przewagę listy. Są to ilorazy osobnych median, a~nie mediany ilorazów sparowanych z~kampanii PB1 i~PB2.
 
 \vspace{-8pt}
@@ -517,9 +518,9 @@ Na wszystkich dziewięciu panelach przewaga listy słabnie wraz z~gęstością, 
 
 W~Dijkstrze i~Bellmanie-Fordzie wpływ reprezentacji miał stały kierunek: wariant listowy był szybszy we wszystkich 30 konfiguracjach, niezależnie od wyboru wierzchołka w~Dijkstrze. Bellman-Ford jest szczególnie wrażliwy na reprezentację, ponieważ w~kolejnych przejściach przegląda cały graf. W~reprezentacji macierzowej oznacza to powtarzane sprawdzanie wszystkich $|V|^2$ komórek, a~w~listowej tylko $|E|$ łuków. Dlatego w~dużych grafach bardzo rzadkich przewaga reprezentacji listowej jest szczególnie wyraźna.
 
-W~A* znaczenie reprezentacji zależy od obszaru przeszukiwania. Przy wyborze liniowym dużą część pracy stanowi wybór wierzchołka, niezależny od reprezentacji, dlatego różnice między reprezentacjami są ograniczone. Przy wyborze kopcowym w~dużych grafach rzadkich przewaga listy jest największa przy H000, mniejsza przy H050, a~najmniejsza przy H100. Wyższa jakość heurystyki zmniejsza zatem wpływ reprezentacji grafu na czas, ponieważ zawęża przeszukiwanie i~ogranicza liczbę wierszy macierzy sprawdzanych przed osiągnięciem celu. W~małych grafach gęstych ilorazy zbliżają się do 1 i~czasami są niższe od 1. Mapa obejmuje również zadania z~nieosiągalnym celem, inaczej niż wyniki A* dla celów osiągalnych w~rozdziale~\ref{chap:r4-effects}. Przy gęstości 1\% w~małych grafach ilorazy dotyczą zatem głównie zadań bez ścieżki. Liczba wyświetlona jako $1{,}00$ jest zaokrągleniem, nie musi oznaczać dokładnego remisu. Różnic rzędu kilku procent nie należy uznawać za trwałą przewagę reprezentacji (sekcja~\ref{sec:r4-summary-spread}).
+W~A* znaczenie reprezentacji zależy od obszaru przeszukiwania. Przy wyborze liniowym dużą część pracy stanowi wybór wierzchołka, niezależny od reprezentacji, dlatego różnice między reprezentacjami są ograniczone. Przy wyborze kopcowym w~dużych grafach rzadkich przewaga listy jest największa przy H000, mniejsza przy H050, a~najmniejsza przy H100. Wyższa jakość heurystyki zmniejsza zatem wpływ reprezentacji grafu na czas, ponieważ zawęża przeszukiwanie i~ogranicza liczbę wierszy macierzy sprawdzanych przed osiągnięciem celu. W~małych grafach gęstych ilorazy zbliżają się do 1 i~czasami są niższe od 1. Mapa obejmuje również zadania z~nieosiągalnym celem, inaczej niż wyniki A* dla celów osiągalnych w~sekcji~\ref{sec:r4-effects}. Przy gęstości 1\% w~małych grafach ilorazy dotyczą zatem głównie zadań bez ścieżki. Liczba wyświetlona jako $1{,}00$ jest zaokrągleniem, nie musi oznaczać dokładnego remisu. Różnic rzędu kilku procent nie należy uznawać za trwałą przewagę reprezentacji (sekcja~\ref{sec:r4-summary-spread}).
 
-\section{Koszt pamięciowy reprezentacji}
+\subsection{Koszt pamięciowy reprezentacji}
 \label{sec:r4-representation-memory}
 Pomiar szczytowej pamięci pomocniczej i~wynikowej obejmował wyłącznie obiekty tworzone przez algorytm, niezależne od reprezentacji, więc nie wykazuje jej wpływu na pamięć. Koszt przechowania grafu, pominięty w~pomiarze, można natomiast oszacować analitycznie. Poniższe obliczenia dotyczą samych buforów reprezentacji. Pomijają wspólne dla obu wariantów dane wierzchołków oraz narzut alokatora.
 
@@ -682,7 +683,8 @@ W~eksperymencie H000 oznaczała heurystykę zerową, a~H100 pełną odległość
 \noindent\textbf{Algorytm Floyda-Warshalla}\par\nopagebreak
 Floyd-Warshall obsługuje APSP przy ujemnych wagach. Jeśli wykryje cykl ujemny na przekątnej macierzy odległości, zwraca błąd. Przy wagach nieujemnych warto go rozważyć w~małych, gęstych grafach. W~kampanii PB2 wygrywał w~części konfiguracji o~25, 50 lub~100 wierzchołkach. Im większy graf, tym większej gęstości wymagała ta przewaga. Przy 25 wierzchołkach oszczędność wynosiła najwyżej kilka mikrosekund. W~przypadkach bliskich remisu czas daje słabą podstawę do wyboru (rysunek~\ref{fig:r4-rq2-advantage-map}).
 
-\reportchapter{Ograniczenia eksperymentu}
+\reportchapter{Podsumowanie i~wnioski}
+\section{Ograniczenia eksperymentu}
 \textbf{Grafy i~wagi.} Po pilotażu zakres planu z~Raportu~1 ograniczono do 200 instancji na konfigurację i~pięciu rozmiarów od 25 do 500 wierzchołków (Raport~2). Pomiary wykonano na grafach syntetycznych z~dodatnimi wagami całkowitymi wyznaczanymi z~odległości euklidesowej. Generator zapewniał spójność badanej heurystyki. Nie zmieniano sposobu nadawania wag ani nie mierzono wydajności dla wag zerowych lub ujemnych. Testy z~ujemnymi wagami w~Raportach~2 i~3 dotyczyły poprawności Bellmana-Forda i~Floyda-Warshalla. Granice przewagi z~PB2 odnoszą się do badanych rozmiarów i~gęstości.
 
 \textbf{Osiągalność celu.} Mediany czasu A* w~zestawieniu SPSP obliczono dla zadań z~osiągalnym celem. Przy gęstości 1\% i~rozmiarach od 25 do 100 wierzchołków było ich od 2 do 5 na 200 w~każdej konfiguracji (sekcja~\ref{sec:r4-effects-reachability}). Wyniki dla tych konfiguracji są orientacyjne i~nie opisują kosztu stwierdzenia, że ścieżka nie istnieje.
@@ -693,12 +695,12 @@ Floyd-Warshall obsługuje APSP przy ujemnych wagach. Jeśli wykryje cykl ujemny 
 
 \textbf{Zakres zestawień i~niepewność oszacowań.} Pełne zestawienie statystyk z~planu Raportu~1 dla wszystkich kombinacji wariantu, miary i~konfiguracji liczyłoby dziesiątki tysięcy wartości. Dlatego w~zestawieniach ostatecznie skupiono się na medianach, a~kwartyle podano w~wybranych porównaniach. Nie wyznaczono zapowiedzianych w~Raporcie~1 przedziałów ufności dla średniej. Wykładniki względem rozmiaru dopasowano do trzech punktów (100, 250 i~500 wierzchołków), więc opisują tempo wzrostu w~badanym zakresie. Nie stanowią podstawy do przewidywania czasu dla znacznie większych grafów. Liczniki logiczne nie obejmują operacji wewnątrz iteratorów ani kopca. Po zaobserwowaniu, że Dijkstra i~Bellman-Ford w~reprezentacji macierzowej działały dłużej przy gęstości 50\% niż w~grafie pełnym, rozważono błędne przewidywanie skoków jako możliwą przyczynę (sekcja~\ref{sec:r4-theory-density}). Jednakże hipotezy tej nie zweryfikowano.
 
-\reportchapter{Wnioski końcowe} % podsumowanie
+\section{Wnioski końcowe} % podsumowanie
 W~pracy porównano czas działania i~zapotrzebowanie na pamięć czterech algorytmów najkrótszych ścieżek. Wybór algorytmu zależy od zakresu zadania, znaku wag i~dostępności użytecznej heurystyki. Rozmiar i~gęstość grafu wpływają na opłacalność poszczególnych wariantów. Na przykład w~grafach rzadkich lista sąsiedztwa pozwala przeglądać tylko istniejące łuki, a~w~grafach gęstych macierz może zajmować mniej pamięci niż lista.
 
 Oprócz głównych pomiarów wydajności przeprowadzono dwa dodatkowe eksperymenty, aby odpowiedzieć na pytania badawcze postawione przez autora. PB1 pokazało, że dobór kolejności łuków może przyspieszyć algorytm Bellmana-Forda. Przy kolejności BFS algorytm zwykle potrzebował mniej przejść po łukach, co skracało obliczenia. Pomiar nie obejmował przygotowania kolejności. PB2 pokazało, że zadanie APSP można niekiedy rozwiązać szybciej, uruchamiając algorytm dla SSSP osobno z~każdego źródła. W~badanych grafach rzadkich wielokrotna Dijkstra była szybsza od Floyda-Warshalla, a~w~małych grafach gęstych przewagę mógł mieć Floyd-Warshall.
 
-\section{Kierunki dalszego rozwoju}
+\subsection{Kierunki dalszego rozwoju}
 \begin{itemize}
   \item \textbf{Walidacja wag.} Dodać sprawdzanie nieujemności wag w~A* i~porównać jego czas z~Dijkstrą dla tej samej pary wierzchołków, przy takim samym zakresie kontroli wag.
   \item \textbf{Liczniki procesora.} Liczniki pozwoliłyby zbadać, czy przy pośredniej gęstości grafu procesor częściej błędnie przewiduje skoki i~czy ma to związek z~dłuższym czasem wariantów macierzowych.
@@ -706,7 +708,7 @@ Oprócz głównych pomiarów wydajności przeprowadzono dwa dodatkowe eksperymen
   \item \textbf{Wizualizacja przebiegu.} Pokazać działanie algorytmu krok po kroku, zaznaczając na grafie kolejność rozwijania wierzchołków i~zmiany odległości.
 \end{itemize}
 
-\section{Czego nauczył się autor}
+\subsection{Czego nauczył się autor}
 Samodzielna implementacja pomogła autorowi lepiej zrozumieć, jak algorytmy najkrótszych ścieżek dochodzą do wyniku i~skąd biorą się różnice w~ich działaniu. Porównując warianty, autor miał możliwość zaobserwować, jak te same odległości można wyznaczyć różnym nakładem pracy. Zrozumiał również, że sposób przechowywania grafu wpływa na koszt przeglądania sąsiadów, a~w~algorytmie Bellmana-Forda sama kolejność łuków może zmienić liczbę potrzebnych przejść. Miał okazję także utwierdzić się w~przekonaniu, że często właściwym podejściem do~rozwiązania złożonego problemu jest rozbicie go na szereg mniejszych (np. zastąpienie jednego zadania APSP serią zadań SSSP, po jednym dla każdego źródła).
 
 Autor miał ponadto okazję do zdobycia doświadczenia w~programowaniu w~języku Rust, realizując większy projekt. Język ten podoba się autorowi, a także zyskuje znaczenie na rynku pracy. Z~powyższych powodów autor planuje dalszą jego naukę.
