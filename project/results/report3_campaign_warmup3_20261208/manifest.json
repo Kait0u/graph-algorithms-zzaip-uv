@@ -25,7 +25,6 @@
   },
   "execution": "Three frozen binaries run sequentially, never in parallel.",
   "limitations": "Interactive system, background applications not stopped; affinity is not CPU isolation.",
-  "backup_location": "/tmp/opencode/report3-campaign-warmup3-20261208",
   "programs": {
     "performance": {
       "started_at": "2026-12-08T13:00:01.392706+01:00",
@@ -46,7 +45,6 @@
         "3": 162000
       },
       "backup": {
-        "path": "/tmp/opencode/report3-campaign-warmup3-20261208/performance_plan_20261208_130001.tar.gz",
         "sha256": "9d89ed3e43dfe64a7663cf25ed1bbf70537755eaa7690db9d7446aee69f463a9",
         "durable_copy": "/home/kaito/code/vizja/graph-algorithms-zzaip-uv/project/results/report3_campaign_warmup3_20261208/backups/performance_plan_20261208_130001.tar.gz"
       }
@@ -64,7 +62,6 @@
       "scenario_count": 30,
       "measurement_count": 162000,
       "backup": {
-        "path": "/tmp/opencode/report3-campaign-warmup3-20261208/logic_plan_20261208_132127.tar.gz",
         "sha256": "5f6faf38262e6de2369e8a14dbf2f9274c435b20fbdb52ff92909fd8eb1216e1",
         "durable_copy": "/home/kaito/code/vizja/graph-algorithms-zzaip-uv/project/results/report3_campaign_warmup3_20261208/backups/logic_plan_20261208_132127.tar.gz"
       }
@@ -82,7 +79,6 @@
       "scenario_count": 30,
       "measurement_count": 162000,
       "backup": {
-        "path": "/tmp/opencode/report3-campaign-warmup3-20261208/memory_plan_20261208_132441.tar.gz",
         "sha256": "00171aa9d4eebf4116b074110f81f4a72046144a32455830f85bb757c31c0496",
         "durable_copy": "/home/kaito/code/vizja/graph-algorithms-zzaip-uv/project/results/report3_campaign_warmup3_20261208/backups/memory_plan_20261208_132441.tar.gz"
       }
