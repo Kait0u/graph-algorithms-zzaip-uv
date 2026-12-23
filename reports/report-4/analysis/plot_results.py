@@ -587,12 +587,7 @@ def plot_representation_map(
         image, cax=colorbar_axis, orientation="horizontal", extend="both",
     )
     colorbar.set_ticks([-2, -1, 0, 1, 2], labels=["0,25", "0,5", "1", "2", "4"])
-    colorbar.set_label("Iloraz median czasu: macierz / lista (R3)")
-    figure.text(
-        0.5, 0.02,
-        "Powyżej 1 szybsza lista, poniżej 1 macierz. Kolor nasyca się przy 4-krotnej przewadze.",
-        ha="center", fontsize=8,
-    )
+    colorbar.set_label("Iloraz median czasu: macierz / lista")
     figure.subplots_adjust(left=0.11, right=0.99, top=0.95, bottom=0.25,
                            hspace=0.68, wspace=0.3)
     save_figure(figure, "results-representation-map", previews)
@@ -659,7 +654,7 @@ def plot_representation_memory_map(previews: Path | None) -> None:
     )
     colorbar.set_label(
         "Dolne oszacowanie pamięci listy / pamięć macierzy\n"
-        "< 1: niższe minimum listy, 1: minimum równe macierzy, > 1: macierz mniejsza"
+        "< 1: mniejsze oszacowanie listy, > 1: mniejsza macierz"
     )
     figure.tight_layout()
     save_figure(figure, "results-representation-memory-map", previews)
@@ -802,7 +797,7 @@ def plot_apsp_absolute_times(
                 axis, [density * 100 for density in DENSITIES_RQ2],
                 milliseconds, ALGORITHM_STYLES[variant],
             )
-        axis.set_title(f"{panel}) n = {vertex_count}", loc="left")
+        axis.set_title(f"{panel}) {vertex_count} wierzchołków", loc="left")
         axis.set_xlabel("Gęstość grafu [%]")
         axis.set_ylabel("Mediana czasu [ms]")
         axis.set_xlim(-2, 102)
