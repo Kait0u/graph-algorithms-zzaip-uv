@@ -1,0 +1,101 @@
+{
+  "started_at": "2026-12-08T13:00:01.295776+01:00",
+  "source_commit": "cff2e410abe2a6b4dd627be5d4670d6489268c5c",
+  "source_status_before": "M project/README.md\n M project/crates/experiment-shared/src/runner.rs\n M project/crates/graph-core/src/algorithms/floyd_warshall.rs\n M project/crates/performance-experiments/src/main.rs\n M reports/report-3/main.tex\n?? reports/report-3/analysis/\n?? reports/report-3/data/",
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+  "platform": "Linux-7.3.7-2-cachyos-x86_64-with-glibc2.44",
+  "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-15\nVendor ID:                               AuthenticAMD\nModel name:                              AMD Ryzen 7 260 w/ Radeon 780M Graphics\nCPU family:                              25\nModel:                                   117\nThread(s) per core:                      2\nCore(s) per socket:                      8\nSocket(s):                               1\nStepping:                                2\nMicrocode version:                       0xa70520a\nFrequency boost:                         enabled\nCPU(s) scaling MHz:                      76%\nCPU max MHz:                             5102.7129\nCPU min MHz:                             416.5480\nBogoMIPS:                                7585.87\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpuid_fault cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid overflow_recov succor smca fsrm flush_l1d amd_lbr_pmc_freeze\nVirtualization:                          AMD-V\nL1d cache:                               256 KiB (8 instances)\nL1i cache:                               256 KiB (8 instances)\nL2 cache:                                8 MiB (8 instances)\nL3 cache:                                16 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; Safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP always-on; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Mitigation; Clear CPU buffers\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace",
+  "affinity": [
+    14
+  ],
+  "governor": "performance",
+  "initial_load": [
+    0.30712890625,
+    0.5029296875,
+    0.5693359375
+  ],
+  "profile": "release",
+  "warmups_per_series": 3,
+  "warmups_per_timed_repetition": 0,
+  "repetitions": {
+    "performance": 5,
+    "logic": 1,
+    "memory": 1
+  },
+  "execution": "Three frozen binaries run sequentially, never in parallel.",
+  "limitations": "Interactive system, background applications not stopped; affinity is not CPU isolation.",
+  "backup_location": "/tmp/opencode/report3-campaign-warmup3-20261208",
+  "programs": {
+    "performance": {
+      "started_at": "2026-12-08T13:00:01.392706+01:00",
+      "binary_sha256": "4e3c36c8fd221ca53f09c44e661071068e7f8b3846b5230c88371036d3c99c99",
+      "state": "complete",
+      "repetitions": 5,
+      "warmups_per_series": 3,
+      "finished_at": "2026-12-08T13:21:25.254183+01:00",
+      "duration_seconds": 1283.8401302410057,
+      "exit_code": 0,
+      "directory": "/home/kaito/code/vizja/graph-algorithms-zzaip-uv/project/results/performance_plan_20261208_130001",
+      "scenario_count": 30,
+      "measurement_count": 810000,
+      "logged_warmups": 486000,
+      "warmups_by_ordinal": {
+        "1": 162000,
+        "2": 162000,
+        "3": 162000
+      },
+      "backup": {
+        "path": "/tmp/opencode/report3-campaign-warmup3-20261208/performance_plan_20261208_130001.tar.gz",
+        "sha256": "9d89ed3e43dfe64a7663cf25ed1bbf70537755eaa7690db9d7446aee69f463a9",
+        "durable_copy": "/home/kaito/code/vizja/graph-algorithms-zzaip-uv/project/results/report3_campaign_warmup3_20261208/backups/performance_plan_20261208_130001.tar.gz"
+      }
+    },
+    "logic": {
+      "started_at": "2026-12-08T13:21:27.561203+01:00",
+      "binary_sha256": "db37348f0a8ed8a89d7f33265dcd284f4b180f942f2beb4e6ac7307f1de6d7bf",
+      "state": "complete",
+      "repetitions": 1,
+      "warmups_per_series": 0,
+      "finished_at": "2026-12-08T13:24:40.744075+01:00",
+      "duration_seconds": 193.15308892697794,
+      "exit_code": 0,
+      "directory": "/home/kaito/code/vizja/graph-algorithms-zzaip-uv/project/results/logic_plan_20261208_132127",
+      "scenario_count": 30,
+      "measurement_count": 162000,
+      "backup": {
+        "path": "/tmp/opencode/report3-campaign-warmup3-20261208/logic_plan_20261208_132127.tar.gz",
+        "sha256": "5f6faf38262e6de2369e8a14dbf2f9274c435b20fbdb52ff92909fd8eb1216e1",
+        "durable_copy": "/home/kaito/code/vizja/graph-algorithms-zzaip-uv/project/results/report3_campaign_warmup3_20261208/backups/logic_plan_20261208_132127.tar.gz"
+      }
+    },
+    "memory": {
+      "started_at": "2026-12-08T13:24:41.225209+01:00",
+      "binary_sha256": "fc2ab94425208f280c97489478cccdcda7b3e4414dd25cd07ac20c53f6101d0a",
+      "state": "complete",
+      "repetitions": 1,
+      "warmups_per_series": 0,
+      "finished_at": "2026-12-08T13:27:36.371764+01:00",
+      "duration_seconds": 175.11668469104916,
+      "exit_code": 0,
+      "directory": "/home/kaito/code/vizja/graph-algorithms-zzaip-uv/project/results/memory_plan_20261208_132441",
+      "scenario_count": 30,
+      "measurement_count": 162000,
+      "backup": {
+        "path": "/tmp/opencode/report3-campaign-warmup3-20261208/memory_plan_20261208_132441.tar.gz",
+        "sha256": "00171aa9d4eebf4116b074110f81f4a72046144a32455830f85bb757c31c0496",
+        "durable_copy": "/home/kaito/code/vizja/graph-algorithms-zzaip-uv/project/results/report3_campaign_warmup3_20261208/backups/memory_plan_20261208_132441.tar.gz"
+      }
+    }
+  },
+  "source_patch_sha256": "f630ed451c31fd90a69865a70a228f1f72407d3d7b72b356dffd68a5eeeb2b4d",
+  "source_archive_sha256": "bdc8adadd3eef87c448a3cbedba5e5acc5a3cfc4d83ae04c897ea1f32b76cab4",
+  "finished_at": "2026-12-08T13:27:36.780962+01:00",
+  "final_load": [
+    1.85595703125,
+    1.5458984375,
+    1.31884765625
+  ],
+  "source_status_after": "M project/crates/experiment-shared/src/runner.rs\n M project/crates/graph-core/src/algorithms/floyd_warshall.rs\n M project/crates/performance-experiments/src/main.rs",
+  "source_files_unchanged": true
+}

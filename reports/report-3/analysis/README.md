@@ -20,7 +20,9 @@ Each raw campaign has a SHA-256 inventory and a separate `.tar.gz` backup in
 `project/results/report3_campaign_warmup3_20261208/` contains the manifest, source
 archive, uncommitted source patch, logs, binary copies and checksum inventories. Durable copies of the
 archives are also in its `backups/` subdirectory, indexed by `local-backups.json`.
-Raw CSV files are read-only. These are local copies, not an off-machine backup.
+Raw CSV files are read-only. They are tracked in Git together with the manifest
+and the checksum inventories. The archives, logs and binary copies are local only,
+not an off-machine backup.
 
 The script verifies source CSV hashes, all 30 configurations, repetition counts,
 matching problem metadata and repeatable logical counts. The original campaigns
