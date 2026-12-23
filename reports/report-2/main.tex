@@ -149,8 +149,6 @@ pub struct GraphDefinitionBuilder {
 
 Metoda \texttt{add\_vertex} dodaje wierzchołek i~zwraca jego identyfikator, a~\texttt{add\_arc} dopisuje łuk do~kolekcji. Wywołanie \texttt{build} przenosi zebrane wierzchołki i~łuki do~obiektu \texttt{GraphDefinition}.
 
-% Listing trzech powyższych obiektów? Może nie.
-
 \section{Algorytm Dijkstry}
 W~projekcie przygotowano dwie implementacje algorytmu Dijkstry, różniące się mechanizmem wyboru następnego wierzchołka: \texttt{LinearDijkstra} (wybór liniowy) oraz \texttt{HeapDijkstra} (wybór wykorzystujący kopiec binarny). Zastosowanie dwóch mechanizmów wyboru pozwala porównać koszt prostego przeszukiwania tablicy z~kosztem obsługi kopca. Każda implementacja może korzystać z~listy lub~macierzy sąsiedztwa. Połączenie algorytmu, reprezentacji grafu i~mechanizmu wyboru wierzchołka nazywane jest dalej wariantem implementacyjnym.
 
