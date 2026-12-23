@@ -7,8 +7,19 @@
 
 \begin{document}
 \makeReportTitlePage{\ReportFourTitle}{\ReportFourNumber}
-\tableofcontents
-\clearpage
+\begingroup
+  \makeatletter
+  % Pierwszy rozdział bez odstępu nad wpisem, kolejne z odstępem 0.7em.
+  \newskip\ReportTocChapterSkip
+  \ReportTocChapterSkip=0pt
+  \patchcmd{\l@chapter}{\vskip 1.0em \@plus\p@}{\vskip\ReportTocChapterSkip \global\ReportTocChapterSkip=0.7em plus 1pt\relax}{}{}
+  \makeatother
+  \setlength{\parskip}{0pt}
+  \linespread{1}
+  \normalsize
+  \tableofcontents
+  \clearpage
+\endgroup
 
 % Struktura przygotowana na podstawie wymagań Raportu 4 (PDF), planu z Raportu 1
 % (pytania badawcze PB1 i PB2, scenariusze eksperymentów, tabela złożoności)
