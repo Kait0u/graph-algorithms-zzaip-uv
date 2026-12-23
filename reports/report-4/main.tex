@@ -211,7 +211,7 @@ Wpływ wyboru wierzchołka również był największy w~grafach rzadkich. Przy 5
 
 \section{Kampania PB1}
 \label{sec:r4-results-rq1}
-Kampania PB1 objęła te same 30 konfiguracji co kampania Raportu~3, z~200 grafami w~każdej. Na każdym grafie zmierzono osiem kolejności łuków oraz algorytm Bellmana-Forda w~reprezentacji listowej. Wszystkie porównania odnoszą się do kolejności odniesienia, czyli łuków posortowanych rosnąco według numeru wierzchołka początkowego, a~przy równym początku według numeru wierzchołka końcowego. Pozostałe kolejności zdefiniowano w~rozdziale~\ref{chap:r4-experiments}. Rysunki~\ref{fig:r4-rq1-iterations}--\ref{fig:r4-rq1-update-ratio} mają ten sam układ: panel odpowiada rozmiarowi grafu, wiersz wariantowi, a~kolumna gęstości.
+Kampania PB1 objęła te same 30 konfiguracji co kampania Raportu~3, z~200 grafami w~każdej. Na każdym grafie zmierzono osiem kolejności łuków oraz algorytm Bellmana-Forda w~reprezentacji listowej. Wszystkie porównania odnoszą się do kolejności odniesienia, czyli łuków posortowanych rosnąco według numeru wierzchołka początkowego, a~przy równym początku według numeru wierzchołka końcowego. Pozostałe kolejności zdefiniowano w~rozdziale~\ref{chap:r4-experiments}. Rysunki~\ref{fig:r4-rq1-iterations}--\ref{fig:r4-rq1-update-ratio} mają ten sam układ: panel odpowiada rozmiarowi grafu, wiersz wariantowi, a~kolumna gęstości. Na rysunkach~\ref{fig:r4-rq1-iteration-balance} i~\ref{fig:r4-rq1-update-ratio} pominięto listę sąsiedztwa, ponieważ dała tam te same wyniki co kolejność odniesienia (sekcja~\ref{sec:r4-rq1-list}).
 
 \subsection{Liczba przejść}
 W~kolejności odniesienia mediana liczby przejść wynosiła od 1 do 8 i~była największa w~dużych grafach rzadkich (rysunek~\ref{fig:r4-rq1-iterations}). Wraz ze wzrostem gęstości malała do 2 lub 3. Przy 25 i~50 wierzchołkach i~gęstości 1\% zwykle już w~pierwszym przejściu nie zmieniła się żadna odległość, więc kolejność łuków nie miała tam na co wpłynąć.
@@ -219,7 +219,7 @@ W~kolejności odniesienia mediana liczby przejść wynosiła od 1 do 8 i~była n
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{figures/results-rq1-iterations.pdf}
-  \caption{Kampania PB1: mediana liczby przejść po łukach dla każdej kolejności i~konfiguracji. Liczba obejmuje ostatnie przejście, w~którym nie zmieniła się już żadna odległość. Każda komórka obejmuje 200 grafów.}
+  \caption{Kampania PB1: mediana liczby przejść po łukach dla każdej kolejności i~konfiguracji.}
   \label{fig:r4-rq1-iterations}
 \end{figure}
 
@@ -228,7 +228,7 @@ Kolejność BFS była jedyną, która systematycznie zmniejszała liczbę przej�
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{figures/results-rq1-iteration-balance.pdf}
-  \caption{Kampania PB1: porównanie liczby przejść z~kolejnością odniesienia na tych samych grafach. Górna liczba w~komórce to liczba grafów, na których wariant potrzebował mniej przejść niż kolejność odniesienia, a~dolna liczba grafów, na których potrzebował więcej. Pozostałe z~200 grafów to remisy. Kolor odpowiada różnicy tych dwóch liczb. Niebieski oznacza, że wariant częściej potrzebował mniej przejść, a~pomarańczowy, że częściej potrzebował ich więcej. Listę sąsiedztwa pominięto, ponieważ na każdym grafie wykonała tyle samo przejść co kolejność odniesienia.}
+  \caption{Kampania PB1: liczba grafów, na których wariant potrzebował mniej (górna liczba) lub więcej (dolna) przejść niż kolejność odniesienia. Pozostałe z~200 to remisy.}
   \label{fig:r4-rq1-iteration-balance}
 \end{figure}
 
@@ -242,7 +242,7 @@ Rozstęp pięciu powtórzeń jednej instancji, odniesiony do ich mediany, miał 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{figures/results-rq1-time-ratio.pdf}
-  \caption{Kampania PB1: mediana sparowanych ilorazów czasu wariantu do czasu kolejności odniesienia z~200 grafów. Wartość poniżej 1 oznacza krótszy czas wariantu. Przygotowanie kolejności łuków, w~tym przejście BFS i~sortowanie, nie należy do zmierzonego czasu.}
+  \caption{Kampania PB1: mediana sparowanych ilorazów czasu wariantu do czasu kolejności odniesienia. Czas nie obejmuje przygotowania kolejności łuków.}
   \label{fig:r4-rq1-time-ratio}
 \end{figure}
 
@@ -254,11 +254,12 @@ Kolejność losowa i~sortowania według stopnia końca łuku były wolniejsze ta
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{figures/results-rq1-update-ratio.pdf}
-  \caption{Kampania PB1: iloraz mediany liczby aktualizacji odległości wariantu do mediany kolejności odniesienia. Kreska oznacza konfiguracje, w~których mediana kolejności odniesienia wynosiła 0. Kolor nasyca się przy ilorazie 4 i~$0{,}25$. Listę sąsiedztwa pominięto, ponieważ jej mediany były równe medianom kolejności odniesienia.}
+  \caption{Kampania PB1: iloraz mediany liczby aktualizacji odległości wariantu do mediany kolejności odniesienia. Kreska oznacza medianę odniesienia równą 0. Powyżej 4 kolor się nie zmienia.}
   \label{fig:r4-rq1-update-ratio}
 \end{figure}
 
 \subsection{Lista sąsiedztwa i~pamięć}
+\label{sec:r4-rq1-list}
 Bellman-Ford w~reprezentacji listowej wykonał na każdym grafie tyle samo przejść co kolejność odniesienia na liście łuków, a~mediany jego pozostałych liczników były równe jej medianom. Mimo to był wolniejszy w~29 z~30 konfiguracji, zwykle o~10 do 50\%, najbardziej w~grafach rzadkich, do 66\% przy 100 wierzchołkach i~gęstości 1\% (rysunek~\ref{fig:r4-rq1-time-ratio}). Jedynym wyjątkiem była gęstość 5\% przy 100 wierzchołkach, z~ilorazem $0{,}97$. Tę różnicę trzeba więc przypisać reprezentacji grafu, a~nie kolejności łuków. Szczytowa pamięć pomocnicza i~wynikowa była identyczna we wszystkich dziewięciu wariantach i~wynosiła 32~B na wierzchołek.
 
 \section{Kampania PB2}

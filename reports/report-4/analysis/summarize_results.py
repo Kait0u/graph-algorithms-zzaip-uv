@@ -423,8 +423,7 @@ def bfs_pass_ratio_table() -> str:
         "\\centering",
         "\\caption{Kampania PB1: sparowane ilorazy liczby przejść kolejności BFS do liczby "
         "przejść kolejności odniesienia. W~każdej komórce podano medianę, a~pod nią kwartyl "
-        "dolny i~górny z~200 grafów. Iloraz $0{,}67$ oznacza na przykład 2 przejścia zamiast 3, "
-        "a~iloraz 1 brak zmiany.}",
+        "dolny i~górny.}",
         "\\label{tab:r4-rq1-bfs-pass-ratio}",
         "\\begingroup\\small",
         "\\begin{tabular}{@{}r" + "r" * len(PB1_DENSITIES) + "@{}}",
